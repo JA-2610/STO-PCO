@@ -219,6 +219,15 @@ remove obsolete copies instead of retaining competing entry points.
 
 ## Student roadmap and exercise openings
 
+Session entry pages separate ordered reading/guidance from projects and practical
+resources. Present course lecture overview, workshop roadmap, session lecture,
+exercise deck, matching companion section and submission guidance in that order.
+Link both general and session submission rules; students check them before
+collecting evidence and again at completion. Projects, board references, code
+variants, plotting tools and optional archives belong in a separate resources
+section, accessed when an exercise calls for them. Do not imply that the full
+companion or every supporting file must be read before practical work begins.
+
 Provide STO/slides/iot-foundations-workshop.pdf and its editable TeX source beside it. Both give the reading order from session README to equipment/documentation
 slides, exercise overview, task slides, companion explanations, local project,
 Show / Submit and session submission.
