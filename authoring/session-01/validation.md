@@ -5,6 +5,20 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Visible publication identity
+
+The native openings now say Session 1 — Lectures and Session 1 — Exercises.
+Running slide headers identify the publication through the existing theme field.
+The companion cover says IoT Foundations — Exercise Companion and identifies
+Session 1 below. Its running header identifies the course and companion.
+Course-wide structure and presentation rules are consolidated in AGENTS.md.
+
+Rebuilt and inspected the session openings, a regular exercise slide and reader
+cover/header. Publication labels are present throughout the appropriate outputs.
+Page counts, full bookmark hierarchy and link destinations are preserved.
+No overfull/underfull boxes or bookmark-level correction warnings remain.
+Firmware and test line changes are zero.
+
 ## Publication hierarchy and native exercise openings
 
 The PDF roots are Lectures, Exercises and Exercise Companion. Their session

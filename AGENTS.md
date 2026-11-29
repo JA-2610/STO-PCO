@@ -140,18 +140,36 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
-## Publication hierarchy
+## Publication structure and identity
 
-Use the global PDF roots Lectures, Exercises and Exercise Companion. Preserve
-session, teaching unit, section, subsection and subsubsection beneath each root
-at levels 1 through 5. Slide explanations may use level 6. Set companion tocdepth
-to 4 for printed contents and bookmarksdepth to 6 for the full PDF outline.
-The companion must emit its session heading, including the original session number.
-Prefix every PDF destination by its publication type so imported outlines retain
-their full hierarchy and unique link targets when combined.
-Use native fh-ooe lecture/part/section pages for structural openings. An optional
-goal/time/resource briefing follows as a regular frame at the same section level.
-Use the vendor page commands directly, outside the upstream style files.
+Apply these rules to every session, standalone export and combined publication.
+
+- Give each PDF type one global root, using Lectures, Exercises or Exercise
+  Companion. Preserve the full hierarchy beneath it: session at level 1,
+  teaching unit at 2, section at 3, subsection at 4 and subsubsection at 5.
+  Individual slide explanations may appear at level 6.
+- Use companion tocdepth=4 for the printed contents and bookmarksdepth=6 for
+  the full sidebar outline. Limit printed depth without flattening deeper
+  headings in the PDF bookmark tree. Every companion session must have its
+  original session heading and number.
+- Use native fh-ooe lecture, part and section pages for structural openings.
+  Put any goal, time, activity sequence and resource links on a following regular
+  briefing frame at the same structural level, before the task subsections.
+  The companion imports these actual opening and briefing pages in order.
+- Keep IoT Foundations as the course title. Session openings say
+  Session N — Lectures or Session N — Exercises. Running slide headers identify
+  STO, IoT Foundations and the publication type. The reader cover says
+  IoT Foundations — Exercise Companion with the session identified below;
+  its running header also identifies the course and companion.
+- Apply presentation labels through the existing theme fields and document
+  wrappers. Retain the native fh-ooe layout, palette and vendor-file hashes.
+- Prefix all PDF destinations by publication type. Preserve session IDs and
+  verify internal, external and README links after structural changes.
+  A combined PDF must retain all publication branches and deeper headings.
+- Verify the rendered session opening, native structural page, briefing,
+  companion contents and sidebar hierarchy for each affected publication type.
+  Check numbering and deep nesting explicitly; successful compilation alone
+  does not establish the intended structure.
 
 ## Student roadmap and exercise openings
 

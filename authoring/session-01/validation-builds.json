@@ -235,14 +235,14 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/session-01/session-01-workshop.pdf": "ff32a260d2a853ebe61b371ec001efcc5499fa3b7398deba1461d9afac0d3c6e",
-    "STO/slides/session-01/session-01-companion.pdf": "e3778a0fe12e1f1d65b61ef54e656c5beeb9d23b06a784aa39574047611e14e9",
-    "STO/slides/session-01/session-01.pdf": "485eeaf8996c13c72f273e21d3e88cd0066ff631f737ae98dea8e48e475c2336",
+    "STO/slides/session-01/session-01-workshop.pdf": "87150b57beb6b0570cca319230630ecf56e5b5471b301afcc1ce60b9a728e68a",
+    "STO/slides/session-01/session-01-companion.pdf": "632fdad44fe14b560048203e514dba19d7c57508a2af155fc5742b2b41597d03",
+    "STO/slides/session-01/session-01.pdf": "d4691ea2c9dc93519a35c8c2b76285052c713e63129dc10c9075ad1164f903d6",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
-    "STO/slides/iot-foundations.pdf": "396ccbbb5ffbf5ded5768cae461f7588901b7bd65b5300413039482c6ef29508",
+    "STO/slides/iot-foundations.pdf": "c23fefb682f9e64a65ad7bb8cea2fe29a05d872da0acb5afd2b53cb5df30ee96",
     "STO/experiments/overview.pdf": "c117e996409f8ca3e984f82ecd3bf984ab84e6d4710eab388ff2d039e9adf856"
   },
-  "document_update": "Publication roots and full session hierarchy. Companion tocdepth=4/bookmarksdepth=6. Native fh-ooe section pages precede same-section briefings. Unique publication destinations and temporary combined-outline check verified.",
+  "document_update": "Visible publication labels applied through native fh-ooe fields. Session openings distinguish Lectures/Exercises. Companion identifies course, publication and session. Shared all-session rules consolidated in AGENTS.md.",
   "migration_builds": [
     {
       "project": "e01-blink",

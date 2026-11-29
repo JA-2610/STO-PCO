@@ -32,6 +32,9 @@
   \newcommand{\PublicationID}{lectures}
 \fi
 \input{publication-structure.tex}
+\def\insertlecturenumberintitle{\insertlecturenumber\space--- \PublicationTitle}
+\def\insertlecturehead{\PublicationTitle}
+
 \pretocmd{\lecturepage}{\label{\CourseSessionID-session-opening}}{}{\errmessage{Session label hook failed}}
 
 \newcommand{\WorkshopSectionFrame}[3]{%
