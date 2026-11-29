@@ -3,7 +3,8 @@
 [Course lectures](iot-foundations-lecture.pdf) · [Workshop roadmap](iot-foundations-workshop.pdf) · [Session 1 lecture](session-01/session-01.pdf) · [Workshop](session-01/session-01-workshop.pdf) · [Companion](session-01/session-01-companion.pdf)
 
 The course lecture deck opens with the master title, six-session map, STO–PCO
-introduction and one summary per session, then the available session lectures.
+introduction and two frames per session: a summary and a more detailed description.
+It links to the separate session lectures; their teaching content is not embedded.
 Sessions 2–6 remain planned. There is no separate lecture-overview publication.
 
 The [course workshop roadmap](iot-foundations-workshop.pdf) introduces the reading,
@@ -32,7 +33,7 @@ The exercise deck starts with a complete per-pair parts-and-tools section in its
 
 Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
 
-The [master source](iot-foundations-lecture.tex) uses the shared metadata and owns the fh-ooe configuration and course introduction. The [session entry](session-01/workshop-content.tex) declares one lecture and includes four editable units. The four unit sources share the session sequence. The [standalone lecture](session-01/session-01.tex) selects the same theory and timed handoffs as the master. The [workshop](session-01/workshop.tex) selects the practical instructions and GitHub project links for each exercise. The [companion](session-01/companion.tex) reads the actual workshop page labels when embedding slides. Its contents follow the same four units. The [repository reference](course-repository.tex) provides the public GitHub URL.
+The [course overview source](iot-foundations-lecture.tex) uses the shared metadata and owns the fh-ooe configuration and course introduction. The [session entry](session-01/workshop-content.tex) declares one lecture and includes four editable units. The four unit sources share the session sequence. The [standalone lecture](session-01/session-01.tex) selects the session theory and timed handoffs from the shared unit sources. The [workshop](session-01/workshop.tex) selects the practical instructions and GitHub project links for each exercise. The [companion](session-01/companion.tex) reads the actual workshop page labels when embedding slides. Its contents follow the same four units. The [repository reference](course-repository.tex) provides the public GitHub URL.
 
 - [Unit 1 — setup and E01](session-01/unit-01.tex)
 - [Unit 2 — resistors, LEDs, dividers and E02](session-01/unit-02.tex)
@@ -43,7 +44,7 @@ The [master source](iot-foundations-lecture.tex) uses the shared metadata and ow
 
 ## Rebuild from the repository root
 
-`make slides` generates the student packages and project-link frames, builds the workshop, then its reader, the two course publications and the standalone lecture. `make workshop` rebuilds just the practical publications. All LaTeX intermediates go outside the checkout, by default into `/tmp/codex/build/STO-PCO-planing/workshop/`. Set `WORKSHOP_BUILD` to a distinct absolute directory for a concurrent build. The existing fh-ooe package dependencies, latexmk and Python 3 are required by authors. Students can use the supplied PDFs and individual projects directly.
+`make slides` generates the student packages and project-link frames, builds the workshop, then its reader, the two course overviews and the standalone session lecture. `make workshop` rebuilds just the practical publications. All LaTeX intermediates go outside the checkout, by default into `/tmp/codex/build/STO-PCO-planing/workshop/`. Set `WORKSHOP_BUILD` to a distinct absolute directory for a concurrent build. The existing fh-ooe package dependencies, latexmk and Python 3 are required by authors. Students can use the supplied PDFs and individual projects directly.
 
 ## Story and teaching direction across the six sessions
 

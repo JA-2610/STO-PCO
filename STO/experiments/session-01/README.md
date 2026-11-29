@@ -32,7 +32,7 @@ Official help: [fork a repository and clone your fork](https://docs.github.com/e
 | Resource | Open |
 | --- | --- |
 | Reading and working roadmap | [Student overview](../../slides/iot-foundations-workshop.pdf) |
-| Course title, overview and available sessions | [IoT Foundations](../../slides/iot-foundations-lecture.pdf) |
+| Course title, overview and session summaries | [IoT Foundations](../../slides/iot-foundations-lecture.pdf) |
 | Workshop task slides | [Workshop PDF](../../slides/session-01/session-01-workshop.pdf) |
 | Independent instructions and GitHub project links | [Companion PDF](../../slides/session-01/session-01-companion.pdf) |
 | Session lecture with theory and timed exercise handoffs | [Lecture PDF](../../slides/session-01/session-01.pdf) |

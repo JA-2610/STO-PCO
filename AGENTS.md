@@ -73,31 +73,31 @@ requirement IDs without reproducing their complete instructions.
 - Check relative Markdown links, unit totals, requirement coverage, and consistency
   after schedule edits. Review student-visible outcomes as well as topic coverage.
 
-## Combined course deck and session structure
+## Course overview and session structure
 
-- Reuse the native fh-ooe master title support. The combined STO deck has exactly
-  one course master title slide, followed immediately by an overview of all six
-  sessions, before the first session begins. The overview is an ordinary frame,
+- Reuse the native fh-ooe master title support. The course overview deck has exactly
+  one course master title slide, followed immediately by a map of all six
+  sessions, the course introduction and session summaries. The overview is an ordinary frame,
   not an extra lecture or part that changes session/unit numbering.
 - The course title, author, institution and semester belong to the common master
-  wrapper. Session content must not introduce additional course master titles or
-  independent document wrappers when included in the combined build.
+  metadata source. Session exports retain their own native session openings
+  and do not repeat the course introduction.
 - Use `\lecture` for one teaching session, `\part` for one 45-minute teaching
   unit, `\section` for a substantial topic or experiment, and `\subsection` for a
   meaningful subdivision. Session 1 has four parts; sessions 2-6 have three each.
   Do not repeat a session title as a redundant enclosing part.
 - Give each session one native lecture boundary in each slide deck. Use the shared
   session ID and unit sequence. Navigation headings name the topics clearly.
-- In the combined course deck and each standalone lecture deck, teach the concepts
+- In each session lecture deck, teach the concepts
   and retain schematics that explain them. Include exactly one handoff slide per
   exercise, with its ID, title, allocated practical time from the teaching plan and
   links to the corresponding exercise in the exercise deck and companion.
 - Put exercise instructions, practical wiring, worked variants and links to complete GitHub projects in
   the exercise deck and companion. Keep exercise subsections and code references
   out of the lecture deck navigation.
-- Combined and standalone lecture exports use the same authoritative lecture content
-  and hierarchy. Preserve original session numbering, stable lecture IDs and globally
-  unique navigation targets. Session titles and the six-session overview must agree
+- Keep one authoritative implementation of each session
+  and preserve original session numbering, stable lecture IDs and globally unique
+  navigation targets. Session titles and the six-session overview must agree
   with the authoritative schedule rather than forming a second curriculum.
 - The companion follows the actual teaching hierarchy and embeds the corresponding
   rebuilt slides in order. Reorganising content must preserve access to complete GitHub projects,
@@ -180,9 +180,10 @@ session-NN directory. Exercise projects, procedures and evidence guides remain
 under STO/experiments; authoring tools and teaching plans keep their own roots.
 
 The course lecture deck owns the global STO–PCO introduction, complete course map
-and one summary frame per session before the available session lectures. Do not
-publish a second standalone copy of that introduction. Session decks focus on
-their session content. The course workshop roadmap owns the reading, working and
+and a summary plus one more detailed frame for each session. It links to available
+session publications and does not embed their full teaching content. Do not publish
+a second standalone copy of the introduction. Session decks own their full teaching
+content. The course workshop roadmap owns the reading, working and
 submission route and links to the session exercise decks and companions.
 
 Keep overview headings outside the session/unit counters. Each native session

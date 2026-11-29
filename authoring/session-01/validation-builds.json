@@ -235,14 +235,14 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/iot-foundations-lecture.pdf": "7101ec697fc54547ac9de8114369e3a5cd77a6ec11d3ef1d3deb485f5924e97e",
+    "STO/slides/iot-foundations-lecture.pdf": "e6d42b6f6c3821b0e026636adb1065b21b1cab9ab9b15cdbf45317870e9f2045",
     "STO/slides/iot-foundations-workshop.pdf": "ce43d82718299a42774aa8cfa81a8d1c6a36f04be6d2ed60570f8842550f9734",
     "STO/slides/session-01/session-01.pdf": "fb55e42dfb5a2a18b244973a4e1fee93a59b49fce429d1d253443cd1581c18a4",
     "STO/slides/session-01/session-01-workshop.pdf": "b278419beeddfa664905de3f9316e20f6345a1c908d7d861c8c96fabd9da9082",
     "STO/slides/session-01/session-01-companion.pdf": "335b0f026acb20696f97174349b7bd631a488640b1d86cfc60b2c37f48e4c80a",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb"
   },
-  "document_update": "Unified all publication PDF/TeX entry points under STO/slides. Course lecture deck renamed iot-foundations-lecture and owns the unchanged global introduction directly. Workshop roadmap renamed iot-foundations-workshop. Redundant overview-lecture publication and content file removed; all consumers updated.",
+  "document_update": "Course lecture overview reduced to 18 pages: no embedded session teaching content, six session summaries each followed by one detailed description slide. Separate session lecture, workshop, companion and course workshop roadmap unchanged. Sources, navigation and course-wide rules updated.",
   "migration_builds": [
     {
       "project": "e01-blink",

@@ -11,7 +11,8 @@ the review; it does not maintain a second set of spacing constants.
 
 The lecture uses conceptual figures to teach the circuit laws and signal behaviour.
 Practical wiring figures appear in the workshop and its embedded companion slides.
-The combined course adds the twelve-page lecture overview before these Session 1 lecture pages.
+The course overview links to the separate session lecture; it contains no circuit
+placements or full session material.
 
 | Family | Session 1 lecture pages |
 | --- | --- |

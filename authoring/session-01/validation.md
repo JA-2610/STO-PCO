@@ -4,30 +4,29 @@ Checked 29 November 2026 in the canonical checkout
 `/home/voc/Documents/Hagenberg/STO-PCO-planing`, branch `docs/course-plans`.
 The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
-and checks; the root-level overview section records the current edition.
+and checks; the course-overview section records the current edition.
 
-## Consistent publication layout
+## Course overview without duplicated session content
 
-All course and session publications now live under STO/slides. The course-level
-PDF/TeX entry points are iot-foundations-lecture (course introduction plus available
-session lectures) and iot-foundations-workshop (exercise reading and submission
-roadmap). The redundant standalone lecture overview and its separate content
-file were removed; the introduction has one authority in the course lecture
-source. Standalone Session 1 content remains separate from the global introduction.
+The course lecture PDF now contains only the master title, six-session map,
+STO–PCO introduction and session summaries. Each of the six session subsections
+has its existing summary plus one additional frame describing the concepts,
+practical observations and learning result. Sessions 2–6 remain marked as planned.
+The full Session 1 lecture is linked rather than embedded. Its native session
+opening, units and task handoffs belong only to the separate session publication.
 
-Updated build targets, student and authoring entry points, course rules, source
-inputs and validation output paths together. Session publication names and all
-existing exercise destinations are preserved. The lecture retains 41 pages,
-workshop roadmap 4, Session 1 lecture 29, exercise deck 81 and companion 85.
-Verified identical extracted text page by page for every rebuilt publication,
-all repository Markdown links and local PDF targets, all six course-summary
-anchors, and source/style hashes. Inspected the course cover/map/introduction,
-session opening, complete roadmap and companion placement visually. Final builds
-have no overfull/underfull boxes. Unchanged session PDFs are retained byte for byte
-after comparison, avoiding differences caused only by rebuild metadata.
+The course overview has 18 pages. The separate Session 1 lecture remains 29 pages,
+its exercise deck 81 and companion 85. The workshop roadmap remains 4 pages.
 
-Firmware, circuit geometry and the vendor style are unchanged. Firmware and
-test line changes are zero; no new hardware results are claimed.
+Rebuilt all publication consumers. Verified six adjacent summary/detail pairs,
+absence of embedded native session destinations, all Markdown paths and local
+PDF destinations, and unchanged firmware/vendor hashes. Inspected all six new
+frames and the course map visually; no overfull/underfull boxes remain.
+Unchanged session and roadmap PDFs are retained byte for byte after comparison.
+Firmware and test line changes are zero.
+All publications and entry points remain under STO/slides. Course-wide rules and
+student/authoring navigation reflect the separation. Earlier sections below are
+historical records and may describe superseded counts or assembly behaviour.
 
 ## Visible publication identity
 
