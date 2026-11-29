@@ -2,8 +2,6 @@
 
 On 1 December 2026 you have four 45-minute units. You will drive an LED, measure a voltage divider, record a capacitor response and turn button transitions into dependable events. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C.
 
-**[Course introduction](../../introduction/README.md)** — On your first visit, set up your fork and local clone.
-
 ## Read and work in this order
 
 1. **[Lecture deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)** — Start here. When a slide assigns an exercise, note the working time. Return to the lecture after the live check.
