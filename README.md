@@ -20,15 +20,15 @@ project is achievable within its nine sessions. STO provides additional preparat
 
 ## Start here: student material
 
-Read the [lecture overview](STO/overview-lecture.pdf) for the course connection
-and six-session plan, then the [exercise overview](STO/overview-exercises.pdf)
+Start with the [course lecture deck](STO/slides/iot-foundations-lecture.pdf) for the course connection
+and six-session plan, then the [workshop roadmap](STO/slides/iot-foundations-workshop.pdf)
 for the working and submission route.
 
 [STO → Session 1](STO/experiments/session-01/README.md) links the workshop,
 companion, session lecture, complete projects, board photo/pinout and plotting
 script. [STO overview](STO/README.md) lists the available and planned sessions.
 
-The course repository will be distributed through GitHub. **Fork it to your own
+The course repository is distributed through GitHub. **Fork it to your own
 GitHub account, then clone your fork** to your computer. Open the individual example
 folder linked by the session page in PlatformIO; no repository generation or
 LaTeX build is needed. The public repository is [VOC-FH/STO-PCO](https://github.com/VOC-FH/STO-PCO).

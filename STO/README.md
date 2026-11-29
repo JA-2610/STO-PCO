@@ -1,7 +1,7 @@
 # Special Topic in Interactive Media
 
-Start with the [lecture overview](overview-lecture.pdf) for the STO–PCO connection, the six-session course map and a summary of each session.
-Use the [exercise overview](overview-exercises.pdf) for the reading, working and submission route.
+Start with the [course lecture deck](slides/iot-foundations-lecture.pdf) for the STO–PCO connection, the six-session course map and a summary of each session.
+Use the [workshop roadmap](slides/iot-foundations-workshop.pdf) for the reading, working and submission route.
 Then open the relevant session README for its PDFs, projects and resources.
 
 | Session | Material | Status |

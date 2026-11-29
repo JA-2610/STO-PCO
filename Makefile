@@ -13,23 +13,16 @@ check-logic:
 	$(WORKSHOP_BUILD)/check-debounce wrap
 # One output tree for this course revision. The companion reads the workshop PDF and labels.
 LATEX = cd STO/slides && TEXINPUTS="$(abspath $(WORKSHOP_BUILD)):$$PWD/style//:$$PWD/session-01:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(WORKSHOP_BUILD))"
-.PHONY: slides overview overview-exercises overview-lecture
-overview: overview-exercises overview-lecture
-overview-exercises:
-	mkdir -p "$(WORKSHOP_BUILD)"
-	$(LATEX) ../overview-exercises.tex
-	cp "$(WORKSHOP_BUILD)/overview-exercises.pdf" STO/overview-exercises.pdf
-overview-lecture:
-	mkdir -p "$(WORKSHOP_BUILD)"
-	$(LATEX) ../overview-lecture.tex
-	cp "$(WORKSHOP_BUILD)/overview-lecture.pdf" STO/overview-lecture.pdf
-slides: workshop overview
-	$(LATEX) iot-foundations.tex
+.PHONY: slides
+slides: workshop
+	$(LATEX) iot-foundations-lecture.tex
 	$(LATEX) session-01/session-01.tex
-	cp "$(WORKSHOP_BUILD)/iot-foundations.pdf" STO/slides/
+	cp "$(WORKSHOP_BUILD)/iot-foundations-lecture.pdf" STO/slides/
 	cp "$(WORKSHOP_BUILD)/session-01.pdf" STO/slides/session-01/
 workshop: code
 	mkdir -p "$(WORKSHOP_BUILD)"
+	$(LATEX) iot-foundations-workshop.tex
+	cp "$(WORKSHOP_BUILD)/iot-foundations-workshop.pdf" STO/slides/
 	$(LATEX) session-01/workshop.tex
 	$(LATEX) session-01/companion.tex
 	cp "$(WORKSHOP_BUILD)/workshop.pdf" STO/slides/session-01/session-01-workshop.pdf

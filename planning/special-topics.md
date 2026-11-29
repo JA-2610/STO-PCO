@@ -33,7 +33,7 @@ Materials: ESP32 kit, breadboard, meter, LED/button, resistors, capacitor, USB c
 | 1.3 | 45 | E03 | 12: capacitance, RC charging/discharging curves, and the time constant. 23: acquire a timestamped RC curve with the ESP32, modify sampling interval, and compare a changed R or C. 10: explain circuit response and sampling effects. | Modified acquisition code, labelled curves, and correct distinction between physical and sampling changes. |
 | 1.4 | 45 | E04 | 10: GPIO inputs, pull-ups, bounce, RC filtering and hysteresis, and nonblocking acceptance. 25: compare a raw button, prepared RC/Schmitt fixture, and software debounce; change the stable-time setting. 10: explain counts, delay, and timing limits using the supplied traces. | Code changes, circuit explanation, and raw/hardware/software event-count comparison. |
 
-Use the [global lecture overview](../STO/overview-lecture.pdf) for the two-course motivation within the first unit's introduction. Its session summaries provide course reference material within the existing budget.
+Use the [course lecture introduction](../STO/slides/iot-foundations-lecture.pdf) for the two-course motivation within the first unit's introduction. Its session summaries provide course reference material within the existing budget.
 
 Electronics theory in 1.2-1.3 totals approximately 20-25 minutes. Acquisition code in
 E03 is supplied; understanding the ADC implementation belongs to session 2.

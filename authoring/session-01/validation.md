@@ -6,29 +6,28 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks; the root-level overview section records the current edition.
 
-## Root-level course overview documents
+## Consistent publication layout
 
-Both overview PDF/TeX pairs now live directly under STO. The exercise roadmap is
-overview-exercises. The new overview-lecture has 12 pages, a complete six-session
-map, native section openings for the STO–PCO introduction and session summaries,
-and exactly one summary frame for each session. Future session material is marked
-planned. Shared course metadata and lecture overview content serve the root
-overviews and the master.
+All course and session publications now live under STO/slides. The course-level
+PDF/TeX entry points are iot-foundations-lecture (course introduction plus available
+session lectures) and iot-foundations-workshop (exercise reading and submission
+roadmap). The redundant standalone lecture overview and its separate content
+file were removed; the introduction has one authority in the course lecture
+source. Standalone Session 1 content remains separate from the global introduction.
 
-Removed the global course-comparison frame from Session 1. The standalone lecture
-has 29 pages, the exercise deck 81 and companion 85. The master has 41 pages:
-the same 12 course-overview pages followed by the same 29 session pages.
-The native Session 1 opening lists only its four units. The course overview does
-not advance the session or unit counters, and section counters are restored
-before the first session.
+Updated build targets, student and authoring entry points, course rules, source
+inputs and validation output paths together. Session publication names and all
+existing exercise destinations are preserved. The lecture retains 41 pages,
+workshop roadmap 4, Session 1 lecture 29, exercise deck 81 and companion 85.
+Verified identical extracted text page by page for every rebuilt publication,
+all repository Markdown links and local PDF targets, all six course-summary
+anchors, and source/style hashes. Inspected the course cover/map/introduction,
+session opening, complete roadmap and companion placement visually. Final builds
+have no overfull/underfull boxes. Unchanged session PDFs are retained byte for byte
+after comparison, avoiding differences caused only by rebuild metadata.
 
-Rebuilt and visually reviewed the overviews, summaries and session opening.
-Verified all six session titles, summary destinations, unit timings and teaching
-status, exact body agreement between standalone/master content, internal and
-external links, Markdown paths and all 81 imported exercise slides.
-There are no final box overflow or bookmark-level correction warnings.
-Firmware and vendor-style hashes match. Firmware and test line changes are zero.
-Makefile targets now build both overviews in their root locations.
+Firmware, circuit geometry and the vendor style are unchanged. Firmware and
+test line changes are zero; no new hardware results are claimed.
 
 ## Visible publication identity
 

@@ -26,7 +26,7 @@ for theory and use each timed handoff to start the matching exercise.
 
 ## Student reading route
 
-Begin with the [global roadmap](../../STO/overview-exercises.pdf).
+Begin with the [global roadmap](../../STO/slides/iot-foundations-workshop.pdf).
 The session README opens the resources, the exercise overview establishes its
 goal and time, task slides and companion explain the procedure, and Show / Submit
 leads to the evidence checklist. Use the lecture handoffs to open the exercise

@@ -2,14 +2,14 @@
 
 ## Current editions
 
-| Widest label | Source | Lecture overview | Session 1 lecture | Course master |
-| --- | --- | ---: | ---: | ---: |
-| Pervasive Computing | [Course introduction](../overview-lecture-content.tex) | 4 | — | 4 |
-| Pressed | [Unit 4](session-01/unit-04.tex) | — | 22 | 34 |
-| Button closed | [Unit 4](session-01/unit-04.tex) | — | 26 | 38 |
+| Widest label | Source | Session 1 lecture | Course lecture deck |
+| --- | --- | ---: | ---: |
+| Pervasive Computing | [Course introduction](iot-foundations-lecture.tex) | — | 4 |
+| Pressed | [Unit 4](session-01/unit-04.tex) | 22 | 34 |
+| Button closed | [Unit 4](session-01/unit-04.tex) | 26 | 38 |
 
 All three lists retain the explicit native widest-label samples. The course
-comparison moved to the global lecture overview, reused in the master. Session 1,
+comparison belongs to the course lecture deck introduction. Session 1,
 the exercise deck and its companion contain the session-specific content.
 The original correction and measurements below document the earlier edition.
 

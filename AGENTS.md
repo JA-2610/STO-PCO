@@ -171,22 +171,30 @@ Apply these rules to every session, standalone export and combined publication.
   Check numbering and deep nesting explicitly; successful compilation alone
   does not establish the intended structure.
 
-## Course overview documents
+## Publication locations and course entry points
 
-Keep overview-lecture.pdf/.tex and overview-exercises.pdf/.tex directly under STO.
-The lecture overview owns the global STO–PCO introduction, complete course map
-and one summary frame per session. Session decks focus on their session content.
-The combined lecture deck reuses overview-lecture-content.tex once before the
-session material. Keep overview headings outside the session/unit counters.
-Keep each native session opening focused on its teaching-unit list; preceding
-course-overview sections must not appear in that session contents page.
-Use native section pages for the overview's structural sections, and identify
-future teaching material as planned. All course-level wrappers consume the shared
-course metadata. Keep the six-session map aligned with the authoritative schedule.
+Keep all student PDF publications and their editable TeX entry points under
+STO/slides. The course-level pair is iot-foundations-lecture.pdf/.tex and
+iot-foundations-workshop.pdf/.tex. Session publications live under the matching
+session-NN directory. Exercise projects, procedures and evidence guides remain
+under STO/experiments; authoring tools and teaching plans keep their own roots.
+
+The course lecture deck owns the global STO–PCO introduction, complete course map
+and one summary frame per session before the available session lectures. Do not
+publish a second standalone copy of that introduction. Session decks focus on
+their session content. The course workshop roadmap owns the reading, working and
+submission route and links to the session exercise decks and companions.
+
+Keep overview headings outside the session/unit counters. Each native session
+opening lists only its teaching units. Use native structural pages, mark future
+material as planned and align the course map with the authoritative schedule.
+Share course metadata. When a publication moves or changes name, update sources,
+build targets, student entry points, PDF links and validation metadata together;
+remove obsolete copies instead of retaining competing entry points.
 
 ## Student roadmap and exercise openings
 
-Provide STO/overview-exercises.pdf and its editable TeX source in the STO root. Both give the reading order from session README to equipment/documentation
+Provide STO/slides/iot-foundations-workshop.pdf and its editable TeX source beside it. Both give the reading order from session README to equipment/documentation
 slides, exercise overview, task slides, companion explanations, local project,
 Show / Submit and session submission.
 Use the existing exercise section inside its teaching-unit part for the native
@@ -455,7 +463,7 @@ Workshop visual QA: `/tmp/codex/artifacts/STO-PCO-planing/workshop/`.
 Concurrent firmware checks need separate build/cache paths; SCons cache metadata
 was observed to collide when two processes shared one cache directory.
 No persistent build is configured. Keep LaTeX intermediate files outside the repository.
-Distributable PDFs live beside their editable sources: course overviews in `STO/`, and teaching decks and companions under `STO/slides/`. The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
+Distributable PDFs and their editable entry points live under `STO/slides/`, with session publications in the corresponding session directory. The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
 
 The user explicitly selected this path outside the global projects directory.
 Keep repository artifacts here. Additional temporary task artifacts, if needed,
