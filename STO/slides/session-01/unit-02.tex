@@ -28,21 +28,23 @@ Before applying power, read the resistor marking or measure it with the resistor
 \ifLectureDeck
 \begin{frame}{A resistor for our LED}
   \begin{columns}[c]
-    \begin{column}{0.40\textwidth}
+    \begin{column}{0.55\textwidth}
       \centering
       \input{../experiments/figures/led-voltage-loop.tex}
     \end{column}
-    \begin{column}{0.55\textwidth}
+    \begin{column}{0.41\textwidth}
       Example assumptions: $U_\mathrm{GPIO}=3.3\,\mathrm{V}$,
       $U_\mathrm{LED}=2.0\,\mathrm{V}$, target current $I=4\,\mathrm{mA}$.
       \[
-        R=\frac{U_\mathrm{GPIO}-U_\mathrm{LED}}{I}
-         =\frac{3.3\,\mathrm{V}-2.0\,\mathrm{V}}{0.004\,\mathrm{A}}
-        =325\,\Omega
+        \begin{aligned}
+          R&=\frac{U_\mathrm{GPIO}-U_\mathrm{LED}}{I}\\
+           &=\frac{1.3\,\mathrm{V}}{0.004\,\mathrm{A}}=325\,\Omega
+        \end{aligned}
       \]
       An available $330\,\Omega$ resistor gives approximately $3.94\,\mathrm{mA}$.
       \medskip
-      Measure the loaded GPIO voltage and check the selected output's current limit.
+      The source is inside the simplified ESP32 output model. Measure the loaded
+      GPIO voltage and check the selected output's current limit.
     \end{column}
   \end{columns}
 \end{frame}
@@ -52,11 +54,11 @@ Before applying power, read the resistor marking or measure it with the resistor
 
 \WorkshopFrame{kvl}{Kirchhoff's voltage law}{
   \begin{columns}[c]
-    \begin{column}{0.43\textwidth}
+    \begin{column}{0.55\textwidth}
       \centering
       \input{../experiments/figures/led-voltage-loop.tex}
     \end{column}
-    \begin{column}{0.53\textwidth}
+    \begin{column}{0.41\textwidth}
       Voltage arrows point from $+$ to $-$. Follow the dashed loop clockwise:
       a source rise, then two drops.
       \[
@@ -68,8 +70,8 @@ Before applying power, read the resistor marking or measure it with the resistor
       Against the source arrow: $+U_\mathrm{GPIO}$.
       Along the load arrows: $-U_R$ and $-U_\mathrm{LED}$.
       \medskip
-      The DC source represents the loaded high GPIO voltage.
-      Check the drops with the meter in voltage mode.
+      The boxed source models a GPIO held HIGH; it is not an external battery.
+      Measure the loaded output and both drops in voltage mode.
     \end{column}
   \end{columns}
   \note{The arrows define positive voltage from their tail to their head:
@@ -83,7 +85,16 @@ Before applying power, read the resistor marking or measure it with the resistor
     loaded GPIO output, not a prescription to add a battery to the GPIO circuit.
     Source: https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules}
 }{
-Put a finger on the ground connection. Trace the loop up through the source, then down through the resistor and LED. The rise must equal the two drops. The battery symbol models the driven GPIO. In the wiring exercise the board supplies that voltage. Measure the three voltages with the same reference directions and compare the sum.
+Start at the labelled GND terminal. Trace the closed loop upward through the
+source inside the ESP32 output-model box, out through GPIO and down through R
+and the LED. The dashed arrow defines clockwise traversal. Voltage references
+point from positive to negative: traversing the source upward gives a rise,
+while traversing the resistor and LED downward gives two drops. Their algebraic
+sum is zero. The battery symbol is part of the simplified HIGH-state model;
+do not add an external battery to the GPIO. In the practical wiring figure the
+actual board supplies the output voltage. Use the meter in voltage mode to
+measure the loaded GPIO voltage and both component drops with the indicated
+reference directions, then compare the sum.
 }
 
 \WorkshopFrame{kcl}{Kirchhoff's current law}{

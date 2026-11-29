@@ -21,10 +21,39 @@ placements or full session material.
 | Changeover switch model | 24 |
 | Pull-up and RC/Schmitt models | 33, 36 |
 
-The theory figures retain their previous geometry. The current review checked
+Except for the revised GPIO output-model enclosure below, the theory figures retain their previous geometry. The current review checked
 the rendered schematic, arrows, labels and surrounding text on every listed page.
 The removed course-comparison slide also shifts subsequent workshop and companion
 placements by one page; their circuit geometry is unchanged.
+
+## GPIO output-model enclosure: pair inventory before revision
+
+The previous LED loop put an unenclosed source across an additional GPIO/GND
+interface, allowing a reader to infer an external battery. The accepted preview
+encloses the source inside the simplified ESP32 HIGH-state model.
+
+| Pair or relationship | Required review |
+| --- | --- |
+| Model enclosure–source, voltage arrow and labels | All internal symbols and labels fit with visible clearance; enclosure is visually distinct from conductors. |
+| Model enclosure–GPIO/GND terminal | Two labelled open terminals on the boundary; no extra supply or ground branch. |
+| Terminal–external resistor/LED branch | Direct leads with no unnecessary bends or junction dots; expanded horizontal space accommodates model and loop annotation. |
+| Resistor–LED | Retain standard 2 cm spans, common symbol size and drawing scale. |
+| Voltage references–source/load nodes | Retain positive-to-negative references for UGPIO, UR and ULED and matching equation signs. |
+| Loop arrow–LED label and enclosure | Dashed clockwise traversal remains separate from symbols; its label sits below the external loop. |
+| Complete figure–slide prose | Widen the figure column instead of shrinking symbols; check both lecture placements, shared workshop slide and companion. |
+
+### Completed review
+
+The accepted source model is now the shared figure for lecture pages 13–14,
+workshop page 27 and its actual import on companion page 31. Visually checked all
+four placements: internal source/enclosure clearance, GPIO/GND labels, voltage
+arrows and polarity, resistor/LED spacing, loop-arrow separation, equation and
+surrounding prose. Component paths remain 2 cm and the common drawing scale 0.8;
+expanded model/lead spacing is the documented allowance for the enclosure and
+labels. Figure columns are wider; no component symbols were shrunk. All source
+and load voltage references point downward; clockwise traversal goes up through
+the source and down through the loads. There are no extra branch dots or ground
+connections. No overfull/underfull boxes remain.
 
 ## Inventory made before figure changes
 

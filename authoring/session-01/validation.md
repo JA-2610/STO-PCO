@@ -6,6 +6,24 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks; the course-overview section records the current edition.
 
+## Boxed ESP32 output model
+
+Replaced the unboxed battery/GPIO combination with the accepted simplified
+HIGH-state output model. The source sits inside the labelled enclosure and the
+GPIO/GND terminals connect to the external R/LED branch. Three voltage references,
+a separate dashed clockwise traversal and the matching signed equation remain
+visible. The shared source updates both lecture slides (pages 13–14), the
+exercise deck's Kirchhoff slide (27) and its companion import (31). The resistor
+calculation slide remains lecture-only; the practical wiring figure is unchanged.
+
+Built all consumers and visually checked every affected placement. Wider figure
+columns preserve symbol size. Compared text page by page: only the two intended
+lecture pages and one workshop page changed. Page counts remain 42/91/95, and all
+91 workshop slides are embedded once in order. PDF destinations resolve, no
+box overflow warnings remain, and firmware/vendor hashes match. Firmware and
+test line changes are zero. The source-model distinction is recorded as a
+course-wide schematic rule in AGENTS.md.
+
 ## Complete native part and section openings
 
 Every unit and section now starts with one native fh-ooe contents page in both

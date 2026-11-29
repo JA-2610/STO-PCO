@@ -40,7 +40,9 @@ in the [review inventory](spacing-inventory.md).
 - `workshop-circuits.tex`: complete board-specific physical circuits, including
   upright voltmeter and all buffer power/bypass connections.
 - `led-voltage-loop.tex`: the GPIO-driven LED circuit as a closed voltage loop.
-  The source symbol represents the actual loaded GPIO output voltage.
+  The source is enclosed in a labelled simplified ESP32 HIGH-state output model.
+  Its GPIO/GND terminals connect to the external R/LED branch; this does not
+  prescribe an external battery.
 - `divider-branch-currents.tex`: current balance at a loaded divider junction.
 - `rc-changeover-switch.tex`: the actual switch selects supply or ground through R.
 - `button-rc-schmitt.tex`: RC filtering followed by a noninverting Schmitt buffer.

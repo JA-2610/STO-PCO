@@ -422,6 +422,13 @@ every external MCU signal together with its physical return connection.
   leads. Check every instrument in both decks and the companion visually, including
   rotated/vertical placements and red/black probe polarity. Do not infer correctness
   from successful compilation or from the schematic source alone.
+- When a source symbol models an MCU output, enclose it in a clearly labelled
+  equivalent-output model with the stated operating condition. Its GPIO and GND
+  terminals connect the external circuit to that model. Do not draw an unboxed
+  battery in parallel with a separately depicted physical GPIO connection.
+  Practical wiring figures use the actual board pins without that model source.
+  Reuse the same labelled model across related theory slides and explain its
+  distinction from physical wiring in the companion.
 - A purely conceptual circuit without an MCU interface must not imply an omitted
   connection. Explain its scope, and connect the concept to the actual MCU example.
 - Show the selected board photograph and complete manufacturer pinout once in the
