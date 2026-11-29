@@ -72,13 +72,13 @@ Use that core version for the Arduino IDE route as well. The selected board is t
 AZ-Delivery ESP32 Dev Kit C V2 with USB-C, using the classic ESP32-WROOM-32.
 The project uses the generic \texttt{esp32dev} build profile, 4 MB flash, and a
 115200-baud monitor. The package is chosen for reproducibility, not as a claim
-that it is the newest release. \href{https://docs.platformio.org/en/latest/projectconf/index.html}{PlatformIO configuration reference}.
+that it is the newest release. \CourseLink{https://docs.platformio.org/en/latest/projectconf/index.html}{PlatformIO configuration reference}.
 }
 
 \WorkshopFrame{install}{Install PlatformIO and get the course files}{
   \begin{enumerate}
-    \item Install \href{https://code.visualstudio.com/download}{Visual Studio Code} for your computer.
-    \item Extensions: install \href{https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide}{PlatformIO IDE}, publisher PlatformIO.
+    \item Install \CourseLink{https://code.visualstudio.com/download}{Visual Studio Code} for your computer.
+    \item Extensions: install \CourseLink{https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide}{PlatformIO IDE}, publisher PlatformIO.
     \item Wait for setup; reload VS Code if requested. PlatformIO Core is included.
     \item On GitHub, \textbf{fork} \CourseRepository{} to your account; \textbf{clone your fork}.
   \ifLectureDeck
@@ -102,7 +102,7 @@ your copy on GitHub; it does not yet put any files on your computer.
 
 Open your fork's page and check that its owner is your GitHub username. Select
 Code, choose HTTPS and copy that fork's URL. If Git is missing, follow
-\href{https://docs.github.com/en/get-started/git-basics/set-up-git}{GitHub's Git setup instructions}
+\CourseLink{https://docs.github.com/en/get-started/git-basics/set-up-git}{GitHub's Git setup instructions}
 and reopen your terminal. With Git installed, open a terminal
 in the parent folder where you want to work. Type \texttt{git clone}, add a space,
 paste the copied URL and run the command. Clone your own fork, rather than the
@@ -121,19 +121,19 @@ main.cpp or the repository root. It contains platformio.ini, src/main.cpp and th
 Arduino sketch directory. Edit and build in your local clone; no Make, package
 generator or LaTeX build is needed. The session-01-code.zip file is supplementary;
 use the fork-and-clone workflow for your working repository.
-See \href{https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo}{GitHub: fork a repository and clone your fork}.
+See \CourseLink{https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo}{GitHub: fork a repository and clone your fork}.
 
 Open PlatformIO's Project Tasks and run Build under the esp32dev environment. The
 first build downloads the pinned platform, compiler and framework; internet access
 is needed then. Wait for SUCCESS before connecting the exercise hardware. Build
 does not require a connected board. If setup is still downloading, let it finish
 rather than starting a second installation. Full official steps:
-\href{https://docs.platformio.org/en/latest/integration/ide/vscode.html}{PlatformIO IDE installation}.
+\CourseLink{https://docs.platformio.org/en/latest/integration/ide/vscode.html}{PlatformIO IDE installation}.
 
 \clearpage\subsection*{Operating system and USB setup}
 On Debian/Ubuntu Linux, install \texttt{python3-venv} if PlatformIO cannot create
 its Python environment: \texttt{sudo apt install python3-venv}. For USB access,
-use the official \href{https://docs.platformio.org/en/latest/core/installation/udev-rules.html}{PlatformIO udev rules}:
+use the official \CourseLink{https://docs.platformio.org/en/latest/core/installation/udev-rules.html}{PlatformIO udev rules}:
 download \texttt{99-platformio-udev.rules}, install it in
 \texttt{/etc/udev/rules.d/}, run \texttt{sudo udevadm control --reload-rules}
 and \texttt{sudo udevadm trigger}, then unplug and reconnect the board. Group
@@ -141,7 +141,7 @@ membership changes require logout/login. Do not run the whole editor as root.
 
 On Windows or macOS, first check whether plugging in the board creates a serial
 device. If the CP210x bridge is not recognised, use the matching installer from
-\href{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers}{Silicon Labs},
+\CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers}{Silicon Labs},
 follow its OS-specific installer, and reconnect. Use a known USB data cable.
 Do not copy another student's COM number; identify your own board by the device
 that appears when it is connected. Port failures and compile failures are different.
@@ -149,7 +149,7 @@ that appears when it is connected. Port failures and compile failures are differ
 \subsection*{Arduino IDE alternative}
 For Arduino IDE, add the following URL in Preferences:
 \par
-\url{https://espressif.github.io/arduino-esp32/package_esp32_index.json}
+\CourseLink{https://espressif.github.io/arduino-esp32/package_esp32_index.json}{\nolinkurl{https://espressif.github.io/arduino-esp32/package_esp32_index.json}}
 \par
 Use the Additional Boards Manager URLs field. In Boards Manager install
 \texttt{esp32 by Espressif Systems}, version 2.0.11. Select ESP32 Dev Module,
@@ -190,7 +190,7 @@ that some power is present; it does not identify your uploaded program and is no
 the external GPIO23 LED used in this workshop. Compare the board's labels with
 the next slide rather than counting pins from memory.
 
-The owner-selected product is \url{https://www.amazon.de/dp/B0D8WB3C22}. Photo and
+The owner-selected product is \CourseLink{https://www.amazon.de/dp/B0D8WB3C22}{selected board on Amazon}. Photo and
 pinout are attributed to AZ-Delivery; sources and the extracted pinout's provenance
 are stored with the teaching files. Power the board from USB-C in this workshop.
 Use the 3V3 pin as the circuit supply output, not 5V. GPIO logic is 3.3 V; USB

@@ -140,6 +140,14 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
+## Visible student links
+
+Use blue, underlined text for student-facing PDF links in lecture slides, exercise
+slides and companion prose. Use the shared CourseLink and CourseTarget commands
+in STO/slides/course-repository.tex. Keep the clickable text descriptive and the
+underline visible in grayscale. Review wrapping and link hit areas in rendered
+PDFs. Apply the shared styling outside the vendor fh-ooe files.
+
 ## Description-list alignment
 
 Every `description` list must have a label column wide enough for its longest

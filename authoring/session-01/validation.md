@@ -5,6 +5,13 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Visible links
+
+Student-facing links use blue underlined text through the shared TeX commands.
+All four PDFs rebuilt with their previous page counts and link destinations.
+Reviewed the project link, exercise handoff, companion prose and installation URL.
+The final logs have no overfull or underfull boxes. The fh-ooe hashes match.
+
 ## Published GitHub project resources
 
 The public course repository is https://github.com/VOC-FH/STO-PCO, with default branch main.

@@ -35,9 +35,9 @@
   \newcommand{\ExerciseHandoff}[2]{%
     \begin{frame}{Do \insertsection}
       Open the exercise in the
-      \href{file:\SessionPDFDirectory session-01-workshop.pdf\#\CourseSessionID-#1}{\alert{exercise deck}}
+      \CourseLink{file:\SessionPDFDirectory session-01-workshop.pdf\#\CourseSessionID-#1}{exercise deck}
       or the
-      \href{file:\SessionPDFDirectory session-01-companion.pdf\##1}{\alert{companion}}.
+      \CourseLink{file:\SessionPDFDirectory session-01-companion.pdf\##1}{companion}.
       \medskip
 
       \textbf{You have #2 minutes.}
@@ -49,7 +49,7 @@
   \begin{document}[with titlepage]
   \begin{frame}{Six sessions in IoT Foundations}
     \begin{enumerate}
-      \item \hyperlink{Inhalt-sto-session-01.0}{Physical circuits and ESP32 behaviour}
+      \item \CourseTarget{Inhalt-sto-session-01.0}{Physical circuits and ESP32 behaviour}
       \item Sensor interfaces and trustworthy measurements
       \item Networks, services, and data presentation
       \item Messaging, observed state, and trusted connections
