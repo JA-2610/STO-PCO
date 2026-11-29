@@ -47,9 +47,10 @@ but the causes are different.
     \item For 2--3 checks, record action, expectation, observation and result.
     \item Attach the listed evidence; push and submit one commit link per session.
   \end{itemize}
-  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{Required directory layout and submission guide}
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/README.md\#submission-rules}{General submission rules}
+  \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/session-01/submission/README.md}{Session 1 submission}
 }{
-Use the firmware linked by each experiment. Its source is already supplied through
+Follow the \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/README.md\#submission-rules}{general submission rules}. Use the firmware linked by each experiment. Its source is already supplied through
 the course repository. Submit your records and evidence files. Identify the exact
 course firmware commit or release in each record, together with the project name,
 board, IDE, board-core/platform and library versions, serial speed and changed settings.
@@ -60,7 +61,7 @@ E01 and E02 also contain serial.txt. E03 contains baseline.csv and baseline.svg,
 slow-sampling.csv and slow-sampling.svg, and changed-r.csv and changed-r.svg.
 E04 contains raw-edges.txt and debounced-events.txt. Keep measurement tables
 in the corresponding record. The
-\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{student submission guide}
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/session-01/submission/README.md}{Session 1 submission guide}
 shows the complete required layout.
 
 Keep each record about one page. Write the prediction before the trial and record
@@ -479,11 +480,12 @@ Keep this notebook entry, then start E02 from its own example.
   \begin{block}{Submit}
     \texttt{record.md} and \texttt{serial.txt}, including an upload-log excerpt and the startup banner.
     \par\smallskip Save in \path{results/session-01/e01/}.
+    \par\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/session-01/submission/README.md\#e01}{E01 submission checklist}
   \end{block}
 }{
 In results/session-01/e01/record.md identify e01-blink and the course firmware commit. Record the original and changed timing/banner settings, predicted cycle duration and the observed duration. Use one normal timing row and one changed-setting or serial-recovery row. Save a short serial capture in serial.txt, including the startup banner and a build/upload-log excerpt. Be ready to reset the board and show the changed rhythm.
 
-Use the shared \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{record and submission rules}.
+Use the \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/session-01/submission/README.md\#e01}{E01 submission checklist}.
 Include board and tool settings, a prediction, expected and observed results,
 the test outcome, and one investigated fault or limitation. Push the evidence
 with the session submission commit. The provided firmware requires no resubmission.

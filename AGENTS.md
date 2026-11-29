@@ -155,7 +155,11 @@ session structure and teaching budget.
 ## Student records and evidence
 
 Require results/session-NN/eNN/record.md and the exercise-specific evidence files
-in each student fork. STO/experiments/submission.md owns the shared student rules.
+in each student fork. STO/experiments/README.md owns the shared submission rules.
+Each authored session has its own session-NN/submission/README.md for its required
+directory layout and exercise evidence. Link both guides in the opening exercise
+documentation slide and companion. Each Show / Submit checklist links directly
+to its exercise heading in that session guide.
 Use one opening exercise slide for those rules and a short Show / Submit box at
 the end of each exercise. Identify the provided firmware project and its course
 commit or release, board and changed settings. Require two or three test cases

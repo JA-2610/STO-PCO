@@ -5,7 +5,7 @@ resit arrangements, and institutional requirements are not yet specified.
 
 ## Special Topics
 
-Use the required [experiment records and directory structure](../STO/experiments/submission.md), output evidence and short individual explanations. Assess whether a
+Use the required [experiment records and directory structure](../STO/experiments/README.md#submission-rules), output evidence and short individual explanations. Assess whether a
 student can connect an observation to the circuit, program, protocol, or service
 that produced it. Participation in a pair does not by itself establish individual
 understanding; rotate roles and ask each student to explain selected outcomes.

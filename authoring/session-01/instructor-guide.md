@@ -91,7 +91,7 @@ a defined input level. Preserve the notebooks for the next session on sensor int
 
 ## Checking IDE work and results
 
-Use the [required records and directories](../../STO/experiments/submission.md).
+Use the [Session 1 submission guide](../../STO/experiments/session-01/submission/README.md).
 While checking wiring, ask each student to show the board and port, build/upload
 the provided firmware and predict and demonstrate a selected behaviour. Rotate
 roles. A full pair check takes about two minutes. Multiply that by the pair count

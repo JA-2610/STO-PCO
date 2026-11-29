@@ -5,6 +5,19 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Submission guide locations
+
+General submission rules live in STO/experiments/README.md. Session 1 directory
+layout and evidence checklists live in session-01/submission/README.md.
+The opening documentation slide links to both guides and the four Show / Submit
+slides link directly to their exercise headings. Companion prose offers the same
+clickable destinations. Removed the former standalone submission.md.
+
+Rebuilt and inspected the changed slides and companion pages. Verified all six
+guide/checklist URL targets in both PDFs and the local Markdown paths and anchors.
+The workshop and companion retain their 74/76 page counts. No overfull or
+underfull boxes remain. Executable source and test line changes are zero.
+
 ## Opening equipment inventory
 
 The workshop has 74 pages and the companion 76 pages. The first unit opens with

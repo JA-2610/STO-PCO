@@ -62,7 +62,7 @@ The project links open ordinary files under `code/`. Each folder contains everyt
 
 Predict and make your own change before consulting the worked example. Work on your
 local clone of your fork and keep your measurement records with your work.
-Create results/session-01/e01 through e04 in your fork and use the required filenames. Submit one pushed commit link for your records and evidence. Identify the provided firmware commit and changed settings in each record. [Required structure and Show / Submit checklist](../submission.md).
+Create results/session-01/e01 through e04 in your fork and use the required filenames. Submit one pushed commit link for your records and evidence. Identify the provided firmware commit and changed settings in each record. [Required structure and Show / Submit checklist](submission/README.md).
 
 For teaching preparation: [instructor guide](../../../authoring/session-01/instructor-guide.md) and
 [validation record](../../../authoring/session-01/validation.md). Compilation is checked; physical upload,

@@ -235,13 +235,13 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/session-01/session-01-workshop.pdf": "ea60dce926511a4731a8786980d3827f536ef647adb65063c26bf62505f4a604",
-    "STO/slides/session-01/session-01-companion.pdf": "617b7a598f00ddf3d92f2948bebfda20f654ae71f57688f72b1cd10c50a0180d",
+    "STO/slides/session-01/session-01-workshop.pdf": "daa77a88ce5b2c8be589c3a0d4ceb4c7296e5a787806adcae835fef3cd01f14a",
+    "STO/slides/session-01/session-01-companion.pdf": "399a2bfc06840e12d23ac4611823c21e7c408d1cca8cbf3db26fd4f42d3bee96",
     "STO/slides/session-01/session-01.pdf": "6fba11067e107de84b930348f0668beed71cff31e0a3c80479f96b81b4da1e04",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
     "STO/slides/iot-foundations.pdf": "e978cd4ee3709088e40293df744bf2d4bd6c51b6eacd1c757d933d4fd3893c53"
   },
-  "document_update": "Automatic navigation links explicitly use black. Explicit student links retain blue underlining. Four PDFs rebuilt, destinations preserved and overview/project pages visually checked.",
+  "document_update": "General rules moved to experiments/README.md; Session 1 layout and evidence moved to session-01/submission/README.md. Rebuilt exercise PDFs with links to both guides and individual exercise anchors.",
   "migration_builds": [
     {
       "project": "e01-blink",
