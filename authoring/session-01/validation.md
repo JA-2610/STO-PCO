@@ -6,6 +6,10 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks. The first section records the current edition.
 
+## Published PDF links
+
+The session reading list opens with the lecture, exercises, companion and submission checklist. All 26 course-PDF links in Markdown and eight cross-document lecture handoffs use jsDelivr's main-branch URLs. Checked each exercise fragment against its target PDF's named destinations. The rebuilt lecture has the same 42 page texts and named destinations as the prior edition. The four rendered handoff pages were pixel-identical before and after rebuilding.
+
 ## Student navigation and publication layout
 
 The verified migration baseline was b9b96ee. The root and STO READMEs introduce the course, followed by the introduction and session index. Session 1 brings its lecture, exercises, companion, projects, resources and submission checklist together. All five publications rebuild from authoring/slides.

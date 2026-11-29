@@ -1,7 +1,7 @@
 # Course introduction
 
-1. Read the [course lecture overview](course-overview.pdf) for the STO–PCO connection and the six-session plan.
-2. Read the [workshop guide](workshop-guide.pdf) for the rhythm of a lab, from the first prediction to the live check.
+1. Read the [course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) for the STO–PCO connection and the six-session plan.
+2. Read the [workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) for the rhythm of a lab, from the first prediction to the live check.
 3. Set up your working copy below. Then choose the current session in the [session index](../sessions/README.md).
 
 ## Get the material from GitHub

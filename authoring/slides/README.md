@@ -1,6 +1,6 @@
 # IoT Foundations slides
 
-[Course lectures](../../STO/introduction/course-overview.pdf) · [Workshop roadmap](../../STO/introduction/workshop-guide.pdf) · [Session 1 lecture](../../STO/sessions/session-01/lecture.pdf) · [Workshop](../../STO/sessions/session-01/exercises.pdf) · [Companion](../../STO/sessions/session-01/companion.pdf)
+[Course lectures](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) · [Workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) · [Session 1 lecture](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf) · [Workshop](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf) · [Companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)
 
 The course lecture deck opens with the master title, six-session map, STO–PCO
 introduction and two frames per session: a summary and a more detailed description.
@@ -10,7 +10,7 @@ referring to the completed PCO example. Image provenance is in
 [assets/README.md](assets/README.md). Sessions 2–6 remain planned.
 There is no separate lecture-overview publication.
 
-The [course workshop roadmap](../../STO/introduction/workshop-guide.pdf) introduces the reading,
+The [course workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) introduces the reading,
 working and submission order. It points to the session index. Student PDFs live with their course introduction or session. The editable sources live here. Course metadata is shared through
 [course-metadata.tex](course-metadata.tex). Run make slides to rebuild all current
 publications.

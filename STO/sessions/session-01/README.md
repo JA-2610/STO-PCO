@@ -4,11 +4,10 @@ On 1 December 2026 you have four 45-minute units. You will drive an LED, measure
 
 ## Read and work in this order
 
-1. **Prepare.** Check the per-pair equipment inventory at the beginning of the [exercise deck](exercises.pdf). Read the [general submission rules](../../introduction/README.md#submission-rules) and the [Session 1 evidence checklist](submission/README.md) before recording your first run.
-2. **Follow the [session lecture](lecture.pdf)** until it assigns an exercise and gives the working time.
-3. **Do that exercise.** Open its section in the exercise deck. Read the goal and tasks. Use the matching section in the [exercise companion](companion.pdf) alongside it for wiring, settings, expected observations and troubleshooting.
-4. **Show and record.** Demonstrate the requested behaviour, save the evidence listed under *Show / Submit*, then return to the lecture for the next unit.
-5. **Submit.** After E04, use the Session 1 evidence checklist to review your four records. Push the results to your fork and submit one commit link.
+1. **[Lecture deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)** — Start here. When a slide assigns an exercise, note the working time. Return to the lecture after the live check.
+2. **[Exercise deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf)** — Before E01, check the opening parts list and evidence instructions. For each assigned exercise, follow its tasks through *Show / Submit*.
+3. **[Exercise companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)** — Open the matching exercise alongside the task slides for wiring instructions, expected observations and troubleshooting.
+4. **[Submission checklist](submission/README.md)** — Before your first run, check which files to save and read the [general submission rules](../../introduction/README.md#submission-rules). Save evidence as you work. After E04, review your four records, push them to your fork and submit one commit link.
 
 ## Files to use during the exercises
 

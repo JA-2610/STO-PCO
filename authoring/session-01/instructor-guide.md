@@ -16,17 +16,17 @@ The ESP32 is the heart of every unit. Students modify a program and connect the
 result to the circuit. E02 is GPIO control plus ADC observation; E03 is acquisition
 and sampling in MCU code. Bench measurements independently check those results.
 
-Use the [workshop deck](../../STO/sessions/session-01/exercises.pdf) for tasks
-and short theory, and the [companion](../../STO/sessions/session-01/companion.pdf)
+Use the [workshop deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf) for tasks
+and short theory, and the [companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)
 for independent instructions. Their common authority is
 [workshop-content.tex](../slides/session-01/workshop-content.tex); the Markdown
 experiment entries only point into that material. Project links follow
-each experiment. Project the [session lecture](../../STO/sessions/session-01/lecture.pdf)
+each experiment. Project the [session lecture](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)
 for theory and use each timed handoff to start the matching exercise.
 
 ## Student reading route
 
-Begin with the [global roadmap](../../STO/introduction/workshop-guide.pdf).
+Begin with the [global roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf).
 The session README opens the resources, the exercise overview establishes its
 goal and time, task slides and companion explain the procedure, and Show / Submit
 leads to the evidence checklist. Use the lecture handoffs to open the exercise

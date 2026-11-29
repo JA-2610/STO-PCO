@@ -228,6 +228,10 @@ remove obsolete copies instead of retaining competing entry points.
 ## Student roadmap and exercise openings
 
 Introduce the course lecture overview and workshop guide once at course entry. Session pages separate preparation and the lecture–exercise–companion sequence from projects and practical resources.
+In each session README, start each numbered reading step with its bold document link:
+Lecture deck, Exercise deck, Exercise companion, Submission checklist, in that order.
+Link every repository-hosted teaching PDF through https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/ followed by its repository path. Preserve exercise destinations using the PDF URL fragment `#nameddest=…`. Use the shared PDF base URL in TeX. Keep third-party references at their publishers.
+Follow each link with when and how to use it. Omit the session number from these labels.
 Link both general and session submission rules; students check them before
 collecting evidence and again at completion. Projects, board references, code
 variants, plotting tools and optional archives belong in a separate resources
