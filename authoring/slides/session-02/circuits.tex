@@ -1,0 +1,18 @@
+\newcommand{\LightCircuit}{%
+\begin{circuitikz}[scale=0.8,transform shape]
+\draw (0,4) rectangle (6,5);\node at (3,4.6){ESP32 Dev Kit C V2 / USB-C};
+\node at (0.5,4.2){GND};\node at (3,4.2){GPIO34};\node at (5.5,4.2){3V3};
+\draw (5.5,4) node[ocirc]{} -- (5.5,3.5) -- (8,3.5) node[circ]{} to[photoresistor,l=$R_L$] (8,1.5) node[circ]{} to[R,l=$R_1$] (8,-0.5) -- (8,-1.5) node[circ]{} -- (0.5,-1.5) -- (0.5,4) node[ocirc]{};
+\draw (3,4) node[ocirc]{} -- (3,1.5) -- (8,1.5);
+\draw (8,3.5) -- (10.5,3.5) to[C,l=$C_1$] (10.5,1.5) -- (10.5,-1.5) -- (8,-1.5);
+\draw[->] (12,3.25) -- (12,-1.25) node[midway,right]{$U_S$};
+\draw[->] (7,1.25) -- (7,-1.25) node[midway,left]{$U_A$};
+\end{circuitikz}}
+\newcommand{\InterfaceCircuit}[3]{%
+\begin{tikzpicture}[scale=0.8,transform shape]
+\draw (0,4) rectangle (10,5);\node at (5,4.6){ESP32 Dev Kit C V2 / USB-C};
+\draw (0,0) rectangle (10,1);\node at (5,0.5){#1};
+\foreach \x/\a/\b in {#2}{\draw (\x,4) node[ocirc]{} -- (\x,1) node[ocirc]{};
+\node[above,font=\scriptsize] at (\x,4){\a};\node[below,font=\scriptsize] at (\x,1){\b};}
+\node[align=center,font=\small] at (5,-0.7){#3};
+\end{tikzpicture}}

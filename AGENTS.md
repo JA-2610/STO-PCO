@@ -520,7 +520,7 @@ and `make format-check` cover authored firmware and host checks. There is no CMa
 build, so CMake-only formatting files/modules are not applicable. Preserve the
 fh-ooe class/theme unchanged and retain its provenance.
 
-Canonical firmware is in `authoring/session-01/firmware/*/src/main.cpp`.
+Canonical firmware is in `authoring/session-NN/firmware/*/src/main.cpp` for each authored session.
 `package-code.py` produces ordinary complete Arduino/PlatformIO packages under
 `STO/sessions/session-01/projects/`, the student ZIP, and project-link reference frames. Generated
 copies are not separately maintained or formatted. Change the canonical source or
@@ -535,6 +535,7 @@ Workshop/reader and firmware builds: `/tmp/codex/build/STO-PCO-planing/workshop/
 Workshop visual QA: `/tmp/codex/artifacts/STO-PCO-planing/workshop/`.
 Concurrent firmware checks need separate build/cache paths; SCons cache metadata
 was observed to collide when two processes shared one cache directory.
+Session 2 publications and firmware checks use `/tmp/codex/build/STO-PCO-planing/session-02/`; visual QA uses `/tmp/codex/artifacts/STO-PCO-planing/session-02/`.
 No persistent build is configured. Keep LaTeX intermediate files outside the repository.
 The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
 
@@ -542,3 +543,5 @@ The user explicitly selected this path outside the global projects directory.
 Keep repository artifacts here. Additional temporary task artifacts, if needed,
 belong under `/tmp/codex/artifacts/STO-PCO-planing/<task>/` and should be removed
 when safe. No additional checkout is needed.
+
+Use the owner-supplied inventory as the authority for hardware selection. Retain its quantity and identification qualifications. Cross-reference supplemental stock evidence before adding counts. Preserve required circuit coverage when an item is missing and record the item and quantity rule in a separate parts-to-order document.

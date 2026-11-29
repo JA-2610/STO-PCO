@@ -11,7 +11,7 @@ introduction and two frames per session: a summary and a more detailed descripti
 It links to the available session entry; their teaching content is not embedded.
 The introduction shows the earlier water-monitoring system illustration before
 referring to the completed PCO example. Image provenance is in
-[assets/README.md](assets/README.md). Sessions 2–6 remain planned.
+[assets/README.md](assets/README.md). Session 2 is available with physical rehearsal pending. Sessions 3–6 remain planned.
 There is no separate lecture-overview publication.
 
 **[Course workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** introduces the reading,
@@ -96,3 +96,8 @@ Avoid suspense, invented stakeholders, or a fictional character recurring withou
 
 Later sessions retain their accepted course sequence. These story prompts are a
 content plan, not additional units or finished slide decks. The PCO project remains open.
+
+## Session 2 authoring
+
+- **[Session 2 sources](session-02/)** — Shared content supplies the lecture, exercise deck and companion. Run `make session-02` from the root. The build tree is `/tmp/codex/build/STO-PCO-planing/session-02/`.
+- **[Session 2 student entry](../../STO/sessions/session-02/README.md)** — Use the published reading route and project links.

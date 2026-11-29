@@ -1,0 +1,62 @@
+[
+  {
+    "project": "e05-light",
+    "layout": "src",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e05-light-src/build.log"
+  },
+  {
+    "project": "e05-light",
+    "layout": "arduino",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e05-light-arduino/build.log"
+  },
+  {
+    "project": "e06-i2c",
+    "layout": "src",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e06-i2c-src/build.log"
+  },
+  {
+    "project": "e06-i2c",
+    "layout": "arduino",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e06-i2c-arduino/build.log"
+  },
+  {
+    "project": "e07-spi",
+    "layout": "src",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-spi-src/build.log"
+  },
+  {
+    "project": "e07-spi",
+    "layout": "arduino",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-spi-arduino/build.log"
+  },
+  {
+    "project": "e07-sender",
+    "layout": "src",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-sender-src/build.log"
+  },
+  {
+    "project": "e07-sender",
+    "layout": "arduino",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-sender-arduino/build.log"
+  },
+  {
+    "project": "e07-uart",
+    "layout": "src",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-uart-src/build.log"
+  },
+  {
+    "project": "e07-uart",
+    "layout": "arduino",
+    "exit": 0,
+    "log": "/tmp/codex/build/STO-PCO-planing/session-02/firmware/e07-uart-arduino/build.log"
+  }
+]

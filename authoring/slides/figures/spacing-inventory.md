@@ -238,3 +238,7 @@ The later GitHub download/navigation edits rebuilt both decks and the companion
 The prior 97-page companion figure audit still applies to those embedded diagrams;
 changed prose and setup pagination were checked separately. Student resource
 links now lead from the session README to the same reviewed board/circuit assets.
+
+## Session 2 circuit family
+
+Reviewed the LDR/resistor/capacitor, potentiometer, GY-302, RC522 and UART figures in both source and rendered slide/companion placement. Applicable pairs are component–component, component–junction, junction–bend, pin–bend, pin–label, label–wire, voltage-arrow–branch and figure–caption. Component paths retain 2 cm spans, scale 0.8 and common symbols. Initial visual review found the potentiometer label on its wiper wire; moved the label to the opposite side. Simplified the LDR return and ADC routing by arranging MCU pins in net order. Three branching dots remain at supply, ADC and return rails, with no dots on bends. Full returns terminate at MCU GND without an extra ground glyph. The bus rectangles have direct parallel signal/power wires and explicit module labels. Signal traces are calculated reference waveforms; actual captures remain a bench task.

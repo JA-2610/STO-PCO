@@ -1,0 +1,149 @@
+\ifdefined\StandaloneSession\setcounter{lecture}{1}\fi
+\date{11.12.2026}
+\lecture[Sensor interfaces]{Sensor interfaces and trustworthy measurements}{sto-session-02}
+\part{Analog acquisition, calibration and noise}
+\ifLectureDeck\else
+\section{Parts, tools and evidence}
+\WorkshopSectionFrame{equipment-opening}{Parts, tools and evidence}{Prepare the kit and evidence folders.}
+\WorkshopFrame{parts}{Prepare the complete session kit}{\small Two selected ESP32 USB-C boards and two USB data cables per pair.\\
+One GY-302/BH1750 (031), one RC522 (081/082), one bare 5516 LDR (044).\\
+One 10 k$\Omega$ pot (179), one 10 k$\Omega$ 1\% resistor (173), one 100 nF ceramic (177).\\
+Two 4.7 k$\Omega$ resistors provisioned for absent bus pull-ups.\\
+Two breadboards, 24 male--male and 10 male--female jumpers, fitted headers.\\
+One meter with two probes; one prepared logic-analyzer station per pair.\\
+Laptop, PlatformIO or Arduino IDE, Python 3, PulseView and a text editor.}{The numbers identify entries in the owner inventory. Quantities are order-derived and need counting. Headers must be fitted before class. The second ESP32 is the UART sender. Retain the SPI fixture while connecting UART. Use 3.3 V logic throughout. Identify pins from the selected board resource in Session 1. Bring a powered USB hub if two data ports are unavailable. Confirm analyzer ground and signal ratings before connecting it. The sensor inventory excludes ordinary cables and tools, so their presence needs a separate check.}
+\WorkshopFrame{record}{Save evidence as you work}{Use \path{results/session-02/e05/}, \path{e06/} and \path{e07/}.\\
+Each \texttt{record.md} identifies board, firmware commit, IDE and changed settings.\\
+Record action, prediction, observation and outcome for 2--3 checks.\\
+Keep the exercise evidence and exchange driver/observer roles.\\
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/introduction/README.md\#submission-rules}{General submission rules}
+\quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/submission/README.md}{Submission checklist}}{Use the provided code from your fork and local clone. During the live check each partner identifies board and port, uploads, predicts a change and demonstrates it. Save actual runs while they occur. Mark missing checks pending with a reason. Push your evidence to your fork and submit one commit link. See the session checklist for exact filenames.}
+\fi
+\section{Analog acquisition, calibration and noise}
+\WorkshopSectionFrame{theory-0}{Analog acquisition, calibration and noise}{Use these concepts to make a prediction before the exercise.}
+\subsection{A stable light level, a moving number}
+\WorkshopFrame{adc}{A stable light level, a moving number}{A greenhouse station reports slightly different light readings every time.\\
+Is the light changing, or is the measurement changing?\\[1em]
+12-bit ADC: 4096 codes. Resolution describes the step size.\\
+Repeatability describes spread under the same conditions.\\
+Accuracy needs a credible reference and an uncertainty statement.}{Warm-up and room-light flicker can change the physical input. A meter comparison checks voltage conversion, while a sensor calibration checks another relationship. An average can reduce random variation but systematic offset remains. Compare a quiet input first. Keep sensor position and illumination fixed when comparing windows.}
+\ifLectureDeck
+\WorkshopFrame{light-model}{Trace the measured voltage}{\centering\LightCircuit\par $U_A$ is the ADC voltage relative to the actual MCU return.}{}
+\fi
+\subsection{Turn a voltage into an interpretable quantity}
+\WorkshopFrame{conversion}{Turn a voltage into an interpretable quantity}{$U_A=U_S\frac{R_1}{R_L+R_1}$\qquad
+$R_L=R_1\left(\frac{U_S}{U_A}-1\right)$\\[1em]
+$L_{rel}=100\frac{U_A-U_{dark}}{U_{light}-U_{dark}}$\\[1em]
+$R_1=10\,\mathrm{k}\Omega$; measure its actual value.\\
+The two calibration points define a relative index. Lux needs a light reference.}{$R\_L$ is the LDR and R1 connects the ADC node to GND. Increasing light generally lowers LDR resistance, increasing UA. Measure US and R1 before calculating resistance. The calibration points describe your fixture and lighting geometry. Values outside 0 to 100 can occur after a change in illumination. A resistor or ADC uncertainty changes the result. Use analogReadMilliVolts for the calibrated voltage estimate. The raw-count and millivolt API calls perform consecutive conversions, so their columns are close in time rather than the same conversion.}
+\subsection{Averaging changes the observation}
+\WorkshopFrame{average}{Averaging changes the observation}{$\overline U[k]=\frac1N\sum_{j=0}^{N-1} U[k-j]$\\[1em]
+Sample every 20 ms; compare $N=1$ with $N=16$.\\
+The 16-sample history spans 300 ms between oldest and newest samples.\\
+A sudden light change takes several samples to fill the new window.}{The implementation reports the mean of the available samples during startup, then a rolling window. With equally weighted samples the nominal group delay is (N-1)/2 times 20 ms, about 150 ms for N=16. Actual scheduling depends on acquisition and serial overhead. Preserve timestamps in the CSV and measure the observed response. This is an elementary finite window, without a claim that noise is independent or white.}
+\section{E05: From ADC counts to a useful quantity}
+\WorkshopSectionFrame{e05}{E05: From ADC counts to a useful quantity}{Trace the tasks in order, then retain the requested evidence.}
+\ifLectureDeck
+\ExerciseHandoff{e05}{25}
+\else
+\WorkshopFrame{e05-briefing}{E05: From ADC counts to a useful quantity}{\textbf{Working time: 25 minutes}\par\medskip Compare voltage references, change averaging and diagnose an invalid input.\par\medskip\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/projects/e05-light}{e05-light}\quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/submission/README.md\#e05}{Submission checklist}}{Open the project index in your local clone and follow the linked starter. Both IDE layouts contain the same complete implementation. Read the relevant setup and evidence checklist before collecting a run.}
+\subsection{Wire the analog light divider}
+\WorkshopFrame{wiring}{Wire the analog light divider}{\centering\LightCircuit\par\small $R_1=10$ k$\Omega$, $C_1=100$ nF. $U_A$ is GPIO34 relative to GND.}{Remove USB power while wiring. Connect 3V3 through RL to the ADC junction and R1 from that junction to GND. Add C1 across the supply rails close to the divider. Connect GPIO34 at the junction. Verify the meter black lead reaches MCU GND and the red lead reaches UA. Use DC voltage mode. For the first comparison replace the divider temporarily with the 10 kohm potentiometer across 3V3/GND and connect its wiper to GPIO34. Start near mid travel. The drawing is electrical connectivity and does not reproduce header positions.}
+\subsection{Compare the ADC with a reference}
+\WorkshopFrame{pot}{Wire the three-terminal potentiometer}{\centering
+\begin{circuitikz}[scale=0.8,transform shape]
+\draw (0,4) rectangle (6,5);\node at (3,4.6){ESP32 Dev Kit C V2 / USB-C};
+\node at (0.5,4.2){3V3};\node at (3,4.2){GPIO34};\node at (5.5,4.2){GND};
+\draw (0.5,4) node[ocirc]{} -- (0.5,3.5) -- (-1,3.5) -- (-1,2) to[pR,name=pot] (-1,0) -- (-1,-0.5) -- (5.5,-0.5) -- (5.5,4) node[ocirc]{};
+\node[left] at (-1.5,1){$R_P$};
+\draw (pot.wiper) -- (3,1) -- (3,4) node[ocirc]{};
+\draw[->] (4,0.75) -- (4,-0.25) node[midway,left]{$U_A$};
+\end{circuitikz}\par $R_P=10$ k$\Omega$. Start near mid-travel.}{Disconnect USB power. With the potentiometer isolated, use resistance mode to find the two ends with constant total resistance and the wiper whose resistance to each end changes with rotation. Connect only the two ends to 3V3 and GND, then connect the wiper to GPIO34. Return the meter to DC voltage mode and connect black to GND, red to GPIO34. Choose three settings between 0.3 and 2.3 V. Save the mean and meter difference at each. Power off before replacing the potentiometer with the LDR divider.}
+\subsection{Predict, upload and compare}
+\WorkshopFrame{run}{Predict, upload and compare}{1. Potentiometer: measure three voltages between 0.3 and 2.3 V.\\
+2. Upload e05-light and capture raw count, mV and mean.\\
+3. Restore the LDR divider; measure $U_S$, $R_1$, dark and light points.\\
+4. Set SUPPLY\_MV, FIXED\_OHMS, DARK\_MV and LIGHT\_MV.\\
+5. Capture WINDOW=1, then WINDOW=16 under the same light step.}{Budget 5 minutes for the pot/meter comparison, 5 for the LDR and reference points, 8 for the two averaging runs and plot, 4 for fault/recovery and 3 for evidence. At each pot level record meter voltage, ADC mean and their difference. Stay in the exercise range 0.2 to 2.4 V where resistance estimates are accepted. Capture at least 2 seconds steady, uncover the LDR, then 2 seconds at the new condition. Record the transition time. Set different light/dark points with light greater than dark. Build and upload after each code change. If both points coincide, fix illumination geometry before interpreting the relative index.}
+\subsection{Challenge the result and recover}
+\WorkshopFrame{fault}{Challenge the result and recover}{Power off. Disconnect the LDR supply branch and connect the ADC junction to GND.\\
+Power on and expect OUTSIDE\_EXERCISE\_RANGE.\\
+Restore the circuit and expect valid readings.\\
+A floating input can produce plausible readings. Explain the detection limit.}{Keep R1 connected to GND. The fault deliberately puts UA near zero, outside the documented exercise range. Do not bridge 3V3 to ground. Restore the LDR branch with power off and repeat. A very dark but electrically correct LDR can also fall outside this chosen range. The status is an acquisition-range check, not a definitive diagnosis of a disconnected sensor. Report the ambiguity.}
+\subsection{Show / Submit E05}
+\WorkshopFrame{show}{Show / Submit E05}{Show a meter comparison, the averaging change and fault recovery.\\
+Submit record.md, window-1.csv, window-16.csv and response.svg.\\
+Include the reference table, calibration points and one interpretation of spread and delay.}{Open the PlatformIO Monitor or Arduino Serial Monitor at 115200 baud, then press EN/reset to print the header. Select and copy the CSV header and numeric rows into a plain-text editor. Save them as window-1.csv or window-16.csv with UTF-8 encoding. Exclude terminal status messages and reset banners. Run \texttt{python plot-light.py window-1.csv window-16.csv response.svg} from the captures folder, using the downloaded tool or its full path in your clone. Python 3 needs no extra library. Axis units must be seconds and millivolts. Record which run used each window and when the light changed. Compare equal steady intervals. Retain failed runs if they explain a fault. The instructor chooses one new pot position for the live prediction.}
+\fi
+\part{I2C addressing, pull-ups and sensor access}
+\section{I2C addressing, pull-ups and sensor access}
+\WorkshopSectionFrame{theory-1}{I2C addressing, pull-ups and sensor access}{Use these concepts to make a prediction before the exercise.}
+\subsection{An address change makes the reading disappear}
+\WorkshopFrame{i2c}{An address change makes the reading disappear}{SDA carries data; SCL carries a shared clock.\\
+Devices acknowledge their seven-bit address.\\
+Open-drain signals need pull-ups to the correct logic supply.\\
+A NACK is communication evidence; zero lux can be valid darkness.}{The greenhouse station is now using the GY-302. A lower value after covering it is a measurement. A NACK after an address change means the requested transaction did not reach an acknowledging device. The BH1750 uses commands followed by a two-byte result. Other sensors often use register addresses. Keep those device protocols distinct.}
+\subsection{Why the wires rise slowly}
+\WorkshopFrame{pullups}{Why the wires rise slowly}{When every device releases the line, $R_P$ charges bus capacitance $C_B$.\\[1em]
+$\tau=R_P C_B$\qquad $I_{LOW}\approx U_S/R_P$\\[1em]
+Two equal pull-ups in parallel halve the effective resistance.\\
+Check module resistors before adding another pair.}{Use the module schematic or measure the disconnected board to identify pull-ups to its logic supply. For RP=4.7 kohm and CB=100 pF the illustrative time constant is 0.47 microseconds. This is a model value, not a measurement of the teaching fixture. A stronger pull-up reduces rise time and increases sink current. Module variants and onboard level conversion change the actual electrical network. Confirm idle SDA/SCL near 3.3 V and set 100 kHz for this starter. Provision two 4.7 kohm resistors only if the verified module needs them.}
+\section{E06: Find and read an I2C sensor}
+\WorkshopSectionFrame{e06}{E06: Find and read an I2C sensor}{Trace the tasks in order, then retain the requested evidence.}
+\ifLectureDeck
+\ExerciseHandoff{e06}{25}
+\else
+\WorkshopFrame{e06-briefing}{E06: Find and read an I2C sensor}{\textbf{Working time: 25 minutes}\par\medskip Find the sensor, change its configuration and locate a communication fault.\par\medskip\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/projects/e06-i2c}{e06-i2c}\quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/submission/README.md\#e06}{Submission checklist}}{Open the project index in your local clone and follow the linked starter. Both IDE layouts contain the same complete implementation. Read the relevant setup and evidence checklist before collecting a run.}
+\subsection{Connect the GY-302}
+\WorkshopFrame{bus}{Connect the GY-302}{\centering\InterfaceCircuit{GY-302 / BH1750}{1/3V3/VCC,3/GND/GND,5/GPIO21/SDA,7/GPIO22/SCL,9/GND/ADDR}{ADDR low selects 0x23; module pull-ups require stock check.}}{Power off before wiring. Match the actual PCB silkscreen. VCC goes to MCU 3V3, GND and ADDR go to MCU GND, SDA to GPIO21 and SCL to GPIO22. The two GND labels in the simplified MCU rectangle represent the same physical GND net. Use the labelled breadboard return rail to branch it. SDA/SCL pull-ups are inside the module if verified there. If absent, wire each 4.7 kohm resistor from its signal to 3V3. GPIO internal pull-ups alone are not the reference fixture. The inventory photo is a family reference, so inspect the actual module before class.}
+\subsection{Find the address and read light}
+\WorkshopFrame{scan}{Find the address and read light}{Upload e06-i2c. Save the boot scan and the 0x23 ACK.\\
+Read the two-byte count and its converted lux value.\\
+Change REPORT\_MS from 500 to 1000 and verify timestamps.\\
+Compare MODE 0x10 with 0x13 under fixed illumination.}{Allow 5 minutes for wiring, 5 for the scan/read, 5 for changes, 7 for fault and recovery, and 3 for evidence. At ADDR low the expected seven-bit address is 0x23. ADDR high uses 0x5C. This starter sets continuous high-resolution mode 0x10 and waits at least 180 ms before reading. Low-resolution mode 0x13 waits at least 24 ms. The firmware derives WAIT\_MS from MODE. Counts divided by 1.2 give nominal lux for these modes at the default measurement-time setting. This is the sensor conversion, not an independent lux calibration. Keep illumination fixed when comparing modes.}
+\subsection{Wrong address, valid darkness, recovery}
+\WorkshopFrame{nack}{Wrong address, valid darkness, recovery}{Cover the sensor and retain the valid dark reading.\\
+Change ADDRESS to 0x24, upload and retain NACK.\\
+Reset: compare the scanner ACK with the configured address.\\
+Restore 0x23 and verify OK before recording the conclusion.}{The boot scanner reports responding addresses independently of ADDRESS. An ACK at 0x23 with repeated NACK at 0x24 is evidence of an application configuration mismatch. If the scanner finds nothing, power off and check VCC/GND, SDA/SCL and pull-ups. If both work but lux seems surprising, examine light geometry and mode before assuming communication failed. Preserve error labels without replacing them with zero lux.}
+\subsection{Show / Submit E06}
+\WorkshopFrame{show-i2c}{Show / Submit E06}{Show the scan, changed report interval and wrong-address recovery.\\
+Submit record.md and i2c.txt with the scan, valid light/dark readings, NACK and restored OK.\\
+Explain how you distinguished measurement from communication failure.}{Record actual address, module marking and pull-up findings. Include your 2 or 3 test rows and the physical input condition for each light reading. A scan by itself establishes an address response rather than successful measurement conversion. Keep one complete result with units. For a live check predict the report cadence after an instructor-selected interval.}
+\fi
+\part{Introductory SPI and UART exchanges}
+\section{Introductory SPI and UART exchanges}
+\WorkshopSectionFrame{theory-2}{Introductory SPI and UART exchanges}{Use these concepts to make a prediction before the exercise.}
+\subsection{Two links, two ways to agree on time}
+\WorkshopFrame{serial}{Two links, two ways to agree on time}{SPI: SCK, MOSI, MISO and one chip select per peripheral.\\
+UART: TX to RX, shared ground, matching baud and framing.\\
+SPI mode 0 samples on rising edges; UART 8N1 adds start and stop bits.\\
+Both still need a device-specific message format.}{A reader module can identify itself without reading an RFID tag. The SPI exercise inspects its registers. The UART fixture sends a synthetic light-index record. The example value 42 is fixture data and should never be presented as a sensor measurement. The host Serial Monitor stays on USB at 115200 while UART2 uses independent pins and 9600 baud.}
+\subsection{Read the timing diagrams}
+\WorkshopFrame{timing}{Inspect an ideal signal sequence}{\centering\includegraphics[width=\linewidth]{session-02/signal-reference.pdf}}{These traces are calculated protocol illustrations. Time advances from left to right. For SPI the high and low clock phases each last 5 microseconds. The read transaction sends 0xEE before the dummy byte clocks the register response. MISO is observed on the real analyzer. For UART the 0x53 example transmits the letter S with a low start bit, eight least-significant-first bits and one high stop bit. Inspect the actual sender capture and compare its bit duration.}
+\section{E07: Compare SPI and UART}
+\WorkshopSectionFrame{e07}{E07: Compare SPI and UART}{Trace the tasks in order, then retain the requested evidence.}
+\ifLectureDeck
+\ExerciseHandoff{e07}{28}
+\else
+\WorkshopFrame{e07-briefing}{E07: Compare SPI and UART}{\textbf{Working time: 28 minutes (14 SPI + 14 UART)}\par\medskip Perform both exchanges and trace the clocking or framing on the analyzer.\par\medskip\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/projects/e07-spi}{e07-spi}\quad \CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/projects/e07-uart}{e07-uart}\quad \CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/projects/e07-sender}{e07-sender}\quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/submission/README.md\#e07}{Submission checklist}}{Open the project index in your local clone and follow the linked starter. Both IDE layouts contain the same complete implementation. Read the relevant setup and evidence checklist before collecting a run.}
+\subsection{Connect the prepared RC522 fixture}
+\WorkshopFrame{spi-wire}{Connect the prepared RC522 fixture}{\centering\InterfaceCircuit{RC522 module (SPI)}{0.5/3V3/3.3V,2/GND/GND,3.5/GPIO18/SCK,5/GPIO23/MOSI,6.5/GPIO19/MISO,8/GPIO5/SDA (SS),9.5/GPIO27/RST}{IRQ unused. Board label SDA means chip select in this SPI fixture.}}{Instructor prewires this fixture so the 14 minutes remain realistic. Student traces each connection with USB removed before starting. Power the RC522 from 3V3. GPIO5 is the chip-select output and must idle high. GPIO27 holds reset high. The common module pin labelled SDA is SS/CS in SPI mode. Do not connect it as an I2C data pin. In PulseView select the connected analyzer, enable the five connected channels, set at least 2 MS/s, add an SPI decoder and assign SCK, MOSI, MISO and active-low CS. Run a capture spanning a 500 ms report and zoom into one transaction. Connect analyzer ground to MCU GND and probes to CS GPIO5, SCK GPIO18, MOSI GPIO23 and MISO GPIO19. The analyzer must support 3.3 V logic; verify it drives no signal into the circuit.}
+\subsection{Read an identity, then a different register}
+\WorkshopFrame{spi-run}{Read an identity, then a different register}{Upload e07-spi. REGISTER=0x37 reads VersionReg.\\
+Expect a documented ID such as 0x91 or 0x92; record the actual value.\\
+Change REGISTER to 0x26 (RFCfgReg); predict a different register response.\\
+Capture CS/SCK/MOSI/MISO at 2 MS/s or faster; decode mode 0, MSB first.}{Use 4 minutes to check wiring, 4 to upload/read, 3 for register change and 3 for capture. The SPI clock is 100 kHz. A transaction sends the read/address byte then clocks one returned byte. For VersionReg the transmitted address is 0xEE. Check for 16 clocks while CS is low. Constant 0x00 or 0xFF suggests reset, supply, MISO or CS issues and does not establish a device identity. Compatible modules can return different revision identifiers. Compare the marking and datasheet before accepting an unfamiliar ID. No tag is required for this register experiment.}
+\subsection{Connect the prepared UART sender}
+\WorkshopFrame{uart-wire}{Connect the prepared UART sender}{\centering\InterfaceCircuit{Second selected ESP32, USB powered}{2/GPIO16 RX/GPIO17 TX,8/GND/GND}{Sender: e07-sender, 9600 baud, 8N1. Each board has its own USB cable.}}{Both rectangles are the selected ESP32 board. Here the top board is the receiver and the lower board is the sender. Only sender GPIO17 TX connects to receiver GPIO16 RX, plus common GND. Both boards use separate USB power. Do not join their 3V3 output rails. The receiver TX is unused. Keep the SPI module connected to its own pins. The sender is programmed before class and emits S,sequence,42 followed by newline every 500 ms.}
+\subsection{Break the agreement and restore it}
+\WorkshopFrame{uart-run}{Break the agreement and restore it}{Upload e07-uart on the receiver. Save VALID records at 9600 baud.\\
+Change BAUD to 19200; upload and observe rejection or stale data.\\
+Restore 9600 and observe recovery. Disconnect TX for over 1.5 s, then reconnect.\\
+At 9600 baud, one bit lasts about 104 $\mu$s; 8N1 uses ten bits per byte.}{Budget 3 minutes for connection, 3 for baseline, 5 for wrong baud and recovery, and 3 for evidence. Keep USB Serial Monitor at 115200 for every run. Selecting 19200 there changes a different link and will not perform the intended test. Firmware limits line length and rejects malformed records. Wrong baud may yield no newline at all, in which case the age report still becomes STALE. The age timer starts at boot and is reset by a valid record. After a bad run, reset the receiver on restoring 9600 to discard a partial line. In PulseView move one probe to receiver GPIO16, add a UART decoder at 9600 baud, eight data bits, no parity and one stop bit, then capture a report. Use the capture to inspect idle high, a low start bit, LSB-first data and high stop bit. Ground must remain connected during the TX-disconnect test.}
+\subsection{Show / Submit E07}
+\WorkshopFrame{show-serial}{Show / Submit E07}{Show both exchanges, the register change and baud recovery.\\
+Submit record.md, spi.txt, spi-capture.png, uart.txt and uart-capture.png.\\
+Label analyzer channels, voltage logic, time scale and decoder settings.\\
+Choose I2C, SPI or UART for one proposed PCO connection and justify it.}{One record covers the two 14-minute activities. Include the original analyzer session files if your capture image omits decode details. UART fixture index is synthetic. Record at least one successful record, one failure indication and recovery. Explain the difference between an addressed shared bus, a chip-selected clocked link and asynchronous framing. The instructor asks each partner to predict one changed configuration. Use the nine-minute comparison slot to finish interpretations and checks.}
+\fi

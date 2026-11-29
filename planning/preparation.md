@@ -127,3 +127,7 @@ requiring targeted support. Do not consume PCO with a second general introductio
 | Subsystems diverge | Share interface examples early and integrate each PCO session |
 | Energy goal exceeds supply capability | Measure early, revise design against agreed requirements, and record scope decisions |
 | Final session cannot fit presentations | Allocate demonstration slots after team count is known; verify each team receives an assessment opportunity |
+
+## Session 2 reference fixtures
+
+Use the inventoried 5516 LDR, GY-302/BH1750, RC522 and two selected USB-C ESP32 boards per pair. See [the preparation and rehearsal guide](../authoring/session-02/instructor-guide.md) and [parts to order](parts-to-order-session-02.md). Inventory counts are order-derived. Actual module power paths/pull-ups, available quantity, uploads, analog measurements and classroom timing require bench checks.

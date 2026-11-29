@@ -66,9 +66,9 @@ starter must expose a small relevant parameter or application behaviour to chang
 
 ## E05 - From ADC counts to a useful quantity
 
-- Start: potentiometer and selected analog sensor; tested ADC pin and acquisition example.
+- Start: potentiometer and inventoried 5516 LDR divider; GPIO34 acquisition starter.
 - Do: compare raw counts and converted voltage with a meter at several input
-  levels; convert sensor voltage into its physical quantity using supplied calibration.
+  levels; calculate LDR resistance using measured supply/R1 and calibrate a relative light index using two measured reference points.
 - Vary: compare individual samples with a small average while changing the input.
 - Investigate: a prepared out-of-range or disconnected-input example; mark invalid
   readings instead of presenting them as valid physical measurements.
@@ -76,7 +76,7 @@ starter must expose a small relevant parameter or application behaviour to chang
 
 ## E06 - Find and read an I2C sensor
 
-- Start: supported sensor, wiring diagram, bus scanner, and small register/read example.
+- Start: inventoried GY-302/BH1750, wiring diagram, bus scanner, and command/read starter.
 - Do: inspect voltage levels and pull-ups; scan the bus, find the address, and read
   a measurement; change the supplied sampling configuration.
 - Investigate: wrong address or a disconnected signal wire; use scan/read evidence
@@ -85,7 +85,7 @@ starter must expose a small relevant parameter or application behaviour to chang
 
 ## E07 - Compare SPI and UART
 
-- Start: two ready-to-run fixtures: an SPI peripheral and a UART data source.
+- Start: two ready-to-run fixtures: an inventoried RC522 SPI module and an inventoried ESP32 UART sender.
   A GNSS module is suitable if it provides data indoors; a prepared UART sender is sufficient.
 - Do SPI: identify clock, data directions, and chip select; read an identifier or
   exchange a known message with a supplied driver; change the requested register
