@@ -4,3 +4,9 @@ Use the ESP32 to connect a circuit, change firmware and measure what happens. Ea
 
 1. **First visit.** Open the [course introduction](introduction/README.md) for the six-session overview, workshop guide and fork-and-clone instructions.
 2. **For class.** Choose your session from the [session index](sessions/README.md). Its README guides you through preparation, lecture handoffs, exercises and submission.
+
+## Opening the course PDFs
+
+Course PDF links use **jsDelivr**, a public content delivery network that serves copies of the PDFs stored in this GitHub repository. This bypasses GitHub’s slide preview so you can scroll through the whole deck in your browser’s PDF viewer or download it for offline reading.
+
+The `@main` in each link means it follows the course repository’s main branch. The link stays the same when slides are revised, but jsDelivr may serve a cached copy for several hours after an update.
