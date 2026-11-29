@@ -505,6 +505,24 @@ late events as a servicing/timing issue, separately from contact bounce.
 \subsection{Project files}
 
 \input{workshop-code-e04.tex}
+
+\WorkshopFrame{e04-evidence}{E04: Show / Submit}{
+  \begin{block}{Show}
+    Show released/pressed input levels and accepted presses; predict and test a short tap.
+  \end{block}
+  \begin{block}{Submit}
+    \texttt{record.md}, \texttt{raw-edges.txt} and \texttt{debounced-events.txt}.
+    \par\smallskip Save in \path{results/session-01/e04/}.
+  \end{block}
+}{
+In results/session-01/e04/record.md identify the provided input/edge/debounce projects, firmware commit, circuit and stable-time settings. Include normal press/release, short-tap and a hardware-filter or blocking-timing comparison in the test table. Tabulate trial counts and outcomes for raw, hardware-conditioned and software-accepted events. Label each configuration in raw-edges.txt and debounced-events.txt. Explain the difference between an electrical edge and an accepted press. If the hardware fixture is unavailable, mark that comparison Pending with its reason. Demonstrate a normal press and a selected edge case during the live check.
+
+Use the shared \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{record and submission rules}.
+Include board and tool settings, a prediction, expected and observed results,
+the test outcome, and one investigated fault or limitation. Push the evidence
+with the session submission commit. The provided firmware requires no resubmission.
+}
+
 \fi
 
 \section{Session review}
@@ -535,7 +553,7 @@ LED need R? What do its voltage drops add up to? Why can R/C slow a response
 while sample spacing only changes the record? How do a pull-up, capacitor,
 hysteresis and software acceptance contribute different things to a dependable
 button? Include values, units, pin numbers, example names and filter settings
-beside the evidence, not on an unrelated page.
+in the matching record.md beside its evidence files.
 
 For E01 keep original/changed periods. For E02 distinguish meter values, MCU
 readings and inferred current. For E03 keep raw CSV and labelled SVG, including

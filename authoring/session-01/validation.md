@@ -5,6 +5,20 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Student evidence requirements
+
+The workshop is now 71 pages and the companion 73 pages. The shared opening
+slide and four Show / Submit slides specify the required student directories,
+short records, test cases and artifacts. Students identify the provided firmware
+commit and changed settings and submit records/evidence through one session commit.
+
+Rebuilt and visually reviewed the new slide and companion pages. All 71 workshop
+pages are embedded in order. Exercise destinations and all 17 project links are
+present in both PDFs, with clickable guide links in the companion prose.
+Firmware and package hashes match the existing compilation record. The build
+has no overfull or underfull boxes. These changes add teaching prose and Markdown
+instructions. Firmware, packaging logic and test source line changes are zero.
+
 ## Visible links
 
 Student-facing links use blue underlined text through the shared TeX commands.

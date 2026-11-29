@@ -34,6 +34,52 @@ R and the capacitor took longer to settle.'' Both involve code and a circuit,
 but the causes are different.
 }
 
+\ifLectureDeck\else
+\WorkshopFrame{document-work}{How to document your work}{
+  \begin{itemize}
+    \item Build and upload the provided firmware in PlatformIO or Arduino IDE.
+    \item Create \path{results/session-01/e01/} through \path{e04/} in your fork.
+    \item Each \texttt{record.md} identifies the firmware commit, board and settings.
+    \item For 2--3 checks, record action, expectation, observation and result.
+    \item Attach the listed evidence; push and submit one commit link per session.
+  \end{itemize}
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{Required directory layout and submission guide}
+}{
+Use the firmware linked by each experiment. Its source is already supplied through
+the course repository. Submit your records and evidence files. Identify the exact
+course firmware commit or release in each record, together with the project name,
+board, IDE, board-core/platform and library versions, serial speed and changed settings.
+
+Create a results folder at the root of your own fork, beside STO and PCO.
+Under results/session-01 create e01, e02, e03 and e04. Each contains record.md.
+E01 and E02 also contain serial.txt. E03 contains baseline.csv and baseline.svg,
+slow-sampling.csv and slow-sampling.svg, and changed-r.csv and changed-r.svg.
+E04 contains raw-edges.txt and debounced-events.txt. Keep measurement tables
+in the corresponding record. The
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{student submission guide}
+shows the complete required layout.
+
+Keep each record about one page. Write the prediction before the trial and record
+the exact setting changed. Use a test table with columns for input/action,
+expected result, observed result, evidence file and Pass, Fail or Pending.
+Include two or three cases covering the required behaviour and a useful edge case
+or deliberate variation. Record both partners' names and roles, explain the result
+with units and describe a fault or limitation you investigated.
+
+During the lab check, each student shows the selected board and port, builds and
+uploads the provided firmware, then predicts and demonstrates a behaviour chosen
+by the instructor. Exchange roles. An upload screenshot may support a check when
+a live demonstration is impractical; mark that check pending instructor review.
+Record missing runs and their reasons. Preserve actual data from completed trials.
+
+Commit your records and result files and push to your fork. Submit one GitHub
+commit link per session through the course submission channel. This submission
+identifies your evidence; the firmware reference and local settings in each
+record identify how you produced it. Write while testing, using the existing
+practice and interpretation time.
+}
+\fi
+
 \subsection{Development tools and the fork-and-clone workflow}
 
 \WorkshopFrame{tools}{Arduino IDE and PlatformIO}{
@@ -421,4 +467,22 @@ Keep this notebook entry, then start E02 from its own example.
 \subsection{Project files}
 
 \input{workshop-code-e01.tex}
+
+\WorkshopFrame{e01-evidence}{E01: Show / Submit}{
+  \begin{block}{Show}
+    Build/upload the provided firmware, show the startup banner and demonstrate the original and changed LED rhythm.
+  \end{block}
+  \begin{block}{Submit}
+    \texttt{record.md} and \texttt{serial.txt}, including an upload-log excerpt and the startup banner.
+    \par\smallskip Save in \path{results/session-01/e01/}.
+  \end{block}
+}{
+In results/session-01/e01/record.md identify e01-blink and the course firmware commit. Record the original and changed timing/banner settings, predicted cycle duration and the observed duration. Use one normal timing row and one changed-setting or serial-recovery row. Save a short serial capture in serial.txt, including the startup banner and a build/upload-log excerpt. Be ready to reset the board and show the changed rhythm.
+
+Use the shared \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/experiments/submission.md}{record and submission rules}.
+Include board and tool settings, a prediction, expected and observed results,
+the test outcome, and one investigated fault or limitation. Push the evidence
+with the session submission commit. The provided firmware requires no resubmission.
+}
+
 \fi

@@ -140,6 +140,22 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
+## Student records and evidence
+
+Require results/session-NN/eNN/record.md and the exercise-specific evidence files
+in each student fork. STO/experiments/submission.md owns the shared student rules.
+Use one opening exercise slide for those rules and a short Show / Submit box at
+the end of each exercise. Identify the provided firmware project and its course
+commit or release, board and changed settings. Require two or three test cases
+with action, expectation, observation and outcome, including an edge case or
+variation. Request evidence matched to the learning objective, with raw data and
+labelled plots for measured responses. The provided firmware requires no resubmission.
+Students push records and evidence and submit one commit link per session.
+The live check covers board/port selection, build/upload and a predicted behaviour
+demonstrated by each student. An upload screenshot can support a check when a live
+demo is impractical. Record missing runs and pending live checks explicitly.
+Keep evidence work and instructor checks inside the agreed unit budgets.
+
 ## Visible student links
 
 Use blue, underlined text for student-facing PDF links in lecture slides, exercise

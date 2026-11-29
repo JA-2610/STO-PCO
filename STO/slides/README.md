@@ -6,6 +6,8 @@ The master opens with the course title, six-session overview and Session 1. The 
 
 ## First session
 
+The exercise deck opens with the documentation rules and ends each exercise with a Show / Submit checklist. The companion expands both. The [required student evidence guide](../experiments/submission.md) owns the directory and submission conventions.
+
 Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
 
 The [master source](iot-foundations.tex) owns the metadata, fh-ooe configuration and course overview. The [session entry](session-01/workshop-content.tex) declares one lecture and includes four editable units. The four unit sources share the session sequence. The [standalone lecture](session-01/session-01.tex) selects the same theory and timed handoffs as the master. The [workshop](session-01/workshop.tex) adds the practical instructions and code for each exercise. The [companion](session-01/companion.tex) reads the actual workshop page labels when embedding slides. Its contents follow the same four units. The [repository reference](course-repository.tex) provides the public GitHub URL.

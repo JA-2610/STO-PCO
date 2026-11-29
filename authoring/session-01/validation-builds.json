@@ -235,13 +235,13 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/session-01/session-01-workshop.pdf": "d90da1b19d0d30a05b78212d2954d4ca0e9830fdf0c808958c5bc59a6f99de53",
-    "STO/slides/session-01/session-01-companion.pdf": "92570207b379407b9fe65cfe0d1253ac2967e0c62e6ed697bbb1291bd219ed6b",
+    "STO/slides/session-01/session-01-workshop.pdf": "5f6b0f3b20368222eb97c9666ca0f3d9c4b696c15e2dba0d0e43f0580628a68d",
+    "STO/slides/session-01/session-01-companion.pdf": "6afa3a3a0530aa1c177818ed8957807fe2a254edb6898e0c1f465a110afaa503",
     "STO/slides/session-01/session-01.pdf": "0996edb8eba57067fef9ae7c751088055d2b8c61964337a6515ae368f88311aa",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
     "STO/slides/iot-foundations.pdf": "ad2518e538cc98e056547fd6b658120464c889e51a516f0c8628ab5cef68f6d3"
   },
-  "document_update": "Blue underlined student links applied through shared TeX commands. Rebuilt all PDFs, verified link destinations and vendor hashes, and inspected slide and companion link layout.",
+  "document_update": "Required student evidence structure, one shared opening rule slide and four Show / Submit slides integrated. Workshop 71 pages and companion 73 pages. Source firmware referenced by commit and local settings; evidence-only submission.",
   "migration_builds": [
     {
       "project": "e01-blink",

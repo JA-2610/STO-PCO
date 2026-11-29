@@ -88,3 +88,19 @@ or independent study rather than adding another mandatory construction task.
 End with four short student explanations: why the LED needs a resistor, where the
 voltage drops go, why a capacitor responds gradually, and why an open button needs
 a defined input level. Preserve the notebooks for the next session on sensor interfaces.
+
+## Checking IDE work and results
+
+Use the [required records and directories](../../STO/experiments/submission.md).
+While checking wiring, ask each student to show the board and port, build/upload
+the provided firmware and predict and demonstrate a selected behaviour. Rotate
+roles. A full pair check takes about two minutes. Multiply that by the pair count
+to plan your rounds. In a larger class, rotate deeper IDE checks across exercises
+and review records for every exercise. An upload screenshot supports a pending
+live check when a demonstration is impractical.
+
+Review the submitted session commit for the four records and exercise evidence.
+Each record identifies the provided firmware commit/release and changed settings.
+The firmware is already supplied through GitHub. Use Complete, Needs correction
+and Pending as feedback states. Keep recording and review inside existing practice
+and interpretation periods.

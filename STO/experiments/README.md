@@ -1,5 +1,7 @@
 # STO experiment cards
 
+Follow the [required result directories, records and submission rules](submission.md) for each exercise.
+
 Each planned card specifies an independent starting point.
 Session timings are authoritative in [the STO schedule](../../planning/special-topics.md).
 E01–E04 now have complete projects and PDFs; later experiments remain planned.
