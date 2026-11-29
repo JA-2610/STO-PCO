@@ -10,7 +10,7 @@ planned examples or proposed equipment as verified capabilities.
 | --- | --- | --- |
 | Actual PCO stakeholder and task | Open; water observatory is an example | Choose before PCO implementation; not a prerequisite for STO |
 | Final theme | Can change later | STO prepares common technical foundations across useful IoT systems |
-| Dates | Assign six current-semester and nine next-semester sessions | Determines preparation, purchasing, and access deadlines |
+| Dates | Use the [STO session dates](../STO/sessions/README.md) for current-semester preparation. Assign nine PCO sessions next semester. | Determines preparation, purchasing, and access deadlines |
 | Student prerequisites | Basic C/C++, command line, and web programming | Determines necessary pre-course support and starter depth |
 | Enrollment and team arrangement | STO pairs; coherent PCO project teams | Determines quantities, supervision, and final presentation time |
 | ESP32 board and toolchain | Owner selected AZ-Delivery ESP32 Dev Kit C V2 with USB-C (ASIN B0D8WB3C22); PlatformIO Espressif32 6.4.0, Arduino core 2.0.11, esp32dev profile | See the [board references](../STO/sessions/session-01/resources/board-photo-and-pinout/README.md) and [workshop sources and downloads](../authoring/slides/README.md#first-session); rehearse on the actual kit |

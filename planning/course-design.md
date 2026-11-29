@@ -96,7 +96,7 @@ has an explicit effect on local behaviour and on what users see.
 - No mandatory full-system homework project is added to STO.
 - PCO contact time is used for project work and evaluation, not first exposure to
   every prerequisite technology.
-- Calendar dates, student count, team count, and grading regulations remain open.
+- PCO dates, student count, team count, and grading regulations remain open.
 - C/C++, command-line use, and basic web programming are assumed entry skills;
   confirm them before finalizing starter material.
 - Documentation, demonstrations, and evidence are produced during the scheduled

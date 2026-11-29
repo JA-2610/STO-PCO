@@ -14,7 +14,7 @@ observe or measure the result. Circuit theory and bench instruments support that
 | Pervasive Computing (PCO) | Design, build, integrate, and evaluate a complete system | 9 sessions of 4 units | 36 | 27 h |
 | Total | Experiment, then apply | 15 | 55 | 41 h 15 min |
 
-Breaks are additional to these contact times. STO session 1 is on 1 December 2026; later dates remain to be assigned.
+Breaks are additional to these contact times. The six STO sessions run from 1 December 2026 to 26 January 2027.
 The completed water-hyacinth project is the scope benchmark for PCO: a complete
 project is achievable within its nine sessions. STO provides additional preparation.
 
