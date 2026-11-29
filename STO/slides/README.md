@@ -5,7 +5,10 @@
 The course lecture deck opens with the master title, six-session map, STO–PCO
 introduction and two frames per session: a summary and a more detailed description.
 It links to the separate session lectures; their teaching content is not embedded.
-Sessions 2–6 remain planned. There is no separate lecture-overview publication.
+The introduction shows the earlier water-monitoring system illustration before
+referring to the completed PCO example. Image provenance is in
+[assets/README.md](assets/README.md). Sessions 2–6 remain planned.
+There is no separate lecture-overview publication.
 
 The [course workshop roadmap](iot-foundations-workshop.pdf) introduces the reading,
 working and submission order. It points to each session's exercise deck and

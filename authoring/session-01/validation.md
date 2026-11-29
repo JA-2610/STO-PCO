@@ -6,6 +6,23 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks; the course-overview section records the current edition.
 
+## PCO system example in the course introduction
+
+Inserted a water-monitoring system illustration on course-overview page 5,
+between Two courses, different responsibilities and One observation, two semesters.
+The slide introduces the buoy, LoRaWAN gateway, satellite backhaul, TTN, MQTT,
+Raspberry Pi, database and dashboard. It relates the completed project to the
+nine four-unit PCO sessions while leaving the next project theme open. The
+unchanged image and provenance are versioned under STO/slides/assets.
+
+Built and visually reviewed the new slide and both adjacent slides. The course
+overview now has 19 pages; every existing slide body is preserved. Verified the
+requested order, six summary/detail destinations and internal links, source-image
+byte identity, unchanged other-publication/firmware/style hashes and no box
+overflow warnings. Only the course overview required rebuilding. No hardware
+results or deployed satellite connectivity are inferred from the illustration.
+Firmware and test source line changes are zero.
+
 ## Boxed ESP32 output model
 
 Replaced the unboxed battery/GPIO combination with the accepted simplified

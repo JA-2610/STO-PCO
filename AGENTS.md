@@ -68,6 +68,10 @@ requirement IDs without reproducing their complete instructions.
 - Treat proposed hardware, autonomy, staffing, and assessment arrangements as
   proposals until decided. Do not claim hardware tests that have not run.
 - The PCO project can change later; selecting it is not a prerequisite for STO.
+- Introduce a motivating project example before referring back to it. Identify
+  illustrations as illustrations, distinguish proposed architecture from verified
+  implementation, and record reused asset provenance. Past examples illustrate
+  achievable scope without fixing the next project's theme.
 - Use realistic short stories where they help understanding. Keep mathematics
   attached to the actual circuit or observation and avoid forced dramatic framing.
 - Check relative Markdown links, unit totals, requirement coverage, and consistency

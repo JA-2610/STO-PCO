@@ -235,14 +235,14 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/iot-foundations-lecture.pdf": "e6d42b6f6c3821b0e026636adb1065b21b1cab9ab9b15cdbf45317870e9f2045",
+    "STO/slides/iot-foundations-lecture.pdf": "5f64498d884c51abff631b08ee9b24c970546498f25eaeb4ae7b95d4023a44ac",
     "STO/slides/iot-foundations-workshop.pdf": "ce43d82718299a42774aa8cfa81a8d1c6a36f04be6d2ed60570f8842550f9734",
     "STO/slides/session-01/session-01.pdf": "f22b61784d68571173169446471510d010788755116ddf0c086d0a4e6a268006",
     "STO/slides/session-01/session-01-workshop.pdf": "765d26a602a656c27fb61c21e7fa196f2436ebcf7165d93c76f989da290e376a",
     "STO/slides/session-01/session-01-companion.pdf": "839a3f6738260c4ed3576dcebfc632dba76e7fa23685ee477ed29b52fe0b0ad0",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb"
   },
-  "document_update": "Accepted GPIO HIGH-state equivalent source enclosed in labelled ESP32 output model, with external R/LED, three voltage references, separate clockwise traversal and matching equation. Shared figure updates both lecture placements, workshop KVL and actual companion import. Other slide text, firmware and vendor files unchanged.",
+  "document_update": "Added water-monitoring system illustration as PCO scope example between course comparison and two-semester progression. Course overview 19 pages; original slides and all other publications unchanged. Image reused unchanged with provenance.",
   "migration_builds": [
     {
       "project": "e01-blink",
