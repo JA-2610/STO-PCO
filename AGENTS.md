@@ -204,7 +204,7 @@ Each session keeps its three PDFs, projects, resources and submission checklist
 together. Keep editable publication sources under authoring/slides and experiment
 planning cards under planning.
 
-In every repository README, lead navigation entries with the descriptive link in bold, followed by when or why to open it. Put the linked destination in the first column of navigation tables. Keep steps without a destination in their natural action order and keep supporting citations with the claims they document.
+In every repository README, lead navigation list entries with the descriptive link in bold, followed by when or why to open it. In session indexes, put the session title on the left and the material link on the right. Keep steps without a destination in their natural action order and keep supporting citations with the claims they document.
 
 Each student-facing directory README briefly explains its purpose and introduces
 the next relevant resource before asking students to use it. Keep project links
