@@ -1,0 +1,191 @@
+# Session 1 validation
+
+Checked 29 November 2026 in the canonical checkout
+`/home/voc/Documents/Hagenberg/STO-PCO-planing`, branch `docs/course-plans`.
+This is the initial, uncommitted local repository; no remote, PR, installation or
+publication is configured. No additional checkout was created.
+
+## Published GitHub project resources
+
+The public course repository is https://github.com/VOC-FH/STO-PCO, with default branch main.
+The workshop has 66 pages and the companion 68. Each provides clickable links to
+all 17 complete Arduino/PlatformIO project directories. The plotting resource links
+to the session directory. Source and configuration listings are accessed through GitHub.
+The lecture remains 30 pages and the course master 32, with four timed handoffs.
+
+The four PDFs were rebuilt and inspected. Source/configuration hashes match the
+previous compilation record. The final build has no overfull or underfull boxes.
+The eleven vendor-style hashes match. Historical counts and earlier source-listing
+checks below describe superseded editions.
+
+## Earlier lecture and exercise editions
+
+The course master has 32 pages and the standalone lecture has 30. Both include one timed handoff for each of E01–E04. The practical times are 25, 25, 23 and 25 minutes. The lecture retains the conceptual circuit diagrams and the ideal RC response plot.
+
+Each lecture PDF has eight verified local links, two per handoff. Their relative paths and named destinations identify the corresponding exercise in the distributed workshop and companion PDFs. Reviewed the lecture layouts and rebuilt the four documents without overfull or underfull boxes, missing references or duplicate destinations. The rebuilt workshop and companion match the distributed copies in rendered pages, extracted text and named destinations. The distributed exercise PDFs retain their existing hashes. Vendor style hashes match.
+
+## Course build before the lecture and exercise separation
+
+The master has 111 PDF pages, the complete standalone session 109, the workshop 102 and the companion 104. The master title and ordinary six-session overview precede the 109 session pages. The native fh-ooe footer counts frames after the cover. The master’s Session 1 link opens PDF page 3. Sessions 2–6 have timetable entries; their slide, service and firmware packages are still planned.
+
+- Compared all 109 shared session pages by their extracted content, excluding changing frame counters. Checked all 41 ordered part, section and subsection bookmarks against the unit sources in each edition. The reader has the same hierarchy in its bookmarks and one page of contents with units and sections.
+- Checked the imported PDF page objects in the companion. All 102 workshop pages occur once, in sequence. The four public exercise links resolve to the corresponding embedded slide. All 987 internal PDF link actions with named destinations resolve. The course overview links only the available session.
+- Rebuilt the four PDFs using `make slides`. The final logs contain no overfull or underfull boxes, duplicate destinations or missing references. Rendered the publications and inspected the opening sequence, wiring and model figures, list alignment, setup pages, code references and reader placement. All eleven fh-ooe assets match their recorded hashes.
+- Regenerated the packages at their student paths and compared all 52 existing source/configuration/index hashes against the prior build record. The ZIP contains the same 51 project files, plus instructions and plotting script. The full printed source ranges cover all lines of all 17 programs and the plotting script. The pinned firmware and toolchain settings are identical.
+- Rebuilt E01 from the relocated student PlatformIO folder and from the ZIP’s Arduino sketch using the PlatformIO Arduino toolchain. Both succeeded. The earlier 34-build record below remains historical. Re-ran the host debounce checks (normal and timer rollover) through the relocated test harness and checked canonical source formatting.
+- Verified both scheduled budgets, all 20 core experiment IDs, optional E19, and the local repository links. The candidate SSE and MCP fixtures, negotiated protocol revision, physical observations and classroom timings still require rehearsal.
+
+Change accounting for this migration: zero firmware or plotting logic lines changed. The packager has five path-line replacements. The host test has one include-line replacement. The Makefile changed by +17/−10 lines to expose the course build and consume the relocated sources. Teaching text, TeX and generated publications are separate from these code figures.
+
+## Earlier verification history
+
+Page numbers and output counts below identify the earlier editions checked on 29 November. Current publication hashes are in the [manifest](validation-builds.json).
+
+## Delivered material
+
+- Workshop: 92 PDF pages, including 51 complete firmware reference frames and
+  three full plotting-script frames. Reference listings support practical work;
+  the four-unit timetable does not allocate a lecture slot to every code frame.
+- Companion: 98 PDF pages, with every workshop slide in order and explanatory
+  instructions. Stable named destinations identify each exercise.
+- Code ZIP: 17 independent projects, each with full PlatformIO source/configuration
+  and matching Arduino sketch; README and standard-library plot script included.
+- Separate theory reference: 35 PDF pages, with its schematic corrections rebuilt.
+
+The authoritative sources, regeneration and entry points are documented in the
+[slides README](../../STO/slides/README.md) and [code README](../../STO/experiments/session-01/code/README.md).
+
+## Software checks
+
+All 17 projects compiled successfully in both source layouts: **34 successful
+builds**. The `.ino` route was compiled through PlatformIO's Arduino toolchain,
+not the Arduino IDE GUI. PlatformIO Core 6.2.0.post1, Espressif32 6.4.0,
+Arduino-ESP32 2.0.11 and Xtensa 8.4.0+2021r2-patch5 were used.
+The [build manifest](validation-builds.json) records all routes and final hashes.
+
+During the first parallel run, two checks encountered shared SCons cache metadata
+collisions. Those checks passed when rerun with separate caches. Firmware did not
+change to address the build-cache issue; the build-location rule records it.
+
+`make format-check` passed. The four canonical formatting and analysis files
+were checked as byte-identical to the shared baseline. `make check-logic` passed its normal and millisecond-wraparound
+runs. It calls the actual debounce program's setup/loop via a host pin/serial
+harness: held-at-startup, release, bounced press, rejected short tap, continued
+heartbeat, and timer rollover are checked. It does not simulate analog circuitry.
+
+The ZIP was checked against generated files: each sketch and C++ entry file is
+byte-identical. All 17 complete source listings cover every source line exactly
+once; complete configurations are printed too. Generated copies remain derived
+from seven canonical programs plus explicit worked changes.
+
+The plotting script was run on synthetic four-sample input. Parsed SVG coordinates
+confirmed both phase series, millisecond/second and millivolt/volt conversions,
+and use of actual timestamps. This validates the plotting path, not a measured
+charging curve. The synthetic input is not distributed as experimental evidence.
+
+## Documents and figures
+
+`make workshop` regenerated packages, reference frames, workshop and companion.
+The theory reference was rebuilt separately. Delivered PDFs were byte-compared
+with their build outputs. All 11 fh-ooe style/provenance-manifest files are
+unchanged by hash. No overfull/underfull box warnings remain. The original
+fh-ooe/auxhook interaction emits its existing document-hook warning; the style
+was preserved and the rendered pages checked.
+
+All workshop and companion pages were rendered and visually reviewed. All circuit
+placements were inspected in source and at useful magnification, including their
+companion placements. Installation pagination, code continuations, timing/model
+plots, pinout/photo and reader-only contact/connection figures were reviewed.
+The final installation section was rerendered after correcting its one-line spill.
+The [spacing inventory](../../STO/experiments/figures/spacing-inventory.md) records the whole circuit
+audit, including the later physical-ground-return correction. Conceptual lecture
+ground references and complete physical wiring have distinct rules in AGENTS.md.
+
+## GitHub download prose follow-up — 29 November 2026
+
+Both decks and the companion now direct students to fork the course GitHub
+repository to their own account, then clone their fork locally. Root/course/session READMEs
+provide a working route to the PDFs, all 17 projects, board assets and plot script.
+The shared TeX repository reference is ready for the real URL tomorrow. No GitHub
+remote or publication has been created. The proposed directory migration is in
+[the layout plan](../../planning/github-layout-plan.md); no proposed moves are presented
+as existing paths.
+
+Rebuilt the workshop, companion and theory reference with the unchanged fh-ooe
+style. The workshop remains 92 pages, theory 35; the companion is now 98 pages.
+Visually checked the changed slides, companion front matter, installation/OS
+pagination and changed project/download explanations. All 91 content slides remain
+embedded in order, plus the title. No overfull/underfull box warnings remain.
+
+All relative Markdown file/directory links resolve, and the session table links
+exactly the 17 distributed projects. ZIP/Arduino/PlatformIO bytes were compared;
+all previously compiled project source/configuration hashes remain unchanged.
+The only packaging-script change is the generated explanatory prose, so the 34
+previous compilation results remain applicable; firmware builds and host logic
+tests were not repeated for this documentation change. Firmware and test lines
+changed: zero. The Python source gained one line of explanatory string text.
+The manifest's output hashes were refreshed after rebuilding; the firmware result
+records and their source hashes were retained. Temporary follow-up builds used
+`/tmp/codex/build/STO-PCO-planing/github-prose/`, and visual QA used
+`/tmp/codex/artifacts/STO-PCO-planing/github-prose/`; both are removed after checks.
+
+### Owner correction: fork, then clone
+
+The student workflow now explicitly requires a GitHub fork followed by a clone of
+that fork. The companion and session README distinguish the online fork from the
+local working copy, explain how to copy the fork's HTTPS URL, and check `origin`
+with `git remote -v`. Both slides, the front matter, generated project notes,
+student guides, repository rules and layout plan use that workflow. The optional
+code ZIP remains supplementary. No student push or submission policy was added.
+
+Rebuilt and visually checked both affected deck pages, companion front matter,
+installation pagination and all 17 changed project-note pages. Long generated
+sentences were shortened to resolve initial box overflows; no overfull/underfull
+boxes remain. Counts remain 92/98/35 for workshop/companion/theory. All firmware,
+configuration and test sources are unchanged; no firmware/logic checks were rerun.
+Temporary follow-up files used the `fork-clone` task directories under the same
+approved build/artifact roots and were removed after verification. GitHub itself
+remains unconfigured; actual forking/cloning cannot be tested until publication.
+
+## Description-label alignment follow-up — 29 November 2026
+
+Inventoried all authored/shared/generated TeX: three description lists, all in the
+lecture source, none in workshop or companion. Each now supplies its widest actual
+label using Beamer's native optional argument. Lecture pages 3, 26 and 30 were
+rebuilt and visually checked. Bounding-box checks confirm label right edges agree
+within 0.01 pt and body/continuation starts align. Full results are in the
+[description inventory](../../STO/slides/description-inventory.md); the rule is in
+AGENTS.md. The fh-ooe style is unchanged, and no box overflows remain.
+
+Only the 35-page lecture PDF changed. Workshop and companion were not rebuilt:
+they contain no description lists and do not embed the lecture reference.
+Firmware/test/tooling logic changes: zero; no firmware tests were rerun.
+Temporary build and QA directories used the `description-alignment` task name
+under the approved roots and were removed after final checks. The existing local
+branch remains `docs/course-plans`, uncommitted and unpublished.
+
+## Limits and next physical checks
+
+No board upload, serial-port access, Arduino IDE GUI operation, circuit measurement,
+buffer fixture test or classroom timing rehearsal was performed. Rehearse the
+actual USB-C board and student computers, confirm LED/ADC behaviour and capacitor
+polarity, and check the exact SN74LVC1G17DBV breakout's numbering, supply bypass,
+threshold margins, press/release traces and delay. Availability of that prepared
+fixture is not established. Model analysis must be labelled if it substitutes for
+an unavailable live fixture; the hardware exercise then remains uncompleted.
+
+## Change accounting and locations
+
+The requested new executable teaching material adds 226 canonical C++ firmware
+lines, 127 Python packaging/plotting lines, and 26 Makefile lines. The toolchain
+configuration is separate data. Tests add 118 lines in two host-harness files.
+Generated C++/sketch copies total 1,182 lines and are not independent implementations.
+These counts exclude LaTeX, prose, formatting baselines and generated reference
+frames. Earlier duplicate Markdown procedures were consolidated into the companion.
+
+Temporary builds used `/tmp/codex/build/STO-PCO-planing/workshop/` and
+`/tmp/codex/build/STO-PCO-planing/session-01/`; visual QA used
+`/tmp/codex/artifacts/STO-PCO-planing/`. Disposable build/render files were removed
+after final checks. Source, final PDFs, packages and this validation record remain
+in the canonical checkout. No persistent build, commit, push or publication is
+part of this handover.

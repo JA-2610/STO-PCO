@@ -1,0 +1,257 @@
+{
+  "date": "2026-11-29",
+  "board": "AZ-Delivery ESP32 Dev Kit C V2 / USB-C (B0D8WB3C22)",
+  "toolchain": {
+    "platformio": "6.2.0.post1",
+    "espressif32": "6.4.0",
+    "arduino": "2.0.11",
+    "xtensa": "8.4.0+2021r2-patch5"
+  },
+  "note": "Both layouts compiled through PlatformIO Arduino toolchain; no Arduino IDE GUI, upload or physical tests.",
+  "builds": [
+    {
+      "project": "e01-blink",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e01-blink",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e02-divider",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e02-divider",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e02-led",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e02-led",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e03-rc",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e03-rc",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-debounce",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-debounce",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-edges",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-edges",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-level",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-level",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e01-changed",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e01-changed",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e02-led-blink",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e02-led-blink",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e02-divider-fast",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e02-divider-fast",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e03-slow-sampling",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e03-slow-sampling",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e03-22k",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e03-22k",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-internal",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-internal",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-hardware",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-hardware",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-fast",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-fast",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-slow",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-slow",
+      "route": "arduino-sketch",
+      "exit": 0
+    },
+    {
+      "project": "e04-blocking",
+      "route": "platformio",
+      "exit": 0
+    },
+    {
+      "project": "e04-blocking",
+      "route": "arduino-sketch",
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "STO/experiments/session-01/code/e01-blink/arduino/e01_blink/e01_blink.ino": "641398a45ca7bed4319521bd2706060ce486fa5757de0ff5ab45d7a63e8de3e8",
+    "STO/experiments/session-01/code/e01-blink/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e01-blink/src/main.cpp": "641398a45ca7bed4319521bd2706060ce486fa5757de0ff5ab45d7a63e8de3e8",
+    "STO/experiments/session-01/code/e01-changed/arduino/e01_changed/e01_changed.ino": "debcaf5880fb3dc811e379fa295d8057f42fd388ea1921428dd5ddaea2068a97",
+    "STO/experiments/session-01/code/e01-changed/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e01-changed/src/main.cpp": "debcaf5880fb3dc811e379fa295d8057f42fd388ea1921428dd5ddaea2068a97",
+    "STO/experiments/session-01/code/e02-divider/arduino/e02_divider/e02_divider.ino": "9cae760cec326fde631f6bf0821813c1292daae6c5726fe04853ab96b6c060ae",
+    "STO/experiments/session-01/code/e02-divider/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e02-divider/src/main.cpp": "9cae760cec326fde631f6bf0821813c1292daae6c5726fe04853ab96b6c060ae",
+    "STO/experiments/session-01/code/e02-divider-fast/arduino/e02_divider_fast/e02_divider_fast.ino": "eafaf293e92fb040eeb6894b12ad56009efac2b65a55549859ce80b8b6714020",
+    "STO/experiments/session-01/code/e02-divider-fast/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e02-divider-fast/src/main.cpp": "eafaf293e92fb040eeb6894b12ad56009efac2b65a55549859ce80b8b6714020",
+    "STO/experiments/session-01/code/e02-led/arduino/e02_led/e02_led.ino": "fa808e32d3324c96627fd9b801558d99ba3666b6cad3787c66ff4d9226a80ad8",
+    "STO/experiments/session-01/code/e02-led/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e02-led/src/main.cpp": "fa808e32d3324c96627fd9b801558d99ba3666b6cad3787c66ff4d9226a80ad8",
+    "STO/experiments/session-01/code/e02-led-blink/arduino/e02_led_blink/e02_led_blink.ino": "a53909ce87637fe5026f4a2ca39305f5147b369619deedd42341a2a2e24c16e2",
+    "STO/experiments/session-01/code/e02-led-blink/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e02-led-blink/src/main.cpp": "a53909ce87637fe5026f4a2ca39305f5147b369619deedd42341a2a2e24c16e2",
+    "STO/experiments/session-01/code/e03-22k/arduino/e03_22k/e03_22k.ino": "e6babaa8d5420dbe8e42522dfc7ff2e649b73294a5b5eae83d8cf7a9bf2d7236",
+    "STO/experiments/session-01/code/e03-22k/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e03-22k/src/main.cpp": "e6babaa8d5420dbe8e42522dfc7ff2e649b73294a5b5eae83d8cf7a9bf2d7236",
+    "STO/experiments/session-01/code/e03-rc/arduino/e03_rc/e03_rc.ino": "d5774c086f28b94bc083e9a4454d3f62c711fd09d2b9b2af495ba9216a9681d4",
+    "STO/experiments/session-01/code/e03-rc/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e03-rc/src/main.cpp": "d5774c086f28b94bc083e9a4454d3f62c711fd09d2b9b2af495ba9216a9681d4",
+    "STO/experiments/session-01/code/e03-slow-sampling/arduino/e03_slow_sampling/e03_slow_sampling.ino": "961e4c205cf2ed86d3d22fd42d3e657f112e58068c3353aef33cadae0c443828",
+    "STO/experiments/session-01/code/e03-slow-sampling/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e03-slow-sampling/src/main.cpp": "961e4c205cf2ed86d3d22fd42d3e657f112e58068c3353aef33cadae0c443828",
+    "STO/experiments/session-01/code/e04-blocking/arduino/e04_blocking/e04_blocking.ino": "db56a1ddf159dfaf9dd507a9526341d3bdc805764a4b77583f3755150e34eda2",
+    "STO/experiments/session-01/code/e04-blocking/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-blocking/src/main.cpp": "db56a1ddf159dfaf9dd507a9526341d3bdc805764a4b77583f3755150e34eda2",
+    "STO/experiments/session-01/code/e04-debounce/arduino/e04_debounce/e04_debounce.ino": "f0d0cf9083074a328ff4246dca006b6e94d712b4223409a4ee897a9d97c0f398",
+    "STO/experiments/session-01/code/e04-debounce/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-debounce/src/main.cpp": "f0d0cf9083074a328ff4246dca006b6e94d712b4223409a4ee897a9d97c0f398",
+    "STO/experiments/session-01/code/e04-edges/arduino/e04_edges/e04_edges.ino": "24a0f30d8d1d72f423062280d67ea4ff3f4a7a8f9f38a8af1ab98250d36ea96b",
+    "STO/experiments/session-01/code/e04-edges/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-edges/src/main.cpp": "24a0f30d8d1d72f423062280d67ea4ff3f4a7a8f9f38a8af1ab98250d36ea96b",
+    "STO/experiments/session-01/code/e04-fast/arduino/e04_fast/e04_fast.ino": "5e503a2fd5551f4d9ef2d6f6d8b1afa5b1da0bd9b881a14c64d2296ea97bf671",
+    "STO/experiments/session-01/code/e04-fast/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-fast/src/main.cpp": "5e503a2fd5551f4d9ef2d6f6d8b1afa5b1da0bd9b881a14c64d2296ea97bf671",
+    "STO/experiments/session-01/code/e04-hardware/arduino/e04_hardware/e04_hardware.ino": "8152f1049c3d9081403780c64906e5b8d06b829d96e74f4ac785044e025a9e3c",
+    "STO/experiments/session-01/code/e04-hardware/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-hardware/src/main.cpp": "8152f1049c3d9081403780c64906e5b8d06b829d96e74f4ac785044e025a9e3c",
+    "STO/experiments/session-01/code/e04-internal/arduino/e04_internal/e04_internal.ino": "e980e929336329b9ff173db4ac0122c39b4583f9b2b3b544dc289157b85b89ec",
+    "STO/experiments/session-01/code/e04-internal/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-internal/src/main.cpp": "e980e929336329b9ff173db4ac0122c39b4583f9b2b3b544dc289157b85b89ec",
+    "STO/experiments/session-01/code/e04-level/arduino/e04_level/e04_level.ino": "910b0f41504e22f6bb0362a9e715630b1446d089c3e1b51f5ece1b275d8e4172",
+    "STO/experiments/session-01/code/e04-level/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-level/src/main.cpp": "910b0f41504e22f6bb0362a9e715630b1446d089c3e1b51f5ece1b275d8e4172",
+    "STO/experiments/session-01/code/e04-slow/arduino/e04_slow/e04_slow.ino": "857b998862a44e1d582160ed83bd499a8c42e60ad227ba1ea3506bcfe397b85c",
+    "STO/experiments/session-01/code/e04-slow/platformio.ini": "a6070019c55fb714fae0d0601c21138076219dca127845dc80713b9e77d0d37c",
+    "STO/experiments/session-01/code/e04-slow/src/main.cpp": "857b998862a44e1d582160ed83bd499a8c42e60ad227ba1ea3506bcfe397b85c",
+    "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
+  },
+  "output_sha256": {
+    "STO/slides/session-01/session-01-workshop.pdf": "10a61cce74d2f2adf3e5d4e28dcb18db320582b535728b332c343baafafc6460",
+    "STO/slides/session-01/session-01-companion.pdf": "5b4b001dab9c156c61836088ba8cee5974eb89402cdf00e8588cde410fdfea4e",
+    "STO/slides/session-01/session-01.pdf": "da05c2af7a49f9381733e6638687a3c43c4718b230f4f8c3e2b73d17d06f82c3",
+    "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
+    "STO/slides/iot-foundations.pdf": "9b67a76a2bd38bd3c69e3405767859d1392ea71deff1ee5d8ef185b9fe0f11f2"
+  },
+  "document_update": "Published project-directory links replace source/configuration listings in the workshop and companion. Firmware source hashes match the prior compilation record.",
+  "migration_builds": [
+    {
+      "project": "e01-blink",
+      "route": "relocated-platformio-project",
+      "exit": 0
+    },
+    {
+      "project": "e01-blink",
+      "route": "archived-arduino-sketch-via-platformio",
+      "exit": 0
+    }
+  ]
+}

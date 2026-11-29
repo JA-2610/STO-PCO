@@ -1,0 +1,55 @@
+# IoT Foundations slides
+
+[Course master](iot-foundations.pdf) · [Session 1 lecture](session-01/session-01.pdf) · [Workshop](session-01/session-01-workshop.pdf) · [Companion](session-01/session-01-companion.pdf)
+
+The master opens with the course title, six-session overview and Session 1. The overview links to the available session. Sessions 2–6 are in the [teaching plan](../../planning/special-topics.md).
+
+## First session
+
+Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
+
+The [master source](iot-foundations.tex) owns the metadata, fh-ooe configuration and course overview. The [session entry](session-01/workshop-content.tex) declares one lecture and includes four editable units. The four unit sources share the session sequence. The [standalone lecture](session-01/session-01.tex) selects the same theory and timed handoffs as the master. The [workshop](session-01/workshop.tex) adds the practical instructions and code for each exercise. The [companion](session-01/companion.tex) reads the actual workshop page labels when embedding slides. Its contents follow the same four units. The [repository reference](course-repository.tex) provides the public GitHub URL.
+
+- [Unit 1 — setup and E01](session-01/unit-01.tex)
+- [Unit 2 — resistors, LEDs, dividers and E02](session-01/unit-02.tex)
+- [Unit 3 — capacitors, RC response and E03](session-01/unit-03.tex)
+- [Unit 4 — inputs, debounce and E04](session-01/unit-04.tex)
+- [Circuit inventory](../experiments/figures/spacing-inventory.md) and [description-list inventory](description-inventory.md)
+- [Teaching guide](../../authoring/session-01/instructor-guide.md) and [validation](../../authoring/session-01/validation.md)
+
+## Rebuild from the repository root
+
+`make slides` generates the student packages and project-link frames, builds the workshop, then its reader, the master and the standalone lecture. `make workshop` rebuilds just the practical publications. All LaTeX intermediates go outside the checkout, by default into `/tmp/codex/build/STO-PCO-planing/workshop/`. Set `WORKSHOP_BUILD` to a distinct absolute directory for a concurrent build. The existing fh-ooe package dependencies, latexmk and Python 3 are required by authors. Students can use the supplied PDFs and individual projects directly.
+
+## Story and teaching direction across the six sessions
+
+Use an opening situation where it makes the concept easier to understand. State it
+in a few sentences, ask a prediction, then let the experiment supply the evidence.
+Avoid suspense, invented stakeholders, or a fictional character recurring without purpose.
+
+| Experiment | Opening situation | The question leading into the topic |
+| --- | --- | --- |
+| E01 | A device's small indicator on a desk | How do we know the code we changed is running? |
+| E02 | A resistor beside an external LED | Why that value, and where does the supply voltage go? |
+| E03 | A sensor reading that settles gradually | What can make an electrical response take time? |
+| E04 | A visitor button reports a press nobody made | What voltage does an open switch actually define? |
+| E05 | Two temperature displays disagree slightly | Which part is raw measurement, calibration, or noise? |
+| E06 | A small weather station needs another sensor | How can two wires connect multiple addressed devices? |
+| E07 | A radio module and a position receiver need different connections | Why do their interfaces need different wires and timing? |
+| E08 | A device joins Wi-Fi but cannot reach its service | Which connection succeeded and which boundary failed? |
+| E09 | A browser asks a station for its latest observation | What exactly travels in the request and response? |
+| E10 | A room felt too warm earlier, but is comfortable now | How can history answer what the current value cannot? |
+| E11 | A dashboard and a logger both need one measurement | How can the device publish without knowing every consumer? |
+| E12 | A remote switch request succeeds on screen but the lamp stays off | What do message delivery and physical completion each prove? |
+| E13 | A device reaches a service with an unfamiliar identity | How does it know whom to trust and what it may do? |
+| E14 | A garden shed lies beyond the convenient Wi-Fi coverage | What can a small radio message achieve, and at what cost? |
+| E15 | Several outdoor stations share network infrastructure | What does the gateway do, and what do other network components do? |
+| E16 | A remote station reports occasionally and receives settings later | When can the station receive a command? |
+| E17 | A small fan rapidly switches around a threshold | How should local control handle changing measurements? |
+| E18 | A battery station spends most of its day waiting | Which activities actually dominate its energy demand? |
+| E19 (optional) | A nearby device offers a quick local interaction | When is BLE useful, and when is another connection more suitable? |
+| E20 | An operator asks whether the last two readings indicate warming | Which observation IDs, units and timestamps support the answer? |
+| E21 | An operator asks for a brief indicator pulse | What evidence distinguishes the request, delivery and physical outcome? |
+
+Later sessions retain their accepted course sequence. These story prompts are a
+content plan, not additional units or finished slide decks. The PCO project remains open.

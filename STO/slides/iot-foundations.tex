@@ -1,0 +1,63 @@
+\PassOptionsToPackage{european,RPvoltages}{circuitikz}
+\documentclass[article=,twoscreens=,10pt]{fh-ooe}
+\title[IoT Foundations]{IoT Foundations}
+\author[V. Christian]{Volker Christian}
+\institute[FH-O\"O -- Hagenberg]{FH Upper Austria -- Campus Hagenberg}
+\degree[STO]{Special Topic in Interactive Media}
+\semester[WS 2026/27]{Winter Semester 2026/27}
+\def\insertlecturepartnumbername{Session}
+\ctikzset{bipoles/length=1.4cm,label distance=1mm}
+\pgfplotsset{compat=1.18}
+\lstset{language=C++,basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,
+  numbers=left,numberstyle=\tiny,numbersep=5pt,breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,
+  backgroundcolor=\color{white},frame=none,aboveskip=4pt,belowskip=4pt}
+\withlecturepage\nopartpage\nosectionpage
+\ifdefined\WorkshopEdition
+  \input{../experiments/figures/workshop-circuits.tex}
+\fi
+\makeatletter
+\newcommand{\CourseSessionID}{\beamer@currentlecturelabel}
+\makeatother
+\newcommand{\WorkshopFrame}[4]{%
+  \begin{frame}[label=\CourseSessionID-#1]\frametitle{#2}%
+    \begingroup#3\par\endgroup
+  \end{frame}}
+\input{course-repository.tex}
+\newif\ifLectureDeck
+\ifdefined\WorkshopEdition\else\LectureDecktrue\fi
+\ifLectureDeck
+  \ifdefined\StandaloneSession
+    \newcommand{\SessionPDFDirectory}{}
+  \else
+    \newcommand{\SessionPDFDirectory}{session-01/}
+  \fi
+  \newcommand{\ExerciseHandoff}[2]{%
+    \begin{frame}{Do \insertsection}
+      Open the exercise in the
+      \href{file:\SessionPDFDirectory session-01-workshop.pdf\#\CourseSessionID-#1}{\alert{exercise deck}}
+      or the
+      \href{file:\SessionPDFDirectory session-01-companion.pdf\##1}{\alert{companion}}.
+      \medskip
+
+      \textbf{You have #2 minutes.}
+    \end{frame}}
+\fi
+\ifdefined\StandaloneSession
+  \edef\StartSession{\noexpand\begin{document}[without titlepage][\StandaloneSession]}\StartSession
+\else
+  \begin{document}[with titlepage]
+  \begin{frame}{Six sessions in IoT Foundations}
+    \begin{enumerate}
+      \item \hyperlink{Inhalt-sto-session-01.0}{Physical circuits and ESP32 behaviour}
+      \item Sensor interfaces and trustworthy measurements
+      \item Networks, services, and data presentation
+      \item Messaging, observed state, and trusted connections
+      \item Radio, LoRaWAN, and application integration
+      \item Actuation, energy, and design choices
+    \end{enumerate}
+    \small Session 1 is available here. Sessions 2--6 are planned.
+  \end{frame}
+\fi
+\input{session-01/workshop-content}
+\end{document}

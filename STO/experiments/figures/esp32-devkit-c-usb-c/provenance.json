@@ -1,0 +1,20 @@
+{
+  "board": "AZ-Delivery ESP32 Dev Kit C V2, soldered, USB-C, ESP32-WROOM-32",
+  "owner_selected_product": "https://www.amazon.de/dp/B0D8WB3C22",
+  "identification_sheet": "https://m.media-amazon.com/images/I/81edLiTR0XL.pdf",
+  "manufacturer_product": "https://www.az-delivery.uk/products/esp32-nodemcu-module-wlan-wifi-dev-kit-c-development-board-mit-cp2102-und-usb-c-anschluss-esp-32-esp32-wroom-32-kompatibel-mit-arduino",
+  "retrieved": "2026-11-28",
+  "assets": {
+    "azdelivery-board-photo.jpg": {
+      "source": "https://www.az-delivery.uk/cdn/shop/files/esp32-nodemcu-module-wlan-wifi-dev-kit-c-development-board-mit-cp2102-und-usb-c-anschluss-esp-32-esp32-wroom-32-kompatibel-mit-arduino-830819.jpg?v=1732745705&width=1000",
+      "transformation": "None; downloaded manufacturer gallery photo.",
+      "sha256": "fbba1588038903e2e70b98332c363fec3323d65a67116ca15b267cc7ca81d67f"
+    },
+    "azdelivery-pinout.png": {
+      "source": "https://cdn.shopify.com/s/files/1/1509/1638/files/NEW-BA_DevKitV2_1.pdf?v=1732719514",
+      "location": "PDF page 15, figure 2.9.1",
+      "transformation": "Embedded figure extracted with pdfimages; its PDF transparency mask composited on white. Labels unchanged.",
+      "sha256": "b32ee829b1d644f55e1eb7ff9adf7e2fd2b3c3e906a8cb55d62d5b65a9ad50cc"
+    }
+  }
+}

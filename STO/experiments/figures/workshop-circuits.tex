@@ -1,0 +1,113 @@
+% Complete practical circuits; all coordinates follow the common cm baseline.
+\newcommand{\WorkshopBoard}[3]{%
+  \draw (#1,4.5) rectangle (#2,6);
+  \node[align=center] at (#3,5.55) {ESP32 Dev Kit C V2 / USB-C};
+}
+\newcommand{\LedCircuit}[1]{%
+\begin{circuitikz}[scale=0.8,transform shape]
+  \WorkshopBoard{-0.5}{4.5}{2}
+  \node[above=2mm] at (1,4.5) {GND};
+  \node[above=2mm] at (3,4.5) {GPIO23};
+  \draw (1,4.5) to[short,o-] (1,0) -- (3,0);
+  \draw (3,4) to[short,-o] (3,4.5);
+  \draw (3,4) to[R,l_=$R$,i>^=$I$] (3,2)
+    to[led,l_=$D_1$] (3,0);
+  \draw[->] (2.75,4) -- (1.25,4) node[midway,below=1mm] {$U_\mathrm{GPIO}$};
+  \draw[->] (4,3.75) -- (4,2.25) node[midway,right=1mm] {$U_R$};
+  \draw[->] (4,1.75) -- (4,0.25) node[midway,right=1mm] {$U_\mathrm{LED}$};
+  \ifnum#1=1
+    \draw (3,4) to[short,*-] (6,4) to[rmeter,t=V] (6,2)
+      to[short,-*] (3,2);
+    \node[right] at (6,3.75) {red $+$};
+    \node[right] at (6,2.25) {black $-$};
+  \fi
+\end{circuitikz}}
+
+\newcommand{\DividerCircuit}{%
+\begin{circuitikz}[scale=0.8,transform shape]
+  \WorkshopBoard{-2.5}{4.5}{1}
+  \node[above=2mm] at (-2,4.5) {GND};
+  \node[above=2mm] at (0,4.5) {3V3};
+  \node[above=2mm] at (3.5,4.5) {GPIO34};
+  \draw (-2,4.5) to[short,o-] (-2,0) -- (0,0);
+  \draw (0,4.5) to[short,o-] (0,4)
+    to[R,l=$R_1$] (0,2) to[R,l=$R_2$] (0,0);
+  \draw (0,2) to[short,*-] (3.5,2) to[short,-o] (3.5,4.5);
+  \draw[->] (-0.25,4) -- (-1.75,4) node[midway,below=1mm] {$U_\mathrm{in}$};
+  \draw[->] (1,1.75) -- (1,0.25) node[midway,right=1mm] {$U_\mathrm{out}$};
+\end{circuitikz}}
+
+\newcommand{\RCCircuit}{%
+\begin{circuitikz}[scale=0.8,transform shape]
+  \WorkshopBoard{-2.5}{4.5}{1}
+  \node[above=2mm] at (-2,4.5) {GND};
+  \node[above=2mm] at (0,4.5) {GPIO18};
+  \node[above=2mm] at (3.5,4.5) {GPIO34};
+  \draw (-2,4.5) to[short,o-] (-2,0) -- (0,0);
+  \draw (0,4.5) to[short,o-] (0,4) to[R,l_=$R$,i>^=$I$] (0,2)
+    coordinate (cap) to[eC,l_=$C$] (0,0);
+  \draw (cap) to[short,*-] (3.5,2) to[short,-o] (3.5,4.5);
+  \draw[->] (-0.25,4) -- (-1.75,4) node[midway,below=1mm] {$U_S$};
+  \draw[->] (1,1.75) -- (1,0.25) node[midway,right=1mm] {$U_C$};
+\end{circuitikz}}
+
+% #1: 0 floating, 1 external pull-up, 2 internal pull-up. #2: heartbeat present.
+\newcommand{\ButtonCircuit}[2]{%
+\begin{circuitikz}[scale=0.8,transform shape]
+  \ifnum#2=1
+    \WorkshopBoard{-2.5}{7.5}{2.5}
+  \else
+    \WorkshopBoard{-2.5}{4.5}{1}
+  \fi
+  \node[above=2mm] at (-2,4.5) {GND};
+  \draw (-2,4.5) to[short,o-] (-2,0) -- (0,0);
+  \draw (0,2) to[nos,l=$S_1$] (0,0);
+  \ifnum#1=1
+    \node[above=2mm] at (0,4.5) {3V3};
+    \node[above=2mm] at (3,4.5) {GPIO32};
+    \draw (0,4.5) to[short,o-] (0,4)
+      to[R,l=$R_P$] (0,2);
+    \draw (0,2) to[short,*-] (3,2) to[short,-o] (3,4.5);
+    \draw[->] (-0.25,4) -- (-1.75,4) node[midway,below=1mm] {$U_S$};
+  \else
+    \node[above=2mm] at (0,4.5) {GPIO32};
+    \draw (0,2) to[short,-o] (0,4.5);
+  \fi
+  \ifnum#2=1
+    \node[above=2mm] at (6,4.5) {GPIO23};
+    \draw (6,4) to[short,-o] (6,4.5);
+    \draw (6,4) to[R,l=$R_\mathrm{LED}$] (6,2) to[led,l=$D_1$] (6,0) -- (0,0);
+    \draw (0,0) node[circ] {};
+  \fi
+  \draw[->] (1,1.75) -- (1,0.25) node[midway,right=1mm] {$U_\mathrm{in}$};
+\end{circuitikz}}
+
+\newcommand{\HardwareButtonCircuit}{%
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (-5,6.5) rectangle (7.5,8);
+  \node at (1.25,7.55) {ESP32 Dev Kit C V2 / USB-C};
+  \node[above=2mm] at (-4,6.5) {GND};
+  \node[above=2mm] at (-2,6.5) {3V3};
+  \node[above=2mm] at (6,6.5) {GPIO33};
+  \draw (-4,6.5) to[short,o-] (-4,0) -- (4,0);
+  \draw (-2,6.5) to[short,o-] (-2,6)
+    to[C,l_=$C_\mathrm{dec}$,*-] (-2,4) to[short,-*] (-2,0);
+  \draw (-2,6) -- (4,6);
+  \draw (0,6) node[circ] {} to[R,l_=$R_P$] (0,4) coordinate (sense)
+    to[R,l_=$R_S$] (0,2) to[nos,l_=$S_1$] (0,0) node[circ] {};
+  \draw (sense) to[short,*-*] (2,4) to[C,l_=$C$] (2,2)
+    to[short,-*] (2,0);
+  \node[draw,rectangle,minimum width=1.25cm,minimum height=0.9cm] (u) at (4,4) {};
+  \node[schmitt symbol] at (u.center) {};
+  \draw (2,4) -- (u.west);
+  \node[above] at (3,4) {2:A};
+  \node[above] at (5,4) {4:Y};
+  \draw (u.east) -- (6,4) to[short,-o] (6,6.5);
+  \draw (u.north) -- (4,6);
+  \node[right=2mm] at (4,5.25) {5:VCC};
+  \draw (u.south) -- (4,0);
+  \node[right=2mm] at (4,2.75) {3:GND};
+  \node at (3,5) {U1};
+  \draw[->] (-2.25,6) -- (-3.75,6) node[midway,below=1mm] {$U_S$};
+  \draw[->] (3,3.75) -- (3,0.25) node[midway,left=1mm] {$U_C$};
+\end{circuitikz}}

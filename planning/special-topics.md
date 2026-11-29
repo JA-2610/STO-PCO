@@ -1,0 +1,143 @@
+# Special Topic in Interactive Media: six-session plan
+
+Budget: 19 units of 45 minutes, 855 minutes total. Breaks are additional.
+Sessions 1-6 contain 4, 3, 3, 3, 3, and 3 units respectively.
+
+Each unit links by ID to an independent [experiment card](../STO/experiments/README.md).
+The standard rhythm is explanation (10 minutes), experiment (25 minutes), and
+interpretation (10 minutes). Exceptions are specified below. Use prepared examples
+and setup checked according to [teaching preparation](preparation.md).
+
+Students rotate practical roles and record wiring, one purposeful change, results,
+and a diagnosed fault in their experiment notebook. No cumulative application or
+extra full-system assignment is required in STO.
+
+The ESP32 is the heart of the course. Every circuit concept has a corresponding
+MCU code task, and every experiment includes a purposeful code change. Meters and
+network tools help verify the device's behaviour rather than replace MCU work.
+
+Session 1 has slides, a companion and complete projects. Sessions 2–6 below are teaching plans. Starters and timings for those sessions still require implementation and rehearsal.
+
+<a id="sto-session-01"></a>
+
+## Session 1 - Physical circuits and ESP32 behaviour
+
+Purpose: establish the development workflow, recap only the electronics needed for
+the experiments, and connect circuit behaviour to observable program behaviour.
+Materials: ESP32 kit, breadboard, meter, LED/button, resistors, capacitor, USB cable.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 1.1 | 45 | E01 | 10: motivate the two-course progression and inspect the actual board. 25: flash, change LED timing, and inspect serial output. 10: explain the flash/run/observe path. | Each pair modifies and observes a running program. |
+| 1.2 | 45 | E02 | 10: Ohm, Kirchhoff, resistor networks, voltage levels, common ground. 25: drive an LED from ESP32 code, read a divider with the ADC, change the reporting interval, and cross-check with a meter. 10: reconcile predictions and device observations. | Calculations, circuit sketch, modified code, and measured/printed values. |
+| 1.3 | 45 | E03 | 12: capacitance, RC charging/discharging curves, and the time constant. 23: acquire a timestamped RC curve with the ESP32, modify sampling interval, and compare a changed R or C. 10: explain circuit response and sampling effects. | Modified acquisition code, labelled curves, and correct distinction between physical and sampling changes. |
+| 1.4 | 45 | E04 | 10: GPIO inputs, pull-ups, bounce, RC filtering and hysteresis, and nonblocking acceptance. 25: compare a raw button, prepared RC/Schmitt fixture, and software debounce; change the stable-time setting. 10: explain counts, delay, and timing limits using the supplied traces. | Code changes, circuit explanation, and raw/hardware/software event-count comparison. |
+
+Electronics theory in 1.2-1.3 totals approximately 20-25 minutes. Acquisition code in
+E03 is supplied; understanding the ADC implementation belongs to session 2.
+Close by asking students to distinguish a wiring fault, a program fault, and an
+unexpected but physically plausible circuit response.
+
+<a id="sto-session-02"></a>
+
+## Session 2 - Sensor interfaces and trustworthy measurements
+
+Purpose: experience analog, I2C, SPI, and UART interfaces and select them by their
+electrical and communication properties.
+Materials: analog source/sensor, I2C sensor, SPI peripheral, UART source, meter;
+prepared parsers and optional protocol captures.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 2.1 | 45 | E05 | 10: ADC counts, voltage, physical units, calibration, noise. 25: compare a potentiometer/reference and an analog sensor; try averaging. 10: separate resolution, repeatability, and accuracy. | A converted reading with a reference comparison and stated limitation. |
+| 2.2 | 45 | E06 | 10: SDA/SCL, addressing, pull-ups, and register access. 25: find an I2C sensor, read it, and diagnose an address or wiring fault. 10: compare communication failure with valid data. | Successful reading and evidence-based fault diagnosis. |
+| 2.3 | 45 | E07 | 8: compare SPI and UART. 14: SPI exchange with chip select. 14: UART exchange with baud/framing inspection. 9: compare wiring, clocking, and use cases. | Every pair performs both exchanges and justifies one interface choice. |
+
+E07 is introductory application work with working drivers and parsers. It does not
+promise proficiency in implementing both protocols. Address conflicts and pull-ups
+are discussed through observation; avoid a broad digital-electronics detour.
+
+<a id="sto-session-03"></a>
+
+## Session 3 - Networks, services, and data presentation
+
+Purpose: trace an observation from an ESP32 through a network service into history
+and a browser, while keeping each experiment independently runnable.
+Materials: local Wi-Fi/router, prepared host, capture tools, SNode.C examples,
+database and browser example. Each card has its own fixture and starting state.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 3.1 | 45 | E08 | 10: addresses, subnet, gateway, DNS, ports, UDP datagrams, TCP byte streams. 25: inspect connection details and run two prepared exchanges; introduce a bad endpoint. 10: locate the fault. | Annotated communication path and diagnosis. |
+| 3.2 | 45 | E09 | 10: HTTP requests/responses, JSON, event-driven service behaviour. 25: use a command-line client, modify a minimal SNode.C route, and post an ESP32 observation. 10: explain status and response behaviour. | A physical observation reaches an inspected endpoint. |
+| 3.3 | 45 | E10 | 7: compare polling and SSE. 18: post a physical change, alter the ESP32 interval and follow one event into history and the browser. 12: interrupt the stream, pause the node and reconnect. 8: query history and explain age. | Matching observation ID in HTTP history and SSE, event framing, and evidence of a connected browser with stale data. |
+
+This introduces services and data flow. Building SNode.C from source, learning a
+second backend framework, and designing a complete database are outside this unit.
+
+<a id="sto-session-04"></a>
+
+## Session 4 - Messaging, observed state, and trusted connections
+
+Purpose: understand messaging semantics and distinguish delivery, physical effects,
+encryption, identity, and permissions.
+Materials: prepared MQTT/MQTTSuite service, command-line clients, ESP32 examples,
+test certificates, separate credentials and topic permissions.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 4.1 | 45 | E11 | 10: broker-mediated publish/subscribe and payload meaning. 25: subscribe with multiple clients, publish from an ESP32, and try wildcard filters. 10: explain producer/consumer independence. | Two independent consumers interpret the same observation. |
+| 4.2 | 45 | E12 | 10: selected QoS semantics, retained observations, Last Will, command versus reported state. 25: issue a command and interrupt/reconnect a node using supplied fault controls. 10: inspect what the evidence proves. | Students distinguish delivery, execution, observed state, and availability. |
+| 4.3 | 45 | E13 | 10: TLS verification, authentication, authorization. 25: compare allowed access, an untrusted certificate, incorrect credentials, and a denied topic. 10: explain which boundary rejected each attempt. | Verified connection succeeds and unauthorized attempts fail for understood reasons. |
+
+Do not demonstrate disabling certificate checks as the solution to a failed secure
+connection. Timing-dependent QoS effects use prepared traces or controlled faults;
+do not assume a duplicate occurs spontaneously during the class.
+
+<a id="sto-session-05"></a>
+
+## Session 5 - Radio, LoRaWAN, and application integration
+
+Purpose: distinguish radio communication from a network service and trace remote
+telemetry through a LoRaWAN application path, then expose the same application measurements to an AI host.
+Materials: suitable LoRa nodes, operational gateway and TTN application, credentials,
+payload decoder, MQTT client, labelled captures and an independent MCP server/host fixture.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 5.1 | 45 | E14 | 10: LoRa radio, compact payloads, airtime and energy/range tradeoffs. 25: exchange small messages and compare permitted settings. 10: explain observed radio information and limitations. | A radio exchange plus a justified transmission choice. |
+| 5.2 | 45 | E15 + E16 | 8: trace a pre-provisioned Class A node and its gateway. 15: send one changed payload and decode the live uplink. 14: queue a bounded setting and trigger the next permitted uplink. 8: annotate receive windows and any missing delivery. | One uplink, decoded units and a downlink timeline with live or captured evidence identified. |
+| 5.3 | 45 | E20 | 6: distinguish host, client, server, backend and device. 17: complete the measurement and history handlers/schemas in the supplied SNode.C MCP starter. 12: change the ESP32 report interval and call both tools from the prepared AI host. 10: compare the answer to the returned timestamps and units. | Two tool calls with arguments, results and a comparison supported by two identified observations. |
+
+Use the configured regional parameters and current network policy. The instructor
+prechecks gateway coverage and credentials. Captures preserve the analysis activity
+if the external service is unavailable, but do not count as a successful live join.
+
+<a id="sto-session-06"></a>
+
+## Session 6 - Actuation, energy, and design choices
+
+Purpose: connect physical action and power demand to technology selection, and
+trace a bounded AI request to an independently observed device outcome.
+Materials: suitable low-voltage load/driver, power measurement, prepared sleep
+firmware, an independent command/MCP starter and candidate PCO requirement cards.
+
+| Unit | Minutes | Experiment | Explanation and practical work | Exit evidence |
+| --- | --- | --- | --- | --- |
+| 6.1 | 45 | E17 | 10: load power, MOSFET/transistor switching, inductive protection, PWM, hysteresis. 25: drive a prepared load and apply a local rule; remove networking. 10: explain physical response and local limits. | Observed load behaviour and defined operation without the network. |
+| 6.2 | 45 | E18 | 10: power, energy, duty cycle, sleep, and storage/charging roles. 25: measure operating modes and compare reporting intervals. 10: calculate an energy estimate and its limitations. | Measured comparison including the development board and attached peripherals. |
+| 6.3 | 45 | E21 | 6: trace a bounded LED pulse request. 12: complete the command handler and validation. 12: run normal, invalid, unavailable and stale cases with the prepared fixture. 5: change the firmware pulse cap and compare the observed outcome. 10: transfer one design decision to PCO. | Correlated request, delivery and observation, plus a stakeholder requirement, chosen interface and remaining uncertainty. |
+
+The final design exercise is a transfer task, not a full-system implementation.
+Carry its uncertainties into PCO session 1. Students retain their independent
+examples and notebooks as next semester's reference material.
+
+## Where the time comes from
+
+E10 uses a prepared service, seeded history and browser page. Students inspect and change their behaviour within 3.3. In 5.2, E15 and E16 share one configured node, decoder and capture. Gateway provisioning, broker setup and repeated join attempts belong to instructor preparation. Session 5.3 uses the released unit for E20. BLE (E19) becomes an optional independent card with zero scheduled minutes. E21 absorbs the existing design-transfer discussion within 6.3. No extra contact or compulsory homework time is assumed.
+
+## Completion check
+
+Review outcomes using [assessment evidence](assessment.md). A successful flash or
+plausible display is insufficient: students should explain what was measured, what
+the result means, and what happened under the deliberate fault or variation.

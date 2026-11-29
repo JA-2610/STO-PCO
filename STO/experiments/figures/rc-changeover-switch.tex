@@ -1,0 +1,16 @@
+% The switch explicitly selects supply or ground at the resistor's input.
+\begin{circuitikz}[scale=0.8,transform shape]
+  \node[cute spdt up,xscale=-1] (s) at (0,2) {};
+  \node[above] at (0,2.75) {$S_1$};
+  \draw (-2,0) to[battery1] (-2,4);
+  \draw[->] (-3,3.75) -- (-3,0.25) node[midway,left=1mm] {$U_S$};
+  \draw (s.out 1) -| (-1,4) -- (-2,4);
+  \draw (s.out 2) -| (-1,0) node[circ] {};
+  \draw (-2,0) to[short,-o] (5,0) node[right=2mm] {GND} node[ground] {};
+  \draw (s.in) -- (1,2) to[R,l=$R$,i>^=$I$] (3,2) coordinate (cap)
+    to[C,l_=$C$] (3,0) node[circ] {};
+  \draw (cap) to[short,*-] (5,2)
+    to[short,-o] (5,2.5) node[right=2mm] {ADC};
+  \node[above] at (5,3) {ESP32};
+  \draw[->] (4,1.75) -- (4,0.25) node[midway,right=1mm] {$U_C$};
+\end{circuitikz}

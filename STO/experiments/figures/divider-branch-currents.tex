@@ -1,0 +1,12 @@
+% A finite load makes Kirchhoff's current balance visible at the junction.
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (-2,0) to[battery1] (-2,4)
+    -- (0,4) to[R,l_=$R_1$,i>^=$I_1$] (0,2) coordinate (junction)
+    to[R,l_=$R_2$,i>^=$I_2$] (0,0);
+  \draw (junction) to[short,*-] (2,2)
+    to[R,l_=$R_L$,i>^=$I_L$] (2,0);
+  \draw (-2,0) -- (2,0);
+  \draw[->] (-3,3.75) -- (-3,0.25) node[midway,left=1mm] {$U_S$};
+  \draw (0,0) node[circ] {} node[ground] {};
+  \node[above right=2mm] at (junction) {Junction};
+\end{circuitikz}

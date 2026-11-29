@@ -1,0 +1,391 @@
+\ProvidesPackage{fh-ooe.multiscreen}[2012/03/07 ver 0.01]
+
+\mode<trans>{%
+  \RequirePackage{pgfpages}
+
+  \def\fhooe@printlayout{fhooe resize to}
+  \def\fhooe@printlayoutoptions{[a4paper,border shrink=5mm]}
+  
+  \geometry{paperwidth=17.06cm, paperheight=9.6cm}
+
+  \pgfpagesdeclarelayout{fhooe resize to}
+  {
+    \def\pgfpageoptionborder{0pt}
+  }
+  {
+    \pgfpagesphysicalpageoptions
+    {%
+      logical pages=1,%
+      physical height=\pgfpageoptionheight,%
+      physical width=\pgfpageoptionwidth%
+    }
+    \pgfpageslogicalpageoptions{1}
+    {%
+      resized width=\pgfphysicalwidth,%
+      resized height=\pgfphysicalheight,%
+      border shrink=\pgfpageoptionborder,%
+      center=\pgfpoint{.5\pgfphysicalwidth}{.73\pgfphysicalheight}%
+    }%
+  }
+
+  \expandafter\pgfpagesuselayout\expandafter\fhooe@printlayout\fhooe@printlayoutoptions
+}
+
+\mode<handout>{%
+%  \RequirePackage{pgfpages}
+  
+%  \geometry{paperwidth=17.06cm, paperheight=9.6cm}
+%  \setbeamersize{
+%    text margin left=10mm,
+%    text margin right=10mm,
+%    sidebar width left  = 0mm,
+%    sidebar width right = 0mm
+%  }
+  
+%  \def\fhooe@handoutlayout{4 on 1}
+%  \def\fhooe@handoutlayoutoptions{[a4paper,landscape,border shrink=5mm]}
+%  \def\fhooe@handoutlayoutoptions{[border shrink=2mm]}
+
+%  \expandafter\pgfpagesuselayout\expandafter\fhooe@handoutlayout\fhooe@handoutlayoutoptions
+
+%  \def\fhooe@handoutoptions{\setbeamercolor{background canvas}{bg=black!1}}
+%  \fhooe@handoutoptions
+}
+
+\mode<all>
+
+\ifx\fhooe@twoscreens\@empty
+  \relax
+\else
+  \RequirePackage{pgfpages}
+  \define@key{pgfpages@main}{backgroundcolor}{\gdef\pgfphysicalbackgroundcolor{#1}}
+ 
+  \def\fhooe@inittwoscreens{%
+    \beamer@twoscreenstexttrue%
+    \nofiles%
+    
+    \def\fhooe@buildshipoutbox{%
+      \setbox\pgfpages@shipoutbox=\vbox{%
+        \set@typeset@protect%
+        \pgfsys@beginpicture%
+        \ifdefined\pgfphysicalbackgroundcolor%
+          \color{\pgfphysicalbackgroundcolor}%
+          \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{\pgfphysicalwidth}{\pgfphysicalwidth}}%
+          \pgfusepath{fill}%
+        \fi%
+        \pgfsys@endpicture%
+        \box\pgfpages@shipoutbox%
+      }%
+    }%
+    
+    \def\fhooe@shipoutshipoutbox{%
+      \fhooe@buildshipoutbox%
+      \fhooe@pgfpages@shipoutshipoutbox%
+    }%
+    
+    \let\fhooe@pgfpages@shipoutshipoutbox=\pgfpages@shipoutshipoutbox%
+    \let\pgfpages@shipoutshipoutbox=\fhooe@shipoutshipoutbox%
+
+    \AtEndDocument{%
+      \beamer@inlecturetrue%
+      \begin{frame}
+        \begin{center}\fhooe@HUGE ENDE\end{center}%
+      \end{frame}%
+      \setbeamercolor{background canvas}{bg=black}%
+      \begin{frame}[plain]%
+      \end{frame}%
+      \pgfshipoutphysicalpage%
+    }%
+  }%
+
+  \pgfpagesdeclarelayout{1680x1050|1280x1024}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=2960pt,
+      physical height=1050pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=700pt,
+      resized height=500pt,
+      center=\pgfpoint{350.5pt}{524.5pt}
+    }%
+    \pgfpageslogicalpageoptions{2}
+    {%
+      resized width=700pt,
+      resized height=500pt,
+      center=\pgfpoint{1100.5pt}{524.5pt},
+      copy from=1
+    }%
+    \pgfpageslogicalpageoptions{3}{%
+      resized width=1280pt,
+      resized height=960pt,
+      center=\pgfpoint{2320.5pt}{537.5pt},
+      copy from=2
+    }%
+  }
+
+  \pgfpagesdeclarelayout{1680x1050|1024x768}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=2704pt,
+      physical height=1050pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=656pt,
+      resized height=492pt,
+      center=\pgfpoint{1352.5pt}{803.5pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1024pt,
+      resized height=768pt,
+      center=\pgfpoint{512.5pt}{665.5pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}
+    {%
+      resized width=1024pt,
+      resized height=768pt,
+      center=\pgfpoint{2192.5pt}{665.5pt},
+      copy from=2
+    }
+  }
+
+  \pgfpagesdeclarelayout{1920x1080|1024x768}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=2944pt,
+      physical height=1080pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=780pt,
+      resized height=585pt,
+      center=\pgfpoint{1530.5pt}{787pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1140pt,
+      resized height=855pt,
+      center=\pgfpoint{570.5pt}{652pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}
+    {%
+      resized width=1024pt,
+      resized height=768pt,
+      center=\pgfpoint{2433pt}{695.5pt},
+      copy from=2
+    }
+  }
+
+  \pgfpagesdeclarelayout{1920x1080|1920x1080}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=3840pt,
+      physical height=1080pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=780pt,
+      resized height=585pt,
+      center=\pgfpoint{1530.5pt}{787pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1140pt,
+      resized height=855pt,
+      center=\pgfpoint{570.5pt}{652pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}
+    {%
+      resized width=1440pt,
+      resized height=1080pt,
+      center=\pgfpoint{2880pt}{540pt},
+      copy from=2
+    }
+  }
+
+  \pgfpagesdeclarelayout{1920x1080|1024x768|new}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=4,
+      physical width=2944pt,
+      physical height=1080pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=780pt,
+      resized height=585pt,
+      center=\pgfpoint{1530.5pt}{787pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1140pt,
+      resized height=855pt,
+      center=\pgfpoint{570.5pt}{652pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}
+    {%
+      resized width=1024pt,
+      resized height=768pt,
+      center=\pgfpoint{2433pt}{695.5pt},
+      copy from=2
+    }
+    \pgfpageslogicalpageoptions{4}
+    {%
+      resized height=490pt,
+      center=\pgfpoint{1530.5pt}{250pt},
+      copy from=4
+    }
+  }
+  
+  \pgfpagesdeclarelayout{3200x1800|1024x768}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=4236pt,
+      physical height=1800pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }%
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=1305pt,
+      resized height=978pt,
+      center=\pgfpoint{2559.5pt}{1310.0pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1907pt,
+      resized height=1430pt,
+      center=\pgfpoint{953.5pt}{1084.0pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}{%
+      resized width=1024pt,
+      resized height=768pt,
+      center=\pgfpoint{3723pt}{1416.0pt},
+      copy from=2
+    }
+  }
+  
+    \pgfpagesdeclarelayout{3200x1800|1280x1024}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=4480pt,
+      physical height=1780pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }%
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=1300pt,
+      resized height=975pt,
+      center=\pgfpoint{2550.5pt}{1292.0pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1900pt,
+      resized height=1425pt,
+      center=\pgfpoint{950.5pt}{1067.0pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}{%
+      resized width=1280pt,
+      resized height=960pt,
+      center=\pgfpoint{3840.0pt}{1278.0pt},
+      copy from=2
+    }
+  }
+
+  
+  \pgfpagesdeclarelayout{3200x1800|1280x720}{ % Working resolutino!!!!!
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=4460pt,
+      physical height=1800pt,
+      last logical shipout=1,
+      backgroundcolor=black
+    }%
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=1300pt,
+      resized height=975pt,
+      center=\pgfpoint{2550.5pt}{1312.0pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1900pt,
+      resized height=1425pt,
+      center=\pgfpoint{950pt}{1077.0pt},
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}{%
+      resized width=960pt,
+      resized height=720pt,
+      center=\pgfpoint{3835.0pt}{1440.0pt},
+      copy from=2
+    }
+  }
+
+  \pgfpagesdeclarelayout{3200x1800|1680x1050}{
+    \fhooe@inittwoscreens
+  }{
+    \pgfpagesphysicalpageoptions{%
+      logical pages=3,
+      physical width=4750pt,
+      physical height=1800pt,
+      last logical shipout=1,
+      backgroundcolor=white
+    }%
+    \pgfpageslogicalpageoptions{1}{%
+      resized width=1300pt,
+      resized height=975pt,
+      center=\pgfpoint{2550.5pt}{1312.0pt},
+      border shrink=10pt,
+    }%
+    \pgfpageslogicalpageoptions{2}{%
+      resized width=1900pt,
+      resized height=1425pt,
+      center=\pgfpoint{950.5pt}{1087.0pt},
+      border shrink=10pt,
+      copy from=1,
+    }%
+    \pgfpageslogicalpageoptions{3}{%
+      resized width=1366pt,
+      resized height=768pt,
+      center=\pgfpoint{3883.0pt}{1416.0pt},
+      border shrink=10pt,
+      copy from=2
+    }
+  }
+  
+  \pgfpagesuselayout{\fhooe@twoscreens}
+\fi

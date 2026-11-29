@@ -1,0 +1,534 @@
+\ProvidesPackage{listings-extension}
+\RequirePackage{listings}
+\RequirePackage{lstautogobble}
+\RequirePackage{xparse}
+\RequirePackage{expl3}
+
+\RequirePackage{etoolbox}
+\usepackage{MnSymbol}
+
+\AtBeginDocument{
+  \newwrite\srcf\openout\srcf=\jobname.src%
+  \write\srcf{\jobname.pdf}%
+  \writesourcestofile{\srcf}%
+}
+
+\AtEndDocument{%
+  \closeout\srcf%
+}%
+
+
+\colorlet{punct}{red!60!black}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{delim}{RGB}{20,105,176}
+\definecolor{keyword}{HTML}{880389}
+\colorlet{numb}{magenta!60!black}
+
+\lstdefinelanguage{json}{
+%  string=[s]{"}{"},
+%  stringstyle=\color{blue},
+%  comment=[l]{:},
+%  commentstyle=\color{black},
+%  comment=[s]{:\ "}{"}
+  literate=
+  *{0}{{{\color{numb}0}}}{1}
+  {1}{{{\color{numb}1}}}{1}
+  {2}{{{\color{numb}2}}}{1}
+  {3}{{{\color{numb}3}}}{1}
+  {4}{{{\color{numb}4}}}{1}
+  {5}{{{\color{numb}5}}}{1}
+  {6}{{{\color{numb}6}}}{1}
+  {7}{{{\color{numb}7}}}{1}
+  {8}{{{\color{numb}8}}}{1}
+  {9}{{{\color{numb}9}}}{1}
+  {:}{{{\color{punct}{:}}}}{1}
+  {,}{{{\color{punct}{,}}}}{1}
+  {\{}{{{\color{delim}{\{}}}}{1}
+  {\}}{{{\color{delim}{\}}}}}{1}
+  {[}{{{\color{delim}{[}}}}{1}
+  {]}{{{\color{delim}{]}}}}{1}
+  {"name"}{{{\color{keyword}{"name"}}}}{6}
+  {"connection"}{{{\color{keyword}{"connection"}}}}{12}
+  {"keep_alive"}{{{\color{keyword}{"keep\_alive"}}}}{12}
+  {"client_id"}{{{\color{keyword}{"client\_id"}}}}{11}
+  {"clean_session"}{{{\color{keyword}{"clean\_session"}}}}{15}
+  {"will_topic"}{{{\color{keyword}{"will\_topic"}}}}{12}
+  {"will_message"}{{{\color{keyword}{"will\_message"}}}}{14}
+  {"will_qos"}{{{\color{keyword}{"will\_qos"}}}}{10}
+  {"will_topic"}{{{\color{keyword}{"will\_topic"}}}}{12}
+  {"will_retain"}{{{\color{keyword}{"will\_retain"}}}}{13}
+  {"username"}{{{\color{keyword}{"username"}}}}{10}
+  {"password"}{{{\color{keyword}{"password"}}}}{10}
+  {"mappings"}{{{\color{keyword}{"mappings"}}}}{10}
+  {"discover_prefix"}{{{\color{keyword}{"discover\_prefix"}}}}{17}
+  {"topic_level"}{{{\color{keyword}{"topic\_level"}}}}{13}
+  {"type"}{{{\color{keyword}{"type"}}}}{6}
+  {"subscription"}{{{\color{keyword}{"subscription"}}}}{14}
+  {"qos"}{{{\color{keyword}{"qos"}}}}{5}
+  {"mapping"}{{{\color{keyword}{"mapping"}}}}{9}
+  {"comment"}{{{\color{keyword}{"comment"}}}}{9}
+  {"value"}{{{\color{keyword}{"value"}}}}{7}
+  {"mapped_topic"}{{{\color{keyword}{"mapped\_topic"}}}}{14}
+  {"retain"}{{{\color{keyword}{"retain"}}}}{8}
+  {"mapping_template"}{{{\color{keyword}{"mapping\_template"}}}}{18}
+  {"static"}{{{\color{keyword}{"static"}}}}{8}
+  {"message_mapping"}{{{\color{keyword}{"message\_mapping"}}}}{17}
+  {"message"}{{{\color{keyword}{"message"}}}}{9}
+  {"mapped_message"}{{{\color{keyword}{"mapped\_message"}}}}{16}
+  {"json"}{{{\color{keyword}{"json"}}}}{6}
+  {"time"}{{{\color{keyword}{"time"}}}}{6}
+  {"start"}{{{\color{keyword}{"start"}}}}{7}
+  {"end"}{{{\color{keyword}{"end"}}}}{5}
+}
+
+
+\lstdefinestyle{eclipse-inline}{
+  morecomment=[s][\color{lightblue}]{/**}{*/},
+  escapeinside={/*@}{@*/},
+  basicstyle=\codefontfamily,
+  basewidth={0.5em,0.45em},
+  inputencoding=utf8,
+  extendedchars=\true,
+  commentstyle=\color{darkgreen},
+  stringstyle=\color{darkblue},
+  keywordstyle=\color{darkviolet}\bfseries,
+  ndkeywordstyle=\color{yellow}\bfseries,
+  identifierstyle=,
+  emphstyle=\color{red}\bfseries,
+  rangeprefix=/*\{\ ,
+  rangesuffix=\ \}*/,
+  includerangemarker=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  breakautoindent=false,
+%   prebreak={\space\hbox{\color{red}{!}}},
+%  prebreak=\mbox{{\tiny$\hookleftarrow$}},
+  prebreak={\mbox{\quad$\rhookswarrow$}},
+  postbreak=\space\space,
+%  postbreak=\mbox{{\color{black}\tiny$\hookrightarrow$}},
+  mathescape=true,
+  texcl=true
+}
+
+\lstdefinestyle{eclipse}{
+  morecomment=[s][\color{lightblue}]{/**}{*/},
+  escapeinside={/*@}{@*/},
+  basicstyle=\codefontsize\codefontfamily,
+  basewidth={0.5em,0.45em},
+  inputencoding=utf8,
+  extendedchars=\true,
+  numbers=left,
+  stepnumber=1,
+  numberstyle=\numberfontsize\numberfontfamily,
+  numbersep=5pt,
+  frame=l,
+%  linewidth=\linewidth,
+  rulecolor=\color{fh-ooe-red},
+  abovecaptionskip=0pt,
+%  belowcaptionskip=0pt,
+  belowcaptionskip=-\medskipamount,
+%  aboveskip=0pt,
+%  belowskip=0pt,
+  commentstyle=\color{darkgreen},
+  stringstyle=\color{darkblue},
+  keywordstyle=\color{darkviolet}\bfseries,
+  ndkeywordstyle=\color{yellow}\bfseries,
+%  identifierstyle=\color{fh-ooe-red},
+  emphstyle=\color{red}\bfseries,
+  tabsize=4,
+  rangeprefix=/*\{\ ,
+  rangesuffix=\ \}*/,
+  includerangemarker=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  breakautoindent=true,
+%  prebreak=\mbox{{\tiny$\hookleftarrow$}},
+  prebreak={\mbox{\quad$\rhookswarrow$}},
+  postbreak=\space\space,
+%  postbreak=\mbox{{\color{black}\tiny$\hookrightarrow$}},
+  captionpos=b,
+  mathescape=true,
+  texcl=false,
+  framerule=0.3pt,%
+}
+
+\lstset{language=java, style=eclipse-inline}
+
+\def\codelistingname{Listing}
+\def\lstlistingname{\codelistingname}
+
+\newcommand{\writesourcestofile}[1]{%
+  \def\@writesourcefile{\write#1}
+}
+
+\def\@writesourcefile[1]{%
+  \relax%
+}
+
+\newcommand{\addsourcefile}[1]{%
+  \@writesourcefile{#1}%
+}%
+
+
+\newcounter{fhooe@cln@linenumbercount}%
+\newcounter{fhooe@cln@emptylinenumbercount}%
+\newcounter{fhooe@cln@savedendlinechar}%
+
+\newread\fhooe@cln@file%
+
+\newcommand{\fhooe@cln}[1] {%
+  \setcounter{fhooe@cln@linenumbercount}{0}%
+  \setcounter{fhooe@cln@emptylinenumbercount}{0}%
+  \setcounter{fhooe@cln@savedendlinechar}{\endlinechar}%
+  \endlinechar=-1%
+  \openin\fhooe@cln@file=#1%
+  \loop\unless\ifeof\fhooe@cln@file%
+    \readline\fhooe@cln@file to \fhooe@fileline% Reads a line of the file into \fileline
+    \ifdefempty{\fhooe@fileline}{%
+      \stepcounter{fhooe@cln@emptylinenumbercount}%
+    }{
+      \addtocounter{fhooe@cln@linenumbercount}{\thefhooe@cln@emptylinenumbercount}%
+      \setcounter{fhooe@cln@emptylinenumbercount}{0}%
+      \stepcounter{fhooe@cln@linenumbercount}%
+    }
+  \repeat%
+  \closein\fhooe@cln@file%
+  \endlinechar=\thefhooe@cln@savedendlinechar%
+}%
+
+
+\newcount\@firstnumbercounterend%
+\newcount\@firstnumbercounterrange%
+
+
+\newcommand{\setjavasourcepath}[1]{%
+  \def\@javasourcepath{#1}%
+}
+
+\newcommand\inlinejavacode[1][]{\lstinline[style=eclipse-inline,language=java,#1]}
+
+\lstnewenvironment{javacode}[1][]{
+  \codefontsize%
+  \lstset{style=eclipse,language=java,#1}%
+  \lstset{xleftmargin=\lst@numbersep}%
+}{}
+
+\newcommand{\addjavafile}[2]{
+  \StrSubstitute{#1}{.}{/}[\@package]%
+  \expandafter\addsourcefile\expandafter{\expandafter\@javasourcepath\expandafter/\@package/#2}%
+}
+
+\newcommand{\includejavacodenostar}[3][]{%
+  \begingroup%
+    \StrSubstitute{#2}{.}{/}[\@package]%
+    \expandafter\addsourcefile\expandafter{\expandafter\@javasourcepath\expandafter/\@package/#3}%
+    \href{run:\@javasourcepath/\@package/#3}{%
+      \hspace*{-\@itemdepth\leftmargin}%
+      \vbox{%
+        \lstinputlisting[%
+          language=java,%
+          style=eclipse,%
+          xleftmargin=\lst@numbersep,%
+          caption=\codefontfamily #3,%
+          #1
+        ]{%
+          \@javasourcepath/\@package/#3%
+        }%
+      }%
+    }%
+  \endgroup%
+}%
+
+\newcommand{\includejavacodestar}[3][]{%
+  \begingroup%
+    \StrSubstitute{#2}{.}{/}[\@package]%
+    \hspace*{-\@itemdepth\leftmargin}%
+    \vbox{%
+      \lstinputlisting[%
+        language=java,%
+        style=eclipse,%
+        xleftmargin=\lst@numbersep,%
+        #1
+      ]{%
+        \@javasourcepath/\@package/#3%
+      }%
+    }%
+  \endgroup%
+}%
+
+\newcommand{\includejavacode}{\@ifstar%
+  \includejavacodestar%
+  \includejavacodenostar%
+}
+
+\newenvironment{java*}[4]{%  #1 startlinenumber, #2 = linenumbercount #3 javapackage #4 javasource
+  \begingroup%
+    \newenvironment{#4}[1][]{% #1 globaloptions
+      \begingroup%
+        \offinterlineskip%
+        \def\@globalargs{##1}%
+        \expandafter\def\expandafter\range{\csname javarange#3#4\endcsname}%
+        \csname javarelay1#3#4\endcsname%
+    }{%
+      \@endcmd%
+      \endgroup%
+      \ignorespacesafterend%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname javarelay1#3#4\endcsname}[1][#1]{% ##1 = start-endlinenumber
+      \ifthenelse{\equal{##1}{none}}{%
+        \def\@startcmd{}%
+      }{%
+        \def\@startendlinenumber{linerange=#1-##1}%
+        \edef\@startoptions{[\@startendlinenumber,caption=,belowskip=-0.5ex,\@globalargs]{#3}{#4}}%
+        \def\@startcmd{\expandafter\includejavacode\@startoptions\newline}%
+      }%
+      \csname javarelay2#3#4\endcsname%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname javarelay2#3#4\endcsname}[1][#2]{%  ##1 = end-startlinenumber
+      \ifthenelse{\equal{##1}{none}}{%
+        \def\@endcmd{\expandafter\includejavacode[print=false]{#3}{#4}}%
+      }{%
+        \@firstnumbercounterend=##1%
+        \advance\@firstnumbercounterend by 1%
+        \advance\@firstnumbercounterend by -#1%
+        \edef\@endoptions{[linerange=##1-#2,firstnumber=\@firstnumbercounterend,\@globalargs]{#3}{#4}}%
+        \def\@endcmd{\expandafter\includejavacode\@endoptions\newline}%
+      }%
+      \@startcmd%
+      \ignorespaces%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname javarange#3#4\endcsname}[3][]{% ##1 = rangeoptions, ##2 = startlinenumber, ##3 = endlinenumber
+      \@firstnumbercounterrange=##2%
+      \advance\@firstnumbercounterrange by 1%
+      \advance\@firstnumbercounterrange by -#1%
+      \edef\@rangeoptions{[linerange=##2-##3,firstnumber=\@firstnumbercounterrange,belowskip=-0.5ex,caption=,\@globalargs,##1]{#3}{#4}}%
+      \expandafter\includejavacode\@rangeoptions\newline%
+      \ignorespaces%
+    }%
+}{%
+  \endgroup%
+}%
+
+\newenvironment{java}[3] {%
+  \begingroup%
+    \StrSubstitute{#2}{.}{/}[\@package]%
+    \fhooe@cln{\@javasourcepath/\@package/#3}%
+    \edef\@tmpbegin{\noexpand\begin{java*}{#1}{\thefhooe@cln@linenumbercount}{#2}{#3}}%
+    \@tmpbegin%
+}{%
+    \end{java*}%
+  \endgroup%
+}%
+
+
+\newcommand{\setcppsourcepath}[1]{%
+  \def\@cppsourcepath{#1}%
+}
+
+\newcommand\inlinecppcode[1][]{\lstinline[style=eclipse-inline,language=C++,#1]}
+
+\ExplSyntaxOn
+
+% compile the expression
+\regex_new:N \l_pascal_camelcase_regex
+\regex_set:Nn \l_pascal_camelcase_regex { ^ [a-z]* [A-Z]+ [a-zA-Z]* $ }
+
+% a variant that expands the input fully
+\cs_generate_variant:Nn \regex_match:NnTF {No}
+
+\NewDocumentCommand \ifcamelcase { m m }
+{
+    % expand to actual underscore
+    \cs_set_eq:Nc \__pascal_camelcase_um { lst@um_ }
+    \tl_set:cn { lst@um_ } { _ }
+    % match the current token
+    \regex_match:NoTF \l_pascal_camelcase_regex {\the\use:c{lst@token}} {#1} {#2}
+    % reset
+    \cs_set_eq:cN { lst@um_ } \__pascal_camelcase_um
+}
+
+\ExplSyntaxOff
+
+
+\definecolor{CPPLight}  {HTML} {686868}
+\definecolor{CPPSteel}  {HTML} {888888}
+\definecolor{CPPDark}   {HTML} {262626}
+\definecolor{CPPBlue}   {HTML} {4172A3}
+\definecolor{CPPGreen}  {HTML} {487818}
+\definecolor{CPPBrown}  {HTML} {A07040}
+\definecolor{CPPRed}    {HTML} {AD4D3A}
+\definecolor{CPPViolet} {HTML} {7040A0}
+\definecolor{CPPGray}  {HTML} {B8B8B8}
+
+\lstnewenvironment{cppcode}[1][]{
+  \codefontsize%
+  \lstset{
+    style=eclipse,
+    language=[11]C++,
+    xleftmargin=\lst@numbersep,
+    alsoletter={?_},
+    columns=fixed,
+    identifierstyle=\ifcamelcase{\color{fh-ooe-red}\bfseries}{\relax},
+    showstringspaces=false,
+%
+    morekeywords={alignas,continue,friend,register,true,alignof,decltype,goto,
+      reinterpret_cast,try,asm,defult,if,return,typedef,auto,delete,inline,short,
+      typeid,bool,do,int,signed,typename,break,double,long,sizeof,union,case,
+      dynamic_cast,mutable,static,unsigned,catch,else,namespace,static_assert,using,
+      char,enum,new,static_cast,virtual,char16_t,char32_t,explict,noexcept,struct,
+      void,export,nullptr,switch,volatile,class,extern,operator,template,wchar_t,
+      const,false,private,this,while,constexpr,float,protected,thread_local,
+      const_cast,for,public,throw,std,override,final,using,
+      uint8_t,uint16_t,uint32_t,uint64_t,int8_t,int16_t,int32_t,int64_t
+    },
+%
+    emph={map,set,multimap,multiset,unordered_map,unordered_set,
+      unordered_multiset,unordered_multimap,vector,string,list,deque,
+      array,stack,forwared_list,iostream,memory,shared_ptr,unique_ptr,
+      random,bitset,ostream,istream,cout,cin,endl,move,default_random_engine,
+      uniform_int_distribution,iterator,algorithm,functional,bing,numeric,size_t,
+      ssize_t,LOG,VLOG,PLOG
+    },
+%
+    morekeywords={[3]{
+      junk,junkLen
+    }},
+%
+    keywordstyle={[3]\color{black}},
+    keywordstyle={[2]\color{fh-ooe-red}\bfseries},
+    emphstyle=\color{CPPViolet}\bfseries,
+  }
+  \lstset{#1}
+}{}
+
+\lstnewenvironment{jsoncode}[1][]{
+  \codefontsize%
+  \lstset{style=eclipse,language=json,#1}%
+  \lstset{xleftmargin=\lst@numbersep}%
+}{}
+
+\lstnewenvironment{cppapi}[1][]{
+  \lstset{%
+    style=eclipse,
+    language=c++,
+    basicstyle=\normalsize\codefontfamily,
+    resetmargins=true,
+    xleftmargin=\lst@numbersep,
+    numbers=none,
+    #1
+  }%
+}{}
+
+
+
+\newcommand{\addcppfile}[2]{
+  \addsourcefile{\@cppsourcepath/#1/#2}%
+}
+
+\newcommand{\includecppcodenostar}[3][]{%
+  \begingroup%
+    \addsourcefile{\@cppsourcepath/#2/#3}%
+    \href{run:\@cppsourcepath/#2/#3}{%
+      \hspace*{-\@itemdepth\leftmargin}%
+      \vbox{
+        \lstinputlisting[%
+          language=c++,%
+          style=eclipse,%
+          xleftmargin=\lst@numbersep,%
+          resetmargins=true,%
+          caption=\codefontfamily #3,%
+          #1%
+        ]{%
+          \@cppsourcepath/#2/#3%
+        }%
+      }%
+    }%
+  \endgroup%
+}
+
+\newcommand{\includecppcodestar}[3][]{%
+  \begingroup%
+    \hspace*{-\@itemdepth\leftmargin}%
+    \vbox{
+      \lstinputlisting[%
+        language=c++,%
+        style=eclipse,%
+        xleftmargin=\lst@numbersep,%
+        resetmargins=true,%
+        caption=\codefontfamily #3,%
+        #1%
+      ]{%
+        \@cppsourcepath/#2/#3%
+      }%
+    }%
+  \endgroup%
+}
+
+\newcommand{\includecppcode}{\@ifstar%
+  \includecppcodestar%
+  \includecppcodenostar%
+}
+
+\newenvironment{cpp*}[4]{% #1 startlinenumber - default=1, #2 = linenumbercount #3 subdirectory #4 cppsource
+  \begingroup%
+    \newenvironment{#4}[1][]{% #1 globaloptions
+      \begingroup%
+        \offinterlineskip%
+        \def\@globalargs{##1}%
+        \expandafter\def\expandafter\range{\csname cpprange#3#4\endcsname}%
+        \csname cpprelay1#4\endcsname%
+    }{%
+      \@endcmd%
+      \endgroup%
+      \ignorespacesafterend%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname cpprelay1#4\endcsname}[1][none]{% ##1 = start-endlinenumber
+      \ifthenelse{\equal{##1}{none}}{%
+        \def\@startcmd{}%
+      }{%
+        \def\@startendlinenumber{linerange=#1-##1}%
+        \edef\@startoptions{[\@startendlinenumber,caption=,belowskip=-0.5ex,\@globalargs]{#3}{#4}}%
+        \def\@startcmd{\expandafter\includecppcode\@startoptions\newline}%
+      }%
+      \csname cpprelay2#4\endcsname%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname cpprelay2#4\endcsname}[1][none]{%  ##1 = end-startlinenumber
+      \ifthenelse{\equal{##1}{none}}{%
+        \def\@endcmd{\expandafter\includecppcode[print=false]{#3}{#4}}%
+      }{%
+        \@firstnumbercounterend=##1%
+        \advance\@firstnumbercounterend by 1%
+        \advance\@firstnumbercounterend by -#1%
+        \edef\@endoptions{[linerange=##1-#2,firstnumber=\@firstnumbercounterend,\@globalargs]{#3}{#4}}%
+        \def\@endcmd{\expandafter\includecppcode\@endoptions\newline}%
+      }%
+      \@startcmd%
+      \ignorespaces%
+    }%
+%
+    \expandafter\newcommand\expandafter{\csname cpprange#3#4\endcsname}[3][]{% ##1 = rangeoptions, ##2 = startlinenumber, ##4 = endlinenumber
+      \@firstnumbercounterrange=##2%
+      \advance\@firstnumbercounterrange by 1%
+      \advance\@firstnumbercounterrange by -#1%
+      \edef\@rangeoptions{[linerange=##2-##3,firstnumber=\@firstnumbercounterrange,belowskip=-0.5ex,caption=,\@globalargs,##1]{#3}{#4}}%
+      \expandafter\includecppcode\@rangeoptions\newline%
+      \ignorespaces%
+    }%
+}{%
+  \endgroup%
+}%
+
+\newenvironment{cpp}[3] {%
+  \begingroup%
+    \fhooe@cln{\@cppsourcepath/#2/#3}%
+    \edef\@tmpbegin{\noexpand\begin{cpp*}{#1}{\thefhooe@cln@linenumbercount}{#2}{#3}}%
+    \@tmpbegin%
+}{%
+    \end{cpp*}%
+  \endgroup%
+}%

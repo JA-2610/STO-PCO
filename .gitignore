@@ -1,0 +1,14 @@
+.pio/
+.vscode/
+__pycache__/
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+capture.csv
+response.svg

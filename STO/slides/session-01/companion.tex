@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,graphicx,xcolor,amsmath,amssymb,booktabs,longtable,listings,fancyhdr,tikz}
+\usepackage{xr}
+\externaldocument[workshop-]{workshop}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={ESP32 Workshop Companion},pdfauthor={Volker Christian}}
+\definecolor{workshopred}{HTML}{A60020}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small STO | ESP32 workshop}
+\fancyhead[R]{\small FH-O\"O Hagenberg}
+\fancyfoot[C]{\thepage}
+\lstset{language=C++,basicstyle=\ttfamily\small,breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newif\ifLectureDeck
+\newcommand{\ReaderHeadings}{}
+\newcommand{\ReaderUnit}{}
+\newcommand{\ReaderTopic}{}
+\makeatletter
+\newcommand{\QueueHeading}[2]{%
+  \g@addto@macro\ReaderHeadings{\phantomsection\addcontentsline{toc}{#1}{#2}}}
+\makeatother
+\newcommand{\WorkshopFrame}[4]{%
+  \clearpage\ReaderHeadings\gdef\ReaderHeadings{}%
+  \phantomsection\hypertarget{#1}{}\pdfbookmark[4]{#2}{reader-#1}%
+  {\small\color{workshopred}\ReaderUnit\quad|\quad\ReaderTopic}\par
+  {\Large\bfseries #2}\par
+  \edef\SlideNumber{\getpagerefnumber{workshop-\ReaderLectureID-#1}}%
+  {\small Workshop slide \SlideNumber}\par
+  \includegraphics[page=\SlideNumber,width=\linewidth]{workshop.pdf}\par
+  #4}
+\input{course-repository.tex}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+{\Huge\color{workshopred} ESP32 workshop}\par\bigskip
+{\Large Circuits, code, and observations}\par\bigskip
+Special Topic in Interactive Media | 1 December 2026\par
+Volker Christian | FH Upper Austria, Campus Hagenberg\par\bigskip
+\includegraphics[page=1,width=\linewidth]{workshop.pdf}\par
+On GitHub, \textbf{fork} \CourseRepository{} to your own account, then
+\textbf{clone your fork} to your computer. This supplies the complete material.
+Start with the
+root README, then follow STO and Session 1 for PDFs, project files and board
+resources. Work in your local clone and keep its directory structure intact.
+\par\medskip
+Use this reader beside the slides. Each slide is followed by the instructions,
+reasoning, checks, and recovery steps needed for independent work. Each experiment links to its complete Arduino and PlatformIO projects on GitHub.
+Open the linked project in your local clone to inspect its source and configuration.
+\par\medskip
+Document and firmware compilation are checked separately from physical rehearsal.
+Nominal values and model traces are examples, not classroom measurements.
+\end{titlepage}
+\setcounter{page}{2}
+\hypersetup{pageanchor=true,bookmarksdepth=4}
+\setcounter{tocdepth}{2}
+\tableofcontents
+% Record the deck hierarchy at the next actual slide, including its PDF page.
+\newcommand{\lecture}[3][]{\def\ReaderLectureID{#3}}
+\renewcommand{\part}[1]{\gdef\ReaderUnit{#1}\QueueHeading{section}{#1}}
+\renewcommand{\section}[1]{\QueueHeading{subsection}{#1}}
+\let\ArticleSubsection\subsection
+\newcommand{\ReaderSubsection}[1]{\gdef\ReaderTopic{#1}\QueueHeading{subsubsection}{#1}}
+\makeatletter
+\renewcommand{\subsection}{\@ifstar{\ArticleSubsection*}{\ReaderSubsection}}
+\makeatother
+\input{workshop-content.tex}
+\end{document}

@@ -1,0 +1,282 @@
+\part{Resistors, LEDs, and voltage dividers}
+
+\section{Voltage, current, and resistance}
+
+\subsection{Ohm's law and LED current limiting}
+
+\WorkshopFrame{ohm}{Voltage, current, and resistance}{
+  \begin{tabular}{lll}
+    Quantity & Symbol and unit & Meaning in our circuit \\
+    \hline
+    Voltage & $U_R$ in volts (V) & Voltage across the resistor \\
+    Current & $I$ in amperes (A) & Charge flowing per second \\
+    Resistance & $R$ in ohms ($\Omega$) & Relationship between $U_R$ and $I$
+  \end{tabular}
+  \medskip
+  \[
+    U_R=R I \qquad I=\frac{U_R}{R} \qquad R=\frac{U_R}{I}
+  \]
+  For an ohmic resistor, doubling its voltage doubles its current.
+}{
+Before applying power, read the resistor marking or measure it with the resistor disconnected. For a 330 ohm resistor, a 1.32 V drop implies 4 mA. In E02 you will measure this drop across the resistor and use it to infer the LED current.
+}
+
+\ifLectureDeck
+\begin{frame}{A resistor for our LED}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \input{../experiments/figures/led-voltage-loop.tex}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      Example assumptions: $U_\mathrm{GPIO}=3.3\,\mathrm{V}$,
+      $U_\mathrm{LED}=2.0\,\mathrm{V}$, target current $I=4\,\mathrm{mA}$.
+      \[
+        R=\frac{U_\mathrm{GPIO}-U_\mathrm{LED}}{I}
+         =\frac{3.3\,\mathrm{V}-2.0\,\mathrm{V}}{0.004\,\mathrm{A}}
+        =325\,\Omega
+      \]
+      An available $330\,\Omega$ resistor gives approximately $3.94\,\mathrm{mA}$.
+      \medskip
+      Measure the loaded GPIO voltage and check the selected output's current limit.
+    \end{column}
+  \end{columns}
+\end{frame}
+\fi
+
+\subsection{Kirchhoff's voltage and current laws}
+
+\WorkshopFrame{kvl}{Kirchhoff's voltage law}{
+  \begin{columns}[c]
+    \begin{column}{0.43\textwidth}
+      \centering
+      \input{../experiments/figures/led-voltage-loop.tex}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      Voltage arrows point from $+$ to $-$. Follow the dashed loop clockwise:
+      a source rise, then two drops.
+      \[
+        U_\mathrm{GPIO}-U_R-U_\mathrm{LED}=0
+      \]
+      \[
+        U_\mathrm{GPIO}=U_R+U_\mathrm{LED}
+      \]
+      Against the source arrow: $+U_\mathrm{GPIO}$.
+      Along the load arrows: $-U_R$ and $-U_\mathrm{LED}$.
+      \medskip
+      The DC source represents the loaded high GPIO voltage.
+      Check the drops with the meter in voltage mode.
+    \end{column}
+  \end{columns}
+  \note{The arrows define positive voltage from their tail to their head:
+    U = potential at the tail minus potential at the head. All three voltage
+    arrows point from positive to negative potential in the depicted state.
+    The separate dashed arrow defines clockwise loop traversal. Moving upward
+    through the source goes against its downward voltage arrow and raises
+    potential, giving plus UGPIO. Moving downward through R and the LED follows
+    their voltage arrows and lowers potential, giving minus UR and minus ULED.
+    Their sum is zero. The battery symbol is a DC-source representation of the
+    loaded GPIO output, not a prescription to add a battery to the GPIO circuit.
+    Source: https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules}
+}{
+Put a finger on the ground connection. Trace the loop up through the source, then down through the resistor and LED. The rise must equal the two drops. The battery symbol models the driven GPIO. In the wiring exercise the board supplies that voltage. Measure the three voltages with the same reference directions and compare the sum.
+}
+
+\WorkshopFrame{kcl}{Kirchhoff's current law}{
+  \begin{columns}[c]
+    \begin{column}{0.43\textwidth}
+      \centering
+      \input{../experiments/figures/divider-branch-currents.tex}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      With $U_S=3.3\,\mathrm{V}$, arriving current equals leaving current at the marked junction.
+      \[
+        I_1=I_2+I_L
+      \]
+      The drawing includes a load $R_L$. Adding a load can change the divider voltage.
+      \medskip
+      This is a generic loaded-divider model. In the ESP32 acquisition circuit, the ADC draws a small current from the tap.
+      Meter readings help check that assumption.
+    \end{column}
+  \end{columns}
+}{
+Trace the arrows at the divider tap. Current entering from the upper resistor divides between the lower resistor and the load. In E02 the ADC is that load. A negligible load current is the assumption behind the simple divider prediction.
+}
+
+\subsection{Voltage dividers}
+
+\WorkshopFrame{divider-model}{A voltage between the supply and ground}{
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{circuitikz}[scale=0.8, transform shape]
+        \draw (-2,0) to[battery1] (-2,4)
+          -- (0,4) to[R,l=$R_1$] (0,2) coordinate (out)
+          to[R,l=$R_2$] (0,0) node[circ] {};
+        \draw[->] (-3,3.75) -- (-3,0.25) node[midway,left=1mm] {$U_\mathrm{in}$};
+        \draw[->] (1,1.75) -- (1,0.25) node[midway,right=1mm] {$U_\mathrm{out}$};
+        \draw (-2,0) to[short,-o] (2,0) node[right=2mm] {GND} node[ground] {};
+        \draw (out) to[short,*-] (2,2)
+          to[short,-o] (2,2.5) node[right=2mm] {ADC};
+        \node[above] at (2,3) {ESP32};
+      \end{circuitikz}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      With negligible current drawn from the output:
+      \[
+        U_\mathrm{out}=U_\mathrm{in}\frac{R_2}{R_1+R_2}
+      \]
+      For $R_1=R_2=10\,\mathrm{k}\Omega$ and $U_\mathrm{in}=3.3\,\mathrm{V}$:
+      \[
+        U_\mathrm{out}=1.65\,\mathrm{V}
+      \]
+      The ADC measures $U_\mathrm{out}$ relative to the connected ESP32 GND.
+    \end{column}
+  \end{columns}
+}{
+Find the upper and lower resistors on the drawing and follow the separate signal and return to the MCU. Predict the unloaded tap voltage for two equal resistors. Write it in volts before connecting GPIO34.
+}
+
+\section{E02: Predict, measure, and compare}
+
+\ifLectureDeck
+\ExerciseHandoff{e02-predict}{25}
+\else
+\subsection{Drive the LED and measure voltage drops}
+
+\WorkshopFrame{e02-predict}{E02: why this resistor?}{
+  \[
+    U_\mathrm{GPIO}=U_R+U_\mathrm{LED},\qquad U_R=RI
+  \]
+  For $U_\mathrm{GPIO}=3.3\,\mathrm V$, $U_\mathrm{LED}=2.0\,\mathrm V$,
+  $R=330\,\Omega$:
+  \[
+    I=\frac{3.3-2.0}{330}\,\mathrm A\approx3.94\,\mathrm{mA}
+  \]
+  Predict first. Then measure the actual loaded output and both drops.
+}{
+The LED now works, but the resistor is doing more than making the drawing tidy.
+For an ohmic resistor UR=RI. Kirchhoff's voltage law says the output voltage is
+the sum of resistor and LED drops in this loop. Subtract the LED's assumed 2.0 V
+from 3.3 V, then divide 1.3 V by 330 ohm. The result is 0.00394 A, or 3.94 mA.
+A target of 4 mA gives an ideal resistance of 325 ohm, so 330 ohm is a nearby value.
+
+The LED is not an ohmic resistor and its forward voltage is not universally 2.0 V.
+The GPIO's loaded high level can differ from nominal 3.3 V. Those are reasons to
+measure, not reasons to discard the model. The next circuit gives the reference
+directions used in the equations. Follow the loop from the grounded return,
+through the GPIO output's potential rise, then through R and D1's drops.
+An equivalent-source theory drawing can use a battery symbol, but the actual
+practical circuit uses GPIO23 and does not connect an external battery to it.
+}
+
+\WorkshopFrame{e02-probes}{E02: put the probes across \texorpdfstring{$U_R$}{UR}}{
+  \centering\LedCircuit{1}\par
+  Run \texttt{e02-led}: steady HIGH. Meter in DC voltage mode.
+}{
+Leave R and the LED connected. Load e02-led, whose BLINK\_OUTPUT is false, so
+GPIO23 stays high. A blinking signal changes while the meter measures it.
+Put the black lead in COM, the red lead in the voltage socket, and select DC V.
+For UR, red touches the resistor's GPIO-side end and black its LED-side end.
+The black probe is at the LED anode here, not at ground. The meter is in parallel
+with R; do not disconnect the series path to insert it.
+
+Record UR with units. For example, a measured 1.25 V across 330 ohm implies
+I=1.25/330 A, about 3.79 mA. That is an illustrative calculation, not a reading
+you must reproduce. Next measure ULED with red at anode and black at cathode.
+Measure UGPIO with red at GPIO23 and black at GND. Add your two drops and compare
+with the loaded UGPIO. A negative reading first calls for checking probe direction
+against its arrow. Never put a current-mode meter directly across the supply;
+this task infers current from UR. Keep all three readings and the inferred current.
+}
+
+\subsection{Read the divider with the ESP32 ADC}
+
+\WorkshopFrame{e02-divider-wire}{E02: build and measure the divider}{
+  \centering\DividerCircuit\par
+  $R_1=R_2=10\,\mathrm{k}\Omega$; expect $U_\mathrm{out}\approx1.65\,\mathrm V$.
+}{
+Disconnect USB and build R1 from board 3V3 to the midpoint and R2 from that
+midpoint to GND. Initially leave GPIO34 disconnected. Reconnect USB, measure the
+midpoint to ground, and check that it is near half the measured 3V3 rail. Remove
+power again, then connect the midpoint to GPIO34. The arrow Uout runs from the
+midpoint towards the common reference. Connect the board return even when USB
+already powers the board; an ADC signal is not meaningful without its reference.
+
+For the nominal 3.3 V rail, common series current is 3.3/20000 A=0.165 mA.
+The lower resistor's drop is I R2, giving Uout=Uin R2/(R1+R2). A midpoint near
+zero or the full rail suggests the wrong breadboard node, missing resistor path,
+or return. Do not attach a 5 V rail. The complete numbered board drawing is the
+wiring authority; rectangle pin positions are chosen for readability.
+}
+
+\subsection{Compare predictions, measurements, and reporting intervals}
+
+\WorkshopFrame{e02-read}{E02: compare the meter and MCU}{
+  \begin{enumerate}
+    \item Run \texttt{e02-divider}; monitor at 115200.
+    \item Read \texttt{t\_ms,adc\_mV}. Convert mV to V.
+    \item Compare nominal prediction, meter, and MCU reading.
+    \item Change \texttt{REPORT\_MS}: 500 $\rightarrow$ 100.
+  \end{enumerate}
+  More observations do not change the resistor ratio.
+}{
+The example configures GPIO34's ADC channel for 12-bit resolution and 11 dB
+attenuation, then uses analogReadMilliVolts. The returned value is a calibrated
+estimate, not a perfect voltmeter. Raw counts times 3.3/4095 would not establish
+calibrated voltage. Copy several rows of actual output, divide millivolts by 1000,
+and compare with the meter. Detailed ADC characterisation belongs to session 2.
+
+Change REPORT\_MS from 500 to 100, build and upload. You should obtain more frequent
+records while the physical divider remains unchanged. Use actual timestamps to
+check the interval. If the meter is plausible but the MCU is not, check GPIO34,
+common ground, the acquisition settings and units. Then try the supplied
+e02-led-blink worked variant: BLINK\_OUTPUT=true and HALF\_PERIOD\_MS=1000 change
+the physical output over time. Restore the steady example before more DC readings.
+The complete e02-divider-fast package records the worked reporting change.
+}
+
+\WorkshopFrame{e02-balance}{E02: current arriving equals current leaving}{
+  \[
+    I_1=\frac{U_\mathrm{in}-U_\mathrm{out}}{R_1},\qquad
+    I_2=\frac{U_\mathrm{out}}{R_2}
+  \]
+  With negligible ADC input current, $I_1\approx I_2$.
+  \begin{itemize}
+    \item Explain the LED voltage sum and inferred current.
+    \item Compare prediction, meter and MCU divider values.
+    \item Explain reporting frequency versus physical output timing.
+  \end{itemize}
+}{
+Use the measured Uin and Uout to infer both divider currents. With negligible
+acquisition loading, they should be close. A load at the midpoint introduces
+another branch: I1=I2+IL. This is Kirchhoff's current law. A divider is not an
+arbitrary power supply because a significant load changes its output voltage.
+On the loaded-divider schematic in the Kirchhoff section, identify the extra branch and its current.
+
+Your E02 record contains component values, loaded GPIO voltage, resistor/LED
+drops, inferred LED current, their voltage sum, divider Uin/Uout from the meter,
+MCU voltage, and the code change. Distinguish measured, inferred, and nominal
+values. Small differences can reflect resistor tolerance, LED operating point,
+instrument resolution and ADC behaviour. Do not invent a universal success
+tolerance. If time remains, predict and test a different known R2 value as an
+extension; the required experiment is already complete.
+}
+
+\subsection{Project files}
+
+\input{workshop-code-e02.tex}
+\fi
+
+\ifLectureDeck
+\begin{frame}{When the numbers differ slightly}
+  \begin{itemize}
+    \item The supply may differ from its nominal voltage.
+    \item Resistors have tolerances and an LED has no single universal forward voltage.
+    \item Measurement and loading affect what we observe.
+  \end{itemize}
+  \begin{block}{Discussion}
+    Do the differences fit the physical circuit, or do they suggest a wiring or measurement fault?
+  \end{block}
+\end{frame}
+\fi
