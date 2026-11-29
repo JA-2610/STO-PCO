@@ -1,6 +1,8 @@
 # Session 1 · Physical circuits and ESP32 behaviour
 
-On 1 December 2026 you have four 45-minute units. You will drive an LED, measure a voltage divider, record a capacitor response and turn button transitions into dependable events. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C. On your first visit, follow the [course introduction](../../introduction/README.md) to set up your fork and local clone.
+On 1 December 2026 you have four 45-minute units. You will drive an LED, measure a voltage divider, record a capacitor response and turn button transitions into dependable events. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C.
+
+**[Course introduction](../../introduction/README.md)** — On your first visit, set up your fork and local clone.
 
 ## Read and work in this order
 
@@ -11,5 +13,5 @@ On 1 December 2026 you have four 45-minute units. You will drive an LED, measure
 
 ## Files to use during the exercises
 
-- The [project index](projects/README.md) identifies the starter and worked comparisons for E01–E04. Predict and try each change before opening its worked version.
-- The [practical resources](resources/README.md) include the board photograph and pinout, the E03 plotting tool and the optional code archive.
+- **[Project index](projects/README.md)** — Find the starter and worked comparisons for E01–E04. Predict and try each change before opening its worked version.
+- **[Practical resources](resources/README.md)** — Open the board photograph and pinout, the E03 plotting tool and the optional code archive.

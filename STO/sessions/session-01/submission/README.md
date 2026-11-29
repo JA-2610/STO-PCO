@@ -1,7 +1,7 @@
 # Session 1 submission
 
-Follow the [general submission rules](../../../introduction/README.md#submission-rules).
-Return to the [Session 1 resources](../README.md) for the provided projects and PDFs.
+- **[General submission rules](../../../introduction/README.md#submission-rules)** — Read these before collecting evidence for the checklists below.
+- **[Session guide](../README.md)** — Return here for the supplied projects and PDFs.
 
 Create this required structure at the root of your own fork.
 

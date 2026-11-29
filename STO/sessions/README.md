@@ -1,12 +1,12 @@
 # STO sessions
 
-After the [course introduction](../introduction/README.md), open your session below. Each available session has its own lecture, practical instructions, runnable projects and evidence checklist.
+**[Course introduction](../introduction/README.md)** — Start here on your first visit, then choose your session below. Each available session has its own lecture, practical instructions, runnable projects and evidence checklist.
 
-| Session | Material | Status |
-| --- | --- | --- |
-| 1 — Physical circuits and ESP32 behaviour | [Session 1 projects and PDFs](session-01/README.md) | Available; hardware rehearsal pending |
-| 2 — Sensor interfaces and trustworthy measurements | [Session plan](../../planning/special-topics.md#sto-session-02) | Planned |
-| 3 — Networks, services, and data presentation | [Session plan](../../planning/special-topics.md#sto-session-03) | Planned |
-| 4 — Messaging, observed state, and trusted connections | [Session plan](../../planning/special-topics.md#sto-session-04) | Planned |
-| 5 — Radio, LoRaWAN, and application integration | [Session plan](../../planning/special-topics.md#sto-session-05) | Planned |
-| 6 — Actuation, energy, and design choices | [Session plan](../../planning/special-topics.md#sto-session-06) | Planned |
+| Session | Material available |
+| --- | --- |
+| **[1 · Physical circuits and ESP32 behaviour](session-01/README.md)** | Lecture, exercises, companion and projects. Hardware rehearsal pending. |
+| **[2 · Sensor interfaces and trustworthy measurements](../../planning/special-topics.md#sto-session-02)** | Planned · session outline |
+| **[3 · Networks, services, and data presentation](../../planning/special-topics.md#sto-session-03)** | Planned · session outline |
+| **[4 · Messaging, observed state, and trusted connections](../../planning/special-topics.md#sto-session-04)** | Planned · session outline |
+| **[5 · Radio, LoRaWAN, and application integration](../../planning/special-topics.md#sto-session-05)** | Planned · session outline |
+| **[6 · Actuation, energy, and design choices](../../planning/special-topics.md#sto-session-06)** | Planned · session outline |

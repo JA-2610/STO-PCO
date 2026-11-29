@@ -1,6 +1,6 @@
 # Shared circuit and signal figures
 
-The [selected USB-C board references](../../../STO/sessions/session-01/resources/board-photo-and-pinout/README.md) contain the
+**[USB-C board references](../../../STO/sessions/session-01/resources/board-photo-and-pinout/README.md)** — Find the
 AZ-Delivery photograph, manufacturer pinout, and their provenance for the
 [workshop and companion](../README.md#first-session).
 
@@ -9,9 +9,8 @@ theory deck, workshop, and companion reader. The slide build runs from `authorin
 and inputs them explicitly. CircuitikZ supplies the symbols; the existing fh-ooe
 style supplies the relevant packages.
 
-The [spacing inventory and review](spacing-inventory.md) covers the theory and workshop circuit placements. Authoritative numeric spacing rules are in
-[AGENTS.md](../../../AGENTS.md). Apply them before adding or changing a figure,
-then review both the rendered output and the LaTeX geometry.
+- **[Spacing inventory and review](spacing-inventory.md)** — Check placements across the theory and workshop circuits.
+- **[Schematic rules](../../../AGENTS.md)** — Apply the numeric spacing rules before changing a figure. Review both the rendered output and the LaTeX geometry.
 
 The document passes `european,RPvoltages` to CircuitikZ before loading the fh-ooe
 class. This is the single global configuration for European component defaults;

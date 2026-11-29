@@ -1,6 +1,10 @@
 # IoT Foundations slides
 
-[Course lectures](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) · [Workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) · [Session 1 lecture](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf) · [Workshop](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf) · [Companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)
+- **[Course lectures](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)**
+- **[Workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)**
+- **[Session 1 lecture](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)**
+- **[Workshop](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf)**
+- **[Companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)**
 
 The course lecture deck opens with the master title, six-session map, STO–PCO
 introduction and two frames per session: a summary and a more detailed description.
@@ -10,7 +14,7 @@ referring to the completed PCO example. Image provenance is in
 [assets/README.md](assets/README.md). Sessions 2–6 remain planned.
 There is no separate lecture-overview publication.
 
-The [course workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) introduces the reading,
+**[Course workshop roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** introduces the reading,
 working and submission order. It points to the session index. Student PDFs live with their course introduction or session. The editable sources live here. Course metadata is shared through
 [course-metadata.tex](course-metadata.tex). Run make slides to rebuild all current
 publications.
@@ -33,19 +37,28 @@ embeds all actual opening pages in the same order as the exercise deck.
 
 ## First session
 
-After the native session and first-unit openings, the exercise deck starts with a complete per-pair parts-and-tools section, followed by the documentation rules and ends each exercise with a Show / Submit checklist. Each exercise opens with the native fh-ooe section page. A following briefing frame gives the goal, time, route and project/checklist links. The companion embeds and explains every native unit/section opening and task slide. The [required student evidence guide](../../STO/introduction/README.md#submission-rules) owns the shared submission rules. The [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md) owns its required directory layout and evidence checklists.
+After the native session and first-unit openings, the exercise deck starts with a complete per-pair parts-and-tools section, followed by the documentation rules and ends each exercise with a Show / Submit checklist. Each exercise opens with the native fh-ooe section page. A following briefing frame gives the goal, time, route and project/checklist links. The companion embeds and explains every native unit/section opening and task slide.
 
-Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../../STO/sessions/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
+- **[General submission rules](../../STO/introduction/README.md#submission-rules)** — Use these for evidence requirements shared across sessions.
+- **[Session submission guide](../../STO/sessions/session-01/submission/README.md)** — Maintain the directory layout and exercise checklists here.
+- **[Student projects and board references](../../STO/sessions/session-01/README.md)** — Use these with the workshop and companion. Project the lecture for theory and timed handoffs. Both practical documents link to the complete GitHub projects.
 
-The [course overview source](iot-foundations-lecture.tex) uses the shared metadata and owns the fh-ooe configuration and course introduction. The [session entry](session-01/workshop-content.tex) declares one lecture and includes four editable units. The four unit sources share the session sequence. The [standalone lecture](session-01/session-01.tex) selects the session theory and timed handoffs from the shared unit sources. The [workshop](session-01/workshop.tex) selects the practical instructions and GitHub project links for each exercise. The [companion](session-01/companion.tex) reads the actual workshop page labels when embedding slides. Its contents follow the same four units. The [repository reference](course-repository.tex) provides the public GitHub URL.
+### Editable sources
 
-- [Unit 1 — setup and E01](session-01/unit-01.tex)
-- [Unit 2 — resistors, LEDs, dividers and E02](session-01/unit-02.tex)
-- [Unit 3 — capacitors, RC response and E03](session-01/unit-03.tex)
-- [Unit 4 — inputs, debounce and E04](session-01/unit-04.tex)
-- [Structural-opening inventory](structure-inventory.md)
-- [Circuit inventory](figures/spacing-inventory.md) and [description-list inventory](description-inventory.md)
-- [Teaching guide](../session-01/instructor-guide.md) and [validation](../session-01/validation.md)
+- **[Course overview](iot-foundations-lecture.tex)** — Edit the course introduction and fh-ooe configuration here. It uses the shared course metadata.
+- **[Session entry](session-01/workshop-content.tex)** — Declares one lecture and includes its four editable units.
+- **[Standalone lecture](session-01/session-01.tex)** — Selects theory and timed handoffs from those units.
+- **[Workshop](session-01/workshop.tex)** — Selects the practical instructions and GitHub project links for each exercise.
+- **[Companion](session-01/companion.tex)** — Embeds the workshop slides using their exported labels and follows the same four units.
+- **[Repository reference](course-repository.tex)** — Maintains the public GitHub and PDF link settings.
+
+- **[Unit 1 — setup and E01](session-01/unit-01.tex)**
+- **[Unit 2 — resistors, LEDs, dividers and E02](session-01/unit-02.tex)**
+- **[Unit 3 — capacitors, RC response and E03](session-01/unit-03.tex)**
+- **[Unit 4 — inputs, debounce and E04](session-01/unit-04.tex)**
+- **[Structural-opening inventory](structure-inventory.md)**
+- **[Circuit inventory](figures/spacing-inventory.md)** and [description-list inventory](description-inventory.md)
+- **[Teaching guide](../session-01/instructor-guide.md)** and [validation](../session-01/validation.md)
 
 ## Rebuild from the repository root
 

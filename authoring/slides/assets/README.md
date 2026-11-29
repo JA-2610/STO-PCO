@@ -2,8 +2,7 @@
 
 ## Water-monitoring system
 
-water-monitoring-system.png is the unchanged illustration supplied in the owner's
-previous PCO slides. It depicts a sensor buoy, LoRaWAN gateway, satellite backhaul,
+**[Water-monitoring system illustration](water-monitoring-system.png)** — Reused unchanged from the previous PCO slides. It depicts a sensor buoy, LoRaWAN gateway, satellite backhaul,
 The Things Network, MQTT, Raspberry Pi, MariaDB and dashboard. It is a system
 illustration, not a photograph or evidence that every depicted infrastructure
 component was deployed in the completed student project. Use the accompanying

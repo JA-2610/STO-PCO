@@ -1,19 +1,18 @@
 # Course introduction
 
-1. Read the [course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) for the STO–PCO connection and the six-session plan.
-2. Read the [workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) for the rhythm of a lab, from the first prediction to the live check.
-3. Set up your working copy below. Then choose the current session in the [session index](../sessions/README.md).
+1. **[Course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)** — See how STO prepares you for PCO and what each session covers.
+2. **[Workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** — Follow the sequence of a lab, from your first prediction to the live check.
+3. **[Set up your working copy](#get-the-material-from-github)** — Fork the course repository and clone your fork before class.
+4. **[Session index](../sessions/README.md)** — Choose the current session when your working copy is ready.
 
 ## Get the material from GitHub
 
-1. Sign in to GitHub and open the course repository using the URL provided for
-   the course. Open [VOC-FH/STO-PCO](https://github.com/VOC-FH/STO-PCO).
+1. **[Course repository](https://github.com/VOC-FH/STO-PCO)** — Open it on GitHub and sign in.
 2. Choose **Fork**, select your own GitHub account and create the fork. This is
    your copy on GitHub; it is not yet a local working directory.
 3. On **your fork's page**, choose **Code → HTTPS** and copy its URL. Check that
    the repository owner is your username.
-4. Install [Git](https://docs.github.com/en/get-started/git-basics/set-up-git) if
-   needed, then open a terminal in your chosen parent working directory.
+4. **[Git setup](https://docs.github.com/en/get-started/git-basics/set-up-git)** — Install Git if needed. Open a terminal in your chosen parent working directory.
    Type `git clone`, a space, then paste the copied URL and run it. Clone **your
    fork**, not the original course repository.
 5. Enter the cloned directory. `git remote -v` should show `origin` pointing to
@@ -24,7 +23,7 @@ circuit sources and plotting script. Edit and build the examples in that clone.
 Keep its folder structure intact. No code generation or LaTeX build is needed
 to use the material. Downloading only a PDF does not supply the project files.
 
-Official help: [fork a repository and clone your fork](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo).
+**[Fork and clone guide](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)** — Use GitHub’s instructions if you need help with these steps.
 
 ## How to work through a session
 

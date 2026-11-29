@@ -20,11 +20,12 @@ project is achievable within its nine sessions. STO provides additional preparat
 
 ## Start here
 
-1. This semester, start with [Special Topic in Interactive Media](STO/README.md). Its introduction explains the course and how to prepare your own working copy.
-2. Next semester, [Pervasive Computing](PCO/README.md) brings those foundations together in a team project.
+1. **[Special Topic in Interactive Media](STO/README.md)** — Start here this semester. The introduction explains the course and how to prepare your own working copy.
+2. **[Pervasive Computing](PCO/README.md)** — Next semester, bring those foundations together in a team project.
 
 Session 1 is available with lecture slides, exercise slides, a companion and 17 runnable projects. Sessions 2–6 are planned. The PCO theme remains open.
 
 ## Teaching and maintenance
 
-The [teaching plans](planning/README.md) cover schedules, assessment and preparation. The [authoring guide](authoring/README.md) leads to editable sources, build instructions and verification records.
+- **[Teaching plans](planning/README.md)** — Consult the schedules, assessment and preparation notes.
+- **[Authoring guide](authoring/README.md)** — Find the editable sources, build instructions and verification records.
