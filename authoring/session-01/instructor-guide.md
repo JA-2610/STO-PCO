@@ -24,6 +24,14 @@ experiment entries only point into that material. Project links follow
 each experiment. Project the [session lecture](../../STO/slides/session-01/session-01.pdf)
 for theory and use each timed handoff to start the matching exercise.
 
+## Student reading route
+
+Begin with the [global roadmap](../../STO/experiments/overview.pdf).
+The session README opens the resources, the exercise overview establishes its
+goal and time, task slides and companion explain the procedure, and Show / Submit
+leads to the evidence checklist. Use the lecture handoffs to open the exercise
+overview at the correct point in each teaching unit.
+
 ## Timing
 
 | Unit | Explanation | Practical work | Discussion | Worksheet |

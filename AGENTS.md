@@ -140,6 +140,20 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
+## Student roadmap and exercise openings
+
+Provide STO/experiments/overview.pdf and its editable TeX source beside the global
+README. Both give the reading order from session README to equipment/documentation
+slides, exercise overview, task slides, companion explanations, local project,
+Show / Submit and session submission.
+Use the existing exercise section inside its teaching-unit part for each overview.
+Show ID/title, goal, scheduled practical time, activity sequence, project links
+and session checklist link. Place it immediately before the task subsections in
+the exercise deck and embed it in the companion. End with Show / Submit.
+Lecture handoffs link to the overview and remain one slide per exercise.
+Detailed procedures belong in the workshop/companion and required filenames in
+the session submission guide.
+
 ## Session equipment inventory
 
 Every session exercise deck starts with a complete parts-and-tools inventory,

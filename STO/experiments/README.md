@@ -1,5 +1,20 @@
 # STO experiments
 
+## How to work through a session
+
+Open the [student roadmap PDF](overview.pdf) for this reading and working order.
+
+1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
+2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the general rules below and the session's submission README.
+3. **For each exercise**, start at its overview page. Read the goal, working time and activity sequence. Follow the task slides and use the matching companion section for detailed wiring, running and troubleshooting.
+4. **Run and investigate**, opening the linked project locally. Predict, build/upload, test and save evidence as you work.
+5. **Check completion** with Show / Submit. Demonstrate the behaviour and use the linked session checklist to check your files.
+6. **Submit the session**, reviewing the general rules and session layout. Finish the records, push evidence and submit one commit link.
+
+Start with [Session 1 resources](session-01/README.md) and its
+[submission guide](session-01/submission/README.md). The lecture's timed handoff
+tells you when to begin. Each exercise has an independent supplied starter.
+
 ## Submission rules
 
 Use the provided course firmware. Build and upload it in PlatformIO or Arduino IDE.

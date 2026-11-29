@@ -5,7 +5,7 @@ GPIO18 excites the resistor/capacitor; GPIO34 records actual timestamps. Compare
 The practical procedure, theory, wiring, worked changes, recovery steps and evidence
 requirements are maintained together in the companion, beside the exact slides:
 
-- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=e03-predict).
+- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=e03-overview).
 - [Workshop deck](../../slides/session-01/session-01-workshop.pdf).
 - [Complete code ZIP](session-01-code.zip); start with `e03-rc`.
 - [Code instructions and variant list](code/README.md).

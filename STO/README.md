@@ -1,5 +1,7 @@
 # Special Topic in Interactive Media
 
+Read the [experiment roadmap](experiments/overview.pdf) for the student reading and working order.
+
 Open the [combined IoT Foundations deck](slides/iot-foundations.pdf) for the course overview. For practical work, start with the session page. It links the PDFs, complete runnable projects,
 board references and supporting files needed for that session.
 

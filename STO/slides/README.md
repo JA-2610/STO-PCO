@@ -4,9 +4,11 @@
 
 The master opens with the course title, six-session overview and Session 1. The overview links to the available session. Sessions 2–6 are in the [teaching plan](../../planning/special-topics.md).
 
+The [global experiment roadmap](../experiments/overview.pdf) introduces the reading and working order. Rebuild it using the root Makefile target `make overview`.
+
 ## First session
 
-The exercise deck starts with a complete per-pair parts-and-tools section in its first teaching unit, followed by the documentation rules and ends each exercise with a Show / Submit checklist. The companion expands both. The [required student evidence guide](../experiments/README.md#submission-rules) owns the shared submission rules. The [Session 1 submission guide](../experiments/session-01/submission/README.md) owns its required directory layout and evidence checklists.
+The exercise deck starts with a complete per-pair parts-and-tools section in its first teaching unit, followed by the documentation rules and ends each exercise with a Show / Submit checklist. Each exercise section opens with its goal, time, route and project/checklist links. The companion expands the same overview and task slides. The [required student evidence guide](../experiments/README.md#submission-rules) owns the shared submission rules. The [Session 1 submission guide](../experiments/session-01/submission/README.md) owns its required directory layout and evidence checklists.
 
 Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
 

@@ -5,6 +5,26 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Student roadmap and exercise overview pages
+
+A four-page overview.pdf and editable source now live beside the experiments
+README. Both explain the reading and working route from session resources to
+tasks, companion explanations, evidence checks and the session submission.
+
+E01–E04 each open with a goal, scheduled practical time, activity sequence,
+project links and checklist link within the existing exercise section.
+The workshop has 78 pages and the companion 80 pages. The main lecture remains
+30 pages and the master 32 pages; each lecture handoff opens the exercise overview.
+Existing detailed exercise anchors remain available for direct references.
+
+Rebuilt the five publications and reviewed the global roadmap, four exercise
+openings and their companion placements. Verified overview destinations,
+scheduled times, all eight handoff targets in each lecture, Markdown paths and
+the order of all 78 embedded workshop slides. The final logs have no overfull
+or underfull boxes. Firmware source hashes and all eleven vendor-style hashes
+match. Executable firmware and test line changes are zero. Makefile changes
+add the requested global PDF build target.
+
 ## Submission guide locations
 
 General submission rules live in STO/experiments/README.md. Session 1 directory
