@@ -237,12 +237,12 @@
   "output_sha256": {
     "STO/slides/iot-foundations-lecture.pdf": "e6d42b6f6c3821b0e026636adb1065b21b1cab9ab9b15cdbf45317870e9f2045",
     "STO/slides/iot-foundations-workshop.pdf": "ce43d82718299a42774aa8cfa81a8d1c6a36f04be6d2ed60570f8842550f9734",
-    "STO/slides/session-01/session-01.pdf": "fb55e42dfb5a2a18b244973a4e1fee93a59b49fce429d1d253443cd1581c18a4",
-    "STO/slides/session-01/session-01-workshop.pdf": "cdf43e09ffa74b334513abeff03385746f3410fbbd3cef9d875df6dc57d0a331",
-    "STO/slides/session-01/session-01-companion.pdf": "e3abc07f0ac263c92ca2c7309ebf2c1d4876498df72c39edcbe94bbe040ae98b",
+    "STO/slides/session-01/session-01.pdf": "57fd4f8bbae4f4fe8456dcf14ee48de9ac6c192d42e77153555cac009c6fb0fc",
+    "STO/slides/session-01/session-01-workshop.pdf": "5d450e7d9be12c35e84547b86f7d42c76b85be090826545ffd2d0b61d29c1f08",
+    "STO/slides/session-01/session-01-companion.pdf": "7774bf731ce4a4aea6b96bbc2b8ef243e8afb649af22993300879a06e287fed0",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb"
   },
-  "document_update": "Removed obsolete global contents-depth override. Native exercise section openings show their topics/subsections again, and the companion embeds the rebuilt pages. All four openings and links checked; session lecture and course overviews unchanged. Firmware and vendor files unchanged.",
+  "document_update": "Native opening for every teaching unit and section, including theory, setup, equipment, exercises and review. Companion imports every actual workshop slide in order; public exercise destinations preserved. Firmware and vendor files unchanged.",
   "migration_builds": [
     {
       "project": "e01-blink",

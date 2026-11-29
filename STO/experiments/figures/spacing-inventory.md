@@ -16,10 +16,10 @@ placements or full session material.
 
 | Family | Session 1 lecture pages |
 | --- | --- |
-| GPIO voltage-loop model | 8–9 |
-| Loaded-divider current balance and conceptual divider | 10–11 |
-| Changeover switch model | 16 |
-| Pull-up and RC/Schmitt models | 22, 25 |
+| GPIO voltage-loop model | 13–14 |
+| Loaded-divider current balance and conceptual divider | 15–16 |
+| Changeover switch model | 24 |
+| Pull-up and RC/Schmitt models | 33, 36 |
 
 The theory figures retain their previous geometry. The current review checked
 the rendered schematic, arrows, labels and surrounding text on every listed page.

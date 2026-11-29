@@ -93,7 +93,12 @@ Nominal values and model traces are examples, not classroom measurements.
     The session opening lists its teaching units. Follow the equipment and setup
     sections first, then use each exercise's native section page to find its tasks.}}
 \renewcommand{\part}[1]{%
-  \gdef\ReaderUnit{#1}\setcounter{ReaderDepth}{2}\QueueHeading{subsection}{#1}}
+  \stepcounter{part}%
+  \gdef\ReaderUnit{#1}\gdef\ReaderTopic{}%
+  \setcounter{ReaderDepth}{2}\QueueHeading{subsection}{#1}%
+  \WorkshopFrame{unit-\arabic{part}-opening}{#1}{}{%
+    This unit opening lists its sections. Use the following section openings
+    to find the concepts and exercise tasks in their teaching order.}}
 \renewcommand{\section}[1]{%
   \gdef\ReaderTopic{#1}\setcounter{ReaderDepth}{3}\QueueHeading{subsubsection}{#1}}
 \let\ArticleSubsection\subsection

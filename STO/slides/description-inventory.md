@@ -5,8 +5,8 @@
 | Widest label | Source | Session 1 lecture | Course overview |
 | --- | --- | ---: | ---: |
 | Pervasive Computing | [Course introduction](iot-foundations-lecture.tex) | — | 4 |
-| Pressed | [Unit 4](session-01/unit-04.tex) | 22 | — |
-| Button closed | [Unit 4](session-01/unit-04.tex) | 26 | — |
+| Pressed | [Unit 4](session-01/unit-04.tex) | 33 | — |
+| Button closed | [Unit 4](session-01/unit-04.tex) | 37 | — |
 
 All three lists retain the explicit native widest-label samples. The course
 comparison belongs to the course lecture deck introduction. Session 1,

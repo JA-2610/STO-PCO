@@ -24,12 +24,15 @@ the topic hierarchy. Destinations are prefixed by publication type for combinati
 
 [publication-structure.tex](publication-structure.tex) shifts the native slide
 bookmark levels. The reader maps the same source headings into its contents.
-The vendor fh-ooe files remain upstream copies. Each exercise opening calls the
-native section-page command; its briefing stays within that exercise section.
+The vendor fh-ooe files remain upstream copies. Every unit starts with the native part page listing its sections. Every section
+starts with the shared native section-page command listing its subsections.
+This includes equipment, setup, theory, exercises and review. Each opening
+appears once; exercise briefings stay within their section. The companion
+embeds all actual opening pages in the same order as the exercise deck.
 
 ## First session
 
-The exercise deck starts with a complete per-pair parts-and-tools section in its first teaching unit, followed by the documentation rules and ends each exercise with a Show / Submit checklist. Each exercise opens with the native fh-ooe section page. A following briefing frame gives the goal, time, route and project/checklist links. The companion expands the same overview and task slides. The [required student evidence guide](../experiments/README.md#submission-rules) owns the shared submission rules. The [Session 1 submission guide](../experiments/session-01/submission/README.md) owns its required directory layout and evidence checklists.
+After the native session and first-unit openings, the exercise deck starts with a complete per-pair parts-and-tools section, followed by the documentation rules and ends each exercise with a Show / Submit checklist. Each exercise opens with the native fh-ooe section page. A following briefing frame gives the goal, time, route and project/checklist links. The companion embeds and explains every native unit/section opening and task slide. The [required student evidence guide](../experiments/README.md#submission-rules) owns the shared submission rules. The [Session 1 submission guide](../experiments/session-01/submission/README.md) owns its required directory layout and evidence checklists.
 
 Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
 
@@ -39,6 +42,7 @@ The [course overview source](iot-foundations-lecture.tex) uses the shared metada
 - [Unit 2 — resistors, LEDs, dividers and E02](session-01/unit-02.tex)
 - [Unit 3 — capacitors, RC response and E03](session-01/unit-03.tex)
 - [Unit 4 — inputs, debounce and E04](session-01/unit-04.tex)
+- [Structural-opening inventory](structure-inventory.md)
 - [Circuit inventory](../experiments/figures/spacing-inventory.md) and [description-list inventory](description-inventory.md)
 - [Teaching guide](../../authoring/session-01/instructor-guide.md) and [validation](../../authoring/session-01/validation.md)
 

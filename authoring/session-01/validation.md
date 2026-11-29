@@ -6,6 +6,24 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks; the course-overview section records the current edition.
 
+## Complete native part and section openings
+
+Every unit and section now starts with one native fh-ooe contents page in both
+session slide editions. This includes equipment (exercise edition), orientation,
+theory, exercise sections and review. Automatic part pages are enabled; the shared
+explicit section-opening command is used once after each section declaration.
+Exercise openings retain their public labels and precede the briefing or timed
+lecture handoff. The companion imports all native openings from the actual deck.
+
+Built all consumers and visually checked every native opening in both session
+decks and its companion placement. The lecture has 42 pages, exercise deck 91
+and companion 95. All 91 workshop slides appear once in order in the reader.
+Verified preservation of prior labelled content, all destination/Markdown links,
+firmware hashes and vendor hashes. There are no overfull/underfull boxes.
+Firmware and test source line changes are zero. Course overviews are unchanged.
+The structural inventory records the headings and review. Earlier records below
+retain historical page counts and placements.
+
 ## Native exercise-section contents
 
 Removed the obsolete lecture-page tocdepth override from the shared wrapper.

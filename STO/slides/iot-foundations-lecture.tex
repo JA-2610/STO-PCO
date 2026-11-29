@@ -8,7 +8,7 @@
   numbers=left,numberstyle=\tiny,numbersep=5pt,breaklines=true,
   columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,
   backgroundcolor=\color{white},frame=none,aboveskip=4pt,belowskip=4pt}
-\withlecturepage\nopartpage\nosectionpage
+\withlecturepage\withpartpage\nosectionpage
 
 \ifdefined\WorkshopEdition
   \input{../experiments/figures/workshop-circuits.tex}
@@ -33,6 +33,7 @@
 \def\insertlecturehead{\PublicationTitle}
 
 \pretocmd{\lecturepage}{\label{\CourseSessionID-session-opening}}{}{\errmessage{Session label hook failed}}
+\pretocmd{\partpage}{\label{\CourseSessionID-unit-\arabic{part}-opening}}{}{\errmessage{Unit label hook failed}}
 
 \newcommand{\WorkshopSectionFrame}[3]{%
   \begingroup

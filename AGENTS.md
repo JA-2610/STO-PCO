@@ -152,10 +152,23 @@ Apply these rules to every session, standalone export and combined publication.
   the full sidebar outline. Limit printed depth without flattening deeper
   headings in the PDF bookmark tree. Every companion session must have its
   original session heading and number.
-- Use native fh-ooe lecture, part and section pages for structural openings.
-  Put any goal, time, activity sequence and resource links on a following regular
-  briefing frame at the same structural level, before the task subsections.
-  The companion imports these actual opening and briefing pages in order.
+- Every teaching session, unit and substantial section starts with exactly one
+  native fh-ooe opening page: lecture lists units, part lists its sections, and
+  section lists its subsections. Apply this to equipment, orientation, theory,
+  exercises and review in every session lecture and exercise deck. A bookmark or
+  a content slide with the same title does not replace the structural opening.
+- Use the native part-page option and the existing shared section-opening command.
+  Do not combine automatic and explicit generation for the same heading, create
+  decorative replacement pages, or generate separate subsection title pages by
+  default. Preserve the established lecture/part/section/subsection hierarchy.
+- Place section content after its opening. For an exercise, put its goal, working
+  time, activity sequence and resource links on the following regular briefing at
+  the same section level, before the task subsections. The lecture retains only
+  the native opening and its one timed handoff, with full tasks in the workshop.
+- The companion imports every actual session, part and section opening, briefing
+  and content slide exactly once in deck order. Attach reader headings to the
+  corresponding opening, and resolve imports through stable source labels rather
+  than manually maintained page numbers. Preserve public exercise destinations.
 - Keep IoT Foundations as the course title. Session openings say
   Session N — Lectures or Session N — Exercises. Running slide headers identify
   STO, IoT Foundations and the publication type. The reader cover says
@@ -173,8 +186,10 @@ Apply these rules to every session, standalone export and combined publication.
 - Keep contents-depth changes local to the intended rendering. LaTeX setcounter
   assignments are global even inside a group; do not use grouping alone to scope
   them. Prefer the native contents filters and remove obsolete overrides. Verify
-  that session openings retain their unit list and every exercise section opening
-  actually lists its topics in both the deck and embedded companion slide.
+  that session openings retain their unit list, part openings list their sections,
+  and section openings list their topics in both decks and the embedded companion.
+  Inventory repeated structures before editing; check every rendered opening and
+  the complete companion slide order after a structural change.
 
 ## Publication locations and course entry points
 
