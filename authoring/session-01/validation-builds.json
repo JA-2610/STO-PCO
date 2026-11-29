@@ -235,13 +235,13 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/session-01/session-01-workshop.pdf": "6566d688cf877150d4a897c0199ee90890ab3c4927bbc4cf0c99e30a7fce052b",
-    "STO/slides/session-01/session-01-companion.pdf": "da32a4cd367c7a5e0d46cf9012a60ff985f9bb96f3b4ad97e9d00f43777d8daf",
-    "STO/slides/session-01/session-01.pdf": "0996edb8eba57067fef9ae7c751088055d2b8c61964337a6515ae368f88311aa",
+    "STO/slides/session-01/session-01-workshop.pdf": "ea60dce926511a4731a8786980d3827f536ef647adb65063c26bf62505f4a604",
+    "STO/slides/session-01/session-01-companion.pdf": "617b7a598f00ddf3d92f2948bebfda20f654ae71f57688f72b1cd10c50a0180d",
+    "STO/slides/session-01/session-01.pdf": "6fba11067e107de84b930348f0668beed71cff31e0a3c80479f96b81b4da1e04",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
-    "STO/slides/iot-foundations.pdf": "ad2518e538cc98e056547fd6b658120464c889e51a516f0c8628ab5cef68f6d3"
+    "STO/slides/iot-foundations.pdf": "e978cd4ee3709088e40293df744bf2d4bd6c51b6eacd1c757d933d4fd3893c53"
   },
-  "document_update": "Opening parts-and-tools section within first exercise unit. Workshop 74 pages, companion 76 pages. All embedded pages and existing exercise destinations verified.",
+  "document_update": "Automatic navigation links explicitly use black. Explicit student links retain blue underlining. Four PDFs rebuilt, destinations preserved and overview/project pages visually checked.",
   "migration_builds": [
     {
       "project": "e01-blink",

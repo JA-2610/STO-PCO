@@ -175,6 +175,11 @@ slides and companion prose. Use the shared CourseLink and CourseTarget commands
 in STO/slides/course-repository.tex. Keep the clickable text descriptive and the
 underline visible in grayscale. Review wrapping and link hit areas in rendered
 PDFs. Apply the shared styling outside the vendor fh-ooe files.
+Set Hyperref internal link colour explicitly to black for automatic navigation,
+including contents, part overviews and headers. Preserve the theme's normal text
+and palette colours there. Apply blue underlining through the explicit student-link
+commands. Never let Hyperref's default bright red replace navigation text colours.
+Check session overviews as well as exercise links after changing hyperlink setup.
 
 ## Description-list alignment
 
