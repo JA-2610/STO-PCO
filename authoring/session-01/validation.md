@@ -6,6 +6,21 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks; the course-overview section records the current edition.
 
+## Native exercise-section contents
+
+Removed the obsolete lecture-page tocdepth override from the shared wrapper.
+Its setcounter assignment remained global despite the surrounding group and hid
+all subsequent section contents. Separate session exports no longer need that
+filter: the native fh-ooe session opening selects its units without it.
+
+Rebuilt and visually checked all four native exercise openings: workshop pages
+11, 25, 40 and 57, embedded on companion pages 15, 29, 44 and 61. Each now lists
+its current exercise and subsections. The session opening retains its four-unit
+list. All existing PDF destinations resolve; no overfull/underfull boxes remain.
+Only the four opening pages changed their workshop text. The session lecture
+and course overviews remain unchanged. Firmware/test source line changes are
+zero; vendor-style and firmware hashes match the validated files.
+
 ## Course overview without duplicated session content
 
 The course lecture PDF now contains only the master title, six-session map,

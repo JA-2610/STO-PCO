@@ -170,6 +170,11 @@ Apply these rules to every session, standalone export and combined publication.
   companion contents and sidebar hierarchy for each affected publication type.
   Check numbering and deep nesting explicitly; successful compilation alone
   does not establish the intended structure.
+- Keep contents-depth changes local to the intended rendering. LaTeX setcounter
+  assignments are global even inside a group; do not use grouping alone to scope
+  them. Prefer the native contents filters and remove obsolete overrides. Verify
+  that session openings retain their unit list and every exercise section opening
+  actually lists its topics in both the deck and embedded companion slide.
 
 ## Publication locations and course entry points
 
