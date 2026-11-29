@@ -4,7 +4,7 @@
 
 | Widest label | Source | Session 1 lecture PDF | Course master | Workshop | Companion |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Pervasive Computing | [Unit 1](session-01/unit-01.tex) | 2 | 4 | 2 | 3 |
+| Pervasive Computing | [Unit 1](session-01/unit-01.tex) | 2 | 4 | 5 | 6 |
 | Pressed | [Unit 4](session-01/unit-04.tex) | 23 | 25 | — | — |
 | Button closed | [Unit 4](session-01/unit-04.tex) | 27 | 29 | — | — |
 

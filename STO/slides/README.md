@@ -6,7 +6,7 @@ The master opens with the course title, six-session overview and Session 1. The 
 
 ## First session
 
-The exercise deck opens with the documentation rules and ends each exercise with a Show / Submit checklist. The companion expands both. The [required student evidence guide](../experiments/submission.md) owns the directory and submission conventions.
+The exercise deck starts with a complete per-pair parts-and-tools section in its first teaching unit, followed by the documentation rules and ends each exercise with a Show / Submit checklist. The companion expands both. The [required student evidence guide](../experiments/submission.md) owns the directory and submission conventions.
 
 Project the Session 1 lecture for theory. Each exercise gets one slide with its name, practical time and links into the workshop and companion. For practical work, use the workshop or open the companion alongside the [student projects and board references](../experiments/session-01/README.md). Both exercise documents include the links to complete GitHub projects.
 

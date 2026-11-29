@@ -140,6 +140,18 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
+## Session equipment inventory
+
+Every session exercise deck starts with a complete parts-and-tools inventory,
+inside a section of its first teaching-unit part. Include quantities per pair,
+exact board/part variants, component values and ratings, power/data cables,
+jumpers, switches, adapters, measurement equipment and required software/resources.
+State reuse assumptions and distinguish optional shared instruments and conditional
+adapters. The companion embeds those same slides and explains preparation details.
+Keep the inventory in the authoritative session TeX and check it against every
+required practical circuit. Equipment preparation belongs inside the existing
+session structure and teaching budget.
+
 ## Student records and evidence
 
 Require results/session-NN/eNN/record.md and the exercise-specific evidence files

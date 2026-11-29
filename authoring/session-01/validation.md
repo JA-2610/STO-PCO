@@ -5,6 +5,20 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Opening equipment inventory
+
+The workshop has 74 pages and the companion 76 pages. The first unit opens with
+a Parts and tools for this session section containing three slides. Quantities
+are per pair, with component reuse, conditional USB adapters and optional shared
+instruments explained. The selected board, all prescribed resistor/capacitor values,
+button, prepared Schmitt breakout, cables, probes and computer tools are covered.
+
+Rendered and visually checked the three inventory slides and companion placements.
+The build has no overfull or underfull boxes. All 74 embedded slides are in order
+and existing exercise destinations resolve. Firmware/package source hashes and
+all eleven vendor-style hashes match. Executable source and test line changes
+are zero. Equipment availability and physical rehearsal still require checking.
+
 ## Student evidence requirements
 
 The workshop is now 71 pages and the companion 73 pages. The shared opening

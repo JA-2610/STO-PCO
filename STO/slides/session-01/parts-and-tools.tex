@@ -1,0 +1,103 @@
+\section{Parts and tools for this session}
+
+\subsection{Board, connections and switching}
+
+\WorkshopFrame{parts-board}{Your Session 1 kit: board and connections}{
+  \small
+  \begin{tabular}{r p{0.80\linewidth}}
+    \textbf{Qty} & \textbf{Item per pair}\\\hline
+    1 & AZ-Delivery ESP32 Dev Kit C V2 / USB-C, ESP32-WROOM-32, soldered headers\\
+    1 & USB data cable: USB-C at the board; computer end to suit your laptop\\
+    1 set & Breadboard arrangement with accessible ESP32 header connections\\
+    20 & Male-to-male jumper wires, assorted lengths\\
+    10 & Male-to-female jumper wires for headers/breakouts\\
+    1 & Red LED\\
+    1 & Normally open momentary push-button, breadboard-compatible\\
+    1 & SN74LVC1G17DBV non-inverting Schmitt buffer on a prepared breakout\\
+    As needed & USB adapter or hub matching your computer\\
+  \end{tabular}
+}{
+Check the kit with your partner before wiring. Use the selected USB-C ESP32
+board and a cable that carries data as well as power. Choose a computer connector
+or adapter that actually fits your laptop. Identify the port that appears when
+the board is connected.
+
+The breadboard arrangement must leave the required header connections accessible.
+A wide board may need two adjacent breadboards or jumper connections to its headers.
+The jumper counts are practical kit allowances; use the appropriate male or female
+ends for the actual board and breakout. Confirm that the LED and push-button leads
+fit the breadboard.
+
+The SN74LVC1G17DBV is a small surface-mount part. Supply an assembled,
+breadboard-compatible breakout with headers for the hardware debounce trial.
+The instructor checks the fixture at 3.3 V before class. Its input is pin 2,
+output pin 4, VCC pin 5 and GND pin 3; pin 1 is NC. Follow the actual breakout's
+labels and the complete E04 wiring diagram.
+
+Components are reused between experiments. Disconnect USB before rebuilding a
+circuit. The kit quantities cover the prescribed trials with this reuse assumption.
+}
+
+\subsection{Resistors and capacitors}
+
+\WorkshopFrame{parts-passives}{Your Session 1 kit: resistors and capacitors}{
+  \small
+  \begin{tabular}{r l p{0.52\linewidth}}
+    \textbf{Qty} & \textbf{Value} & \textbf{Use}\\\hline
+    1 & $330\,\Omega$ resistor & LED current limiting, E01/E02/E04\\
+    3 & $10\,\mathrm{k}\Omega$ resistors & Divider, RC response and pull-ups\\
+    1 & $22\,\mathrm{k}\Omega$ resistor & Changed-resistance trial, E03\\
+    1 & $1\,\mathrm{k}\Omega$ resistor & Button discharge path, E04\\
+    1 & $100\,\mu\mathrm F$ electrolytic & RC acquisition, E03; rating at least 6.3 V\\
+    1 & $1\,\mu\mathrm F$ capacitor & Button filter, E04; suitable for 3.3 V\\
+    1 & $100\,\mathrm{nF}$ ceramic & Schmitt-buffer supply decoupling\\
+  \end{tabular}
+  \par\medskip Check values and capacitor polarity before applying power.
+}{
+Sort the resistors by value before starting. The two equal divider resistors are
+10 kilohm each. E03 first uses 10 kilohm, then 22 kilohm with the same 100 microfarad
+capacitor. Keeping C fixed makes the changed time constant easier to explain.
+
+Identify the positive and negative terminals of the electrolytic capacitor.
+Its negative terminal goes to the common return in E03. Check its voltage rating
+and keep its polarity fixed during charging and discharging. Discharge through
+the resistor before rebuilding.
+
+For E04, the prepared filter uses a 10 kilohm pull-up, a 1 kilohm switch-branch
+resistor and a 1 microfarad capacitor. A separate 100 nanofarad ceramic capacitor
+decouples the buffer supply. These components are included in the quantities above.
+The schematic shows GPIO18 switching the E03 excitation, so its conceptual
+changeover-switch model requires no additional physical switch.
+}
+
+\subsection{Measurement equipment and computer setup}
+
+\WorkshopFrame{parts-tools}{Your Session 1 kit: tools and software}{
+  \begin{itemize}
+    \item One digital multimeter per pair, with red and black probe leads.
+    \item One computer with working USB/serial access and a way to save serial output.
+    \item PlatformIO in VS Code, or Arduino IDE, with the course ESP32 toolchain.
+    \item Git, a GitHub account and a local clone of your course-repository fork.
+    \item Python 3, the supplied \texttt{plot-rc.py}, and a browser for SVG plots.
+  \end{itemize}
+  \small Optional shared instruments: oscilloscope with probes, or logic analyser with leads.
+}{
+Open the complete supplied projects from your local clone. Use the pinned
+Espressif32 6.4.0 PlatformIO environment or Arduino-ESP32 2.0.11 in Arduino IDE.
+The ESP32 Dev Module profile uses 4 MB flash and 115200-baud serial communication.
+The following setup slides and their companion notes explain installation.
+
+Make sure the meter has its probe leads and can measure resistance and DC voltage.
+The E02 procedure measures voltage drops and infers current using the resistor
+value. Check the meter's lead sockets and selected mode before connecting it.
+
+Python 3 runs the supplied plotting script using its standard library. A browser
+opens the resulting SVG. Save raw serial captures as well as the generated plots
+in the required results directories. Check GitHub access before the final push.
+
+An oscilloscope helps inspect contact bounce and capacitor voltage. A logic
+analyser supports digital-transition inspection. These are optional shared tools;
+supply their probes or leads when used. The instructor keeps spare LEDs, buttons,
+passives, jumpers and known-working data cables. All practical circuits in this
+session use the ESP32's USB-powered supply.
+}

@@ -44,6 +44,8 @@ project folder** linked below in VS Code. It contains `platformio.ini` and
 open the `.ino` inside that project's `arduino/` subdirectory. Full installation
 steps and board/core settings are in the companion's opening pages.
 
+The workshop and companion begin with the complete per-pair equipment inventory, including the prepared Schmitt-trigger breakout, cables, component values, meter and computer tools.
+
 ## Independent experiments
 
 | Experiment | Start here | Worked changes / comparisons |
