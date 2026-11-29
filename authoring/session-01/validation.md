@@ -2,8 +2,33 @@
 
 Checked 29 November 2026 in the canonical checkout
 `/home/voc/Documents/Hagenberg/STO-PCO-planing`, branch `docs/course-plans`.
-This is the initial, uncommitted local repository; no remote, PR, installation or
-publication is configured. No additional checkout was created.
+The public remote is VOC-FH/STO-PCO, with main as the publication branch.
+No additional checkout was created. Earlier sections retain historical page counts
+and checks; the root-level overview section records the current edition.
+
+## Root-level course overview documents
+
+Both overview PDF/TeX pairs now live directly under STO. The exercise roadmap is
+overview-exercises. The new overview-lecture has 12 pages, a complete six-session
+map, native section openings for the STO–PCO introduction and session summaries,
+and exactly one summary frame for each session. Future session material is marked
+planned. Shared course metadata and lecture overview content serve the root
+overviews and the master.
+
+Removed the global course-comparison frame from Session 1. The standalone lecture
+has 29 pages, the exercise deck 81 and companion 85. The master has 41 pages:
+the same 12 course-overview pages followed by the same 29 session pages.
+The native Session 1 opening lists only its four units. The course overview does
+not advance the session or unit counters, and section counters are restored
+before the first session.
+
+Rebuilt and visually reviewed the overviews, summaries and session opening.
+Verified all six session titles, summary destinations, unit timings and teaching
+status, exact body agreement between standalone/master content, internal and
+external links, Markdown paths and all 81 imported exercise slides.
+There are no final box overflow or bookmark-level correction warnings.
+Firmware and vendor-style hashes match. Firmware and test line changes are zero.
+Makefile targets now build both overviews in their root locations.
 
 ## Visible publication identity
 
@@ -41,7 +66,7 @@ bookmark-level correction warnings. Vendor-style and firmware source hashes matc
 These changes affect teaching documents and their wrapper definitions. Firmware,
 packaging and test source line changes are zero.
 
-## Student roadmap and exercise overview pages
+## Earlier student roadmap and exercise overview pages
 
 A four-page overview.pdf and editable source now live beside the experiments
 README. Both explain the reading and working route from session resources to

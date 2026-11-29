@@ -1,0 +1,150 @@
+\begingroup
+\date[WS 2026/27]{Winter Semester 2026/27}
+\def\fhfootlineright{Overview \insertframenumber/\inserttotalframenumber\hspace*{2ex}}
+
+% The course overview has its own sections and never advances a session or unit.
+\makeatletter
+\edef\RestoreOverviewCounters{%
+  \noexpand\setcounter{section}{\number\c@section}%
+  \noexpand\setcounter{subsection}{\number\c@subsection}%
+  \noexpand\setcounter{subsubsection}{\number\c@subsubsection}%
+  \noexpand\beamer@tocsectionnumber=\number\beamer@tocsectionnumber\noexpand\relax}
+\let\Hy@writebookmark\CourseWriteBookmark
+\makeatother
+\pdfbookmark[1]{Course overview}{course-overview}
+\def\insertpart{Course overview}
+\withsectionpage
+\begin{frame}{Six sessions in IoT Foundations}
+  \small
+  \begin{tabular}{r p{0.70\linewidth} r}
+    \textbf{Session} & \textbf{Content} & \textbf{Units}\\\hline
+    1 & \CourseTarget{summary-session-01}{Physical circuits and ESP32 behaviour} & 4\\
+    2 & \CourseTarget{summary-session-02}{Sensor interfaces and trustworthy measurements} & 3\\
+    3 & \CourseTarget{summary-session-03}{Networks, services, and data presentation} & 3\\
+    4 & \CourseTarget{summary-session-04}{Messaging, observed state, and trusted connections} & 3\\
+    5 & \CourseTarget{summary-session-05}{Radio, LoRaWAN, and application integration} & 3\\
+    6 & \CourseTarget{summary-session-06}{Actuation, energy, and design choices} & 3\\
+  \end{tabular}
+  \par\medskip
+  19 units of 45 minutes: 14 hours 15 minutes. Breaks are additional.
+  \par\smallskip
+  Session 1 materials are available. Sessions 2--6 are planned.
+\end{frame}
+
+\section{From STO experiments to PCO systems}
+\begin{frame}{Two courses, different responsibilities}
+  \begin{description}[Pervasive Computing]
+    \item[Special Topics] Investigate interfaces, devices, communication, and energy through independent experiments.
+    \item[Pervasive Computing] Choose and combine those foundations into a complete meaningful system.
+  \end{description}
+  \medskip
+  The final PCO project can develop later. STO builds the electronics, firmware,
+  communication and energy foundations that different IoT systems share.
+\end{frame}
+\begin{frame}{One observation, two semesters}
+  \begin{itemize}
+    \item In STO, start from independent examples, make a purposeful change
+      and connect its result to the circuit or communication path.
+    \item In PCO, choose and combine those foundations into one useful system.
+    \item The completed water-hyacinth project illustrates the scope achievable
+      in nine four-unit PCO sessions. Green-energy work offers another motivating context.
+  \end{itemize}
+  \medskip
+  The final PCO project remains open. Keep explanations and evidence that will
+  support your design choices next semester.
+\end{frame}
+
+\section{Session summaries}
+\subsection[Session 1 -- Circuits and ESP32]{Session 1 -- Circuits and ESP32}
+\begin{frame}[label=summary-session-01]{Session 1 -- Circuits and ESP32}
+  \textbf{Physical circuits and ESP32 behaviour}\par
+  4 units / 180 minutes\par\medskip
+  \begin{enumerate}
+    \item ESP32 workflow and E01
+    \item Resistors, LEDs and dividers (E02)
+    \item Capacitors and RC response (E03)
+    \item Defined inputs, debounce and responsive timing (E04)
+  \end{enumerate}
+  \medskip
+Connect a circuit to an ESP32 code change and explain the observed result.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-01}{Session 1 plan}
+  \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/slides/session-01/session-01.pdf}{Session 1 lecture}
+\end{frame}
+
+\subsection[Session 2 -- Sensor interfaces]{Session 2 -- Sensor interfaces}
+\begin{frame}[label=summary-session-02]{Session 2 -- Sensor interfaces}
+  \textbf{Sensor interfaces and trustworthy measurements}\par
+  3 units / 135 minutes\par\medskip
+  \begin{enumerate}
+    \item Analog acquisition, calibration and noise
+    \item I2C addresses, pull-ups and sensor access
+    \item Introductory SPI and UART exchanges
+  \end{enumerate}
+  \medskip
+Choose an interface and distinguish valid measurements from communication faults.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-02}{Session 2 plan}
+  \quad Teaching material planned.
+\end{frame}
+
+\subsection[Session 3 -- Networks and dashboards]{Session 3 -- Networks and dashboards}
+\begin{frame}[label=summary-session-03]{Session 3 -- Networks and dashboards}
+  \textbf{Networks, services, and data presentation}\par
+  3 units / 135 minutes\par\medskip
+  \begin{enumerate}
+    \item Network addressing, DNS, UDP/TCP and diagnosis
+    \item HTTP/JSON and a small SNode.C service
+    \item Stored history and a live SSE browser dashboard
+  \end{enumerate}
+  \medskip
+Trace a physical change into storage and the browser, including stale data.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-03}{Session 3 plan}
+  \quad Teaching material planned.
+\end{frame}
+
+\subsection[Session 4 -- Messaging and trust]{Session 4 -- Messaging and trust}
+\begin{frame}[label=summary-session-04]{Session 4 -- Messaging and trust}
+  \textbf{Messaging, observed state, and trusted connections}\par
+  3 units / 135 minutes\par\medskip
+  \begin{enumerate}
+    \item MQTT publish/subscribe
+    \item Delivery, retained data, availability and observed state
+    \item TLS verification, authentication and permissions
+  \end{enumerate}
+  \medskip
+Explain what message delivery proves and verify who may access the service.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-04}{Session 4 plan}
+  \quad Teaching material planned.
+\end{frame}
+
+\subsection[Session 5 -- Radio and AI access]{Session 5 -- Radio and AI access}
+\begin{frame}[label=summary-session-05]{Session 5 -- Radio and AI access}
+  \textbf{Radio, LoRaWAN, and application integration}\par
+  3 units / 135 minutes\par\medskip
+  \begin{enumerate}
+    \item LoRa radio and compact payloads
+    \item Prepared LoRaWAN uplink, decoding and downlink
+    \item Read-only AI access through a SNode.C MCP server
+  \end{enumerate}
+  \medskip
+Trace remote measurements and check an AI answer against returned device evidence.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-05}{Session 5 plan}
+  \quad Teaching material planned.
+\end{frame}
+
+\subsection[Session 6 -- Actuation, energy and design]{Session 6 -- Actuation, energy and design}
+\begin{frame}[label=summary-session-06]{Session 6 -- Actuation, energy and design}
+  \textbf{Actuation, energy, and design choices}\par
+  3 units / 135 minutes\par\medskip
+  \begin{enumerate}
+    \item Actuation and local control
+    \item Energy, duty cycle and sleep
+    \item Bounded MCP commands and transfer into PCO design
+  \end{enumerate}
+  \medskip
+Relate physical action, local limits and energy demand to a useful PCO system.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-06}{Session 6 plan}
+  \quad Teaching material planned.
+\end{frame}
+
+\RestoreOverviewCounters
+\endgroup

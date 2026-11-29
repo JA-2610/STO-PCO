@@ -13,11 +13,16 @@ check-logic:
 	$(WORKSHOP_BUILD)/check-debounce wrap
 # One output tree for this course revision. The companion reads the workshop PDF and labels.
 LATEX = cd STO/slides && TEXINPUTS="$(abspath $(WORKSHOP_BUILD)):$$PWD/style//:$$PWD/session-01:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(WORKSHOP_BUILD))"
-.PHONY: slides overview
-overview:
+.PHONY: slides overview overview-exercises overview-lecture
+overview: overview-exercises overview-lecture
+overview-exercises:
 	mkdir -p "$(WORKSHOP_BUILD)"
-	$(LATEX) ../experiments/overview.tex
-	cp "$(WORKSHOP_BUILD)/overview.pdf" STO/experiments/overview.pdf
+	$(LATEX) ../overview-exercises.tex
+	cp "$(WORKSHOP_BUILD)/overview-exercises.pdf" STO/overview-exercises.pdf
+overview-lecture:
+	mkdir -p "$(WORKSHOP_BUILD)"
+	$(LATEX) ../overview-lecture.tex
+	cp "$(WORKSHOP_BUILD)/overview-lecture.pdf" STO/overview-lecture.pdf
 slides: workshop overview
 	$(LATEX) iot-foundations.tex
 	$(LATEX) session-01/session-01.tex

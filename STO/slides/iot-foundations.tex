@@ -1,10 +1,6 @@
 \PassOptionsToPackage{european,RPvoltages}{circuitikz}
 \documentclass[article=,twoscreens=,10pt]{fh-ooe}
-\title[IoT Foundations]{IoT Foundations}
-\author[V. Christian]{Volker Christian}
-\institute[FH-O\"O -- Hagenberg]{FH Upper Austria -- Campus Hagenberg}
-\degree[STO]{Special Topic in Interactive Media}
-\semester[WS 2026/27]{Winter Semester 2026/27}
+\input{course-metadata.tex}
 \def\insertlecturepartnumbername{Session}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
 \pgfplotsset{compat=1.18}
@@ -13,6 +9,9 @@
   columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,
   backgroundcolor=\color{white},frame=none,aboveskip=4pt,belowskip=4pt}
 \withlecturepage\nopartpage\nosectionpage
+% A native session opening lists its units, independent of preceding overview sections.
+\addtobeamertemplate{lecture page}{\begingroup\setcounter{tocdepth}{0}}{\endgroup}
+
 \ifdefined\WorkshopEdition
   \input{../experiments/figures/workshop-circuits.tex}
 \fi
@@ -67,17 +66,7 @@
   \PublicationRoot
 \else
   \begin{document}[with titlepage]
-  \begin{frame}{Six sessions in IoT Foundations}
-    \begin{enumerate}
-      \item \CourseTarget{Inhalt-sto-session-01.0}{Physical circuits and ESP32 behaviour}
-      \item Sensor interfaces and trustworthy measurements
-      \item Networks, services, and data presentation
-      \item Messaging, observed state, and trusted connections
-      \item Radio, LoRaWAN, and application integration
-      \item Actuation, energy, and design choices
-    \end{enumerate}
-    \small Session 1 is available here. Sessions 2--6 are planned.
-  \end{frame}
+  \input{../overview-lecture-content.tex}
 \fi
 \input{session-01/workshop-content}
 \end{document}

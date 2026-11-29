@@ -20,6 +20,10 @@ project is achievable within its nine sessions. STO provides additional preparat
 
 ## Start here: student material
 
+Read the [lecture overview](STO/overview-lecture.pdf) for the course connection
+and six-session plan, then the [exercise overview](STO/overview-exercises.pdf)
+for the working and submission route.
+
 [STO → Session 1](STO/experiments/session-01/README.md) links the workshop,
 companion, session lecture, complete projects, board photo/pinout and plotting
 script. [STO overview](STO/README.md) lists the available and planned sessions.

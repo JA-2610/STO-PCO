@@ -11,19 +11,19 @@ the review; it does not maintain a second set of spacing constants.
 
 The lecture uses conceptual figures to teach the circuit laws and signal behaviour.
 Practical wiring figures appear in the workshop and its embedded companion slides.
-The combined course adds two PDF pages before these Session 1 lecture pages.
+The combined course adds the twelve-page lecture overview before these Session 1 lecture pages.
 
 | Family | Session 1 lecture pages |
 | --- | --- |
-| GPIO voltage-loop model | 9–10 |
-| Loaded-divider current balance and conceptual divider | 11–12 |
-| Changeover switch model | 17 |
-| Pull-up and RC/Schmitt models | 23, 26 |
+| GPIO voltage-loop model | 8–9 |
+| Loaded-divider current balance and conceptual divider | 10–11 |
+| Changeover switch model | 16 |
+| Pull-up and RC/Schmitt models | 22, 25 |
 
 The theory figures retain their previous geometry. The current review checked
 the rendered schematic, arrows, labels and surrounding text on every listed page.
-Workshop circuit placements and corresponding companion slides retain their page
-numbers.
+The removed course-comparison slide also shifts subsequent workshop and companion
+placements by one page; their circuit geometry is unchanged.
 
 ## Inventory made before figure changes
 

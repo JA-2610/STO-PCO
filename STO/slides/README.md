@@ -2,9 +2,9 @@
 
 [Course master](iot-foundations.pdf) · [Session 1 lecture](session-01/session-01.pdf) · [Workshop](session-01/session-01-workshop.pdf) · [Companion](session-01/session-01-companion.pdf)
 
-The master opens with the course title, six-session overview and Session 1. The overview links to the available session. Sessions 2–6 are in the [teaching plan](../../planning/special-topics.md).
+The master opens with the course title and shared [lecture overview](../overview-lecture.pdf), then the available session lectures. The overview contains the STO–PCO connection, complete six-session course map and one summary per session. Sessions 2–6 remain planned.
 
-The [global experiment roadmap](../experiments/overview.pdf) introduces the reading and working order. Rebuild it using the root Makefile target `make overview`.
+The [exercise overview](../overview-exercises.pdf) introduces the reading and working order. Both overview PDFs and their editable wrappers live directly under STO. Run `make overview` to rebuild both, or select `make overview-lecture` / `make overview-exercises`. The [shared lecture overview content](../overview-lecture-content.tex) is reused by the standalone overview and the master. Course metadata is shared through [course-metadata.tex](course-metadata.tex).
 
 ## PDF structure
 

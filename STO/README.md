@@ -1,9 +1,8 @@
 # Special Topic in Interactive Media
 
-Read the [experiment roadmap](experiments/overview.pdf) for the student reading and working order.
-
-Open the [combined IoT Foundations deck](slides/iot-foundations.pdf) for the course overview. For practical work, start with the session page. It links the PDFs, complete runnable projects,
-board references and supporting files needed for that session.
+Start with the [lecture overview](overview-lecture.pdf) for the STO–PCO connection, the six-session course map and a summary of each session.
+Use the [exercise overview](overview-exercises.pdf) for the reading, working and submission route.
+Then open the relevant session README for its PDFs, projects and resources.
 
 | Session | Material | Status |
 | --- | --- | --- |

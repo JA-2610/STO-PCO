@@ -171,10 +171,22 @@ Apply these rules to every session, standalone export and combined publication.
   Check numbering and deep nesting explicitly; successful compilation alone
   does not establish the intended structure.
 
+## Course overview documents
+
+Keep overview-lecture.pdf/.tex and overview-exercises.pdf/.tex directly under STO.
+The lecture overview owns the global STO–PCO introduction, complete course map
+and one summary frame per session. Session decks focus on their session content.
+The combined lecture deck reuses overview-lecture-content.tex once before the
+session material. Keep overview headings outside the session/unit counters.
+Keep each native session opening focused on its teaching-unit list; preceding
+course-overview sections must not appear in that session contents page.
+Use native section pages for the overview's structural sections, and identify
+future teaching material as planned. All course-level wrappers consume the shared
+course metadata. Keep the six-session map aligned with the authoritative schedule.
+
 ## Student roadmap and exercise openings
 
-Provide STO/experiments/overview.pdf and its editable TeX source beside the global
-README. Both give the reading order from session README to equipment/documentation
+Provide STO/overview-exercises.pdf and its editable TeX source in the STO root. Both give the reading order from session README to equipment/documentation
 slides, exercise overview, task slides, companion explanations, local project,
 Show / Submit and session submission.
 Use the existing exercise section inside its teaching-unit part for the native
@@ -443,7 +455,7 @@ Workshop visual QA: `/tmp/codex/artifacts/STO-PCO-planing/workshop/`.
 Concurrent firmware checks need separate build/cache paths; SCons cache metadata
 was observed to collide when two processes shared one cache directory.
 No persistent build is configured. Keep LaTeX intermediate files outside the repository.
-Distributable PDFs live beside their course or session sources under `STO/slides/`. The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
+Distributable PDFs live beside their editable sources: course overviews in `STO/`, and teaching decks and companions under `STO/slides/`. The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
 
 The user explicitly selected this path outside the global projects directory.
 Keep repository artifacts here. Additional temporary task artifacts, if needed,

@@ -2,7 +2,7 @@
 
 ## How to work through a session
 
-Open the [student roadmap PDF](overview.pdf) for this reading and working order.
+Open the [student roadmap PDF](../overview-exercises.pdf) for this reading and working order.
 
 1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
 2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the general rules below and the session's submission README.

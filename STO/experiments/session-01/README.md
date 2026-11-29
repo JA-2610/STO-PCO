@@ -3,7 +3,7 @@
 Board: **AZ-Delivery ESP32 Dev Kit C V2 / USB-C**, ESP32-WROOM-32.
 Teaching date: 1 December 2026. Four units of 45 minutes; breaks are additional.
 
-Read the [student roadmap](../overview.pdf) first. Start each exercise at its overview, follow the tasks with companion support, then use Show / Submit and the [session submission guide](submission/README.md).
+Read the [student roadmap](../../overview-exercises.pdf) first. Start each exercise at its overview, follow the tasks with companion support, then use Show / Submit and the [session submission guide](submission/README.md).
 
 ## Get the material from GitHub
 
@@ -31,7 +31,7 @@ Official help: [fork a repository and clone your fork](https://docs.github.com/e
 
 | Resource | Open |
 | --- | --- |
-| Reading and working roadmap | [Student overview](../overview.pdf) |
+| Reading and working roadmap | [Student overview](../../overview-exercises.pdf) |
 | Course title, overview and available sessions | [IoT Foundations](../../slides/iot-foundations.pdf) |
 | Workshop task slides | [Workshop PDF](../../slides/session-01/session-01-workshop.pdf) |
 | Independent instructions and GitHub project links | [Companion PDF](../../slides/session-01/session-01-companion.pdf) |
