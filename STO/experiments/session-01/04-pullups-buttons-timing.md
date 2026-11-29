@@ -5,7 +5,7 @@ Compare undefined/external/internal pull-up inputs, raw edges, the prepared RC/S
 The practical procedure, theory, wiring, worked changes, recovery steps and evidence
 requirements are maintained together in the companion, beside the exact slides:
 
-- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=e04-overview).
+- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=companion-e04-overview).
 - [Workshop deck](../../slides/session-01/session-01-workshop.pdf).
 - [Complete code ZIP](session-01-code.zip); start with `e04-level, e04-edges and e04-debounce`.
 - [Code instructions and variant list](code/README.md).

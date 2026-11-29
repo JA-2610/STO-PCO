@@ -5,7 +5,7 @@ Predict and measure LED voltage drops; acquire the two-resistor divider with GPI
 The practical procedure, theory, wiring, worked changes, recovery steps and evidence
 requirements are maintained together in the companion, beside the exact slides:
 
-- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=e02-overview).
+- [Companion: start this experiment](../../slides/session-01/session-01-companion.pdf#nameddest=companion-e02-overview).
 - [Workshop deck](../../slides/session-01/session-01-workshop.pdf).
 - [Complete code ZIP](session-01-code.zip); start with `e02-led and e02-divider`.
 - [Code instructions and variant list](code/README.md).

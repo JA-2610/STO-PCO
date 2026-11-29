@@ -235,14 +235,14 @@
     "STO/experiments/session-01/code/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/slides/session-01/session-01-workshop.pdf": "02453c958f3ba07a960a6f58f1cb543d4cfb17ca0ca669393f9c228167c07ea5",
-    "STO/slides/session-01/session-01-companion.pdf": "728a31d1b05dc97b07a1fd26b68d9431d0afbf975458864292878747041d3bb6",
-    "STO/slides/session-01/session-01.pdf": "6ec858c48129a188d5f72a64ca54fde789e697c0ab8f5e0a6d469e0f5f5789ad",
+    "STO/slides/session-01/session-01-workshop.pdf": "ff32a260d2a853ebe61b371ec001efcc5499fa3b7398deba1461d9afac0d3c6e",
+    "STO/slides/session-01/session-01-companion.pdf": "e3778a0fe12e1f1d65b61ef54e656c5beeb9d23b06a784aa39574047611e14e9",
+    "STO/slides/session-01/session-01.pdf": "485eeaf8996c13c72f273e21d3e88cd0066ff631f737ae98dea8e48e475c2336",
     "STO/experiments/session-01/session-01-code.zip": "82d2d1e033306cc40600b28b050177e5d9c5e9688f7298fb5cd2697e0d26d1cb",
-    "STO/slides/iot-foundations.pdf": "a449576b4a20ae816acff78cc3eb0d1c53a0297276a3ec2d87e473a3fbc27a34",
-    "STO/experiments/overview.pdf": "ce731bfffce7f2bc2c9fd3d215cbbfe6ef13c152558c9c1ab1d73532fab00b4b"
+    "STO/slides/iot-foundations.pdf": "396ccbbb5ffbf5ded5768cae461f7588901b7bd65b5300413039482c6ef29508",
+    "STO/experiments/overview.pdf": "c117e996409f8ca3e984f82ecd3bf984ab84e6d4710eab388ff2d039e9adf856"
   },
-  "document_update": "Four-page global roadmap and matching README guidance. E01\u2013E04 overview pages within existing exercise sections, with goal, time, sequence and links. Lecture handoffs open the exercise overview.",
+  "document_update": "Publication roots and full session hierarchy. Companion tocdepth=4/bookmarksdepth=6. Native fh-ooe section pages precede same-section briefings. Unique publication destinations and temporary combined-outline check verified.",
   "migration_builds": [
     {
       "project": "e01-blink",

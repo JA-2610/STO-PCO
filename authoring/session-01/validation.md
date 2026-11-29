@@ -5,6 +5,28 @@ Checked 29 November 2026 in the canonical checkout
 This is the initial, uncommitted local repository; no remote, PR, installation or
 publication is configured. No additional checkout was created.
 
+## Publication hierarchy and native exercise openings
+
+The PDF roots are Lectures, Exercises and Exercise Companion. Their session
+headings retain the original number, followed by units, sections and subsections.
+The companion uses tocdepth=4 for printed contents and bookmarksdepth=6.
+A temporary depth probe verified publication, Session 2, unit, section,
+subsection, subsubsection and slide explanation as seven distinct levels.
+
+Every exercise now starts with the native fh-ooe section page. Its regular
+briefing follows in the same section before the task subsections. Both pages
+are embedded in the companion. All native session opening pages are imported at
+the corresponding reader session boundary.
+
+The master has 32 pages, standalone lecture 30, exercise deck 82 and companion
+86. A temporary assembled PDF preserved all three root branches and every
+bookmark level. Publication destination prefixes have no collisions; local and
+remote PDF links resolve to their intended targets. All 82 exercise slides
+are imported once and in order. The final builds have no box overflow or
+bookmark-level correction warnings. Vendor-style and firmware source hashes match.
+These changes affect teaching documents and their wrapper definitions. Firmware,
+packaging and test source line changes are zero.
+
 ## Student roadmap and exercise overview pages
 
 A four-page overview.pdf and editable source now live beside the experiments

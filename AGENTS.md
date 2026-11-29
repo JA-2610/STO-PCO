@@ -140,16 +140,30 @@ requirement IDs without reproducing their complete instructions.
   that a scheduled experiment has already been built or rehearsed. PCO applies these
   foundations within the chosen full system; its project theme remains open.
 
+## Publication hierarchy
+
+Use the global PDF roots Lectures, Exercises and Exercise Companion. Preserve
+session, teaching unit, section, subsection and subsubsection beneath each root
+at levels 1 through 5. Slide explanations may use level 6. Set companion tocdepth
+to 4 for printed contents and bookmarksdepth to 6 for the full PDF outline.
+The companion must emit its session heading, including the original session number.
+Prefix every PDF destination by its publication type so imported outlines retain
+their full hierarchy and unique link targets when combined.
+Use native fh-ooe lecture/part/section pages for structural openings. An optional
+goal/time/resource briefing follows as a regular frame at the same section level.
+Use the vendor page commands directly, outside the upstream style files.
+
 ## Student roadmap and exercise openings
 
 Provide STO/experiments/overview.pdf and its editable TeX source beside the global
 README. Both give the reading order from session README to equipment/documentation
 slides, exercise overview, task slides, companion explanations, local project,
 Show / Submit and session submission.
-Use the existing exercise section inside its teaching-unit part for each overview.
-Show ID/title, goal, scheduled practical time, activity sequence, project links
-and session checklist link. Place it immediately before the task subsections in
-the exercise deck and embed it in the companion. End with Show / Submit.
+Use the existing exercise section inside its teaching-unit part for the native
+section page. Follow it with a briefing containing ID/title, goal, scheduled
+practical time, activity sequence, project links and checklist link. Keep both
+pages at the same section level before its task subsections and embed them in
+the companion. End with Show / Submit.
 Lecture handoffs link to the overview and remain one slide per exercise.
 Detailed procedures belong in the workshop/companion and required filenames in
 the session submission guide.

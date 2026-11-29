@@ -24,6 +24,22 @@
     \begingroup#3\par\endgroup
   \end{frame}}
 \input{course-repository.tex}
+\ifdefined\WorkshopEdition
+  \newcommand{\PublicationTitle}{Exercises}
+  \newcommand{\PublicationID}{exercises}
+\else
+  \newcommand{\PublicationTitle}{Lectures}
+  \newcommand{\PublicationID}{lectures}
+\fi
+\input{publication-structure.tex}
+\pretocmd{\lecturepage}{\label{\CourseSessionID-session-opening}}{}{\errmessage{Session label hook failed}}
+
+\newcommand{\WorkshopSectionFrame}[3]{%
+  \begingroup
+  \pretocmd{\tableofcontents}{\label{\CourseSessionID-#1}}{}{\errmessage{Section label hook failed}}%
+  \makesectionframe
+  \endgroup}
+
 \newif\ifLectureDeck
 \ifdefined\WorkshopEdition\else\LectureDecktrue\fi
 \ifLectureDeck
@@ -35,9 +51,9 @@
   \newcommand{\ExerciseHandoff}[2]{%
     \begin{frame}{Do \insertsection}
       Open the exercise in the
-      \CourseLink{file:\SessionPDFDirectory session-01-workshop.pdf\#\CourseSessionID-#1}{exercise deck}
+      \CourseLink{file:\SessionPDFDirectory session-01-workshop.pdf\#exercises-\CourseSessionID-#1}{exercise deck}
       or the
-      \CourseLink{file:\SessionPDFDirectory session-01-companion.pdf\##1}{companion}.
+      \CourseLink{file:\SessionPDFDirectory session-01-companion.pdf\#companion-#1}{companion}.
       \medskip
 
       \textbf{You have #2 minutes.}
@@ -45,6 +61,7 @@
 \fi
 \ifdefined\StandaloneSession
   \edef\StartSession{\noexpand\begin{document}[without titlepage][\StandaloneSession]}\StartSession
+  \PublicationRoot
 \else
   \begin{document}[with titlepage]
   \begin{frame}{Six sessions in IoT Foundations}
