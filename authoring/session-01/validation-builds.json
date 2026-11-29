@@ -235,11 +235,11 @@
     "STO/sessions/session-01/projects/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/introduction/course-overview.pdf": "b34ba0ae03e1e5c9c78d16464fcbadf8b1a200408d4c3231709afd93665782cb",
-    "STO/introduction/workshop-guide.pdf": "3f3f74d9027375c2da048e71c9f8325e6730b8543b8be41205f162d953d95e5f",
-    "STO/sessions/session-01/lecture.pdf": "49de6d9f089c2cb6e0413d5d3a7e0e24c7eece02909c2abc17c200c44dceaee4",
-    "STO/sessions/session-01/exercises.pdf": "1907343a6beff071d65537189f3340ba739cefa95f989156270497befcfea7cd",
-    "STO/sessions/session-01/companion.pdf": "f238c4825781d01da5703054510e84ec1d90394e0b018e88dcd1f3c0b33b30ea",
+    "STO/introduction/course-overview.pdf": "84f046893d06ff776758f42a49e81fa003c9e52cf8c75ea5fef5677c0420e187",
+    "STO/introduction/workshop-guide.pdf": "f4ba8dbafaf2d3af29f31757ea624531ad75739190e07736271ccc1f621bd3d2",
+    "STO/sessions/session-01/lecture.pdf": "8fd557fcc6026ef23c680891c637cfd0e19d71d86faa3c688a539e23f5db9f8a",
+    "STO/sessions/session-01/exercises.pdf": "3f77664604318f0d4300596fccec8bfa9cec1c610e33e8e8428729782f6227b7",
+    "STO/sessions/session-01/companion.pdf": "d0e82181399a7c183da6bdf0e8d3fa0b1f04c62c763babdbde46a9207605a8d1",
     "STO/sessions/session-01/resources/session-01-code.zip": "3cfdd473387f88f02e9acfa2ada6f8120b716983a6a111077ab026b9b9ca80e4"
   },
   "document_update": "Added water-monitoring system illustration as PCO scope example between course comparison and two-semester progression. Course overview 19 pages; original slides and all other publications unchanged. Image reused unchanged with provenance.",

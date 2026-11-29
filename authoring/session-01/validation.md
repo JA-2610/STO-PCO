@@ -6,6 +6,10 @@ The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
 and checks. The first section records the current edition.
 
+## Native heading colours
+
+Removed the automatic hyperlink colour override. The fh-ooe theme now supplies the foreground of linked part and section headings as well as running navigation. Checked all four unit openings in the lecture, exercises and embedded companion slides. The main headings render in native red (#A40017), matching the subtitles. Explicit student links retain their blue styling. Across all five publications, compared page text, link actions and named destination sets with the previous edition. All 91 exercise slides remain in order in the companion, and the vendor style hashes match.
+
 ## Published PDF links
 
 The session reading list opens with the lecture, exercises, companion and submission checklist. All 26 course-PDF links in Markdown and eight cross-document lecture handoffs use jsDelivr's main-branch URLs. Checked each exercise fragment against its target PDF's named destinations. The rebuilt lecture has the same 42 page texts and named destinations as the prior edition. The four rendered handoff pages were pixel-identical before and after rebuilding.
