@@ -74,6 +74,10 @@ requirement IDs without reproducing their complete instructions.
   achievable scope without fixing the next project's theme.
 - Use realistic short stories where they help understanding. Keep mathematics
   attached to the actual circuit or observation and avoid forced dramatic framing.
+- Label signal and timing traces with their circuit node or GPIO, time scale,
+  and voltage units or logic levels. Identify traces as measured, calculated or
+  illustrative. Align compared traces, such as raw and debounced inputs, on the
+  same time axis.
 - Check relative Markdown links, unit totals, requirement coverage, and consistency
   after schedule edits. Review student-visible outcomes as well as topic coverage.
 
@@ -226,6 +230,23 @@ material as planned and align the course map with the authoritative schedule.
 Share course metadata. When a publication moves or changes name, update sources,
 build targets, student entry points, PDF links and validation metadata together;
 remove obsolete copies instead of retaining competing entry points.
+
+## Moodle course entry and scheduled releases
+
+- Use one Moodle URL resource for the course introduction and one per session.
+  Match each destination to `STO/sessions/README.md` and set Display to **Open**
+  so students reach the matching GitHub page in one click.
+- When a session's published destination changes, update its existing Moodle URL
+  resource to match the session index and preserve its release restriction.
+  Keep one navigation route through these resources.
+- Show the course card and introduction from the start. Set each session resource
+  to **Show on course page** and add a **Date** restriction **from 06:00**
+  (Europe/Vienna) on its scheduled teaching date. Hide the resource from students
+  who do not yet meet the restriction.
+- After saving, check each release date and time in Moodle against the session
+  schedule and verify that the introduction opens without a date restriction.
+  With editing off, follow each resource once and verify that it opens the
+  intended GitHub destination directly.
 
 ## Student roadmap and exercise openings
 
