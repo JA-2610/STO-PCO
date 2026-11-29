@@ -16,17 +16,17 @@ The ESP32 is the heart of every unit. Students modify a program and connect the
 result to the circuit. E02 is GPIO control plus ADC observation; E03 is acquisition
 and sampling in MCU code. Bench measurements independently check those results.
 
-Use the [workshop deck](../../STO/slides/session-01/session-01-workshop.pdf) for tasks
-and short theory, and the [companion](../../STO/slides/session-01/session-01-companion.pdf)
+Use the [workshop deck](../../STO/sessions/session-01/exercises.pdf) for tasks
+and short theory, and the [companion](../../STO/sessions/session-01/companion.pdf)
 for independent instructions. Their common authority is
-[workshop-content.tex](../../STO/slides/session-01/workshop-content.tex); the Markdown
+[workshop-content.tex](../slides/session-01/workshop-content.tex); the Markdown
 experiment entries only point into that material. Project links follow
-each experiment. Project the [session lecture](../../STO/slides/session-01/session-01.pdf)
+each experiment. Project the [session lecture](../../STO/sessions/session-01/lecture.pdf)
 for theory and use each timed handoff to start the matching exercise.
 
 ## Student reading route
 
-Begin with the [global roadmap](../../STO/slides/iot-foundations-workshop.pdf).
+Begin with the [global roadmap](../../STO/introduction/workshop-guide.pdf).
 The session README opens the resources, the exercise overview establishes its
 goal and time, task slides and companion explain the procedure, and Show / Submit
 leads to the evidence checklist. Use the lecture handoffs to open the exercise
@@ -36,10 +36,10 @@ overview at the correct point in each teaching unit.
 
 | Unit | Explanation | Practical work | Discussion | Worksheet |
 | --- | --- | --- | --- | --- |
-| 1 | 10 min | 25 min | 10 min | [E01: program and observe](../../STO/experiments/session-01/01-program-observe-change.md) |
-| 2 | 10 min | 25 min | 10 min | [E02: LED and divider](../../STO/experiments/session-01/02-resistors-led-divider.md) |
-| 3 | 12 min | 23 min | 10 min | [E03: capacitor response](../../STO/experiments/session-01/03-capacitor-response.md) |
-| 4 | 10 min | 25 min | 10 min | [E04: dependable button](../../STO/experiments/session-01/04-pullups-buttons-timing.md) |
+| 1 | 10 min | 25 min | 10 min | [E01: program and observe](01-program-observe-change.md) |
+| 2 | 10 min | 25 min | 10 min | [E02: LED and divider](02-resistors-led-divider.md) |
+| 3 | 12 min | 23 min | 10 min | [E03: capacitor response](03-capacitor-response.md) |
+| 4 | 10 min | 25 min | 10 min | [E04: dependable button](04-pullups-buttons-timing.md) |
 
 Breaks are additional and can be placed between units. Keep the resistor/capacitor
 theory to these short introductions. Two setup slides follow the course orientation;
@@ -99,7 +99,7 @@ a defined input level. Preserve the notebooks for the next session on sensor int
 
 ## Checking IDE work and results
 
-Use the [Session 1 submission guide](../../STO/experiments/session-01/submission/README.md).
+Use the [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md).
 While checking wiring, ask each student to show the board and port, build/upload
 the provided firmware and predict and demonstrate a selected behaviour. Rotate
 roles. A full pair check takes about two minutes. Multiply that by the pair count

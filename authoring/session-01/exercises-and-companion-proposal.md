@@ -1,8 +1,10 @@
 # Session 1: exercise slides and companion content proposal
 
+Historical proposal. For the published layout and current project-link policy, use the [authoring guide](../README.md).
+
 Historical content proposal, 28 November 2026. Implementation now lives in
-[workshop-content.tex](../../STO/slides/session-01/workshop-content.tex), the [workshop PDF](../../STO/slides/session-01/session-01-workshop.pdf),
-and the [companion PDF](../../STO/slides/session-01/session-01-companion.pdf). Their current procedures, circuits,
+[workshop-content.tex](../slides/session-01/workshop-content.tex), the [workshop PDF](../../STO/sessions/session-01/exercises.pdf),
+and the [companion PDF](../../STO/sessions/session-01/companion.pdf). Their current procedures, circuits,
 code and validation supersede proposed slots below. Keep this file as a design
 record, not a second manuscript. See the [teaching guide](instructor-guide.md)
 for the four-unit timetable and remaining physical rehearsal.
@@ -43,11 +45,11 @@ supplies the photo and manual. The earlier Micro-USB V4 suggestion is superseded
 
 [IMAGE B01: selected-board photo, once on orientation frame O1.]
 
-![AZ-Delivery ESP32 Dev Kit C V2 with USB-C](../../STO/experiments/figures/esp32-devkit-c-usb-c/azdelivery-board-photo.jpg)
+![AZ-Delivery ESP32 Dev Kit C V2 with USB-C](../../STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-board-photo.jpg)
 
 [IMAGE B02: manufacturer pinout, manual page 15, figure 2.9.1, once on O2.]
 
-![Manufacturer Dev Kit C V2 pinout](../../STO/experiments/figures/esp32-devkit-c-usb-c/azdelivery-pinout.png)
+![Manufacturer Dev Kit C V2 pinout](../../STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png)
 
 The manufacturer's pinout uses an older connector illustration. Its relevant header
 labels were checked against the selected USB-C product photo. Use the photo for
@@ -57,7 +59,7 @@ into the course: verify electrical behaviour against
 [Espressif's ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.pdf).
 USB supply voltage and GPIO logic voltage are different quantities. Asset sources
 and extraction details are recorded in the
-[board-reference provenance](../../STO/experiments/figures/esp32-devkit-c-usb-c/README.md).
+[board-reference provenance](../../STO/sessions/session-01/resources/board-photo-and-pinout/README.md).
 
 After O1/O2, every complete practical circuit shows a rectangle labelled
 **ESP32 Dev Kit C V2 / USB-C**, with only the used pins. Label signals with actual

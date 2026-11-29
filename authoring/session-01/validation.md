@@ -4,7 +4,17 @@ Checked 29 November 2026 in the canonical checkout
 `/home/voc/Documents/Hagenberg/STO-PCO-planing`, branch `docs/course-plans`.
 The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
-and checks; the course-overview section records the current edition.
+and checks. The first section records the current edition.
+
+## Student navigation and publication layout
+
+The verified migration baseline was b9b96ee. The root and STO READMEs introduce the course, followed by the introduction and session index. Session 1 brings its lecture, exercises, companion, projects, resources and submission checklist together. All five publications rebuild from authoring/slides.
+
+Checked the page counts (19 and 4 introduction pages, 42 lecture pages, 91 exercise pages and 95 companion pages) and all previously named PDF destinations against the baseline. All 91 exercise slides still occur exactly once in order in the companion. Checked local Markdown links and fragments, all eight cross-PDF exercise handoffs, internal PDF destinations and repository paths referenced by PDF links. Inspected the nine pages with changed text after rendering. The final TeX logs have no overfull or underfull boxes.
+
+All 52 files in the earlier firmware/source validation manifest and the 11 fh-ooe style assets match their recorded hashes. The archive contains 70 entries, including the project instructions, both IDE layouts for each project and the plotting script. Each entry matches its distributed file. The previous 34 firmware compilation checks apply to those same program and configuration bytes. Board uploads, circuit measurements and classroom timing still require a physical rehearsal.
+
+The following entries describe earlier editions and use their contemporary publication names and page counts.
 
 ## PCO system example in the course introduction
 
@@ -13,7 +23,7 @@ between Two courses, different responsibilities and One observation, two semeste
 The slide introduces the buoy, LoRaWAN gateway, satellite backhaul, TTN, MQTT,
 Raspberry Pi, database and dashboard. It relates the completed project to the
 nine four-unit PCO sessions while leaving the next project theme open. The
-unchanged image and provenance are versioned under STO/slides/assets.
+unchanged image and provenance are versioned under authoring/slides/assets.
 
 Built and visually reviewed the new slide and both adjacent slides. The course
 overview now has 19 pages; every existing slide body is preserved. Verified the
@@ -92,7 +102,7 @@ PDF destinations, and unchanged firmware/vendor hashes. Inspected all six new
 frames and the course map visually; no overfull/underfull boxes remain.
 Unchanged session and roadmap PDFs are retained byte for byte after comparison.
 Firmware and test line changes are zero.
-All publications and entry points remain under STO/slides. Course-wide rules and
+At that point the publications and editable entry points lived under STO/slides. Course-wide rules and
 student/authoring navigation reflect the separation. Earlier sections below are
 historical records and may describe superseded counts or assembly behaviour.
 
@@ -154,7 +164,7 @@ add the requested global PDF build target.
 
 ## Submission guide locations
 
-General submission rules live in STO/experiments/README.md. Session 1 directory
+The shared submission rules then lived in STO/experiments/README.md. Session 1 directory
 layout and evidence checklists live in session-01/submission/README.md.
 The opening documentation slide links to both guides and the four Show / Submit
 slides link directly to their exercise headings. Companion prose offers the same
@@ -248,7 +258,7 @@ Page numbers and output counts below identify the earlier editions checked on 29
 - Separate theory reference: 35 PDF pages, with its schematic corrections rebuilt.
 
 The authoritative sources, regeneration and entry points are documented in the
-[slides README](../../STO/slides/README.md) and [code README](../../STO/experiments/session-01/code/README.md).
+[slides README](../slides/README.md) and [code README](../../STO/sessions/session-01/projects/README.md).
 
 ## Software checks
 
@@ -292,7 +302,7 @@ placements were inspected in source and at useful magnification, including their
 companion placements. Installation pagination, code continuations, timing/model
 plots, pinout/photo and reader-only contact/connection figures were reviewed.
 The final installation section was rerendered after correcting its one-line spill.
-The [spacing inventory](../../STO/experiments/figures/spacing-inventory.md) records the whole circuit
+The [spacing inventory](../slides/figures/spacing-inventory.md) records the whole circuit
 audit, including the later physical-ground-return correction. Conceptual lecture
 ground references and complete physical wiring have distinct rules in AGENTS.md.
 
@@ -349,7 +359,7 @@ lecture source, none in workshop or companion. Each now supplies its widest actu
 label using Beamer's native optional argument. Lecture pages 3, 26 and 30 were
 rebuilt and visually checked. Bounding-box checks confirm label right edges agree
 within 0.01 pt and body/continuation starts align. Full results are in the
-[description inventory](../../STO/slides/description-inventory.md); the rule is in
+[description inventory](../slides/description-inventory.md); the rule is in
 AGENTS.md. The fh-ooe style is unchanged, and no box overflows remain.
 
 Only the 35-page lecture PDF changed. Workshop and companion were not rebuilt:

@@ -1,0 +1,12 @@
+\WorkshopFrame{plot-script-1}{Get the RC plotting tool}{
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/plot-rc.py}{Open the RC plotting script on GitHub}
+  \par\medskip
+  Use \texttt{plot-rc.py} from your local clone with the captured CSV.
+}{
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/plot-rc.py}{Open the RC plotting script on GitHub}. Find the script in the resources folder of your local session directory.
+Save your serial capture as capture.csv, then run python3 plot-rc.py capture.csv response.svg.
+On Windows use py -3 if appropriate. The tool uses Python's standard library.
+Open the SVG in a browser and keep it beside the original CSV.
+The axes use actual timestamps, seconds and volts. Inspect clipping and compare endpoints
+with a meter. Identify each output by its resistance, capacitance and sampling interval.
+}

@@ -1,0 +1,492 @@
+\part{Getting started with the ESP32}
+
+\ifLectureDeck\else
+\input{session-01/parts-and-tools}
+\fi
+
+\section{Orientation and setup}
+
+\WorkshopSectionFrame{orientation-opening}{Orientation and setup}{
+Use these topics to prepare your development environment and identify the board connections before E01.
+}
+
+\ifLectureDeck\else
+\WorkshopFrame{document-work}{How to document your work}{
+  \begin{itemize}
+    \item Build and upload the provided firmware in PlatformIO or Arduino IDE.
+    \item Create \path{results/session-01/e01/} through \path{e04/} in your fork.
+    \item Each \texttt{record.md} identifies the firmware commit, board and settings.
+    \item For 2--3 checks, record action, expectation, observation and result.
+    \item Attach the listed evidence; push and submit one commit link per session.
+  \end{itemize}
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/introduction/README.md\#submission-rules}{General submission rules}
+  \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{Session 1 submission}
+}{
+Follow the \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/introduction/README.md\#submission-rules}{general submission rules}. Use the firmware linked by each experiment. Its source is already supplied through
+the course repository. Submit your records and evidence files. Identify the exact
+course firmware commit or release in each record, together with the project name,
+board, IDE, board-core/platform and library versions, serial speed and changed settings.
+
+Create a results folder at the root of your own fork, beside STO and PCO.
+Under results/session-01 create e01, e02, e03 and e04. Each contains record.md.
+E01 and E02 also contain serial.txt. E03 contains baseline.csv and baseline.svg,
+slow-sampling.csv and slow-sampling.svg, and changed-r.csv and changed-r.svg.
+E04 contains raw-edges.txt and debounced-events.txt. Keep measurement tables
+in the corresponding record. The
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{Session 1 submission guide}
+shows the complete required layout.
+
+Keep each record about one page. Write the prediction before the trial and record
+the exact setting changed. Use a test table with columns for input/action,
+expected result, observed result, evidence file and Pass, Fail or Pending.
+Include two or three cases covering the required behaviour and a useful edge case
+or deliberate variation. Record both partners' names and roles, explain the result
+with units and describe a fault or limitation you investigated.
+
+During the lab check, each student shows the selected board and port, builds and
+uploads the provided firmware, then predicts and demonstrates a behaviour chosen
+by the instructor. Exchange roles. An upload screenshot may support a check when
+a live demonstration is impractical; mark that check pending instructor review.
+Record missing runs and their reasons. Preserve actual data from completed trials.
+
+Commit your records and result files and push to your fork. Submit one GitHub
+commit link per session through the course submission channel. This submission
+identifies your evidence; the firmware reference and local settings in each
+record identify how you produced it. Write while testing, using the existing
+practice and interpretation time.
+}
+\fi
+
+\subsection{Development tools and the fork-and-clone workflow}
+
+\WorkshopFrame{tools}{Arduino IDE and PlatformIO}{
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \textbf{Arduino IDE}
+      \begin{itemize}
+        \item A simple, sketch-oriented starting point.
+        \item Edit, compile, upload, observe.
+        \item Open the supplied complete sketch.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \textbf{PlatformIO in Visual Studio Code}
+      \begin{itemize}
+        \item A more elaborate professional project workflow.
+        \item Explicit configuration and dependencies.
+        \item Structured source files and repeatable builds.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{block}{Use PlatformIO for this course}
+    We use the Arduino framework in both environments. The programming concepts remain the same.
+  \end{block}
+}{
+Start with PlatformIO. It makes the project settings visible in a file you can
+share and keep with your source. That matters when a classmate needs to reproduce
+your result, or when your small experiment becomes part of a larger system.
+Arduino IDE is a convenient introduction; complete sketches are in
+\CourseRepository{} too.
+The Arduino framework is the library/API used by both packages: choosing PlatformIO
+does not require learning a different language for these experiments.
+
+Our PlatformIO files pin Espressif32 6.4.0, which supplies Arduino-ESP32 2.0.11.
+Use that core version for the Arduino IDE route as well. The selected board is the
+AZ-Delivery ESP32 Dev Kit C V2 with USB-C, using the classic ESP32-WROOM-32.
+The project uses the generic \texttt{esp32dev} build profile, 4 MB flash, and a
+115200-baud monitor. The package is chosen for reproducibility, not as a claim
+that it is the newest release. \CourseLink{https://docs.platformio.org/en/latest/projectconf/index.html}{PlatformIO configuration reference}.
+}
+
+\WorkshopFrame{install}{Install PlatformIO and get the course files}{
+  \begin{enumerate}
+    \item Install \CourseLink{https://code.visualstudio.com/download}{Visual Studio Code} for your computer.
+    \item Extensions: install \CourseLink{https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide}{PlatformIO IDE}, publisher PlatformIO.
+    \item Wait for setup; reload VS Code if requested. PlatformIO Core is included.
+    \item On GitHub, \textbf{fork} \CourseRepository{} to your account; \textbf{clone your fork}.
+  \ifLectureDeck
+    \item In your clone, follow STO $\rightarrow$ Sessions $\rightarrow$ Session 1.
+  \else
+    \item STO $\rightarrow$ Sessions $\rightarrow$ Session 1: open \texttt{e01-blink}. Project Tasks: \textbf{Build}; wait for \textbf{SUCCESS}.
+  \fi
+  \end{enumerate}
+  \ifLectureDeck\else
+  \medskip
+  E01 then guides wiring, \textbf{Upload}, and \textbf{Monitor} at 115200 baud.
+  \fi
+}{
+Install the desktop VS Code application, then open its Extensions view, search for
+PlatformIO IDE, and check the publisher before installing. Let its first setup
+finish. You do not need a second standalone PlatformIO Core installation.
+
+Open \CourseRepository{} using the URL provided for the course. Sign in to
+GitHub, select Fork, choose your own account and create the fork. The fork is
+your copy on GitHub; it does not yet put any files on your computer.
+
+Open your fork's page and check that its owner is your GitHub username. Select
+Code, choose HTTPS and copy that fork's URL. If Git is missing, follow
+\CourseLink{https://docs.github.com/en/get-started/git-basics/set-up-git}{GitHub's Git setup instructions}
+and reopen your terminal. With Git installed, open a terminal
+in the parent folder where you want to work. Type \texttt{git clone}, add a space,
+paste the copied URL and run the command. Clone your own fork, rather than the
+original course repository. Your clone is the local working copy where you edit
+and build the experiments. In that directory, \texttt{git remote -v} should show
+\texttt{origin} pointing to your fork under your account.
+
+From the local root README follow STO, Sessions and Session 1. Open the project
+index for the starter and worked comparisons. Practical resources include the board
+reference and the RC plotting tool.
+
+For E01, open the individual e01-blink project folder in PlatformIO, not just
+main.cpp or the repository root. It contains platformio.ini, src/main.cpp and the
+Arduino sketch directory. Edit and build in your local clone; no Make, package
+generator or LaTeX build is needed. The session-01-code.zip file is supplementary;
+use the fork-and-clone workflow for your working repository.
+See \CourseLink{https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo}{GitHub: fork a repository and clone your fork}.
+
+Open PlatformIO's Project Tasks and run Build under the esp32dev environment. The
+first build downloads the pinned platform, compiler and framework; internet access
+is needed then. Wait for SUCCESS before connecting the exercise hardware. Build
+does not require a connected board. If setup is still downloading, let it finish
+rather than starting a second installation. Full official steps:
+\CourseLink{https://docs.platformio.org/en/latest/integration/ide/vscode.html}{PlatformIO IDE installation}.
+
+\clearpage\subsection*{Operating system and USB setup}
+On Debian/Ubuntu Linux, install \texttt{python3-venv} if PlatformIO cannot create
+its Python environment: \texttt{sudo apt install python3-venv}. For USB access,
+use the official \CourseLink{https://docs.platformio.org/en/latest/core/installation/udev-rules.html}{PlatformIO udev rules}:
+download \texttt{99-platformio-udev.rules}, install it in
+\texttt{/etc/udev/rules.d/}, run \texttt{sudo udevadm control --reload-rules}
+and \texttt{sudo udevadm trigger}, then unplug and reconnect the board. Group
+membership changes require logout/login. Do not run the whole editor as root.
+
+On Windows or macOS, first check whether plugging in the board creates a serial
+device. If the CP210x bridge is not recognised, use the matching installer from
+\CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers}{Silicon Labs},
+follow its OS-specific installer, and reconnect. Use a known USB data cable.
+Do not copy another student's COM number; identify your own board by the device
+that appears when it is connected. Port failures and compile failures are different.
+
+\subsection*{Arduino IDE alternative}
+For Arduino IDE, add the following URL in Preferences:
+\par
+\CourseLink{https://espressif.github.io/arduino-esp32/package_esp32_index.json}{\nolinkurl{https://espressif.github.io/arduino-esp32/package_esp32_index.json}}
+\par
+Use the Additional Boards Manager URLs field. In Boards Manager install
+\texttt{esp32 by Espressif Systems}, version 2.0.11. Select ESP32 Dev Module,
+4 MB flash, upload speed 115200, and your serial port. From the project obtained through GitHub, open the same-named
+\texttt{.ino} inside its sketch folder. Verify compiles; Upload transfers the
+program; Serial Monitor at 115200 displays the running example. These are separate
+steps. The complete program is identical to the PlatformIO entry file.
+}
+
+\ifLectureDeck
+\subsection{The board and pinout}
+\else
+\subsection{The board, pinout, and basic wiring}
+\fi
+
+\WorkshopFrame{board}{Meet the board on your desk}{
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}\centering
+      \includegraphics[width=0.95\linewidth]{../../STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-board-photo.jpg}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{AZ-Delivery ESP32 Dev Kit C V2 / USB-C}
+      \begin{itemize}
+        \item USB-C: power and serial communication.
+        \item ESP32-WROOM-32: the MCU module.
+        \item Labelled headers: our circuit connections.
+        \item RST and BOOT controls.
+      \end{itemize}
+      We use an external LED on GPIO23.
+    \end{column}
+  \end{columns}
+  \par\scriptsize Photo: AZ-Delivery, selected product ASIN B0D8WB3C22.
+}{
+Hold the board so the module and printed pin names are visible. Find the USB-C
+socket and both controls before looking for the exercise pins. The USB bridge
+connects the computer's serial application to the MCU. A power indicator means
+that some power is present; it does not identify your uploaded program and is not
+the external GPIO23 LED used in this workshop. Compare the board's labels with
+the next slide rather than counting pins from memory.
+
+The owner-selected product is \CourseLink{https://www.amazon.de/dp/B0D8WB3C22}{selected board on Amazon}. Photo and
+pinout are attributed to AZ-Delivery; sources and the extracted pinout's provenance
+are stored with the teaching files. Power the board from USB-C in this workshop.
+Use the 3V3 pin as the circuit supply output, not 5V. GPIO logic is 3.3 V; USB
+power is a different voltage. Do not connect another supply to the board while
+USB powers it. Remove USB power before changing circuit wiring.
+}
+
+\WorkshopFrame{pinout}{Find a pin by its name}{
+  \begin{columns}[c]
+    \begin{column}{0.69\textwidth}\centering
+      \includegraphics[width=\linewidth,trim=0 330bp 0 80bp,clip]{../../STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}
+    \end{column}
+    \begin{column}{0.27\textwidth}\small
+      GPIO23: LED\par
+      GPIO18: RC drive\par
+      GPIO34: ADC input\par
+      GPIO32: raw button\par
+      GPIO33: conditioned\par
+      3V3 and GND\par\medskip
+      GPIO numbers are \textbf{not} header positions.
+    \end{column}
+  \end{columns}
+  \par\scriptsize Pinout excerpt, AZ-Delivery manual p.15; older connector illustration. Header labels checked against USB-C photo.
+}{
+Locate G23, G18, G34, G32, G33, 3V3, and a GND pin on your actual board.
+The GND beside G23 near the antenna end is convenient for these circuits. G34 on
+the silkscreen means GPIO34; ADC1\_CH6 is one function available at that same pin.
+It does not mean sixth pin on the header. GPIO34 is input-only and has no internal
+pull-up. That makes it appropriate for our analog acquisition, while GPIO32 is
+used for the internal pull-up experiment. We leave flash, serial, and boot-related
+pins out of the external circuits.
+
+The slide crops the blank margin and lower calibration table to keep the pin map
+readable. The complete reference image is in the repository; follow the session README
+to the selected-board resources.
+The manufacturer's pinout contains an older connector drawing and general ADC
+annotations. Use the USB-C photograph for physical identification; the selected
+header names match. GPIO electrical behaviour follows Espressif documentation,
+not the manual's inconsistent 5 V logic entry. After this introduction, complete
+circuits use a board rectangle showing only the pins actually needed. Their
+positions are arranged for readable wiring, not as another physical pinout.
+An open-circle signal terminal and its upward lead connect to the numbered pin;
+the ground connection is explicitly shown too. Every voltage is measured between
+two nodes, not at an isolated point.
+}
+
+\ifLectureDeck\else
+\WorkshopFrame{breadboard}{Before the first wire}{
+  \begin{itemize}
+    \item Power removed while wiring.
+    \item Check which breadboard holes are connected.
+    \item A resistor must remain in series with the LED.
+    \item Identify LED anode/cathode and capacitor polarity.
+    \item Every external circuit shares the ESP32 GND.
+  \end{itemize}
+  A neat-looking wire is useful only if it joins the intended nodes.
+}{
+Use the meter's continuity mode on the unpowered breadboard. Test two holes in
+one short strip, then holes across the centre gap. Check the long supply rails
+too: some are split halfway and need an intentional jumper. Do not assume that
+matching red lines on the plastic imply a continuous electrical rail.
+
+\begin{center}\begin{tikzpicture}[x=0.85cm,y=0.8cm]
+  \draw[gray,line width=2pt] (0,0)--(4,0) (6,0)--(10,0);
+  \foreach \x/\label in {0/A,1/B,2/C,3/D,4/E,6/F,7/G,8/H,9/I,10/J}{
+    \draw[fill=white] (\x,0) circle (0.08);
+    \node[above] at (\x,0.2) {\label};
+  }
+  \node[below] at (2,-0.2) {one connected strip};
+  \node[below] at (8,-0.2) {another connected strip};
+  \node at (5,0) {gap};
+\end{tikzpicture}\end{center}
+These are two groups of holes on one breadboard row, not ten isolated nodes.
+Test your particular board before deciding where the component ends go.
+
+The LED's anode normally has the longer untrimmed leg; the flat package edge
+usually marks the cathode. Check the supplied part rather than relying on leg
+length after trimming. A typical aluminium electrolytic capacitor has a stripe
+marking its negative terminal. In the RC circuit, that terminal goes to GND.
+For the four-leg button, continuity identifies two permanently connected pairs;
+pressing connects one pair to the other. Choose legs from different pairs for
+the switch path. Connecting two legs of the same pair would make it appear
+permanently pressed. Never use resistance/continuity mode on a powered circuit.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=0.75cm]
+  \draw (0,0)--(0,2) (3,0)--(3,2);
+  \draw (0,1)--(1,1) (2,1)--(3,1) (1,1)--(1.85,1.55);
+  \foreach \x in {0,3}{\foreach \y in {0,2}{\draw[fill=white] (\x,\y) circle (0.08);}}
+  \fill (0,1) circle (0.05);\fill (3,1) circle (0.05);
+  \draw[fill=white] (1,1) circle (0.05);\draw[fill=white] (2,1) circle (0.05);
+  \node[left] at (0,1) {pair A};\node[right] at (3,1) {pair B};
+  \node[above] at (1.5,2) {S1: press joins the pairs};
+\end{tikzpicture}\end{center}
+This is the contact structure, not a physical top-view pin map. Use continuity
+to identify the real pairs; one pin from each pair forms the switching path.
+}
+
+\fi
+
+\section{E01: Program, observe, and change}
+
+\WorkshopSectionFrame{e01-overview}{E01: Exercise overview}{
+Use this section page to find the exercise topics. The following briefing gives the goal, working time and resource links.
+}
+
+
+\ifLectureDeck
+\ExerciseHandoff{e01-overview}{25}
+\else
+
+\WorkshopFrame{e01-briefing}{E01: Program, observe, and change}{
+  \textbf{Working time: 25 minutes}
+  \begin{block}{Goal}
+    Recognise the firmware running on your ESP32 through light and serial output.
+  \end{block}
+  Connect the LED; upload; identify the banner; change timing; compare and show the result.
+  \par\medskip
+  \CourseProject{e01-blink}{e01-blink}
+  \par\medskip
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md\#e01}{E01 submission checklist}
+}{
+\CourseProject{e01-blink}{e01-blink}
+\par
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md\#e01}{E01 submission checklist}.
+
+Read the native section opening, then use this briefing to plan your practical time.
+Follow the next task slides in order, consulting their companion explanations
+for wiring and troubleshooting. Open the linked starter from your local clone.
+Record your prediction and observations as you work. Finish at this exercise's
+Show / Submit page and check its required evidence against the submission guide.
+}
+
+\subsection{Connect, build, upload, and observe}
+
+\WorkshopFrame{e01-wire}{E01: connect a light we can control}{
+  \centering\LedCircuit{0}\par
+  $R=330\,\Omega$; $D_1$ is a red LED. Build with USB disconnected.
+}{
+A small desk device is blinking. Let us give its program an identity we can
+recognise. Start with one controlled output, not a sensor and a network at once.
+Disconnect USB. Connect GPIO23 to one end of the 330 ohm resistor. Connect its
+other end to D1's anode. Connect D1's cathode to the board's GND. Use distinct
+breadboard nodes for the two resistor ends and verify that no jumper bypasses R.
+The complete circuit above is physical wiring: no battery is added to GPIO23.
+
+Trace the path with your finger before applying power: output, resistor, LED,
+return. R limits the current. Its numerical choice is investigated in E02; for
+now use the specified component. An open-circle GPIO23 terminal has a short
+upward lead into the board symbol, while the return explicitly reaches GND.
+The arrows define UGPIO, UR and ULED from their tails to heads. They are
+voltage-reference annotations, not additional jumper wires. The return wire
+already reaches the board GND; there is no further ground connection to make. Save a sketch
+or photograph of your completed wiring as the first notebook entry.
+}
+
+\WorkshopFrame{e01-upload}{E01: upload, then find the banner}{
+  Open \texttt{e01-blink}.
+  \begin{enumerate}
+    \item Build: check \textbf{SUCCESS}.
+    \item Connect the checked circuit and board by USB-C.
+    \item Upload; wait for completion.
+    \item Monitor at \textbf{115200}; press RST once to see the banner.
+  \end{enumerate}
+  \texttt{E01 baseline: GPIO23, 500/500 ms}
+}{
+In PlatformIO, open Project Tasks for esp32dev. Build compiles the program on the
+computer. Upload transfers it through the selected serial port. Monitor reads
+the running program's text; press RST to repeat its one-time startup banner.
+Close another program holding the same serial port if upload cannot open it.
+Use the device that appears when your board is plugged in. If auto-reset cannot
+start an upload, hold BOOT while starting Upload, release it when transfer begins,
+then use RST after upload if necessary. Do not change circuit wiring during this.
+
+The original LED should remain on for 500 ms and off for 500 ms. Serial lines
+contain a timestamp and on/off label. If the banner is readable but the LED is
+dark, investigate GPIO23, LED polarity, the resistor path and common return.
+If no port appears, first try a known data-capable cable; a power light alone
+does not establish a serial connection. The complete alternative Arduino sketch
+is under the project's arduino directory and uses the same code.
+}
+
+\subsection{Change timing and diagnose faults}
+
+\WorkshopFrame{e01-change}{E01: change one rhythm and one identity}{
+  Baseline: $500+500=1000\,\mathrm{ms}$ per cycle.
+  \begin{enumerate}
+    \item Predict cycles in ten seconds.
+    \item Set \texttt{OFF\_MS = 1500}; leave \texttt{ON\_MS = 500}.
+    \item Change the startup message. Save and upload.
+    \item Observe both the pattern and the new message.
+  \end{enumerate}
+  Changed: $500+1500=2000\,\mathrm{ms}$ per cycle.
+}{
+Before editing, predict approximately ten original cycles in ten seconds. The
+modified period is two seconds, so about five cycles fit. Human counts have
+endpoint uncertainty; use timestamps to distinguish an approximate count from
+an exact timing measurement. Change only OFF\_MS and the identifying banner, save,
+and upload again. A source edit on the computer does not alter the running MCU
+until upload succeeds.
+
+Keep the old and new values, a short serial record, and your observed cycle
+count. If both the banner and pattern stay old, check the file, selected board
+port, saved edit and upload result before rewiring the circuit. A new banner
+with a wrong light pattern points towards the output configuration or physical
+path. The GitHub project table links e01-changed as the complete worked result; consult
+it after trying your own edit. Exchange roles so both partners upload once.
+}
+
+\WorkshopFrame{e01-timing}{E01: read a voltage as a function of time}{
+  \centering\begin{tikzpicture}
+    \begin{axis}[at={(0,2.3cm)},anchor=south west,scale only axis,width=11cm,height=1.2cm,
+      xmin=0,xmax=4,ymin=-0.2,ymax=3.6,ytick={0,3.3},xticklabels=\empty,ylabel={baseline (V)}]
+      \addplot[fh-ooe-red,thick,const plot] coordinates
+        {(0,3.3)(0.5,0)(1,3.3)(1.5,0)(2,3.3)(2.5,0)(3,3.3)(3.5,0)(4,3.3)};
+    \end{axis}
+    \begin{axis}[at={(0,0)},anchor=south west,scale only axis,width=11cm,height=1.2cm,
+      xmin=0,xmax=4,ymin=-0.2,ymax=3.6,ytick={0,3.3},xlabel={Time (s)},ylabel={changed (V)}]
+      \addplot[blue,thick,const plot] coordinates {(0,3.3)(0.5,0)(2,3.3)(2.5,0)(4,3.3)};
+    \end{axis}
+  \end{tikzpicture}\par
+  Ideal GPIO23 voltage levels; the changed program has a longer LOW interval.
+}{
+Follow the same four-second interval in both panels. Baseline high and low
+intervals each last half a second. The changed program retains the half-second
+high interval but waits one and a half seconds low. The period doubles even
+though the high interval does not change. These rectangular traces illustrate
+the commands and nominal voltage levels; they are not oscilloscope recordings.
+Your serial timestamps include actual execution and output overhead. Compare
+their interval pattern with the model rather than claiming exact zero-overhead
+timing. This is the same UGPIO measured from GPIO23 to the explicit GND in C01.
+}
+
+\WorkshopFrame{e01-recover}{E01: a light that works, text that does not}{
+  \begin{enumerate}
+    \item Change only the monitor baud from 115200 to 9600.
+    \item Observe text and LED separately.
+    \item Restore 115200 and reset once.
+  \end{enumerate}
+  \begin{block}{Completion check}
+    Your changed source, readable banner, and physical pattern agree.
+  \end{block}
+}{
+This is a controlled fault in the observation tool. Do not change Serial.begin
+in the firmware for this test. A monitor using a different baud rate may show
+garbled or missing text while the LED continues blinking correctly. Restore
+115200; no particular garbage characters are required for a successful experiment.
+If the port disappears entirely, that is a different problem from a baud mismatch.
+
+Write one sentence explaining what the banner proves that the LED alone cannot:
+it identifies the example/version producing the behaviour. A readable banner
+alone does not prove that the expected GPIO is wired to the LED. Together, source,
+serial identity and physical behaviour close the edit/upload/observe loop.
+Keep this notebook entry, then start E02 from its own example.
+}
+
+\subsection{Project files}
+
+\input{workshop-code-e01.tex}
+
+\WorkshopFrame{e01-evidence}{E01: Show / Submit}{
+  \begin{block}{Show}
+    Build/upload the provided firmware, show the startup banner and demonstrate the original and changed LED rhythm.
+  \end{block}
+  \begin{block}{Submit}
+    \texttt{record.md} and \texttt{serial.txt}, including an upload-log excerpt and the startup banner.
+    \par\smallskip Save in \path{results/session-01/e01/}.
+    \par\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md\#e01}{E01 submission checklist}
+  \end{block}
+}{
+In results/session-01/e01/record.md identify e01-blink and the course firmware commit. Record the original and changed timing/banner settings, predicted cycle duration and the observed duration. Use one normal timing row and one changed-setting or serial-recovery row. Save a short serial capture in serial.txt, including the startup banner and a build/upload-log excerpt. Be ready to reset the board and show the changed rhythm.
+
+Use the \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md\#e01}{E01 submission checklist}.
+Include board and tool settings, a prediction, expected and observed results,
+the test outcome, and one investigated fault or limitation. Push the evidence
+with the session submission commit. The provided firmware requires no resubmission.
+}
+
+\fi

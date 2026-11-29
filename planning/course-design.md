@@ -51,7 +51,7 @@ After PCO, a student can:
 | Energy-aware operation | E03 RC; E18 power and sleep | Sessions 2, 7: power design and comparative evaluation |
 | Evidence-based selection | E21 bounded MCP commands and design transfer; optional E19 BLE | Sessions 1, 7-9: decisions, evaluation, and explanation |
 
-Experiment definitions are maintained in [experiment cards](../STO/experiments/README.md).
+Experiment definitions are maintained in [experiment cards](experiment-cards.md).
 Students encounter the core interfaces in STO; the final project need not use every
 interface or wireless technology. BLE is an additional interaction perspective,
 not a mandatory layer in the PCO architecture.

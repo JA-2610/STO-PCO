@@ -19,8 +19,8 @@ Update repository-state statements when history or hosting is established.
 - `planning/course-design.md`: learning outcomes and mapping between the courses.
 - `planning/project-brief.md`: an illustrative PCO candidate, not a fixed project decision.
 - `planning/special-topics.md` and `planning/pco.md`: authoritative session schedules.
-- `STO/experiments/`: independent experiment cards and detailed session guides.
-- `STO/slides/`: authoritative Beamer teaching content using the unchanged fh-ooe style.
+- `STO/sessions/`: session publications, runnable projects, practical resources and evidence checklists.
+- `authoring/slides/`: authoritative Beamer teaching content using the unchanged fh-ooe style.
 - `planning/preparation.md`: equipment, instructor setup, feasibility checks, and open decisions.
 - `planning/assessment.md`: assessment evidence and review criteria; no unapproved grading weights.
 - `planning/references.md`: sources and their use.
@@ -197,18 +197,26 @@ Apply these rules to every session, standalone export and combined publication.
 
 ## Publication locations and course entry points
 
-Keep all student PDF publications and their editable TeX entry points under
-STO/slides. The course-level pair is iot-foundations-lecture.pdf/.tex and
-iot-foundations-workshop.pdf/.tex. Session publications live under the matching
-session-NN directory. Exercise projects, procedures and evidence guides remain
-under STO/experiments; authoring tools and teaching plans keep their own roots.
+The root README introduces the courses. Each course README introduces its children.
+For STO, start with STO/introduction for the two course guides, fork setup and
+shared submission rules. Then use STO/sessions to choose a taught session.
+Each session keeps its three PDFs, projects, resources and submission checklist
+together. Keep editable publication sources under authoring/slides and experiment
+planning cards under planning.
+
+Each student-facing directory README briefly explains its purpose and introduces
+the next relevant resource before asking students to use it. Keep project links
+in the project index, with a README in each project directing both IDE workflows
+to the actual files. Include these instructions in downloadable archives.
+PDFs use the same destinations and labels at the point of use. Check README
+links, PDF actions and archive contents after moving a resource.
 
 The course lecture deck owns the global STO–PCO introduction, complete course map
 and a summary plus one more detailed frame for each session. It links to available
 session publications and does not embed their full teaching content. Do not publish
 a second standalone copy of the introduction. Session decks own their full teaching
 content. The course workshop roadmap owns the reading, working and
-submission route and links to the session exercise decks and companions.
+submission route and points students to the session index.
 
 Keep overview headings outside the session/unit counters. Each native session
 opening lists only its teaching units. Use native structural pages, mark future
@@ -219,16 +227,14 @@ remove obsolete copies instead of retaining competing entry points.
 
 ## Student roadmap and exercise openings
 
-Session entry pages separate ordered reading/guidance from projects and practical
-resources. Present course lecture overview, workshop roadmap, session lecture,
-exercise deck, matching companion section and submission guidance in that order.
+Introduce the course lecture overview and workshop guide once at course entry. Session pages separate preparation and the lecture–exercise–companion sequence from projects and practical resources.
 Link both general and session submission rules; students check them before
 collecting evidence and again at completion. Projects, board references, code
 variants, plotting tools and optional archives belong in a separate resources
 section, accessed when an exercise calls for them. Do not imply that the full
 companion or every supporting file must be read before practical work begins.
 
-Provide STO/slides/iot-foundations-workshop.pdf and its editable TeX source beside it. Both give the reading order from session README to equipment/documentation
+Provide STO/introduction/workshop-guide.pdf from its editable source under authoring/slides. It gives the reading order from session README to equipment/documentation
 slides, exercise overview, task slides, companion explanations, local project,
 Show / Submit and session submission.
 Use the existing exercise section inside its teaching-unit part for the native
@@ -255,7 +261,7 @@ session structure and teaching budget.
 ## Student records and evidence
 
 Require results/session-NN/eNN/record.md and the exercise-specific evidence files
-in each student fork. STO/experiments/README.md owns the shared submission rules.
+in each student fork. STO/introduction/README.md owns the shared submission rules.
 Each authored session has its own session-NN/submission/README.md for its required
 directory layout and exercise evidence. Link both guides in the opening exercise
 documentation slide and companion. Each Show / Submit checklist links directly
@@ -276,7 +282,7 @@ Keep evidence work and instructor checks inside the agreed unit budgets.
 
 Use blue, underlined text for student-facing PDF links in lecture slides, exercise
 slides and companion prose. Use the shared CourseLink and CourseTarget commands
-in STO/slides/course-repository.tex. Keep the clickable text descriptive and the
+in authoring/slides/course-repository.tex. Keep the clickable text descriptive and the
 underline visible in grayscale. Review wrapping and link hit areas in rendered
 PDFs. Apply the shared styling outside the vendor fh-ooe files.
 Set Hyperref internal link colour explicitly to black for automatic navigation,
@@ -303,7 +309,7 @@ optional width sample is not portable to an ordinary article description list.
 
 Inventory all occurrences before fixing them, including shared/generated inputs
 and embedded-slide consumers. Record the review in
-`STO/slides/description-inventory.md`. Rebuild affected PDFs and inspect every
+`authoring/slides/description-inventory.md`. Rebuild affected PDFs and inspect every
 list visually, including long labels, wrapped body lines, gaps, column fit and
 page boundaries. Source checks or a successful build alone do not establish correct
 alignment. Preserve the unchanged fh-ooe style; use existing layout interfaces.
@@ -312,7 +318,7 @@ alignment. Preserve the unchanged fh-ooe style; use existing layout interfaces.
 
 These definitions apply to every teaching circuit, including figures embedded
 directly in a slide. Inventory the actual pairs first in
-`STO/experiments/figures/spacing-inventory.md`. Check both the rendered figure and
+`authoring/slides/figures/spacing-inventory.md`. Check both the rendered figure and
 its LaTeX geometry. Passing source checks alone does not establish readable spacing.
 
 ### Geometry baseline
@@ -372,7 +378,7 @@ not only from node centres or complete component-path endpoints.
 ## Schematic, equation, and MCU-interface agreement
 
 The owner selected AZ-Delivery ESP32 Dev Kit C V2 with USB-C, ASIN B0D8WB3C22.
-Its references and provenance live in `STO/experiments/figures/esp32-devkit-c-usb-c/`.
+Its references and provenance live in `STO/sessions/session-01/resources/board-photo-and-pinout/`.
 Do not substitute another DevKit revision or connector variant based on its name.
 
 The base rule is that a learner can trace every electrical quantity in an equation
@@ -474,7 +480,7 @@ This owner correction supersedes the earlier clone-or-Download-ZIP directions. A
 Do not require students to run authoring generators or LaTeX to use the examples.
 Open one project containing platformio.ini rather than the whole repository.
 
-The shared TeX reference is `STO/slides/course-repository.tex`; both decks and the
+The shared TeX reference is `authoring/slides/course-repository.tex`; both decks and the
 companion use it. Use the public course URL and working `main` branch project-directory links.
 Verify PDF links against published repository contents after each publication.
 
@@ -490,7 +496,7 @@ fh-ooe class/theme unchanged and retain its provenance.
 
 Canonical firmware is in `authoring/session-01/firmware/*/src/main.cpp`.
 `package-code.py` produces ordinary complete Arduino/PlatformIO packages under
-`STO/experiments/session-01/code/`, the student ZIP, and project-link reference frames. Generated
+`STO/sessions/session-01/projects/`, the student ZIP, and project-link reference frames. Generated
 copies are not separately maintained or formatted. Change the canonical source or
 the explicit worked-change replacements and regenerate. Both formats' program
 bytes must match. `make check-logic` checks debounce through its public pin/serial
@@ -504,7 +510,7 @@ Workshop visual QA: `/tmp/codex/artifacts/STO-PCO-planing/workshop/`.
 Concurrent firmware checks need separate build/cache paths; SCons cache metadata
 was observed to collide when two processes shared one cache directory.
 No persistent build is configured. Keep LaTeX intermediate files outside the repository.
-Distributable PDFs and their editable entry points live under `STO/slides/`, with session publications in the corresponding session directory. The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
+The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
 
 The user explicitly selected this path outside the global projects directory.
 Keep repository artifacts here. Additional temporary task artifacts, if needed,

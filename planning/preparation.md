@@ -13,7 +13,7 @@ planned examples or proposed equipment as verified capabilities.
 | Dates | Assign six current-semester and nine next-semester sessions | Determines preparation, purchasing, and access deadlines |
 | Student prerequisites | Basic C/C++, command line, and web programming | Determines necessary pre-course support and starter depth |
 | Enrollment and team arrangement | STO pairs; coherent PCO project teams | Determines quantities, supervision, and final presentation time |
-| ESP32 board and toolchain | Owner selected AZ-Delivery ESP32 Dev Kit C V2 with USB-C (ASIN B0D8WB3C22); PlatformIO Espressif32 6.4.0, Arduino core 2.0.11, esp32dev profile | See the [board references](../STO/experiments/figures/esp32-devkit-c-usb-c/README.md) and [workshop sources and downloads](../STO/slides/README.md#first-session); rehearse on the actual kit |
+| ESP32 board and toolchain | Owner selected AZ-Delivery ESP32 Dev Kit C V2 with USB-C (ASIN B0D8WB3C22); PlatformIO Espressif32 6.4.0, Arduino core 2.0.11, esp32dev profile | See the [board references](../STO/sessions/session-01/resources/board-photo-and-pinout/README.md) and [workshop sources and downloads](../authoring/slides/README.md#first-session); rehearse on the actual kit |
 | Sensor and actuator set | Select from useful task quantities | Determines interfaces, calibration, compatibility, and cost |
 | Autonomy boundary and operating duration | Explicitly agree station-only or whole-system autonomy | Determines generation, storage, and energy budget |
 | Backend/database baseline | SNode.C/MQTTSuite plus one supported database | Avoids spending class time comparing or installing many stacks |
@@ -57,10 +57,8 @@ Arduino IDE GUI test, circuit measurement, or timing rehearsal is claimed.
 ## Starter material to prepare
 
 - Every MCU experiment: complete Arduino IDE and PlatformIO (Arduino framework)
-  distributions of the same experiment logic, including required variants. Print
-  full code/configuration in the companion, provide matching files, pin tested
-  versions, and verify build/upload/run through both routes. Source links alone
-  do not satisfy the complete-code requirement.
+  distributions of the same experiment logic, including required variants. Link to the complete projects from the exercise deck and companion, pin tested
+  versions, and verify build/upload/run through both routes.
 - E01-E07: separate board-specific examples, wiring diagrams, reference values,
   acquisition tools, supported drivers, and prepared protocol traces.
   In particular, prepare E02 as GPIO-driven LED plus ADC divider acquisition and

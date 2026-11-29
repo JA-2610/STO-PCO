@@ -18,38 +18,13 @@ Breaks are additional to these contact times. STO session 1 is on 1 December 202
 The completed water-hyacinth project is the scope benchmark for PCO: a complete
 project is achievable within its nine sessions. STO provides additional preparation.
 
-## Start here: student material
+## Start here
 
-Start with the [course lecture deck](STO/slides/iot-foundations-lecture.pdf) for the course connection
-and six-session plan, then the [workshop roadmap](STO/slides/iot-foundations-workshop.pdf)
-for the working and submission route.
+1. This semester, start with [Special Topic in Interactive Media](STO/README.md). Its introduction explains the course and how to prepare your own working copy.
+2. Next semester, [Pervasive Computing](PCO/README.md) brings those foundations together in a team project.
 
-[STO → Session 1](STO/experiments/session-01/README.md) links the workshop,
-companion, session lecture, complete projects, board photo/pinout and plotting
-script. [STO overview](STO/README.md) lists the available and planned sessions.
+Session 1 is available with lecture slides, exercise slides, a companion and 17 runnable projects. Sessions 2–6 are planned. The PCO theme remains open.
 
-The course repository is distributed through GitHub. **Fork it to your own
-GitHub account, then clone your fork** to your computer. Open the individual example
-folder linked by the session page in PlatformIO; no repository generation or
-LaTeX build is needed. The public repository is [VOC-FH/STO-PCO](https://github.com/VOC-FH/STO-PCO).
+## Teaching and maintenance
 
-[Pervasive Computing](PCO/README.md) introduces next semester’s project. The [teaching plans](planning/README.md) contain the schedules and preparation. Maintainers can follow the [authoring guide](authoring/README.md).
-
-## Status and boundaries
-
-The course purposes and session budgets are agreed. The detailed activities are a
-concrete teaching proposal. The PCO project remains open and can change later.
-The energy-aware water observatory is one illustrative example. STO focuses on
-technical foundations useful across environmental, energy, and interactive IoT
-systems; choosing the final PCO stakeholder or project is not a prerequisite.
-
-The first-session workshop deck, slide-by-slide companion, and 17 complete
-Arduino/PlatformIO example packages are implemented. Their compilation and visual
-checks are recorded in [session validation](authoring/session-01/validation.md).
-Physical upload, measurements, classroom timing, and the RC/Schmitt fixture still
-require rehearsal. Later-session firmware and backend services remain planned.
-
-## Repository
-
-Canonical path: `/home/voc/Documents/Hagenberg/STO-PCO-planing`.
-The public repository is [VOC-FH/STO-PCO](https://github.com/VOC-FH/STO-PCO), with default branch `main`. The canonical checkout remains at the path above. Initial course authoring uses `docs/course-plans`.
+The [teaching plans](planning/README.md) cover schedules, assessment and preparation. The [authoring guide](authoring/README.md) leads to editable sources, build instructions and verification records.

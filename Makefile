@@ -12,18 +12,18 @@ check-logic:
 	$(WORKSHOP_BUILD)/check-debounce
 	$(WORKSHOP_BUILD)/check-debounce wrap
 # One output tree for this course revision. The companion reads the workshop PDF and labels.
-LATEX = cd STO/slides && TEXINPUTS="$(abspath $(WORKSHOP_BUILD)):$$PWD/style//:$$PWD/session-01:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(WORKSHOP_BUILD))"
+LATEX = cd authoring/slides && TEXINPUTS="$(abspath $(WORKSHOP_BUILD)):$$PWD/style//:$$PWD/session-01:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(WORKSHOP_BUILD))"
 .PHONY: slides
 slides: workshop
 	$(LATEX) iot-foundations-lecture.tex
 	$(LATEX) session-01/session-01.tex
-	cp "$(WORKSHOP_BUILD)/iot-foundations-lecture.pdf" STO/slides/
-	cp "$(WORKSHOP_BUILD)/session-01.pdf" STO/slides/session-01/
+	cp "$(WORKSHOP_BUILD)/iot-foundations-lecture.pdf" STO/introduction/course-overview.pdf
+	cp "$(WORKSHOP_BUILD)/session-01.pdf" STO/sessions/session-01/lecture.pdf
 workshop: code
 	mkdir -p "$(WORKSHOP_BUILD)"
 	$(LATEX) iot-foundations-workshop.tex
-	cp "$(WORKSHOP_BUILD)/iot-foundations-workshop.pdf" STO/slides/
+	cp "$(WORKSHOP_BUILD)/iot-foundations-workshop.pdf" STO/introduction/workshop-guide.pdf
 	$(LATEX) session-01/workshop.tex
 	$(LATEX) session-01/companion.tex
-	cp "$(WORKSHOP_BUILD)/workshop.pdf" STO/slides/session-01/session-01-workshop.pdf
-	cp "$(WORKSHOP_BUILD)/companion.pdf" STO/slides/session-01/session-01-companion.pdf
+	cp "$(WORKSHOP_BUILD)/workshop.pdf" STO/sessions/session-01/exercises.pdf
+	cp "$(WORKSHOP_BUILD)/companion.pdf" STO/sessions/session-01/companion.pdf

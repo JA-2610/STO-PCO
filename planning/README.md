@@ -1,6 +1,7 @@
 # Course planning
 
 - [STO schedule](special-topics.md)
+- [Independent experiment cards](experiment-cards.md)
 - [PCO schedule](pco.md)
 - [Course outcomes and mapping](course-design.md)
 - [Illustrative project and acceptance scenarios](project-brief.md)
