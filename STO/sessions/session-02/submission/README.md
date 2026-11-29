@@ -32,3 +32,5 @@ Save the boot scan, discovered address, valid light/dark readings, modified repo
 Keep both SPI register results and actual analyzer captures showing 16 clocks while CS is low. Annotate channels and decoder mode. Save UART valid records, baud mismatch effects, stale status after TX disconnection and recovery. Label the UART index synthetic. Include the UART capture's baud, 8N1, channel, time scale and logic voltage. Preserve native analyzer files where required to inspect a decode. Explain one justified interface choice for a proposed IoT connection.
 
 Push the evidence to your fork and submit one commit link after the live check. An upload screenshot may support an impractical live check; mark it pending instructor review.
+
+The circuit comparison pages guide the scheduled review and independent study. The required evidence files above remain the baseline. If you repeat a resistor, ADC-capacitor, ADDR-high or second-reader variant, record the changed wiring, settings, prediction and result in the matching record, with separately named extra captures. Inspect the TX-to-TX fault drawing unpowered.

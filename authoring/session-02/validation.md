@@ -17,3 +17,11 @@ Software and publication checks were performed on 29 November 2026. The selected
 Confirm actual stock and breakout variants, GY-302 pull-up paths and electrical levels, the LDR range/reference points, ADC/meter differences, RC522 identities/clocking, analyzer decoder setup, USB uploads, sender/receiver behaviour and physical fault recovery. Rehearse the 25/25/14/14-minute activities and live checks. Pair count and station availability determine conditional orders. Published material availability does not establish these bench results.
 
 Build trees are outside the repository in /tmp/codex/build/STO-PCO-planing/session-02/ and the existing workshop directory. Temporary QA uses /tmp/codex/artifacts/STO-PCO-planing/session-02/. No additional checkout was created.
+
+## Expanded circuit teaching
+
+The lecture now has 40 slides, the exercise deck 52 slides, and the companion 55 pages. The accepted analog, I2C, SPI and UART figure families appear in the teaching deck, including separate fault states. Conceptual reviews have their own native section openings. The same circuit definitions supply practical wiring and companion imports. The three original timed handoffs remain 25, 25 and 28 minutes; review figures occupy the existing 10/10/9-minute interpretation slots. Full-duplex wiring and equivalent switching elements are explained as circuit concepts. The current UART application supplies one-way fixture records. TX-to-TX is an unpowered inspection example.
+
+The existing SPI program initializes CS5 and CS26 HIGH before selecting one reader. Four focused compilations passed: CS5 and CS26, each in PlatformIO C++ and Arduino sketch form, using the existing pinned toolchain. Other firmware is unchanged, so its earlier passing compilation results still apply. Canonical firmware grows by two lines; no test code was added. Both generated source layouts and the archive were regenerated from the canonical program. Physical operation with two actual RC522 modules still requires the bench checks in the instructor guide, including unselected-MISO release.
+
+Temporary circuit QA is in /tmp/codex/artifacts/STO-PCO-planing/session-02-circuits/. Additional CS26 compilation configurations are in /tmp/codex/build/STO-PCO-planing/session-02-circuits/. These contain verification artifacts and can be removed after review.

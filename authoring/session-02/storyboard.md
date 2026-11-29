@@ -19,3 +19,11 @@ A greenhouse measurement station reports light. Its analog reading jitters; a di
 
 135 teaching minutes, 10 break minutes. All experiments start from supplied projects.
 Instructor prepares headers, two labelled independent E07 fixtures per pair, sender firmware, analyzer setup, installed framework and tested USB cables before class. Suggested practical splits: E05 5 min pot/meter, 5 min LDR/reference points, 8 min averages and plot, 4 min fault/recovery, 3 min evidence; E06 5 min wiring, 5 min scan/read, 5 min change, 7 min fault/recovery, 3 min evidence; E07 SPI 4 min verify wiring, 4 min baseline, 3 min register change, 3 min capture; UART 3 min connect, 3 min baseline, 5 min baud/recovery, 3 min evidence. Timing remains pending physical rehearsal.
+
+## Circuit teaching within the same units
+
+The analog introduction uses the potentiometer/meter, divider current path and conversion equations before the 25-minute handoff. Its ten-minute review allocates 3 minutes to the 47 kΩ comparison, 3 to the prepared ADC-capacitor comparison and 4 to evidence and grounded/floating-input limits. Students keep the existing required E05 runs. Extra physical variants are prepared demonstrations or independent work.
+
+The I2C introduction traces the complete bus, released-line charging and LOW-state current before the 25-minute handoff. Its ten-minute review allocates 4 minutes to effective pull-ups/rise time, 3 to the ADDR strap and 3 to diagnosis. Existing E06 work retains its 25-minute allocation.
+
+The eight-minute serial introduction uses selected-device signal directions and timing. Both 14-minute activities retain their prepared fixtures. The nine-minute review revisits probe positions while allocating 2 minutes to shared SPI, 1 to duplex UART, 1 to the open-wire case, 1 to the unpowered TX-to-TX illustration and 4 to evidence/interface choice. The review uses the comparison figures as short visual prompts. Hardware timing remains pending rehearsal.

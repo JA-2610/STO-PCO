@@ -7,3 +7,5 @@ Use this independent project when the exercise deck calls for it. Inspect the la
 - **[Exercise and explanation](../../README.md)** — Follow the exercise deck and companion for wiring, changes, observations and recovery.
 
 Both layouts have identical program bytes. Change one layout in your own clone. User settings are documented beside the constants. Record your settings and course firmware commit in results/session-02.
+
+For the prepared two-reader comparison, both CS5 and CS26 are initialized HIGH. Keep the original reader on CS5, connect the second reader on CS26 as shown in the companion, and set CS_PIN to 26 to query it. The other reader remains unselected. Shared pins are SCK18, MOSI23, MISO19, RST27, 3V3 and GND. Independent study beyond the core 14-minute activity can compare both readers. The full schematic and supply checks are in the companion.

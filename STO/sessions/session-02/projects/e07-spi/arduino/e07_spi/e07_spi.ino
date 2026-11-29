@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include <SPI.h>
-constexpr int CS_PIN = 5, RESET_PIN = 27;
-constexpr uint8_t REGISTER = 0x37; // VersionReg. Change to 0x26 (RFCfgReg).
+constexpr int CS_PIN = 5, RESET_PIN = 27; // Select 26 for the prepared second reader.
+constexpr uint8_t REGISTER = 0x37;        // VersionReg. Change to 0x26 (RFCfgReg).
 constexpr unsigned REPORT_MS = 500;
 uint32_t last = 0;
 uint8_t readRegister(uint8_t reg) {
@@ -15,8 +15,10 @@ uint8_t readRegister(uint8_t reg) {
 }
 void setup() {
     Serial.begin(115200);
-    pinMode(CS_PIN, OUTPUT);
-    digitalWrite(CS_PIN, HIGH);
+    pinMode(5, OUTPUT);
+    digitalWrite(5, HIGH);
+    pinMode(26, OUTPUT);
+    digitalWrite(26, HIGH);
     pinMode(RESET_PIN, OUTPUT);
     digitalWrite(RESET_PIN, HIGH);
     SPI.begin(18, 19, 23, CS_PIN);

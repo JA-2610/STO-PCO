@@ -9,3 +9,7 @@
 - **[Espressif ADC documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)** — API concepts. The projects pin Arduino-ESP32 2.0.11; check behaviour against the selected toolchain.
 
 Inventory is based on the owner-supplied catalogue of 20 October 2026, entries 031, 044, 081/082, 146, 173, 177 and 179. Module photographs are identification aids. Confirm actual PCB power paths, pull-ups and pin labels before use. The BH1750's two-byte light result follows a command. RC522 SDA is chip select in SPI mode. Its IRQ remains unconnected.
+
+- **[NXP I²C specification](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)** — Open-drain outputs, pull-up sizing, line capacitance and acknowledgments explain the shared equivalent-circuit figures.
+
+The added circuit comparisons are part of the timed interpretation slots. Physical CA filtering and the second-reader SPI fixture are prepared review demonstrations; the companion also supports independent repetition. The equivalent switch and bus capacitor model internal behaviour. The TX-to-TX drawing is inspected with power disconnected.

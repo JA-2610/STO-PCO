@@ -52,6 +52,10 @@ requirement IDs without reproducing their complete instructions.
   IDE with PlatformIO, recommend PlatformIO as the more elaborate professional
   project workflow, then give its installation and first-build steps. The companion
   expands OS-specific setup; keep the Arduino framework common to both formats.
+- Teach interface behaviour with MCU-connected circuit figures and relevant
+  electrical equivalents in the lecture deck. Reuse those authoritative drawings
+  for workshop measurements and companion explanations. Budget circuit comparisons
+  within the existing teaching and interpretation slots.
 - Explain circuit laws using an actual circuit figure. Draw switches and their
   supply/ground paths explicitly when explaining charging, discharging, or debounce.
 - Configure European CircuitikZ defaults once before the fh-ooe class loads the
