@@ -3,8 +3,9 @@
 Take the kit home after Exercises 1.1–1.4. Bring it back to Session 2.
 Assignments 1.1–1.4 are due **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**.
 Your instructor gives your pair a number **P** in class. Use it in your settings,
-file names and photos. Agree on one partner's GitHub fork for all four
-assignments. Give its URL to your lecturer when you receive your pair number.
+folder, file names and photos. Submit in the fork you agreed on as a pair.
+Your lecturer finds it through the course repository's list of forks. Your
+pair number in the folder and file names identifies your pair.
 
 ## In class and after class
 
@@ -31,9 +32,10 @@ assignments. Give its URL to your lecturer when you receive your pair number.
    default branch shown when you open the fork on GitHub. If it differs, click
    the branch name in VS Code and switch before copying your evidence.
    Open the [Session 1 assignment directory](../../../assignments/session-01/README.md)
-   at `STO/assignments/session-01/`. Create the matching assignment subfolder
-   and save its graded files there. If your clone predates the assignment
-   directory, create the path in your clone.
+   at `STO/assignments/session-01/`. Create your pair folder `p<PP>/`, such as
+   `p03/` for pair 3, and put each set of graded files in its matching subfolder
+   inside that folder. If your clone predates the session assignment directory,
+   create the path in your clone.
 
    | Assignment | Subfolder |
    | --- | --- |
@@ -43,10 +45,11 @@ assignments. Give its URL to your lecturer when you receive your pair number.
    | 1.4 | `assignment-04/` |
 
    An example for pair 03 is
-   `STO/assignments/session-01/assignment-01/s01-t01-p03-blink.log`.
+   `STO/assignments/session-01/p03/assignment-01/s01-t01-p03-blink.log`.
 3. In VS Code, open **Source Control** and stage the files in that subfolder with
    **+**. Enter a message such as `Submit Assignment 1.1`, click **Commit**,
    then **Sync Changes** to push. Repeat for each completed assignment.
+   Upload no personal data (GDPR/DSG).
    If a raw `.log` file is missing from Source Control in an older clone,
    run `git add -f` followed by that file's path from the clone root, then commit.
 4. Open the agreed fork on GitHub and select its default branch. Open the

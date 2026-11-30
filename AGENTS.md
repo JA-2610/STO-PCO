@@ -56,11 +56,13 @@ conflicts with a later section, this section wins for v2 sessions.
   Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Submit
   and Done when. Use the pair number P to vary the task. Each pair commits
   and pushes one set of files per topic to one agreed GitHub fork under
-  `STO/assignments/session-NN/assignment-YY/`. Use the fork's default branch.
+  `STO/assignments/session-NN/p<PP>/assignment-YY/`. Use the fork's default branch.
   Include a setup photo with the pair number on a paper note and retain
   original serial data as a file. Name the evidence files
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,
   Needs correction and Pending.
+  Repositories and student forks must not contain personal data; student
+  material carries the short GDPR/DSG hint wherever evidence is committed.
 - R9. Use a shared, compact Run line for both supported toolchains on
   tutorial and assignment slides. Link the named workflows with automatic
   page references. Match the actions to the step, including build-only
@@ -439,10 +441,11 @@ session structure and teaching budget.
 ## Student records and evidence
 
 For v2 sessions, keep the ungraded notebook and evidence in the pair's working
-GitHub fork. At pairing, record each pair's agreed fork URL alongside P.
-The pair pushes one set of graded files per topic under
-`STO/assignments/session-NN/assignment-YY/` on that fork's default branch.
-Use the session's submission guide for requirements and the deadline.
+GitHub fork. The pair pushes one set of graded files per topic under
+`STO/assignments/session-NN/p<PP>/assignment-YY/` on its agreed fork's default
+branch. The lecturer uses the course repository's fork list and identifies the
+pair by its number in the folder and file names. Use the session's submission
+guide for requirements and the deadline.
 The live check continues in class for both partners.
 
 The following exercise records and commit-link submission apply to legacy

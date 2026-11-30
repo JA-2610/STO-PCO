@@ -1,6 +1,6 @@
 # Session 1 notebook
 
-- Date, partners and pair number P:
+- Date and pair number P:
 - Course firmware commit or release:
 - Board, port, IDE/platform version and serial speed:
 
@@ -88,8 +88,9 @@ Fault investigated, recovery and remaining pending work:
 
 Fill in your own settings, predictions, measurements and explanations. Keep
 units and cite the appropriate log lines. Use these entries to prepare the
-results file for each assignment under `STO/assignments/session-01/` in your
-pair's agreed fork. Follow the [submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md).
+results file for each assignment under `STO/assignments/session-01/p<PP>/` in
+your pair's agreed fork. Upload no personal data (GDPR/DSG). Follow the
+[submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md).
 
 ### Assignment 1.1 · Give your program its own signature
 

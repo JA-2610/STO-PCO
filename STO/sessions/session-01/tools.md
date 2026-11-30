@@ -114,8 +114,9 @@ set `git config user.name "Your Name"` and `git config user.email "you@example.o
 inside the clone, using your own details. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
-[Session 1 submission guide](submission/README.md) to commit and push graded files to
-`STO/assignments/session-01/` in your pair's agreed fork. Take the kit home
+[Session 1 submission guide](submission/README.md) to commit and push graded files under
+`STO/assignments/session-01/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
+Take the kit home
 for the assignments and bring it back to Session 2.
 
 ## Build and run the same blink program
@@ -276,7 +277,7 @@ if the CLI reports an unsupported port option.
 
 Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
 notebook. Record the source version, settings, expected and observed results.
-Review the [submission checklist](submission/README.md) before you commit and push your graded assignment files.
+Use the [submission checklist](submission/README.md) for your graded assignment files.
 
 ### Plot without Python
 

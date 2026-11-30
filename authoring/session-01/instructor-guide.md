@@ -32,9 +32,9 @@ PlatformIO route or the Arduino IDE alternative, Python and Git, fork and clone,
 check origin and build Blink at home.
 [Toolchain and serial capture guide](../../STO/sessions/session-01/tools.md).
 
-Assign pair numbers P = 1, 2, 3, … in class. Record both partners and
-the agreed GitHub fork URL against P. Pairs use their number for the changes,
-setup photo and file names. Confirm which partner will push all four assignments.
+Assign pair numbers P = 1, 2, 3, … in class and record the pair roster.
+Pairs use their number for the changes, setup photo, folder and file names.
+Have each pair agree on the fork that will contain all four assignments.
 
 ### Theory before the break
 
@@ -60,8 +60,8 @@ setup photo and file names. Confirm which partner will push all four assignments
   Keep the system terminal route optional.
 - **Exercise 1.1 (pp. 43–48).** Connect USB only. Read the version 1 banner,
   change VERSION to 3, upload and count the groups. Break and restore the baud
-  setting and compare timestamps. Use the GPIO23 fallback if the GPIO2 LED is
-  unavailable after a verified upload.
+  setting and compare timestamps. The course board has an owner-confirmed
+  GPIO2 LED. Use the GPIO23 fallback for other boards without it.
 - **Exercise 1.2 (pp. 49–55).** Unplug before each wiring change. Measure the
   three LED voltages, compute current and check the loop residual. Wire the
   divider, compare the ADC with the meter and vary REPORT_MS and R2 separately.
@@ -138,18 +138,23 @@ pair needs to revise them, and **Pending** if a run or evidence is missing.
 
 ## Find the submitted assignments
 
-For each pair, open the agreed fork's default branch and go to
-`STO/assignments/session-01/`. Review `assignment-01/` through
-`assignment-04/` against the checklist above. Match the files and setup photo
-to the recorded pair number. All four are due Thu, 10 Dec 2026, 23:59
-(Europe/Vienna). Use the [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md)
-to check the evidence layout students see.
+1. Open the [course repository's fork list](https://github.com/VOC-FH/STO-PCO/forks).
+   On each fork's default branch, open `STO/assignments/session-01/`.
+2. Identify the pair by P in the `p<PP>/` folder and the evidence file names.
+   If both partners have forks, count the one with their assignment files under
+   `STO/assignments/session-01/`. The starter README alone carries no evidence.
+3. Review `assignment-01/` through `assignment-04/` against the **Done when**
+   criteria above. Match the setup photo to P. All four assignments are due
+   Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
+
+The [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md)
+shows the evidence folders students use.
 
 ## Instructor bench and rehearsal
 
 Reserve the 3.3 V SN74LVC1G17DBV breakout for the optional demonstration. Use a 10 kΩ pull-up, 1 kΩ series discharge resistor, 1 µF filter and 100 nF local bypass. Confirm the breakout mapping (2 A, 4 Y, 5 VCC, 3 GND, 1 NC), supply, common return and output to GPIO33. Bring a scope/probes if available.
 
-Verify uploads, cable and port selection on the actual laptops. Confirm that the selected unit has a working GPIO2 LED, and verify its polarity or use the GPIO23 fallback. Check that the female jumper sockets seat securely on the board pins and that one rail segment works for each supply return. Confirm the chosen push-button orientation and intact rail paths. Measure GPIO HIGH, LED forward drop and drive current against the part rating. Establish meter/ADC agreement tolerance, usable ADC range, RC crossing spread, capture cadence and clipping with both resistors. Rehearse the ten-press trials and short taps across all three windows and blocking modes. Check the fixture stock, actual Schmitt thresholds and press/release margins. Time the core path, role changes and live checks with the intended pair count. All bench values and teaching timings remain rehearsal items.
+Verify uploads, cable and port selection on the actual laptops. Check that the female jumper sockets seat securely on the board pins and that one rail segment works for each supply return. Confirm the chosen push-button orientation and intact rail paths. Measure GPIO HIGH, LED forward drop and drive current against the part rating. Establish meter/ADC agreement tolerance, usable ADC range, RC crossing spread, capture cadence and clipping with both resistors. Rehearse the ten-press trials and short taps across all three windows and blocking modes. Check the fixture stock, actual Schmitt thresholds and press/release margins. Time the core path, role changes and live checks with the intended pair count. All bench values and teaching timings remain rehearsal items.
 Rehearse the three-period ±10 ms check, the 0.1 V loop residual and ADC
 difference, both ±20% RC crossings, and ten full presses with a visible
 bounce capture and uninterrupted serial heartbeat. Confirm each pair can

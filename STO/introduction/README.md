@@ -47,8 +47,8 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## Submission rules
 
-Use the provided course firmware in PlatformIO or Arduino IDE. Record both
-partners' names and rotate wiring, programming and explanation roles. Open
+Use the provided course firmware in PlatformIO or Arduino IDE. Rotate
+wiring, programming and explanation roles. Open
 your session's submission guide for its required evidence. Mark a missing run
 Pending and give the reason.
 
@@ -60,11 +60,12 @@ Pending and give the reason.
    plots and notes give you the raw material for assignments.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates
    a predicted change.
-4. **Graded work.** Agree on one GitHub fork for your pair and tell your
-   lecturer its URL when you receive P. Use your pair number and commit one
-   set of files per topic under `STO/assignments/session-NN/assignment-YY/`.
-   Push to the fork's default branch and check the files on GitHub. Include
-   the raw logs and a setup photo with a paper note showing P. The
+4. **Graded work.** Submit in the fork you agreed on as a pair. Your lecturer
+   finds it through the course repository's list of forks. Your pair number in
+   the folder and file names identifies your pair. Commit one set of files per
+   topic under `STO/assignments/session-NN/p<PP>/assignment-YY/`. Push to the
+   fork's default branch and check the files on GitHub.
+   Upload no personal data (GDPR/DSG). Include the raw logs and a setup photo with a paper note showing P. The
    [Session 1 submission guide](../sessions/session-01/submission/README.md)
    lists Assignments 1.1–1.4, file names and the deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
