@@ -242,15 +242,3 @@ The later GitHub download/navigation edits rebuilt both decks and the companion
 The prior 97-page companion figure audit still applies to those embedded diagrams;
 changed prose and setup pagination were checked separately. Student resource
 links now lead from the session README to the same reviewed board/circuit assets.
-
-## Session 2 circuit family
-
-Reviewed the LDR/resistor/capacitor, potentiometer, GY-302, RC522 and UART figures in both source and rendered slide/companion placement. Applicable pairs are component–component, component–junction, junction–bend, pin–bend, pin–label, label–wire, voltage-arrow–branch and figure–caption. Component paths retain 2 cm spans, scale 0.8 and common symbols. Initial visual review found the potentiometer label on its wiper wire; moved the label to the opposite side. Simplified the LDR return and ADC routing by arranging MCU pins in net order. Three branching dots remain at supply, ADC and return rails, with no dots on bends. Full returns terminate at MCU GND without an extra ground glyph. The bus rectangles have direct parallel signal/power wires and explicit module labels. Signal traces are calculated reference waveforms; actual captures remain a bench task.
-
-## Session 2 teaching expansion — inventory before editing
-
-Scope covers the accepted five analog, five I2C, three SPI and three UART figure families, including grounded/floating and disconnected/output-to-output fault states. Initial gaps are missing meter branches, current paths, ADC filtering, effective pull-up topology, internal open-drain states, address wiring, analyzer probes and multi-device connections. The existing five wiring drawings alone cannot explain these behaviours.
-
-Check resistor–resistor and resistor–capacitor spans, component–branch and branch–bend clearances, pin–lead and pin–label spacing, meter–probe polarity, switch–junction lead clearance, wire crossings, bus fan-out junctions, voltage-arrow endpoints, labels against wires and figure bounds against captions. Retain 0.8 scale and 2 cm component spans. Use module-labelled rectangles for physical circuits and label internal switching/capacitance models as explanatory models. Draw actual MCU returns. A crossed signal has no connection without a dot. Additional SPI chip select must agree with the complete provided starter. Record final source and rendered review after rebuilding all three publications.
-
-Final expansion review covered the rebuilt lecture, exercise deck and every companion import. Added current and source-voltage references use their actual node pairs. Meter symbols are upright with red/black probe labels. Pull-up labels were moved onto wider branch spacing. The sensor and analyzer use explicit return wires. SPI fan-out has dots only at its true T-junctions, with upward open-circle MCU pin stems. UART crossings have a gap; the open-wire and unpowered output-to-output cases are distinct. Removed a redundant dangling GND lead from the floating-input illustration and a duplicated caption below the two-reader figure to keep the native header/footer clear. The source uses the fixed 0.8 scale; no component was individually resized.

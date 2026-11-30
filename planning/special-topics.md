@@ -16,7 +16,7 @@ The ESP32 is the heart of the course. Every circuit concept has a corresponding
 MCU code task, and every experiment includes a purposeful code change. Meters and
 network tools help verify the device's behaviour rather than replace MCU work.
 
-Session 1 uses one teaching deck and notebook. Session 2 retains its three publications. Sessions 3–6 are planned.
+Session 1 uses one teaching deck and a local notebook. Sessions 2–6 are planned.
 
 <a id="sto-session-01"></a>
 

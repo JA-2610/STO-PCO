@@ -3,7 +3,7 @@
 Use the ESP32 to connect a circuit, change firmware and measure what happens. Each exercise starts independently. Across six sessions you move from physical signals to networked observations and local control.
 
 1. **[Course introduction](introduction/README.md)** — Start here on your first visit. Read the six-session overview and workshop guide, then set up your fork and local clone.
-2. **[Session index](sessions/README.md)** — Choose the session you are attending. For Session 1, its README follows the deck from Parts per pair and the home setup through Topics in Theory, Exercises and Assignments.
+2. **[Session index](sessions/README.md)** — Open the Session 1 material or browse the plans for Sessions 2–6. The Session 1 README follows the deck from Parts per pair and the home setup through Topics in Theory, Exercises and Assignments.
 
 ## Opening the course PDFs
 

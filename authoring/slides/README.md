@@ -1,7 +1,7 @@
 # IoT Foundations slides
 
 - **[Course overview](iot-foundations-lecture.tex)** — Edit the session summaries. The [shared introduction](course-introduction.tex) supplies the lecturer, STO–PCO example and six-session map in both the overview and Session 1.
-- **[Workshop guide](iot-foundations-workshop.tex)** — Maintain the reading and submission routes for both formats.
+- **[Workshop guide](iot-foundations-workshop.tex)** — Maintain the working and submission route for the session decks.
 
 ## First session
 
@@ -11,7 +11,7 @@
 - **[Figure inventory](figures/README.md)** — Reuse the conceptual and practical diagrams at their specified scale.
 - **[Student entry](../../STO/sessions/session-01/README.md)** — Open the deck, setup guide, notebook template, exercises and assignments.
 
-Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. The Session 1 source uses this directory for shared TeX, the theme, figures and assets. The course guides read topic numbers from the Session 1 build’s LaTeX labels. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 retain the three-PDF structure until migration. Sessions 3–6 are planned.
+Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. The Session 1 source uses this directory for shared TeX, the theme, figures and assets. The course guides read topic numbers from the Session 1 build’s LaTeX labels. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 are planned.
 
 ## Story and teaching direction across the six sessions
 
@@ -45,8 +45,3 @@ Avoid suspense, invented stakeholders, or a fictional character recurring withou
 
 Later sessions retain their accepted course sequence. These story prompts are a
 content plan, not additional units or finished slide decks. The PCO project remains open.
-
-## Session 2 authoring
-
-- **[Session 2 sources](session-02/)** — Shared content supplies the lecture, exercise deck and companion. Run `make session-02` from the root. The build tree is `/tmp/codex/build/STO-PCO-planing/session-02/`.
-- **[Session 2 student entry](../../STO/sessions/session-02/README.md)** — Use the published reading route and project links.

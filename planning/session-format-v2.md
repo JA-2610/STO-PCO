@@ -1,20 +1,16 @@
 # Session deck format v2 (owner decision, 30 November 2026)
 
-Applies to session 1 now and to each later session when it is migrated. Sessions
-not yet migrated keep the legacy format described further below. Where this section
-conflicts with a later section, this section wins for v2 sessions.
+Applies to Session 1 and to all future session material. Sessions 2–6 are planned.
 
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
-  unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
-  companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
+  using the unchanged fh-ooe Beamer class.
 - Keep each v2 session under `STO/sessions/session-NN/`. Its unchanged README
   entry links `session-NN.pdf`, `setup.md`, `notebook-template.md`, the starter
   projects in `exercises/`, the submission guide in `assignments/README.md`
   and the pinout, plotting script and archive in `resources/`.
   The source in `authoring/session-NN/` contains `slides/`, `firmware/`,
   `tests/`, `package-code.py` and `instructor-guide.md`. Keep shared TeX,
-  figures, assets and style in `authoring/slides/`. Session 2 retains its
-  current hierarchy until migration.
+  figures, assets and style in `authoring/slides/`.
 - Begin with the native fh-ooe master title, course introduction and
   session opening. Use short running headings and the full headings in the
   outlines. Use the native part and section pages specified in R12–R15.
@@ -137,15 +133,14 @@ conflicts with a later section, this section wins for v2 sessions.
   fh-ooe vendor files; CourseLink/CourseTarget styling; description-list
   alignment; GitHub fork distribution; jsDelivr links; build and QA paths; no
   claims of untested hardware.
-- Superseded for v2 sessions: the lecture/exercise/companion and handoff bullets in
-  "Course overview and session structure"; "Publication structure and identity";
-  the three-PDF layout in "Publication locations and course entry points"; the
-  Lecture → Exercise → Companion reading order in "Student roadmap and exercise
-  openings"; inventory placement in "Session equipment inventory" (follow the v2 session
-  layout above); per-exercise record.md in "Student records and evidence"; the
-  invariant "keep source listings out of all PDFs" (replaced by the excerpt rule
-  above); the rule that the complete pinout appears in the teaching introduction
-  (v2: photo in Topic 1 and complete pinout in the appendix, linked from Topic 1).
+### Session 2 orientation
+
+Use commit `b8db29635e135dc2fc55afad356d1f4e6e985548` to orient new
+Session 2 work. Its previous student and slide sources are under
+`STO/sessions/session-02/` and `authoring/slides/session-02/`. Firmware and
+instructor material are under `authoring/session-02/`. Read individual files
+with `git show b8db29635e135dc2fc55afad356d1f4e6e985548:<path>`. Build new
+material in the current session format and keep the old structure in history.
 
 ## Six sessions
 
@@ -158,7 +153,7 @@ conflicts with a later section, this section wins for v2 sessions.
 | S5 | 3 | LoRa point-to-point · TTN uplink/decoder/downlink · MCP read tools (E20) |
 | S6 | 3 | MOSFET/PWM/local hysteresis · duty-cycle energy · MCP command tool + transfer to PCO (E21) |
 
-From S2 onward, follow the light reading through each system. Every session supplies its own starter. Session 2 retains its existing practical equipment until migration. Sessions 3–6 are planned.
+From S2 onward, follow the light reading through each system. Plan an independent starter for each exercise.
 
 ## Session 1 revision 1l page and figure plan
 

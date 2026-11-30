@@ -10,6 +10,5 @@
 - **[Sources](references.md)**
 - **[GitHub preparation](github-layout-plan.md)**
 
-- **[Session 2 parts to order](parts-to-order-session-02.md)** — Check inventoried fixtures, conditional shortages and required tools before ordering.
 
 - **[Session deck format v2](session-format-v2.md)** — Find the migration rules and Session 1 figure assignments.

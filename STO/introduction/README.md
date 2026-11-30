@@ -1,7 +1,7 @@
 # Course introduction
 
-1. **[Course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)** — Meet Volker Christian, explore an example PCO system and see what you will do in all six STO sessions.
-2. **[Workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** — Follow the v2 exercise and assignment workflow.
+1. **[Course overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)** — Meet Volker Christian, explore an example PCO system and see what you will do in all six STO sessions.
+2. **[Workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** — Follow the exercise and assignment workflow.
 3. **[Set up your working copy](#get-the-material-from-github)** — Fork the course repository and clone your fork before class.
 4. **[Session index](../sessions/README.md)** — Choose the current session when your working copy is ready.
 
@@ -40,7 +40,7 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## Submission rules
 
-The v2 deck is the course default. Follow the session's deck and assignment
+Follow the session's deck and assignment
 checklists for the required evidence. Mark a missed run Pending and give the
 reason.
 
@@ -70,50 +70,3 @@ reason.
 Feedback is Complete when source, results and explanation agree, Needs correction
 when evidence requires repair, or Pending when a required run or evidence is
 missing. Formal grading weights are specified separately.
-
-## Session 2 (legacy format until migration)
-
-Open the [Session 2 material](../sessions/session-02/README.md) for its lecture,
-exercise deck, companion and submission checklist.
-
-1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
-2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the session's submission README.
-3. **For each exercise**, start at its native section page, then read the briefing for the goal, working time and activity sequence. Follow the task slides and use the matching companion section for detailed wiring, running and troubleshooting.
-4. **Run and investigate**, opening the linked project locally. Predict, build/upload, test and save evidence as you work.
-5. **Check completion** with Show / Submit. Demonstrate the behaviour and use the linked session checklist to check your files.
-6. **Submit the session**, reviewing the general rules and session layout. Finish the records, push evidence and submit one commit link.
-
-### One short record per exercise
-
-Keep each record about one page and include the following fields.
-
-- Exercise ID and pair number P. Record roles as partner A/B.
-- Link to the provided project and its course firmware commit or release.
-  Record any settings changed locally; the provided firmware is accessed in the course repository.
-- IDE/tool version, board, board-core/platform version, library versions and
-  serial speed. Retain platformio.ini for PlatformIO. For Arduino IDE record
-  the selected board and build settings explicitly.
-- Build/upload outcome and live-check status, including the selected board and port.
-- A prediction written before running, plus the exact code setting changed.
-- A test table with Input/action, Expected, Observed, Evidence file and Result.
-  Include two or three rows covering the required behaviour and a relevant edge
-  case or deliberate variation. Use Pass, Fail or Pending.
-- A short interpretation with units and one fault or limitation, including how
-  it was investigated. Link evidence files and distinguish measurements from calculations.
-
-For timing tests identify the setting, timestamp source and observed interval.
-For measurement experiments record component values, sampling settings and units.
-Retain raw data and labelled plots when specified by the session guide.
-
-Screenshots can support an IDE fault, display or dashboard observation.
-When a live check is impractical, attach a successful-upload screenshot and mark
-the live check pending instructor review. Retain raw files for measurement work.
-
-### Submit the session
-
-Commit your result files and records and push to your fork. The provided firmware
-is already available in the course repository and requires no resubmission. Submit
-one GitHub commit link per session through the course submission channel. That
-link identifies the evidence. The notebook or exercise record identifies the course firmware commit
-or release and local settings used for its runs. Record the steps needed
-to reproduce each run. Write the record during practice and interpretation.

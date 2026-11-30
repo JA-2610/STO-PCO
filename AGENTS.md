@@ -15,21 +15,17 @@ Update repository-state statements when history or hosting is established.
 
 ## Session deck format v2 (owner decision, 30 November 2026)
 
-Applies to session 1 now and to each later session when it is migrated. Sessions
-not yet migrated keep the legacy format described further below. Where this section
-conflicts with a later section, this section wins for v2 sessions.
+Applies to Session 1 and to all future session material. Sessions 2–6 are planned.
 
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
-  unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
-  companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
+  using the unchanged fh-ooe Beamer class.
 - Keep each v2 session under `STO/sessions/session-NN/`. Its unchanged README
   entry links `session-NN.pdf`, `setup.md`, `notebook-template.md`, the starter
   projects in `exercises/`, the submission guide in `assignments/README.md`
   and the pinout, plotting script and archive in `resources/`.
   The source in `authoring/session-NN/` contains `slides/`, `firmware/`,
   `tests/`, `package-code.py` and `instructor-guide.md`. Keep shared TeX,
-  figures, assets and style in `authoring/slides/`. Session 2 retains its
-  current hierarchy until migration.
+  figures, assets and style in `authoring/slides/`.
 - Begin with the native fh-ooe master title, course introduction and
   session opening. Use short running headings and the full headings in the
   outlines. Use the native part and section pages specified in R12–R15.
@@ -152,15 +148,14 @@ conflicts with a later section, this section wins for v2 sessions.
   fh-ooe vendor files; CourseLink/CourseTarget styling; description-list
   alignment; GitHub fork distribution; jsDelivr links; build and QA paths; no
   claims of untested hardware.
-- Superseded for v2 sessions: the lecture/exercise/companion and handoff bullets in
-  "Course overview and session structure"; "Publication structure and identity";
-  the three-PDF layout in "Publication locations and course entry points"; the
-  Lecture → Exercise → Companion reading order in "Student roadmap and exercise
-  openings"; inventory placement in "Session equipment inventory" (follow the v2 session
-  layout above); per-exercise record.md in "Student records and evidence"; the
-  invariant "keep source listings out of all PDFs" (replaced by the excerpt rule
-  above); the rule that the complete pinout appears in the teaching introduction
-  (v2: photo in Topic 1 and complete pinout in the appendix, linked from Topic 1).
+### Session 2 orientation
+
+Use commit `b8db29635e135dc2fc55afad356d1f4e6e985548` to orient new
+Session 2 work. Its previous student and slide sources are under
+`STO/sessions/session-02/` and `authoring/slides/session-02/`. Firmware and
+instructor material are under `authoring/session-02/`. Read individual files
+with `git show b8db29635e135dc2fc55afad356d1f4e6e985548:<path>`. Build new
+material in the current session format and keep the old structure in history.
 
 ## Document responsibilities
 
@@ -191,21 +186,13 @@ requirement IDs without reproducing their complete instructions.
 - Student material must support independent completion. ISY supplies only the
   slide-plus-reader structural idea, not content, visual design, explanatory depth,
   wording, or teaching conventions. Surround schematics with explanatory prose.
-- Legacy format; for v2 sessions see Session deck format v2.
-  Supply complete runnable Arduino IDE and PlatformIO projects for every MCU
-  experiment and required variant through GitHub. Both forms share one authoritative
-  implementation. PDFs link to the complete exercise/project directory with its
-  source, configuration and support files. Keep source listings and configuration
-  listings out of all PDFs. Explain what students should inspect, change and observe
-  in prose, with the applicable GitHub link beside the task.
-- At the very beginning, use at most two tool-introduction slides: compare Arduino
-  IDE with PlatformIO, recommend PlatformIO as the more elaborate professional
-  project workflow, then give its installation and first-build steps. The companion
-  expands OS-specific setup; keep the Arduino framework common to both formats.
+- Supply complete runnable Arduino IDE and PlatformIO projects through GitHub
+  from one authoritative implementation. Link the complete project directory
+  with its source, configuration and support files beside each task.
 - Teach interface behaviour with MCU-connected circuit figures and relevant
-  electrical equivalents in the lecture deck. Reuse those authoritative drawings
-  for workshop measurements and companion explanations. Budget circuit comparisons
-  within the existing teaching and interpretation slots.
+  electrical equivalents in the deck. Reuse the authoritative drawings
+  across theory and measurements within the existing teaching budget.
+
 - Explain circuit laws using an actual circuit figure. Draw switches and their
   supply/ground paths explicitly when explaining charging, discharging, or debounce.
 - Configure European CircuitikZ defaults once before the fh-ooe class loads the
@@ -237,39 +224,15 @@ requirement IDs without reproducing their complete instructions.
 
 ## Course overview and session structure
 
-- Reuse the native fh-ooe master title support. The course overview deck has exactly
-  one course master title slide, followed immediately by a map of all six
-  sessions, the course introduction and session summaries. The overview is an ordinary frame,
-  not an extra lecture or part that changes session/unit numbering.
-- The course title, author, institution and semester belong to the common master
-  metadata source. Session exports retain their own native session openings
-  and do not repeat the course introduction.
-- Use `\lecture` for one teaching session, `\part` for one 45-minute teaching
-  unit, `\section` for a substantial topic or experiment, and `\subsection` for a
-  meaningful subdivision. Session 1 has four parts; sessions 2-6 have three each.
-  Do not repeat a session title as a redundant enclosing part.
-- Give each session one native lecture boundary in each slide deck. Use the shared
-  session ID and unit sequence. Navigation headings name the topics clearly.
-- Legacy format; for v2 sessions see Session deck format v2.
-  In each session lecture deck, teach the concepts
-  and retain schematics that explain them. Include exactly one handoff slide per
-  exercise, with its ID, title, allocated practical time from the teaching plan and
-  links to the corresponding exercise in the exercise deck and companion.
-- Legacy format; for v2 sessions see Session deck format v2.
-  Put exercise instructions, practical wiring, worked variants and links to complete GitHub projects in
-  the exercise deck and companion. Keep exercise subsections and code references
-  out of the lecture deck navigation.
-- Keep one authoritative implementation of each session
-  and preserve original session numbering, stable lecture IDs and globally unique
-  navigation targets. Session titles and the six-session overview must agree
-  with the authoritative schedule rather than forming a second curriculum.
-- Legacy format; for v2 sessions see Session deck format v2.
-  The companion follows the actual teaching hierarchy and embeds the corresponding
-  rebuilt slides in order. Reorganising content must preserve access to complete GitHub projects,
-  independent starting points, student explanations and existing usable links.
-- An overview may describe the planned six-session curriculum before all content
-  exists. Mark later-session material as planned; do not present outline headings
-  as completed decks, runnable experiments or tested integrations.
+- Use the native fh-ooe master title, the shared introduction and one summary
+  plus one detail frame per session. Keep the title, author, institution and
+  semester in the common metadata. Keep overview headings outside session
+  counters and align them with the authoritative schedule.
+- Keep one authoritative deck per session. Preserve the native lecture boundary,
+  stable lecture IDs and unique navigation targets. Apply R12–R17 to parts,
+  sections, subsections and opening pages.
+- Mark future material as planned. Link the active session entry and the
+  planned sessions' schedule anchors.
 
 ## Live dashboards and AI access to IoT systems
 
@@ -307,67 +270,22 @@ requirement IDs without reproducing their complete instructions.
 
 ## Publication structure and identity
 
-Legacy format; for v2 sessions see Session deck format v2.
-
-Apply these rules to every session, standalone export and combined publication.
-
-- Give each PDF type one global root, using Lectures, Exercises or Exercise
-  Companion. Preserve the full hierarchy beneath it: session at level 1,
-  teaching unit at 2, section at 3, subsection at 4 and subsubsection at 5.
-  Individual slide explanations may appear at level 6.
-- Use companion tocdepth=4 for the printed contents and bookmarksdepth=6 for
-  the full sidebar outline. Limit printed depth without flattening deeper
-  headings in the PDF bookmark tree. Every companion session must have its
-  original session heading and number.
-- Every teaching session, unit and substantial section starts with exactly one
-  native fh-ooe opening page: lecture lists units, part lists its sections, and
-  section lists its subsections. Apply this to equipment, orientation, theory,
-  exercises and review in every session lecture and exercise deck. A bookmark or
-  a content slide with the same title does not replace the structural opening.
-- Use the native part-page option and the existing shared section-opening command.
-  Do not combine automatic and explicit generation for the same heading, create
-  decorative replacement pages, or generate separate subsection title pages by
-  default. Preserve the established lecture/part/section/subsection hierarchy.
-- Place section content after its opening. For an exercise, put its goal, working
-  time, activity sequence and resource links on the following regular briefing at
-  the same section level, before the task subsections. The lecture retains only
-  the native opening and its one timed handoff, with full tasks in the workshop.
-- The companion imports every actual session, part and section opening, briefing
-  and content slide exactly once in deck order. Attach reader headings to the
-  corresponding opening, and resolve imports through stable source labels rather
-  than manually maintained page numbers. Preserve public exercise destinations.
-- Keep IoT Foundations as the course title. Session openings say
-  Session N — Lectures or Session N — Exercises. Running slide headers identify
-  STO, IoT Foundations and the publication type. The reader cover says
-  IoT Foundations — Exercise Companion with the session identified below;
-  its running header also identifies the course and companion.
-- Apply presentation labels through the existing theme fields and document
-  wrappers. Retain the native fh-ooe layout, palette and vendor-file hashes.
-- Prefix all PDF destinations by publication type. Preserve session IDs and
-  verify internal, external and README links after structural changes.
-  A combined PDF must retain all publication branches and deeper headings.
-- Verify the rendered session opening, native structural page, briefing,
-  companion contents and sidebar hierarchy for each affected publication type.
-  Check numbering and deep nesting explicitly; successful compilation alone
-  does not establish the intended structure.
-- Keep contents-depth changes local to the intended rendering. LaTeX setcounter
-  assignments are global even inside a group; do not use grouping alone to scope
-  them. Prefer the native contents filters and remove obsolete overrides. Verify
-  that session openings retain their unit list, part openings list their sections,
-  and section openings list their topics in both decks and the embedded companion.
-  Inventory repeated structures before editing; check every rendered opening and
-  the complete companion slide order after a structural change.
+Use the native fh-ooe layout and preserve vendor-file hashes. Use a single
+native opening per heading where R12–R15 call for one. Keep the lecture,
+part, section and subsection hierarchy in the PDF bookmarks. After a
+structural change, check the rendered openings, numbering and link targets.
+Scope contents changes with native filters and verify each opening against
+the headings it should list.
 
 ## Publication locations and course entry points
-
-Legacy format; for v2 sessions see Session deck format v2.
 
 The root README introduces the courses. Each course README introduces its children.
 For STO, start with STO/introduction for the two course guides, fork setup and
 shared submission rules. Then use STO/sessions to choose a taught session.
-Each session keeps its three PDFs, projects, resources and submission checklist
-together. Keep editable publication sources under authoring/slides and experiment
-planning cards under planning.
+Each session keeps its deck, projects, resources and assignment checklist
+together. Keep editable session sources under `authoring/session-NN/`, shared
+slide sources under `authoring/slides/`, and experiment planning cards under
+`planning/`.
 
 In every repository README, lead navigation list entries with the descriptive link in bold, followed by when or why to open it. In session indexes, put the session title on the left and the material link on the right. Keep steps without a destination in their natural action order and keep supporting citations with the claims they document.
 
@@ -378,7 +296,7 @@ to the actual files. Include these instructions in downloadable archives.
 PDFs use the same destinations and labels at the point of use. Check README
 links, PDF actions and archive contents after moving a resource.
 
-The course lecture deck owns the global STO–PCO introduction, complete course map
+The course overview owns the global STO–PCO introduction, complete course map
 and a summary plus one more detailed frame for each session. It links to available
 session publications and does not embed their full teaching content. Do not publish
 a second standalone copy of the introduction. Session decks own their full teaching
@@ -386,7 +304,7 @@ content. The course workshop roadmap owns the reading, working and
 submission route and points students to the session index.
 
 Keep overview headings outside the session/unit counters. Each native session
-opening lists only its teaching units. Use native structural pages, mark future
+opening lists the parts specified in R12. Use native structural pages, mark future
 material as planned and align the course map with the authoritative schedule.
 Share course metadata. When a publication moves or changes name, update sources,
 build targets, student entry points, PDF links and validation metadata together;
@@ -413,44 +331,20 @@ remove obsolete copies instead of retaining competing entry points.
 
 ## Student roadmap and exercise openings
 
-Legacy format; for v2 sessions see Session deck format v2.
-
-Introduce the course lecture overview and workshop guide once at course entry. Session pages separate preparation and the lecture–exercise–companion sequence from projects and practical resources.
-In each session README, start each numbered reading step with its bold document link:
-Lecture deck, Exercise deck, Exercise companion, Submission checklist, in that order.
-Link every repository-hosted teaching PDF through https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/ followed by its repository path. Preserve exercise destinations using the PDF URL fragment `#nameddest=…`. Use the shared PDF base URL in TeX. Keep third-party references at their publishers.
-Follow each link with when and how to use it. Omit the session number from these labels.
-Link both general and session submission rules; students check them before
-collecting evidence and again at completion. Projects, board references, code
-variants, plotting tools and optional archives belong in a separate resources
-section, accessed when an exercise calls for them. Do not imply that the full
-companion or every supporting file must be read before practical work begins.
-
-Provide STO/introduction/workshop-guide.pdf from its editable source under authoring/slides. It gives the reading order from session README to equipment/documentation
-slides, exercise overview, task slides, companion explanations, local project,
-Show / Submit and session submission.
-Use the existing exercise section inside its teaching-unit part for the native
-section page. Follow it with a briefing containing ID/title, goal, scheduled
-practical time, activity sequence, project links and checklist link. Keep both
-pages at the same section level before its task subsections and embed them in
-the companion. End with Show / Submit.
-Lecture handoffs link to the overview and remain one slide per exercise.
-Detailed procedures belong in the workshop/companion and required filenames in
-the session submission guide.
+Introduce the course overview and workshop guide at the course entry. Use the
+session README to introduce the home setup, deck, exercise starters, resources,
+local notebook and assignment guide. Follow each link with when and how to use
+it. Link repository PDFs through `https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/`
+and use the shared PDF base URL in TeX. Keep third-party references at their
+publishers. Introduce task-specific resources when the exercise calls for them.
 
 ## Session equipment inventory
 
-Legacy format; for v2 sessions see Session deck format v2.
-
-Every session exercise deck starts with a complete parts-and-tools inventory,
-inside a section of its first teaching-unit part. Include quantities per pair,
-exact board/part variants, component values and ratings, power/data cables,
-jumpers, switches, adapters, measurement equipment and required software/resources.
-State reuse assumptions and distinguish optional shared instruments and conditional
-adapters. The companion embeds those same slides and explains preparation details.
-Keep the inventory in the authoritative session TeX and check it against every
-required practical circuit. Equipment preparation belongs inside the existing
-session structure and teaching budget.
+List quantities per pair, exact board and part variants, components and ratings,
+power and data cables, jumpers, switches, adapters, measuring equipment, software
+and resources. State reuse assumptions and distinguish optional shared
+instruments and conditional adapters. Place the inventory as specified in R12
+and check it against every practical circuit students must build.
 
 ## Student records and evidence
 
@@ -463,31 +357,14 @@ pair by its number in the folder and file names. Use the session's submission
 guide for requirements and the deadline.
 The live check continues in class for both partners.
 
-The following exercise records and commit-link submission apply to legacy
-sessions until they migrate.
-
-Require results/session-NN/eNN/record.md and the exercise-specific evidence files
-in each student fork. STO/introduction/README.md owns the shared submission rules.
-Each authored session has its own session-NN/submission/README.md for its required
-directory layout and exercise evidence. Link both guides in the opening exercise
-documentation slide and companion. Each Show / Submit checklist links directly
-to its exercise heading in that session guide.
-Use one opening exercise slide for those rules and a short Show / Submit box at
-the end of each exercise. Identify the provided firmware project and its course
-commit or release, board and changed settings. Require two or three test cases
-with action, expectation, observation and outcome, including an edge case or
-variation. Request evidence matched to the learning objective, with raw data and
-labelled plots for measured responses. The provided firmware requires no resubmission.
-Students push records and evidence and submit one commit link per session.
-The live check covers board/port selection, build/upload and a predicted behaviour
-demonstrated by each student. An upload screenshot can support a check when a live
-demo is impractical. Record missing runs and pending live checks explicitly.
-Keep evidence work and instructor checks inside the agreed unit budgets.
+Record changed settings, expected and observed results, and any pending run in
+the local notebook. Match evidence to the objective and retain raw data and
+labelled plots for measured responses. Keep live checks and evidence work
+inside the agreed unit budgets.
 
 ## Visible student links
 
-Use blue, underlined text for student-facing PDF links in lecture slides, exercise
-slides and companion prose. Use the shared CourseLink and CourseTarget commands
+Use blue, underlined text for student-facing links in course and session PDFs. Use the shared CourseLink and CourseTarget commands
 in authoring/slides/course-repository.tex. Keep the clickable text descriptive and the
 underline visible in grayscale. Review wrapping and link hit areas in rendered
 PDFs. Apply the shared styling outside the vendor fh-ooe files.
@@ -508,7 +385,7 @@ In Beamer, use the native `\begin{description}[<widest actual label>]` interface
 for each list, measured in its active font/template, and retain native right
 alignment. Do not rely on the default width or a character-count estimate. If a
 label or font changes, re-evaluate the sample. Check the remaining body width
-inside columns. For article/companion lists, use that document class's supported
+inside columns. For article-class lists, use that document class's supported
 list interface to establish the same right-alignment and width invariant; Beamer's
 optional width sample is not portable to an ordinary article description list.
 
@@ -637,13 +514,13 @@ every external MCU signal together with its physical return connection.
 - Check junction necessity and routing visually in every rendered circuit as well
   as in its LaTeX. Trace conductors and inspect real branches, elbows, pin leads,
   and component connections at useful magnification. A successful compile or source
-  audit alone is insufficient. Re-render and inspect each affected slide and its
-  companion placement after changes; record the review in the spacing inventory.
+  audit alone is insufficient. Re-render and inspect each affected slide, then
+  record the review in the spacing inventory.
 - Orient measurement equipment correctly. Instrument letters, displays, scales,
   channel names, and polarity markings stay upright/readable relative to the page,
   independently of the connected branch direction. Prefer native symbols with
   upright text (for example CircuitikZ `rmeter,t=V`); use real symbol anchors for
-  leads. Check every instrument in both decks and the companion visually, including
+  leads. Check every instrument in the deck visually, including
   rotated/vertical placements and red/black probe polarity. Do not infer correctness
   from successful compilation or from the schematic source alone.
 - When a source symbol models an MCU output, enclose it in a clearly labelled
@@ -652,12 +529,11 @@ every external MCU signal together with its physical return connection.
   battery in parallel with a separately depicted physical GPIO connection.
   Practical wiring figures use the actual board pins without that model source.
   Reuse the same labelled model across related theory slides and explain its
-  distinction from physical wiring in the companion.
+  distinction from physical wiring in the teaching deck.
 - A purely conceptual circuit without an MCU interface must not imply an omitted
   connection. Explain its scope, and connect the concept to the actual MCU example.
-- Legacy format; for v2 sessions see Session deck format v2.
-  Show the selected board photograph and complete manufacturer pinout once in the
-  teaching introduction. In subsequent complete practical circuits, represent the
+- Show the selected board photograph in the first relevant topic and link
+  the complete manufacturer pinout in the appendix. In practical circuits, represent the
   board by a labelled rectangle and draw only the required pins, with correct GPIO
   numbers, plus applicable 3V3 and GND connections. Match firmware constants to those
   labels. Explain that the readable symbol arrangement is not a physical pinout.
@@ -686,8 +562,7 @@ This owner correction supersedes the earlier clone-or-Download-ZIP directions. A
 Do not require students to run authoring generators or LaTeX to use the examples.
 Open one project containing platformio.ini rather than the whole repository.
 
-The shared TeX reference is `authoring/slides/course-repository.tex`; both decks and the
-companion use it. Use the public course URL and working `main` branch project-directory links.
+Use `authoring/slides/course-repository.tex` in the course and session PDFs. Use the public course URL and working `main` branch project-directory links.
 Verify PDF links against published repository contents after each publication.
 
 `planning/github-layout-plan.md` records the student/authoring/planning separation.
@@ -711,13 +586,10 @@ behaviour; it does not simulate analog physics or establish a hardware result.
 Canonical source: `/home/voc/Documents/Hagenberg/STO-PCO-planing`.
 Temporary slide build: `/tmp/codex/build/STO-PCO-planing/session-01/`.
 Temporary visual QA: `/tmp/codex/artifacts/STO-PCO-planing/session-01/`.
-Workshop/reader and firmware builds: `/tmp/codex/build/STO-PCO-planing/workshop/`.
-Workshop visual QA: `/tmp/codex/artifacts/STO-PCO-planing/workshop/`.
+Firmware and host checks: `/tmp/codex/build/STO-PCO-planing/workshop/`.
 Concurrent firmware checks need separate build/cache paths; SCons cache metadata
 was observed to collide when two processes shared one cache directory.
-Session 2 publications and firmware checks use `/tmp/codex/build/STO-PCO-planing/session-02/`; visual QA uses `/tmp/codex/artifacts/STO-PCO-planing/session-02/`.
 No persistent build is configured. Keep LaTeX intermediate files outside the repository.
-The companion resolves each embedded workshop slide by its exported label; preserve public exercise destinations when reordering material.
 
 The user explicitly selected this path outside the global projects directory.
 Keep repository artifacts here. Additional temporary task artifacts, if needed,
