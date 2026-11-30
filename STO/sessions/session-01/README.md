@@ -3,9 +3,9 @@
 On 1 December 2026 you will identify firmware from its on-board LED blink code and serial start message, wire an external LED and a divider, record capacitor charging and count reliable button presses. Before class, install your tools, clone your fork and successfully build Blink at home with USB unplugged. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a USB-C data cable and your laptop.
 
 1. **[Install your toolchain and build Blink](tools.md)** — Use PlatformIO in VS Code. Arduino IDE is the supported alternative. PlatformIO CLI is optional. Install Python and Git, fork and clone the repository, then build with USB unplugged. The guide also covers serial capture.
-2. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — Start with the opening and toolchain setup pages, then use each topic opening to choose the problem, theory, idea, workflow where included, electronics, code, review or assignment. Find the pair kit after the introduction and the board pinout and workflow fixes in the appendix.
+2. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — We cover Topics 1.1–1.4 together, then take a break. Open Before you start for bench setup and serial capture. Do Exercises 1.1–1.4 in pairs and take the kit home for Assignments 1.1–1.4. Bring it back to Session 2.
 3. **[Notebook template](submission/notebook-template.md)** — Copy it to `results/session-01/README.md` in your fork and fill in the tables as you work.
-4. **[Submission checklist](submission/README.md)** — Collect the files for four Moodle assignments. Submit once per pair and topic, using your assigned pair number. All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
+4. **[Submission checklist](submission/README.md)** — Collect the files for Moodle Assignments 1.1–1.4. Submit once per pair and topic, using your assigned pair number. All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
 
 ## At the bench
 
@@ -26,7 +26,7 @@ Open the supplied `.ino` in Arduino IDE or the folder with `platformio.ini` in
 PlatformIO. The files use the same program and line numbers. For the debounce
 window trials, edit the e04-debounce starter using the values in the deck.
 
-- **[Projects](projects/README.md)** — Open the starter named in the tutorial. Each topic has an independent starting point. Topic 1 uses GPIO2 with USB only. If its LED does not blink after a successful upload, follow the deck's GPIO23 fallback and unplug USB before wiring.
+- **[Projects](projects/README.md)** — Open the starter named in the tutorial. Each exercise has an independent starting point. Exercise 1.1 uses GPIO2 with USB only. If its LED does not blink after a successful upload, follow the deck's GPIO23 fallback and unplug USB before wiring.
 - **[Practical resources](resources/README.md)** — Find the board references, plotting script and optional project archive.
 
 The instructor supplies the 3.3 V Schmitt fixture on GPIO33. A shared

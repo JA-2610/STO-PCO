@@ -5,7 +5,7 @@
 
 ## First session
 
-- **[Session deck source](session-01-v2/session-01.tex)** — The master title and shared introduction lead to the native session opening, four topic files, formula sheet and appendix.
+- **[Session deck source](session-01-v2/session-01.tex)** — The master title and shared introduction lead to the native session opening. The main source includes the home setup, theory topics, bench preparation, paired exercises, assignments, formulas and appendix in that order.
 - **[Reusable tutorial layout](session-layout.tex)** — Keep tutorial actions, the assigned figure or output, checkpoint and notebook together.
 - **[Session format and page plan](../../planning/session-format-v2.md)** — Check the page budget and the owner’s slide plan.
 - **[Figure inventory](figures/README.md)** — Reuse the conceptual and practical diagrams at their specified scale.

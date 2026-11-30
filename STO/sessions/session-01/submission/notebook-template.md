@@ -6,14 +6,14 @@
 
 Enter predictions first. Record actual observations with units. Mark each trial Pass, Fail or Pending and explain a missing run.
 
-| Block | Builder | Coder | Starter and local settings changed |
+| Exercise | Builder | Coder | Starter and local settings changed |
 | --- | --- | --- | --- |
-| E01 | | | e01-blink |
-| E02 | | | e02-led, e02-divider |
-| E03 | | | e03-rc |
-| E04 | | | e04-level, e04-edges, e04-debounce |
+| Exercise 1.1 | | | e01-blink |
+| Exercise 1.2 | | | e02-led, e02-divider |
+| Exercise 1.3 | | | e03-rc |
+| Exercise 1.4 | | | e04-level, e04-edges, e04-debounce |
 
-## E01 · Identify the running program
+## Exercise 1.1 · Identify the running program
 
 | Trial | Predicted pulses per group and period, or serial symptom | Observed pulses and period, or serial symptom | ON / short OFF / long dark intervals (ms) and exact banner | Result |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ and Upload results and the GPIO you used. If you used the external GPIO23
 fallback, record why and how you wired it. Explain what changed when you
 broke and repaired the serial link.
 
-## E02 · LED loop and divider
+## Exercise 1.2 · LED loop and divider
 
 | GPIO23 steady HIGH | Predicted current (mA) | U_GPIO (V) | U_R (V) | U_LED (V) | U_R / 330 Ω (mA) | Loop residual (V) | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ broke and repaired the serial link.
 
 Which change affected timing? Which affected voltage?
 
-## E03 · Read the time constant
+## Exercise 1.3 · Read the time constant
 
 | R, C = 100 µF | SAMPLE_MS / PHASE_MS | Predicted τ (s) | GPIO18 HIGH (V) | Samples bracketing 63.2% of the step (ms, mV) | Estimated τ (s) | Clipping or other limitation | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Which change affected timing? Which affected voltage?
 
 Keep `rc-10k.csv`, `rc-10k.svg`, `rc-22k.csv` and `rc-22k.svg` beside this notebook. Explain the effect of sampling interval versus resistance:
 
-## E04 · Count presses while the heartbeat runs
+## Exercise 1.4 · Count presses while the heartbeat runs
 
 | Input mode | Prediction | Released level | Pressed level | Result |
 | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Use these entries as the text for your [submission checklist](https://github.com
 your own settings, predictions, measurements and explanations. Keep units
 and cite the appropriate log lines.
 
-### Assignment 1 · Firmware signature
+### Assignment 1.1 · Give your program its own signature
 
 - Pair number, VERSION, PULSE_MS, PAUSE_MS and exact start message:
 - Predicted period and calculation:
@@ -98,7 +98,7 @@ and cite the appropriate log lines.
 - Predicted vs. measured period and deviation (ms):
 - What the pattern proves compared with a steady light (two sentences):
 
-### Assignment 2 · Divider and LED loop
+### Assignment 1.2 · Swap the divider and check the energy budget
 
 - Pair number, REPORT_MS and measured 3V3:
 - Tap prediction using the measured supply, observed log intervals and explanation of the ADC–meter difference:
@@ -117,7 +117,7 @@ and cite the appropriate log lines.
 
 - LED loop residual (V) and interpretation:
 
-### Assignment 3 · Your time constant
+### Assignment 1.3 · Predict and measure your own time constant
 
 - Pair number, resistor arrangement, effective resistance and capacitance:
 - Predicted time constant, SAMPLE_MS and PHASE_MS with justification:
@@ -125,7 +125,7 @@ and cite the appropriate log lines.
 - Interpolated time, calculated time constant and percentage deviation:
 - Clipped samples, impact of part tolerance and impact of sample spacing:
 
-### Assignment 4 · One accepted event per press
+### Assignment 1.4 · Build a counter you can trust
 
 - Pair number, alive interval and predicted count for ten presses:
 - Edge count, overflow flag and timestamps showing bounce:

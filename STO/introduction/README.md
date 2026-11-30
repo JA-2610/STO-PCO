@@ -7,7 +7,7 @@
 
 ## Before Session 1
 
-1. **[Install your toolchain](../sessions/session-01/tools.md#install-and-check-your-toolchain).** Choose VS Code with PlatformIO, PlatformIO in a terminal, or Arduino IDE.
+1. **[Install your toolchain](../sessions/session-01/tools.md#install-and-check-your-toolchain).** Use PlatformIO in VS Code. Arduino IDE is the alternative and PlatformIO CLI is optional.
 2. **[Get your working copy](#get-the-material-from-github).** Fork the course repository and clone your own fork. Then [build the supplied Blink program](../sessions/session-01/tools.md#build-and-run-the-same-blink-program) with USB unplugged.
 3. **Check Python 3.** In a terminal run `python3 --version` (on Windows, `py --version`). You will use it to plot the capacitor response.
 4. **[Start Session 1](../sessions/session-01/README.md).** Bring your board, a data-capable USB-C cable and the laptop on which you built Blink.
@@ -34,7 +34,7 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## How to work through a session
 
-**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four topics and record the checkpoints in one notebook. You start by identifying a program from its on-board LED blink code and serial start message. The pair kit follows the introduction. The appendix has the board pinout and workflow fixes.
+**[Session 1](../sessions/session-01/README.md)** — The deck opens with the kit and home checklist. In class we cover Topics 1.1–1.4 together, then take a break. Open Before you start and do Exercises 1.1–1.4 in pairs, keeping one notebook. Take the kit home for Assignments 1.1–1.4 and bring it back to Session 2.
 
 ### Sessions using the legacy three-PDF format
 
@@ -63,7 +63,7 @@ Pending and give the reason.
 4. **Graded work.** Use the pair number P you receive in class and submit once per
    pair and topic in Moodle. Include the required raw logs and a setup photo with
    a paper note showing P. The [Session 1 submission guide](../sessions/session-01/submission/README.md)
-   lists the four assignments, file names and deadline (Thu, 10 Dec 2026,
+   lists Assignments 1.1–1.4, file names and deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
 
 ### One short record per exercise (legacy sessions)

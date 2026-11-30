@@ -1,14 +1,15 @@
 # Session 1 · Moodle submission
 
-All four assignments are due **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**.
+Take the kit home after Exercises 1.1–1.4. Bring it back to Session 2.
+Assignments 1.1–1.4 are due **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**.
 Your instructor gives your pair a number **P** in class. Use it in your settings,
 file names and photos. Open Session 1 in Moodle and use the Assignment activity
-with the matching topic number. One partner uploads for the pair. Check that
+named S01 · Assignment 1.y for the matching exercise. One partner uploads for the pair. Check that
 Moodle shows the files as submitted for the group.
 
 ## In class and after class
 
-1. **Guided tutorial.** Follow Do, Expect and If not on the
+1. **Exercises 1.1–1.4.** After the theory and break, follow Do, Expect and If not on the
    [session slides](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf).
    Predict first, compare with what happens and try the suggested check if it differs.
 2. **Notebook.** Copy the [template](notebook-template.md) to
@@ -17,20 +18,20 @@ Moodle shows the files as submitted for the group.
    sections give you text to copy into the results files for Moodle.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates one
    predicted change. Mark a missed check Pending with the reason.
-4. **Graded work.** Repeat each topic's experiment with the change for P. Submit
+4. **Graded work.** Repeat the corresponding exercise with the change for P. Submit
    one set of files per pair and topic in Moodle. Collect fresh evidence with your pair-specific settings.
 
 ## Prepare your files
 
 Keep the tutorial captures in your notebook. The slides give starter defaults
 and their original line numbers. If you already changed a setting in class,
-set its new pair value in your current file. For Assignment 2, restore a steady
-LED output before measuring, and for Assignment 4 restore the 20 ms acceptance
+set its new pair value in your current file. For Assignment 1.2, restore a steady
+LED output before measuring, and for Assignment 1.4 restore the 20 ms acceptance
 window before editing the loop.
 
 - Name each file `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use two digits for the
   session, topic and pair number (for example, pair 3 uses `p03`).
-  A Topic 1 example is `s01-t01-p03-blink.log`.
+  An Assignment 1.1 example is `s01-t01-p03-blink.log`.
 - In each submission, include a photo of your real setup with a paper note
   showing your pair number in the same frame. Keep the relevant parts and
   connections visible. Name it with a `-setup.jpg` or `-setup.png` suffix.
@@ -41,7 +42,7 @@ window before editing the loop.
 - Copy predictions, measurements with units and explanations into a `-results.md`,
   `-results.txt` or `-results.pdf` file. Review the files in Moodle before submitting.
 
-## Assignment 1 · Give your program its own signature
+## Assignment 1.1 · Give your program its own signature
 
 Upload the modified source (`.cpp` or `.ino`), the blink log, the setup photo and
 your results. Include the expected period and the measured periods from at least
@@ -51,7 +52,7 @@ blink pattern proves.
 Check that the log includes `E01 pair <P> version <N>` with your numbers and that
 the measured periods are within ±10 ms of the prediction.
 
-## Assignment 2 · Swap the divider and check the energy budget
+## Assignment 1.2 · Swap the divider and check the energy budget
 
 Upload the divider log with the new report interval, the setup photo, and
 two tables with predicted, meter and ADC columns and units. Use one table
@@ -61,7 +62,7 @@ voltages, LED current and resistor power. Explain the ADC–meter difference
 and the loop residual. The log intervals should match your `REPORT_MS` and the
 magnitude of the residual should be below 0.1 V or explained.
 
-## Assignment 3 · Predict and measure your own time constant
+## Assignment 1.3 · Predict and measure your own time constant
 
 Upload the raw CSV or log, your SVG with both charge and discharge,
 the setup photo and your calculation. Include the two times and voltages
@@ -70,6 +71,7 @@ constant and its percentage deviation. Justify `SAMPLE_MS` and `PHASE_MS`,
 mark clipped samples and discuss component tolerance and sample spacing.
 For your crossing, take two consecutive phase 1 samples just below and
 above 0.632 times the measured drive voltage. Use matching voltage units.
+If a sample equals the target, use its timestamp directly.
 The fraction of the sample interval is (target − lower voltage) divided by
 (upper voltage − lower voltage). Add that fraction of the time interval to the
 first timestamp. That crossing time estimates τ. Compute the deviation as
@@ -77,7 +79,7 @@ first timestamp. That crossing time estimates τ. Compute the deviation as
 If the log has no usable crossing, keep it and describe what prevented
 the measurement.
 
-## Assignment 4 · Build a counter you can trust
+## Assignment 1.4 · Build a counter you can trust
 
 Upload the modified source (`.cpp` or `.ino`), the raw edge dump for ten presses,
 the modified counter log for ten presses, the setup photo and a table covering

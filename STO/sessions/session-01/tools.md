@@ -114,12 +114,12 @@ set `git config user.name "Your Name"` and `git config user.email "you@example.o
 inside the clone, using your own details. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
-[Session 1 submission guide](submission/README.md) to submit the graded files
-in Moodle.
+[Session 1 submission guide](submission/README.md) to submit the graded files for Assignments 1.1–1.4 in Moodle. Take the kit home
+for the assignments and bring it back to Session 2.
 
 ## Build and run the same blink program
 
-At home, stop after one successful build with USB unplugged. At the bench, follow the upload and monitor steps.
+At home, stop after one successful build with USB unplugged. After Topics 1.1–1.4 and the break, use these upload and monitor steps in Before you start. Then start Exercise 1.1.
 Build or Verify compiles the code. Upload writes the compiled program to the
 board. Monitor shows the text the running program sends back.
 
@@ -182,7 +182,7 @@ change to its project folder before running these commands.
    **→ Upload**. When the IDE reports **Done uploading**, choose
    **Tools → Serial Monitor**, set **115200 baud**, and press **RST**.
    Look for the same banner and timestamps. To send `a` or `d` for
-   E04, select **No line ending**, type in the monitor input and press **Enter**.
+   Exercise 1.4, select **No line ending**, type in the monitor input and press **Enter**.
 3. Edit the setting named in the deck in your `.ino`. Its contents match
    `src/main.cpp`, including the cited line numbers. Save, Verify and Upload
    again, and reopen Monitor. For the next exercise, open its own `.ino`.
@@ -249,7 +249,7 @@ if the CLI reports an unsupported port option.
 ### Evaluate and save the evidence
 
 - **Blink code.** Keep the banner and at least two complete groups for comparison.
-  For Assignment 1 save at least four complete groups from your edited program.
+  For Assignment 1.1 save at least four complete groups from your edited program.
   Match the reported version to the visible pulse count. Subtract consecutive
   timestamps to find the lit and dark intervals, and compare the first ON
   timestamp of successive groups to find the group period.
@@ -270,9 +270,8 @@ if the CLI reports an unsupported port option.
   ten times, then send `d`. Save the printed count, overflow flag, `edge,t_us`
   header and timestamp rows as `edges.txt`. Compare the count with your
   physical presses and look for closely spaced edges. Send the commands in
-  the IDE Monitor, where you can control the line ending. For this trial keep
-  input and capture in the IDE. Arduino CLI capture is useful for output-only
-  trials.
+  the PlatformIO VS Code or terminal monitor, or use Arduino IDE with
+  No line ending. Arduino CLI capture is for output-only trials.
 
 Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
 notebook. Record the source version, settings, expected and observed results.
