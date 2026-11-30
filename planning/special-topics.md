@@ -16,11 +16,13 @@ The ESP32 is the heart of the course. Every circuit concept has a corresponding
 MCU code task, and every experiment includes a purposeful code change. Meters and
 network tools help verify the device's behaviour rather than replace MCU work.
 
-Session 1 has slides, a companion and complete projects. Sessions 2–6 below are teaching plans. Starters and timings for those sessions still require implementation and rehearsal.
+Session 1 uses one teaching deck and notebook. Session 2 retains its three publications. Sessions 3–6 are planned.
 
 <a id="sto-session-01"></a>
 
 ## Session 1 - Physical circuits and ESP32 behaviour
+
+**[Session deck format v2](session-format-v2.md)** — Follow the four-block route and the assigned figures. The [instructor guide](../authoring/session-01/instructor-guide.md) gives the soft classroom budget.
 
 Purpose: establish the development workflow, recap only the electronics needed for
 the experiments, and connect circuit behaviour to observable program behaviour.
@@ -31,7 +33,7 @@ Materials: ESP32 kit, breadboard, meter, LED/button, resistors, capacitor, USB c
 | 1.1 | 45 | E01 | 10: motivate the two-course progression and inspect the actual board. 25: flash, change LED timing, and inspect serial output. 10: explain the flash/run/observe path. | Each pair modifies and observes a running program. |
 | 1.2 | 45 | E02 | 10: Ohm, Kirchhoff, resistor networks, voltage levels, common ground. 25: drive an LED from ESP32 code, read a divider with the ADC, change the reporting interval, and cross-check with a meter. 10: reconcile predictions and device observations. | Calculations, circuit sketch, modified code, and measured/printed values. |
 | 1.3 | 45 | E03 | 12: capacitance, RC charging/discharging curves, and the time constant. 23: acquire a timestamped RC curve with the ESP32, modify sampling interval, and compare a changed R or C. 10: explain circuit response and sampling effects. | Modified acquisition code, labelled curves, and correct distinction between physical and sampling changes. |
-| 1.4 | 45 | E04 | 10: GPIO inputs, pull-ups, bounce, RC filtering and hysteresis, and nonblocking acceptance. 25: compare a raw button, prepared RC/Schmitt fixture, and software debounce; change the stable-time setting. 10: explain counts, delay, and timing limits using the supplied traces. | Code changes, circuit explanation, and raw/hardware/software event-count comparison. |
+| 1.4 | 45 | E04 | 10: GPIO inputs, pull-ups, bounce, RC filtering and hysteresis, and nonblocking acceptance. 25: compare a raw button and software debounce, with an optional instructor RC/Schmitt demo; change the stable-time setting. 10: explain counts, delay, and timing limits using the supplied traces. | Code changes, circuit explanation, and raw-edge vs. accepted-press comparison. |
 
 Use the [course lecture introduction](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) for the two-course motivation within the first unit's introduction. Its session summaries provide course reference material within the existing budget.
 

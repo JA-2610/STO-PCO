@@ -13,6 +13,64 @@ The initial default-branch name is `main`; initial planning work uses
 The publication branch is `main`.
 Update repository-state statements when history or hosting is established.
 
+## Session deck format v2 (owner decision, 30 November 2026)
+
+Applies to session 1 now and to each later session when it is migrated. Sessions
+not yet migrated keep the legacy format described further below. Where this section
+conflicts with a later section, this section wins for v2 sessions.
+
+- One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
+  unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
+  companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
+- Structure: native session title; at most two framing slides (motivation; today
+  and how we work); one block per teaching unit; two wrap-up slides; a short
+  appendix (pins and parts, troubleshooting). Each block is one native `\part` page
+  followed by Theory (1–3 slides), Tutorial (4–6 slides) and at most one ★
+  Explore/Demo topic (one or two slides). No section or subsection opening pages,
+  no repeated contents slides, no per-project link slides.
+- Theory slides: one idea per slide; conceptual circuits (reference-ground symbols,
+  labelled ESP32 output model); mathematics attached to the actual circuit.
+  Tutorial slides: the board-rectangle practical wiring figures
+  (`figures/workshop-circuits.tex`). The owner assigns figures per slide in the
+  session plan (`planning/session-format-v2.md`); follow that assignment.
+- Tutorial slides use one fixed layout. Title "Tutorial B.S · <action>". Left:
+  at most four numbered actions, including a prediction. Right: the assigned
+  figure, expected serial output or plot. Footer bar: "✓ Checkpoint" (observable
+  success criterion) and "📝" (notebook entry). The first tutorial slide that uses
+  a project carries its CourseLink.
+- Short code excerpts (at most 8 lines: the constants students change, or a pattern
+  being taught) and expected serial output are allowed. Complete sources stay in
+  the GitHub projects. Expected output is derived from the actual firmware;
+  numeric values are marked as calculated/expected, never as measured.
+- No minute counts on student slides. A soft time budget lives in the instructor
+  guide. The core path takes about 70% of a block; ★ slides are optional and
+  absorb fast pairs. Every block starts from its own supplied project, so a late
+  pair can join the next block.
+- One project per block where possible, with constants students change.
+  Worked-variant projects are not linked from v2 decks.
+- One notebook per session: `results/session-NN/README.md`, created from a
+  supplied template with prefilled tables, plus the plots/CSV it lists. One commit
+  link per session. The live check is unchanged.
+- Breadboard views are a later improvement.
+- Page budget including part pages and appendix: at most 42 for a 4-unit session,
+  at most 36 for a 3-unit session.
+- Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
+  code change; independent starts; all circuit-drawing rules (European CircuitikZ,
+  spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
+  board/pinout rules, labelled model sources); the debounce distinction; unchanged
+  fh-ooe vendor files; CourseLink/CourseTarget styling; description-list
+  alignment; GitHub fork distribution; jsDelivr links; build and QA paths; no
+  claims of untested hardware.
+- Superseded for v2 sessions: the lecture/exercise/companion and handoff bullets in
+  "Course overview and session structure"; "Publication structure and identity";
+  the three-PDF layout in "Publication locations and course entry points"; the
+  Lecture → Exercise → Companion reading order in "Student roadmap and exercise
+  openings"; inventory placement in "Session equipment inventory" (it moves to the
+  appendix); per-exercise record.md in "Student records and evidence"; the
+  invariant "keep source listings out of all PDFs" (replaced by the excerpt rule
+  above); the rule that the complete pinout appears in the teaching introduction
+  (v2: photo in block 1, complete pinout in appendix A1, referenced from block 1).
+
 ## Document responsibilities
 
 - `README.md`: entry point, agreed budgets, and planning status.
@@ -42,7 +100,8 @@ requirement IDs without reproducing their complete instructions.
 - Student material must support independent completion. ISY supplies only the
   slide-plus-reader structural idea, not content, visual design, explanatory depth,
   wording, or teaching conventions. Surround schematics with explanatory prose.
-- Supply complete runnable Arduino IDE and PlatformIO projects for every MCU
+- Legacy format; for v2 sessions see Session deck format v2.
+  Supply complete runnable Arduino IDE and PlatformIO projects for every MCU
   experiment and required variant through GitHub. Both forms share one authoritative
   implementation. PDFs link to the complete exercise/project directory with its
   source, configuration and support files. Keep source listings and configuration
@@ -100,18 +159,21 @@ requirement IDs without reproducing their complete instructions.
   Do not repeat a session title as a redundant enclosing part.
 - Give each session one native lecture boundary in each slide deck. Use the shared
   session ID and unit sequence. Navigation headings name the topics clearly.
-- In each session lecture deck, teach the concepts
+- Legacy format; for v2 sessions see Session deck format v2.
+  In each session lecture deck, teach the concepts
   and retain schematics that explain them. Include exactly one handoff slide per
   exercise, with its ID, title, allocated practical time from the teaching plan and
   links to the corresponding exercise in the exercise deck and companion.
-- Put exercise instructions, practical wiring, worked variants and links to complete GitHub projects in
+- Legacy format; for v2 sessions see Session deck format v2.
+  Put exercise instructions, practical wiring, worked variants and links to complete GitHub projects in
   the exercise deck and companion. Keep exercise subsections and code references
   out of the lecture deck navigation.
 - Keep one authoritative implementation of each session
   and preserve original session numbering, stable lecture IDs and globally unique
   navigation targets. Session titles and the six-session overview must agree
   with the authoritative schedule rather than forming a second curriculum.
-- The companion follows the actual teaching hierarchy and embeds the corresponding
+- Legacy format; for v2 sessions see Session deck format v2.
+  The companion follows the actual teaching hierarchy and embeds the corresponding
   rebuilt slides in order. Reorganising content must preserve access to complete GitHub projects,
   independent starting points, student explanations and existing usable links.
 - An overview may describe the planned six-session curriculum before all content
@@ -153,6 +215,8 @@ requirement IDs without reproducing their complete instructions.
   foundations within the chosen full system; its project theme remains open.
 
 ## Publication structure and identity
+
+Legacy format; for v2 sessions see Session deck format v2.
 
 Apply these rules to every session, standalone export and combined publication.
 
@@ -205,6 +269,8 @@ Apply these rules to every session, standalone export and combined publication.
 
 ## Publication locations and course entry points
 
+Legacy format; for v2 sessions see Session deck format v2.
+
 The root README introduces the courses. Each course README introduces its children.
 For STO, start with STO/introduction for the two course guides, fork setup and
 shared submission rules. Then use STO/sessions to choose a taught session.
@@ -254,6 +320,8 @@ remove obsolete copies instead of retaining competing entry points.
 
 ## Student roadmap and exercise openings
 
+Legacy format; for v2 sessions see Session deck format v2.
+
 Introduce the course lecture overview and workshop guide once at course entry. Session pages separate preparation and the lecture–exercise–companion sequence from projects and practical resources.
 In each session README, start each numbered reading step with its bold document link:
 Lecture deck, Exercise deck, Exercise companion, Submission checklist, in that order.
@@ -279,6 +347,8 @@ the session submission guide.
 
 ## Session equipment inventory
 
+Legacy format; for v2 sessions see Session deck format v2.
+
 Every session exercise deck starts with a complete parts-and-tools inventory,
 inside a section of its first teaching-unit part. Include quantities per pair,
 exact board/part variants, component values and ratings, power/data cables,
@@ -290,6 +360,8 @@ required practical circuit. Equipment preparation belongs inside the existing
 session structure and teaching budget.
 
 ## Student records and evidence
+
+Legacy format; for v2 sessions see Session deck format v2.
 
 Require results/session-NN/eNN/record.md and the exercise-specific evidence files
 in each student fork. STO/introduction/README.md owns the shared submission rules.
@@ -480,7 +552,8 @@ every external MCU signal together with its physical return connection.
   distinction from physical wiring in the companion.
 - A purely conceptual circuit without an MCU interface must not imply an omitted
   connection. Explain its scope, and connect the concept to the actual MCU example.
-- Show the selected board photograph and complete manufacturer pinout once in the
+- Legacy format; for v2 sessions see Session deck format v2.
+  Show the selected board photograph and complete manufacturer pinout once in the
   teaching introduction. In subsequent complete practical circuits, represent the
   board by a labelled rectangle and draw only the required pins, with correct GPIO
   numbers, plus applicable 3V3 and GND connections. Match firmware constants to those
