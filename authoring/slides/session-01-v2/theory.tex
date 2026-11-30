@@ -1,0 +1,378 @@
+\part[Theory]{Topics in Theory}
+\withsectionpage
+
+\sessionsection{s01-topic-1}{Topic 1.1}{Topic 1.1 · Is my program running? – Prove which firmware runs on the board}
+\subsection[Problem · Unknown firmware]{Problem · A buoy runs unknown firmware}
+\storyframe{A buoy runs unknown firmware}
+  {Your team updates a buoy that sends water readings to a dashboard, the screen where you see its data. The readings keep arriving, but someone has to take a boat out to check the update.}
+  {You can't tell from the shore which firmware, or stored program, runs. A status LED blinking a version-specific code would have answered it from the shore.}
+  {Give each device an identity check you can repeat after an update.}
+  {\waterfigure\par\vspace{3mm}Illustrated water-monitoring system.}
+
+\subsection[Theory · From laptop to pin]{Theory · How code gets from your laptop onto the pin}
+\subsubsection{Meet the ESP32 board}
+\begin{frame}{Meet the ESP32 board}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.44\textwidth}\centering
+      \begin{tikzpicture}
+        \node[inner sep=0] (photo) {\includegraphics[height=5.7cm]{\boardresource azdelivery-board-photo.jpg}};
+        \begin{scope}[shift={(photo.south west)},x=5.7cm,y=5.7cm,
+          every node/.style={font=\scriptsize,fill=white,inner sep=1.5pt},>=stealth]
+          \draw[->] (0.17,.80) node[left]{Module} -- (.50,.69);
+          \draw[->] (.63,.97) node[above]{3V3} -- (.57,.85);
+          \draw[->] (.96,.79) node[right]{GND} -- (.87,.68);
+          \draw[->] (.01,.48) node[left]{RST} -- (.13,.38);
+          \draw[->] (.08,.15) node[left]{USB-C} -- (.22,.28);
+          \draw[->] (.50,.08) node[right]{BOOT} -- (.36,.24);
+        \end{scope}
+      \end{tikzpicture}
+      \par\medskip AZ-Delivery product photo · B0D8WB3C22
+    \end{column}
+    \begin{column}{.53\textwidth}\raggedright
+      \textbf{ESP32 Dev Kit C V2.} Find the module on your board. Its shield covers the processor and flash memory. At the end is the radio antenna. USB-C carries power and serial data, one bit at a time.\par\medskip
+      \textbf{3V3} is the regulator output that powers our small circuits. \textbf{GND} is their shared voltage reference. \textbf{RST} restarts the program. \textbf{BOOT} selects flashing mode, which PlatformIO triggers automatically.\par\medskip
+      The headers are strips of labelled pins. GPIO means general-purpose
+      input/output. A pin can read a signal or drive an output.
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsubsection{From source code to a running program}
+\begin{frame}[label=s01-code-theory]{From source code to a running program}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright
+      \input{figures/build-flow}\par\medskip
+      When you build, PlatformIO compiles C++ into firmware with the board unplugged. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
+      HIGH is about \qty{3.3}{\volt} and LOW about \qty{0}{\volt}. The pins cannot tolerate \qty{5}{\volt}. Applying that voltage can destroy the chip.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \blinklaw
+      One period has $N$ lit/dark pairs and a pause. Use seconds for
+      pulse time $t_{\rm pulse}$ and pause time $t_{\rm pause}$.
+      Frequency counts groups per second; duty fraction is the share spent lit.\par\medskip
+      \begin{block}{\demostar\ Why \qty{115200}{\baud}?}
+        Baud counts serial symbols per second. Each symbol carries one bit here.
+        8N1 uses one start, eight data and one stop bit with no parity bit.
+        That is ten bits per character, or about \qty{11520}{\character\per\second}.
+        The bit-time formula is on \CoursePage{s01-formulas}{the formula sheet}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Show which program runs}
+\begin{frame}[label=s01-example-1]{Exemplary problem · Show which program runs}
+  After an update you cannot see which firmware is active. Use the
+  \CoursePage{s01-code-theory}{blink-code timing law} to make the version visible.\par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Use the on-board light-emitting diode (LED), if fitted.
+        For version $N$, show $N$ pulses of \qty{200}{\milli\second} on
+        and \qty{200}{\milli\second} off, then pause for \qty{1.5}{\second}.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Give each build a version. Print it and the pin at startup. At each
+        LED change, print the state and \code{millis()}, the milliseconds
+        since the board started.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \begin{block}{Why Blink?}
+    \large Blink is the “Hello, World” of embedded systems. The smallest useful
+    program proves you can build, upload, run code on the processor and configure
+    a pin.\par\medskip
+    A steady light could come from the power LED or an output stuck HIGH. A
+    pattern you chose identifies your code. You'll use the same idea as a
+    heartbeat LED that flashes regularly in Topic 1.4 and as a status LED on every
+    PCO node.
+  \end{block}
+  \par\medskip \textbf{Next topic.} In Topic 1.2 you protect an LED and turn resistance into voltage.
+\end{frame}
+
+\sessionsection{s01-topic-2}{Topic 1.2}{Topic 1.2 · How much current may flow? – Protect an LED and turn resistance into voltage}
+\subsection[Problem · A pin fails]{Problem · A plant monitor kills its LED pin and cannot read its sensor}
+\storyframe{A plant monitor kills its LED pin}
+  {The on-board LED came with its resistor. Now you add your own LED and must choose that resistor yourself. On your plant monitor the LED connects straight to an output pin. It shines brightly for a day, then the pin stops working.}
+  {The LED can draw too much current. Your light sensor changes its resistance, but the ESP32 measures voltage.}
+  {Calculate voltages and currents before connecting either part.}
+  {\input{figures/led-iu-sketch}\par\vspace{3mm}A small rise in LED voltage can give a steep rise in current.}
+
+\subsection[Theory · Predict before wiring]{Theory · Predict currents and voltages before wiring}
+\subsubsection{Ohm's law and the voltage loop}
+\begin{frame}[label=s01-led-theory]{Ohm's law and the voltage loop}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}\raggedright
+      \input{figures/led-voltage-loop}\par\vspace{3mm}
+      Voltage is the difference in electrical potential between two points.
+      A voltage drop is the potential at the start of the path through the part
+      minus the potential at the end. The boxed \qty{3.3}{\volt} source models a HIGH output.
+    \end{column}
+    \begin{column}{.50\textwidth}\raggedright
+      \currentlaw
+      Current is charge per second. Follow the single path to see why the same
+      current passes through both parts.
+      \ohmlaw
+      \kvllaw
+      Follow the loop clockwise. The voltage rise balances the two drops.
+      \powerlaw
+      Power is energy transferred per second. The resistor gives it off as heat.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsubsection{Currents at a junction, the divider and its load}
+\begin{frame}{Currents at a junction, the divider and its load}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}\raggedright
+      \input{figures/divider-branch-currents}\par\vspace{3mm}
+      The tap is the junction of $R_1$ and $R_2$. $U_{\rm in}$ is the 3V3 supply
+      to GND. $U_{\rm out}$ is the tap to GND. The analog-to-digital converter
+      (ADC) turns $U_{\rm out}$ into a number and draws little current.
+      Both voltages use the same reference at GND.\par\medskip
+      A load is an extra path that draws current. With \qty{10}{\kilo\ohm} from the
+      tap to GND on a \qty{10}{\kilo\ohm} / \qty{10}{\kilo\ohm} divider,
+      the lower pair acts like \qty{5}{\kilo\ohm}. The tap falls to
+      \qty{1.10}{\volt} at a \qty{3.30}{\volt} supply. Keep the load
+      resistance much larger than the divider resistors to reduce this error.
+    \end{column}
+    \begin{column}{.49\textwidth}\raggedright
+      \kcllaw
+      Without $R_L$, the same $I$ flows through both resistors. With $R_L$,
+      the incoming current splits so $I_1=I_2+I_L$.
+      \dividerlaw
+      For a divider without the extra branch, add the series resistances to
+      find the current. Multiply by $R_2$ to find its voltage drop.
+      \parallellaw
+      Resistors connected at both ends give parallel paths. Here
+      \(\qty{10}{\kilo\ohm}\parallel\qty{10}{\kilo\ohm}=\qty{5}{\kilo\ohm}\).
+          \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection[Exemplary problem]{Exemplary problem · Protect an LED and read a resistance}
+\begin{frame}[label=s01-example-2]{Exemplary problem · Protect an LED and read a resistance}
+  The plant monitor needs a protected LED and a measurable sensor voltage.
+  Use \CoursePage{s01-led-theory}{Ohm's law and the voltage loop} to size the resistor.\par\medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Put $R$ in series to set the current $I$ through the LED, marked $D_1$. A red LED's forward
+        voltage stays near \qtyrange{1.8}{2.1}{\volt} as current rises steeply.
+        Use a divider to turn a sensor resistance into a~voltage.
+      \end{block}
+      \ledlaw
+      For \qty{3.3}{\volt} drive, a \qty{2.0}{\volt} LED and a
+      \qty{4}{\milli\ampere} target, you calculate \qty{325}{\ohm}. Choose
+      \qty{330}{\ohm} for about \qty{3.9}{\milli\ampere}. Check the output pin and LED ratings.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \begin{block}{In software}
+        Two \qty{10}{\kilo\ohm} resistances give a \qty{1.65}{\volt}
+        tap at \qty{3.30}{\volt}. Report calibrated millivolts at a
+        regular interval.
+      \end{block}
+      \vspace{3.4mm}\input{figures/led-voltage-loop}
+    \end{column}
+  \end{columns}
+  \par\medskip \textbf{Next topic.} In Topic 1.3 you will see why a voltage reading can take time to settle.
+\end{frame}
+
+\sessionsection{s01-topic-3}{Topic 1.3}{Topic 1.3 · Why does a reading need time? – Filter noise without hiding real changes}
+\subsection[Problem · The dashboard lags]{Problem · A greenhouse dashboard lags behind the clouds}
+\storyframe{A greenhouse dashboard lags behind the clouds}
+  {Your greenhouse light sensor uses a capacitor to smooth flicker. The dashboard now reacts seconds after clouds pass. Your log also misses short changes because it saves one reading every \qty{2}{\second}.}
+  {You can lose a change in two ways. The circuit can respond too slowly, or your program can look too infrequently.}
+  {Choose a response time and a time between readings that let you see the changes you care about.}
+  {\input{figures/rc-sampling}\par\vspace{3mm}Both panels show the same response. Each dot is one reading; wider spacing hides more detail.}
+
+\subsection[Theory · How a capacitor responds]{Theory · How a capacitor charges and discharges}
+\subsubsection{The capacitor equation and its time constant}
+\begin{frame}[label=s01-rc-theory]{The capacitor equation and its time constant}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.45\textwidth}\raggedright
+      \input{figures/rc-changeover-switch}\par\vspace{3mm}
+      A capacitor stores charge. $U_C$ on the drawing is $u(t)$ in the equations:
+      the tap voltage relative to GND at time $t$. Follow the current $i$ into $C$.
+      As $u(t)$ rises, the resistor's voltage drop and current fall.
+      The rise slows, giving an exponential curve.\par\medskip
+      An electrolytic capacitor has a positive and a negative lead. Put the
+      striped negative lead at GND. If you reverse polarity it can heat up
+      and fail.
+    \end{column}
+    \begin{column}{.51\textwidth}\raggedright
+      \caplaw
+      $U_S$ is the drive pin voltage when HIGH, relative to GND. Put $i$ into the loop balance
+      $U_S=Ri+u$ for charging. The product
+      $RC$ sets the time constant, the scale of the circuit's response.
+      \rclaw
+      \chargelaw
+      \dischargelaw
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsubsection{Reading charge and discharge curves}
+\begin{frame}{Reading charge and discharge curves}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \resizebox{.96\linewidth}{!}{\input{figures/rc-response-curves}}\par\vspace{3mm}
+      To compare circuits, divide time by $\tau$ and capacitor voltage by
+      the supply. The calculated curves then use common axes. Check that the
+      discharge begins at its initial voltage $U_0=u(0)$.\par\medskip
+      With $U_0=\qty{3.30}{\volt}$, \qty{10}{\kilo\ohm} and
+      \qty{100}{\micro\farad}, $\tau=\qty{1}{\second}$.
+      At $t=\tau$, $u(t)=U_0e^{-1}\approx\qty{1.21}{\volt}$,
+      or \qty{36.8}{\percent} of the starting voltage.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \crosslaw
+      Use the logarithm to reverse the exponential and find the crossing
+      time. At one time constant the charge reaches \qty{63.2}{\percent} of
+      the step. With \qty{10}{\kilo\ohm} and \qty{100}{\micro\farad},
+      $RC=\qty{1}{\second}$.\par\medskip
+      \begin{tabular}{@{}ll@{}}\textbf{Elapsed} & \textbf{Share of final voltage}\\\hline
+      $1\tau$ & About \qty{63}{\percent}\\
+      $3\tau$ & About \qty{95}{\percent}\\
+      $5\tau$ & About \qty{99}{\percent}
+      \end{tabular}\par\medskip
+      Next you'll choose a time constant for a particular signal.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection[Exemplary problem]{Exemplary problem · Filter without hiding changes}
+\begin{frame}[label=s01-example-3]{Exemplary problem · Filter without hiding changes}
+  The greenhouse needs to suppress grow-light flicker and still show passing
+  clouds. Choose the filter using the \CoursePage{s01-rc-theory}{RC time constant}.\par\medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.50\textwidth}\raggedright
+      \begin{block}{In hardware}
+        Grow-light flicker repeats every \qty{10}{\milli\second}
+        (\qty{100}{\hertz}). Clouds change over seconds. A resistor and capacitor form an RC low-pass that weakens fast changes and passes slow ones. Set its corner frequency, where the response starts to fall substantially, between those rates. With \qty{1}{\kilo\ohm} and \qty{100}{\micro\farad},
+        \(\tau=\qty{0.1}{\second}\). You get about
+        \qty{1.6}{\hertz} and settle a real change in \qty{0.5}{\second}.
+        The dashboard lagged because its $\tau$ was too~long.
+      \end{block}
+      \cornerlaw
+      \filterlaw
+    \end{column}
+    \begin{column}{.46\textwidth}\raggedright
+      \begin{block}{In software}
+        The two-second log missed changes because it sampled too slowly.
+        Take at least ten samples per $\tau$, or average your readings in
+        software instead of smoothing them with hardware. Our lab uses
+        \(\tau=\qty{1}{\second}\) on purpose so you can see the lag.
+      \end{block}
+      \samplelaw
+      The grey bands on the earlier plot show expected ADC
+      clipping. Below \qty{0.15}{\volt} and above \qty{3.10}{\volt}, the
+      conversion can saturate and stop tracking the voltage. These samples
+      show a limit of the conversion rather than the full voltage change.
+    \end{column}
+  \end{columns}
+  \par\medskip \textbf{Next topic.} In Topic 1.4 you will turn a button press into a reliable event.
+\end{frame}
+
+\sessionsection{s01-topic-4}{Topic 1.4}{Topic 1.4 · Can I trust one press? – Turn a button into exactly one event}
+\subsection[Problem · Ghosts, doubles and misses]{Problem · A visitor counter counts ghosts, doubles and misses}
+\begin{frame}{A visitor counter counts ghosts, doubles and misses}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.54\textwidth}\raggedright\large
+      Your museum exhibit counts visitors with a push-button. You
+      compare its count with what people actually do.\par\medskip
+      \begin{alertblock}{Problem}
+        \begin{tabular}{@{}L{6.25cm}L{4.0cm}@{}}
+          \textbf{Symptom} & \textbf{Cause}\\\hline
+          Presses at night nobody made & Floating input\\[3pt]
+          Some presses count twice & Contact bounce\\[3pt]
+          Presses lost during animation & \code{delay()} blocks~the~loop
+        \end{tabular}
+      \end{alertblock}
+      \medskip\textbf{In your project}\quad Follow each symptom to its cause
+      before you change the input or the code.
+    \end{column}
+    \begin{column}{.42\textwidth}\raggedright
+      \resizebox{\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
+      A floating input has no defined voltage. Bouncing contacts open and close
+      repeatedly, as in this illustrative trace. A blocking wait stops the
+      program from checking inputs until the wait ends.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection[Theory · Turn levels into events]{Theory · Why raw inputs are not yet events}
+\subsubsection{Floating inputs and pull-up resistors}
+\begin{frame}[label=s01-button-theory]{Floating inputs and pull-up resistors}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.40\textwidth}\raggedright
+      \input{figures/pullup-model}\par\vspace{3mm}
+      \textbf{Ghost presses.} Trace the input voltage with the switch open
+      and closed. With no path to define the voltage, the input~floats.
+    \end{column}
+    \begin{column}{.55\textwidth}\raggedright
+      A GPIO input has high resistance. If you leave it disconnected, stray
+      charge from a nearby finger can move its reading between 0 and 1.\par\medskip
+      A pull-up weakly connects the input pin to \qty{3.3}{\volt}, so release reads 1.
+      A closed switch connects it to GND with much lower resistance than the
+      \qty{10}{\kilo\ohm} resistor. Pressed reads 0, so the input is active-low.\par\medskip
+      \code{INPUT_PULLUP} enables a resistor inside the chip, typically about
+      \qty{45}{\kilo\ohm}. For the external pull-up, calculate the closed-switch
+      current through \qty{10}{\kilo\ohm}.
+      \pulllaw
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsubsection{Contact bounce and switching thresholds}
+\begin{frame}{Contact bounce and switching thresholds}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright
+      \resizebox{.92\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
+      \textbf{Double counts.} Each closure briefly brings the input pin LOW. Follow
+      the illustrative contacts to count the resulting transitions.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      When you press the button, its metal contacts can spring back several
+      times in milliseconds. An interrupt runs a function promptly when a
+      configured event occurs. A falling edge is the change from HIGH to LOW.
+      You'll use interrupts to record these edges.\par\medskip
+      An RC circuit moves a voltage toward a final level. A digital input
+      flips at a threshold, the voltage it uses to decide between 0 and 1.
+      Use a threshold strictly between the starting and final voltages.
+      \thresholdlaw
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection[Exemplary problem]{Exemplary problem · Count every press exactly once}
+\begin{frame}[label=s01-example-4]{Exemplary problem · Count every press exactly once}
+  The visitor counter must recognise one press as one event.
+  Start with a \CoursePage{s01-button-theory}{defined input voltage}, then time the input in software.\par\medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.52\textwidth}\raggedright\large
+      \renewcommand{\arraystretch}{1.24}
+      \begin{tabular}{@{}L{2.4cm}L{3.6cm}L{4.55cm}@{}}
+        \textbf{Symptom} & \textbf{In hardware} & \textbf{In software}\\\hline
+        Ghosts & Add a pull-up resistor. & Use \code{INPUT_PULLUP}.\\
+        Doubles & Use an RC filter and Schmitt input. & Accept a level only
+        after it stays stable.\\
+        Misses & — & Use \code{millis()} to time the LED without blocking.
+      \end{tabular}\par\medskip
+      For example, use a \qty{10}{\kilo\ohm} pull-up at \qty{3.3}{\volt}
+      and require a level to stay stable for \qty{20}{\milli\second}.
+      A Schmitt input uses two thresholds so a small voltage reversal does not
+      flip its output. A program can similarly wait for stability by checking
+      elapsed time each time through the loop.
+    \end{column}
+    \begin{column}{.44\textwidth}\raggedright
+      \resizebox{\linewidth}{!}{\input{figures/acceptance-timing}}\par\vspace{3mm}
+      A new raw level is a candidate. In this example the bounce at
+      \qty{14}{\milli\second} restarts the timer, so the code accepts LOW at
+      \qty{34}{\milli\second}.
+    \end{column}
+  \end{columns}
+  \par\medskip After the break you build all of this in the exercises.
+\end{frame}
+\nosectionpage
