@@ -1,0 +1,72 @@
+% Shared introduction for the overview and the Session 1 deck.
+\nopartpage
+\part[Welcome]{Welcome to IoT Foundations}
+\section[Your lecturer]{Who teaches this course}
+\begin{frame}{Introducing myself}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.61\textwidth}\raggedright\large
+      I'm Volker Christian. I teach multimedia programming at FH Upper
+      Austria, Campus Hagenberg. You can reach me at
+      \CourseLink{mailto:Volker.Christian@fh-hagenberg.at}{Volker.Christian@fh-hagenberg.at}.\par\medskip
+      My education spans theoretical particle physics (subnuclear physics),
+      pervasive computing and electrical engineering.\par\medskip
+      Outside teaching, I enjoy swimming, physics and all aspects of computer
+      and network sciences. Next, you'll see how your lab work connects to a
+      complete system.
+    \end{column}
+    \begin{column}{.34\textwidth}
+      \includegraphics[width=\linewidth,height=8.6cm,keepaspectratio]{assets/Foto.jpg}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section[From STO to PCO]{How STO prepares you for PCO – and what you can build there}
+\begin{frame}[label=pco-system-example]{How STO prepares you for PCO}
+  \framesubtitle{What a complete PCO system can look like}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{In STO (Special Topic in Interactive Media)}, you use an ESP32
+      microcontroller to understand technologies through guided, independent
+      experiments. Predict what a change will do, observe it and explain the
+      result. Keep that evidence to justify your design choices later.\par\medskip
+      \textbf{In PCO (Pervasive Computing)}, you design, build and evaluate
+      one complete system as a team. You combine the circuits, firmware,
+      communication and energy choices you tested in STO.\par\medskip
+      \textbf{Follow one water reading.} A sensor buoy can send a reading by
+      LoRaWAN radio to a gateway and through satellite backhaul to The Things
+      Network. MQTT messaging takes it to a Raspberry Pi; a database keeps
+      it and a dashboard displays it.\par\medskip
+      A completed water-hyacinth project used nine sessions of four units.
+      Green energy is another possible context. Your PCO theme remains open.
+      Now look at how STO builds up those skills.
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \includegraphics[width=\linewidth,height=8.5cm,keepaspectratio]{assets/water-monitoring-system.png}
+      \par\vspace{3mm}Illustrated water-monitoring architecture.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section[Your six sessions]{Six sessions at a glance}
+\begin{frame}{Six sessions at a glance}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.74\textwidth}
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{@{}rL{.80\linewidth}r@{}}
+        \textbf{Session} & \textbf{What you will do} & \textbf{Units}\\\hline
+        1 & Change ESP32 firmware and explain what you see on a pin. & 4\\
+        2 & Read sensors, check their accuracy and compare digital interfaces. & 3\\
+        3 & Send a reading over a network and display it in a browser. & 3\\
+        4 & Exchange messages securely and check what the device actually did. & 3\\
+        5 & Send readings over radio and verify an AI answer against the data. & 3\\
+        6 & Drive a load, estimate its energy use and explain a PCO design choice. & 3
+      \end{tabular}
+    \end{column}
+    \begin{column}{.22\textwidth}\raggedright
+      You have 19 units of 45 minutes, or 14 hours and 15 minutes, with breaks
+      in addition.\par\medskip
+      Start Session 1 from one deck. Session 2 uses lectures, exercises and
+      a companion. Sessions 3--6 are planned.
+    \end{column}
+  \end{columns}
+\end{frame}

@@ -1,6 +1,7 @@
 \PassOptionsToPackage{european,RPvoltages}{circuitikz}
 \documentclass[article=,twoscreens=,10pt]{fh-ooe}
 \input{course-metadata.tex}
+\input{session-layout.tex}
 \def\insertlecturepartnumbername{Session}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
 \pgfplotsset{compat=1.18}
@@ -70,79 +71,14 @@
 \let\Hy@writebookmark\CourseWriteBookmark
 \makeatother
 \pdfbookmark[1]{Course overview}{course-overview}
-\def\insertpart{Course overview}
-\withsectionpage
-\begin{frame}{Six sessions in IoT Foundations}
-  \small
-  \begin{tabular}{r p{0.70\linewidth} r}
-    \textbf{Session} & \textbf{Content} & \textbf{Units}\\\hline
-    1 & \CourseTarget{summary-session-01}{Physical circuits and ESP32 behaviour} & 4\\
-    2 & \CourseTarget{summary-session-02}{Sensor interfaces and trustworthy measurements} & 3\\
-    3 & \CourseTarget{summary-session-03}{Networks, services, and data presentation} & 3\\
-    4 & \CourseTarget{summary-session-04}{Messaging, observed state, and trusted connections} & 3\\
-    5 & \CourseTarget{summary-session-05}{Radio, LoRaWAN, and application integration} & 3\\
-    6 & \CourseTarget{summary-session-06}{Actuation, energy, and design choices} & 3\\
-  \end{tabular}
-  \par\medskip
-  19 units of 45 minutes: 14 hours 15 minutes. Breaks are additional.
-  \par\smallskip
-  Session 1 uses one deck. Sessions 2--6 retain the three-PDF format until migration. Session 2 is available and Sessions 3--6 are planned.
-\end{frame}
-
-\section{From STO experiments to PCO systems}
-\begin{frame}{Two courses, different responsibilities}
-  \begin{description}[Pervasive Computing]
-    \item[Special Topics] Investigate interfaces, devices, communication, and energy through independent experiments.
-    \item[Pervasive Computing] Choose and combine those foundations into a complete meaningful system.
-  \end{description}
-  \medskip
-  The final PCO project can develop later. STO builds the electronics, firmware,
-  communication and energy foundations that different IoT systems share.
-\end{frame}
-\begin{frame}[label=pco-system-example]{What could we build in Pervasive Computing?}
-  \begin{columns}[c]
-    \begin{column}{0.62\textwidth}
-      \centering
-      \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{assets/water-monitoring-system.png}
-      \par\smallskip
-      {\scriptsize Illustrated architecture of the water-monitoring example.}
-    \end{column}
-    \begin{column}{0.34\textwidth}
-      \textbf{A water-monitoring system}
-      \begin{itemize}
-        \item Buoy: measure water conditions.
-        \item LoRaWAN gateway and satellite backhaul: reach TTN.
-        \item MQTT: deliver data to a Raspberry Pi.
-        \item Database and dashboard: retain and display observations.
-      \end{itemize}
-      \medskip
-      Completed water-hyacinth project:
-      \textbf{nine sessions of four units}.
-      \par\smallskip
-      Your PCO project theme remains open.
-    \end{column}
-  \end{columns}
-\end{frame}
-\begin{frame}{One observation, two semesters}
-  \begin{itemize}
-    \item In STO, start from independent examples, make a purposeful change
-      and connect its result to the circuit or communication path.
-    \item In PCO, choose and combine those foundations into one useful system.
-    \item The completed water-hyacinth project illustrates the scope achievable
-      in nine four-unit PCO sessions. Green-energy work offers another motivating context.
-  \end{itemize}
-  \medskip
-  The final PCO project remains open. Keep explanations and evidence that will
-  support your design choices next semester.
-\end{frame}
-
-\section{Session summaries}
+\input{course-introduction}
+\part[Session summaries]{Session summaries}
 \subsection[Session 1 -- Circuits and ESP32]{Session 1 -- Circuits and ESP32}
 \begin{frame}[label=summary-session-01]{Session 1 -- Circuits and ESP32}
   \textbf{Physical circuits and ESP32 behaviour}\par
   4 units / 180 minutes\par\medskip
   \begin{enumerate}
-    \item ESP32 workflow and E01
+    \item Identify firmware by its on-board blink code and start message (E01)
     \item Resistors, LEDs and dividers (E02)
     \item Capacitors and RC response (E03)
     \item Defined inputs, debounce and responsive timing (E04)
@@ -157,7 +93,8 @@ Connect a circuit to an ESP32 code change and explain the observed result.
   believe is running.
   \begin{itemize}
     \item Use the ESP32 build, upload and serial workflow to identify that program
-      and connect a timing change to the external LED.
+      and count the on-board LED blink code and read the matching start message.
+      In Topic 2 you wire your own LED and choose its resistor.
     \item Predict resistor currents and divider voltages with Ohm's and
       Kirchhoff's laws; compare the calculation, meter and ADC reading.
     \item Record capacitor charging and discharging. Separate a changed RC time
