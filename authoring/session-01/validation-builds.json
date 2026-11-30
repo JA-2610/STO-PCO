@@ -236,11 +236,11 @@
   },
   "output_sha256": {
     "STO/introduction/course-overview.pdf": "cc106248b43648659c5cf81414205ab96be7ea3bb28a149144d0b6521e0368d5",
-    "STO/introduction/workshop-guide.pdf": "58b0073461d1a81b63290ceee85b035ed028e083fbefd8073628d774d7da2dfd",
-    "STO/sessions/session-01/session-01.pdf": "a96679abf4eb6e81f69270e8c88a28f2d2fec8fff9bc105f4b3910c169f464f3",
+    "STO/introduction/workshop-guide.pdf": "1c8345b93db310d4a9deae2f3c9aff0421986407cba8928fa3e92f0ad4325157",
+    "STO/sessions/session-01/session-01.pdf": "569133967c9ca47998bc782ab1958ceeb908a93ae663f356d1da3ddae1f503ce",
     "STO/sessions/session-01/resources/session-01-code.zip": "a301bb99a15ff76b4991abb796b03d198cd5129723ed4cb64090fa4c8ea0fc4f"
   },
-  "document_update": "30 November 2026: Session 1 deck v2 (41 pages), course overview (19) and workshop guide (4). The firmware compilation records above are from the earlier revision; firmware bytes are unchanged.",
+  "document_update": "30 November 2026: Session 1 revision 1c (47 pages) and workshop guide (4 pages). The course overview remains 19 pages. Firmware compilation records refer to the earlier revision with identical firmware bytes.",
   "migration_builds": [
     {
       "project": "e01-blink",

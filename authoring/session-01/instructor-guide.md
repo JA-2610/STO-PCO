@@ -14,7 +14,16 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 | 15:25–16:10 | 45 | B4 · Allow about 32 minutes for input bias, edge capture, acceptance windows and blocking. Use remaining time for live checks and the optional two-slide instructor demo. |
 | 16:10–16:15 | 5 | Ask for the four explanations. Check evidence filenames and one session commit link. |
 
-The core occupies roughly 70% of each block. Keep the ★ tasks optional. Check both partners’ board/port selection, upload and predicted behaviour while circulating. Use the [submission guide](../../STO/sessions/session-01/submission/README.md) to review the notebook, two RC CSV/SVG pairs and edge dump. Record missing trials or live checks as pending.
+Use the six steps in order. Open each block directly on its story. Ask for the observable symptom before showing the theory, then have the pair propose one hardware and one software response. Use the following soft allocations within each existing time slot:
+
+| Block | Problem, theory, idea | Electronics and code | Flex, live checks or ★ | What we learned |
+| --- | ---: | ---: | ---: | ---: |
+| B1 · pp. 4–12 | 8 min | 15 min | 10 min | 2 min |
+| B2 · pp. 13–22 | 11 min | 21 min | 15 min | 3 min |
+| B3 · pp. 23–31 | 8 min | 15 min | 10 min | 2 min |
+| B4 · pp. 32–42 | 10 min | 19 min | 13 min | 3 min |
+
+Return from any optional activity for the “What we learned” slide. At wrap-up, use W2 to retrieve a law and its units. The core occupies roughly 70% of each block. Keep the ★ tasks optional. Check both partners’ board/port selection, upload and predicted behaviour while circulating. Use the [submission guide](../../STO/sessions/session-01/submission/README.md) to review the notebook, two RC CSV/SVG pairs and edge dump. Record missing trials or live checks as pending.
 
 ## Prepare each pair's kit
 

@@ -1,6 +1,10 @@
 # Session 1 validation
 
-The [v2 slide assignment](../../planning/session-format-v2.md) identifies the current 41-page publication. Verified 30 November 2026 with `make session-01`, `make slides`, `make check-logic` and `make format-check`. All 41 session pages and all 23 course-guide pages were rendered at 110 dpi and reviewed. The three publication logs contain no overfull boxes. The session archive contains the 17 original projects and the revised index. The seven base projects match the original firmware. Physical validation remains pending.
+The [slide and figure assignment](../../planning/session-format-v2.md#session-1-slide-and-figure-assignment) covers the 47-page revision 1c. On 30 November 2026, the session and complete slide builds, debounce and timer-wrap logic checks, and format check passed. The session bookmarks open the four problem stories on pages 4, 13, 23 and 32. The board slide opens the full-width pinout on page 45.
+
+Reviewed all 47 session pages and four workshop-guide pages at 110 dpi. Both revised publications build without overfull boxes. The rendered session has all 21 teaching laws on the formula sheet and 11 Code slides with 1–10 source lines apiece. The excerpts select original firmware lines at build time. Checked the serial formats against the print calls and the base-project links against the repository. The number/unit, operator, single-word-ending and hyphenation review found no prose breaks. The circuit polarity labels, stacked divider fraction and separate unit-table rows produce text-extraction flags on pages 14, 15, 17, 27 and 44. Zoom checks on pages 14, 24 and 33 confirmed sans-serif units, including the resistance symbol.
+
+The original v2 edition had 41 pages. The earlier firmware builds still apply to the same project bytes. The [instructor guide](instructor-guide.md#instructor-bench-and-rehearsal) lists the measurements, physical checks and timing still to rehearse.
 
 ## Legacy publication history
 

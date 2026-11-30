@@ -5,6 +5,13 @@
 3. **[Set up your working copy](#get-the-material-from-github)** — Fork the course repository and clone your fork before class.
 4. **[Session index](../sessions/README.md)** — Choose the current session when your working copy is ready.
 
+## Before Session 1
+
+1. **[PlatformIO for VS Code](https://platformio.org/install/ide?install=vscode)** — Install Visual Studio Code and its PlatformIO IDE extension on the laptop you will bring.
+2. **[Fork and clone instructions](#get-the-material-from-github)** — Fork the course repository on GitHub, then clone your fork to that laptop.
+3. **[Blink starter](../sessions/session-01/projects/e01-blink/)** — In PlatformIO open `STO/sessions/session-01/projects/e01-blink` from the local clone. Run **Build** once and look for **SUCCESS**. The board can stay unplugged.
+4. **[Session 1 material](../sessions/session-01/README.md)** — Bring the ESP32 board, a data-capable USB-C cable and the laptop with the successful build.
+
 ## Get the material from GitHub
 
 1. **[Course repository](https://github.com/VOC-FH/STO-PCO)** — Open it on GitHub and sign in.
@@ -27,7 +34,7 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## How to work through a session
 
-**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four blocks and record checkpoints in the session notebook. The kit and pinout are in appendix A1.
+**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four blocks and record checkpoints in the session notebook. A1a shows the pinout and A1b lists the kit.
 
 ### Sessions using the legacy three-PDF format
 
