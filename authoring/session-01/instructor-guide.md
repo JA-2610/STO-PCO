@@ -30,7 +30,7 @@ Mark missing trials or live checks Pending.
 Send the home checklist before class. Students install the main VS Code/
 PlatformIO route or the Arduino IDE alternative, Python and Git, fork and clone,
 check origin and build Blink at home.
-[Toolchain and serial capture guide](../../STO/sessions/session-01/tools.md).
+[Toolchain and serial capture guide](../../STO/sessions/session-01/setup.md).
 
 Assign pair numbers P = 1, 2, 3, … in class and record the pair roster.
 Pairs use their number for the changes, setup photo, folder and file names.
@@ -77,7 +77,8 @@ Have each pair agree on the fork that will contain all four assignments.
   edges.txt. Compare acceptance windows of 20, 2 and 200 ms and contrast
   BLOCKING_LED true and false. Leave the 20 ms setting and blocking off.
   If the physical fixture has been rehearsed, compare the Schmitt model
-  with an e04-hardware capture using its output on GPIO33 and shared GND.
+  with an e04-edges capture. In your demonstration copy, set `INPUT_PIN`
+  to 33 and connect the fixture output to GPIO33 with shared GND.
   Use a and d for the same ten-press comparison.
 
 ### Assignments at home
@@ -139,15 +140,15 @@ pair needs to revise them, and **Pending** if a run or evidence is missing.
 ## Find the submitted assignments
 
 1. Open the [course repository's fork list](https://github.com/VOC-FH/STO-PCO/forks).
-   On each fork's default branch, open `STO/assignments/session-01/`.
+   On each fork's default branch, open `STO/sessions/session-01/assignments/`.
 2. Identify the pair by P in the `p<PP>/` folder and the evidence file names.
    If both partners have forks, count the one with their assignment files under
-   `STO/assignments/session-01/`. The starter README alone carries no evidence.
-3. Review `assignment-01/` through `assignment-04/` against the **Done when**
+   `STO/sessions/session-01/assignments/`. The starter README alone carries no evidence.
+3. Review `assignment-1.1/` through `assignment-1.4/` against the **Done when**
    criteria above. Match the setup photo to P. All four assignments are due
    Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
 
-The [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md)
+The [Session 1 submission guide](../../STO/sessions/session-01/assignments/README.md)
 shows the evidence folders students use.
 
 ## Instructor bench and rehearsal
@@ -158,4 +159,14 @@ Verify uploads, cable and port selection on the actual laptops. Check that the f
 Rehearse the three-period ±10 ms check, the 0.1 V loop residual and ADC
 difference, both ±20% RC crossings, and ten full presses with a visible
 bounce capture and uninterrupted serial heartbeat. Confirm each pair can
-photograph its wiring and paper note. The [validation history](validation.md) records software checks.
+photograph its wiring and paper note.
+
+## Software verification
+
+The seven exercise starters use the pinned ESP32 Dev Module toolchain.
+The packaged Arduino sketch and PlatformIO source are byte-identical to
+the canonical program for each exercise. Run `make code` to regenerate
+the student files and ZIP, `make check-logic` for the debounce host tests
+including timer rollover, and `make format-check` for the source-format check.
+The slide build and serial-data plotting checks are software verification.
+Bench measurements and timed classroom runs remain in the rehearsal list.

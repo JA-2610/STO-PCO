@@ -22,21 +22,5 @@ Choose the project named on your exercise slide. Each folder is a complete proje
 | **[e04-edges](e04-edges/)** | E04 | Starter | External pull-up; bounded falling-edge capture; `a` arm, `d` dump |
 | **[e04-debounce](e04-debounce/)** | E04 | Starter | Raw external-pull-up circuit GPIO32, LED GPIO23; 20 ms acceptance |
 
-## Reference variants (not used in the session PDF)
-
-| Project | Exercise | Role | What to observe |
-| --- | --- | --- | --- |
-| **[e01-changed](e01-changed/)** | E01 | Worked comparison | Same GPIO2 LED; version 3, three pulses per group and matching banner |
-| **[e02-led-blink](e02-led-blink/)** | E02 | Worked comparison | Same circuit; one-second HIGH/LOW for the meter comparison |
-| **[e02-divider-fast](e02-divider-fast/)** | E02 | Worked comparison | Same circuit; reports every 100 ms instead of 500 ms |
-| **[e03-slow-sampling](e03-slow-sampling/)** | E03 | Worked comparison | Same circuit; 200 ms samples |
-| **[e03-22k](e03-22k/)** | E03 | Worked comparison | Replace R by 22 kilohm; 12 s phases and 20 ms samples |
-| **[e04-internal](e04-internal/)** | E04 | Worked comparison | Remove external pull-up; use GPIO32 internal pull-up |
-| **[e04-hardware](e04-hardware/)** | E04 | Worked comparison | Prepared RC/Schmitt fixture, output at GPIO33; same edge capture |
-| **[e04-fast](e04-fast/)** | E04 | Worked comparison | Same circuit; 5 ms acceptance |
-| **[e04-slow](e04-slow/)** | E04 | Worked comparison | Same circuit; 50 ms acceptance |
-| **[e04-blocking](e04-blocking/)** | E04 | Worked comparison | Same circuit; blocking LED delay for responsiveness comparison |
-
-Compilation has been checked for both source layouts using the PlatformIO Arduino
-toolchain. That is not an Arduino IDE GUI test, upload test, or hardware rehearsal.
-Measure physical values and record acquisition limits in the session notebook.
+Both source layouts use the pinned ESP32 Arduino core. Measure physical
+values and record acquisition limits in the session notebook.

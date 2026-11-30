@@ -12,7 +12,7 @@ pair number in the folder and file names identifies your pair.
 1. **Exercises 1.1–1.4.** After the theory and break, follow Do, Expect and If not on the
    [session slides](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf).
    Predict first, compare with what happens and try the suggested check if it differs.
-2. **Notebook.** Copy the [template](notebook-template.md) to
+2. **Notebook.** Copy the [template](../notebook-template.md) to
    `results/session-01/README.md` in your GitHub fork. Keep your readings, logs and
    plots there as you work. The notebook is your ungraded record. Its assignment
    sections give you text to copy into the graded results files.
@@ -27,25 +27,24 @@ pair number in the folder and file names identifies your pair.
 1. Open the root of the agreed fork's local clone in VS Code. In its terminal
    run `git remote -v`. Both `origin` entries should point to the agreed fork.
    If they point elsewhere, open the correct clone or follow the
-   [fork and clone steps](../tools.md#fork-and-clone-your-own-working-copy).
+   [fork and clone steps](../setup.md#fork-and-clone-your-own-working-copy).
 2. Check the branch name at the bottom left of VS Code. It should match the
    default branch shown when you open the fork on GitHub. If it differs, click
    the branch name in VS Code and switch before copying your evidence.
-   Open the [Session 1 assignment directory](../../../assignments/session-01/README.md)
-   at `STO/assignments/session-01/`. Create your pair folder `p<PP>/`, such as
+   Open `STO/sessions/session-01/assignments/` in your clone. Create your pair folder `p<PP>/`, such as
    `p03/` for pair 3, and put each set of graded files in its matching subfolder
    inside that folder. If your clone predates the session assignment directory,
    create the path in your clone.
 
    | Assignment | Subfolder |
    | --- | --- |
-   | 1.1 | `assignment-01/` |
-   | 1.2 | `assignment-02/` |
-   | 1.3 | `assignment-03/` |
-   | 1.4 | `assignment-04/` |
+   | 1.1 | `assignment-1.1/` |
+   | 1.2 | `assignment-1.2/` |
+   | 1.3 | `assignment-1.3/` |
+   | 1.4 | `assignment-1.4/` |
 
    An example for pair 03 is
-   `STO/assignments/session-01/p03/assignment-01/s01-t01-p03-blink.log`.
+   `STO/sessions/session-01/assignments/p03/assignment-1.1/s01-t01-p03-blink.log`.
 3. In VS Code, open **Source Control** and stage the files in that subfolder with
    **+**. Enter a message such as `Submit Assignment 1.1`, click **Commit**,
    then **Sync Changes** to push. Repeat for each completed assignment.
@@ -72,7 +71,7 @@ window before editing the loop.
   showing your pair number in the same frame. Keep the relevant parts and
   connections visible. Name it with a `-setup.jpg` or `-setup.png` suffix.
 - Save serial output as a raw file. Follow the
-  [PlatformIO and Arduino serial capture steps](../tools.md#save-output-you-can-evaluate)
+  [PlatformIO and Arduino serial capture steps](../setup.md#save-output-you-can-evaluate)
   to get a log or save copied monitor text to a file. Keep the banner,
   column headings, timestamps and status lines that identify the run.
 - Copy predictions, measurements with units and explanations into a `-results.md`,
