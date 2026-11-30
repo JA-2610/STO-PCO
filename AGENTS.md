@@ -61,6 +61,16 @@ conflicts with a later section, this section wins for v2 sessions.
   P in the frame and submit serial output as a log file. Name each upload
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use the feedback states
   Complete, Needs correction and Pending.
+- R9. Use a shared, compact Run line for both supported toolchains on
+  tutorial and assignment slides. Link the named workflows with automatic
+  page references. Match the actions to the step, including build-only
+  and monitor-only steps.
+- R10. Mark optional steps and slides with ★. On each Problem slide, give
+  one line describing the core class work and the optional activity.
+- R11. Name both endpoints on every wire instruction, including the
+  breadboard row and side or rail. Name the jumper type for connections
+  to the board and state part orientation when it affects the circuit.
+  For meter readings, name the positions of the red and black probes.
 - Put all installation routes before the fork-and-clone walkthrough. Show
   how to check that origin points to the student's own fork before opening
   the local starter.
@@ -81,7 +91,7 @@ conflicts with a later section, this section wins for v2 sessions.
   port, uploads and demonstrates a predicted change in class. Moodle assignments
   are the graded hand-ins for v2 sessions.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 64 pages, including its four assignment
+- Session 1 has a hard limit of 66 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.
   Keep the quantity-only parts list immediately after the session introduction. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful

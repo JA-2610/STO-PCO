@@ -46,6 +46,16 @@ conflicts with a later section, this section wins for v2 sessions.
   P in the frame and submit serial output as a log file. Name each upload
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use the feedback states
   Complete, Needs correction and Pending.
+- R9. Use a shared, compact Run line for both supported toolchains on
+  tutorial and assignment slides. Link the named workflows with automatic
+  page references. Match the actions to the step, including build-only
+  and monitor-only steps.
+- R10. Mark optional steps and slides with ★. On each Problem slide, give
+  one line describing the core class work and the optional activity.
+- R11. Name both endpoints on every wire instruction, including the
+  breadboard row and side or rail. Name the jumper type for connections
+  to the board and state part orientation when it affects the circuit.
+  For meter readings, name the positions of the red and black probes.
 - Put all installation routes before the fork-and-clone walkthrough. Show
   how to check that origin points to the student's own fork before opening
   the local starter.
@@ -66,7 +76,7 @@ conflicts with a later section, this section wins for v2 sessions.
   port, uploads and demonstrates a predicted change in class. Moodle assignments
   are the graded hand-ins for v2 sessions.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 64 pages, including its four assignment
+- Session 1 has a hard limit of 66 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.
   Keep the quantity-only parts list immediately after the session introduction. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
@@ -99,24 +109,27 @@ conflicts with a later section, this section wins for v2 sessions.
 
 From S2 onward, follow the light reading through each system. Every session supplies its own starter. Session 2 retains its existing practical equipment until migration. Sessions 3–6 are planned.
 
-## Session 1 revision 1f page plan
+## Session 1 revision 1g page plan
 
 | Pages | Part | Content |
 | --- | --- | --- |
-| 1–11 | Introduction and setup | Native master and session openings, course introduction, lab routine, parts, the three installation routes, fork and clone |
-| 12–26 | Topic 1 | Board and Blink, VS Code / terminal / Arduino workflows, breadboard and meter, version trial, monitor fault, log capture and evaluation, Assignment 1 |
-| 27–38 | Topic 2 | LED and divider, loaded tap, meter measurements and averaging, changing report interval and resistance, Assignment 2 |
-| 39–48 | Topic 3 | Greenhouse, capacitor equations, RC wiring, plots, crossings and sampling, Assignment 3 |
-| 49–61 | Topic 4 | Ghosts, bounce and misses, pull-ups, raw edges, stable and blocking modes, Schmitt demo, Assignment 4 |
-| 62–64 | Wrap-up and appendix | Formula sheet, two cropped headers, workflow and troubleshooting |
+| 1–12 | Introduction and setup | Native master and session openings, course introduction, lab routine, parts, home build checklist, Python, the three installation routes, fork and clone |
+| 13–27 | Topic 1 | Board and Blink, VS Code / terminal / Arduino workflows, breadboard and meter, version trial, monitor fault, log capture and evaluation, Assignment 1 |
+| 28–39 | Topic 2 | LED and divider, loaded tap, meter measurements and averaging, changing report interval and resistance, Assignment 2 |
+| 40–50 | Topic 3 | Greenhouse, capacitor equations, RC wiring, plots, crossings and sampling, Assignment 3 |
+| 51–63 | Topic 4 | Ghosts, bounce and misses, pull-ups, raw edges, stable and blocking modes, Schmitt demo, Assignment 4 |
+| 64–66 | Wrap-up and appendix | Formula sheet, two cropped headers, workflow and troubleshooting |
 
 The earlier 50-page deck gains four setup pages, two separate tool workflows,
 one log-evaluation page and three continuations where the step lists would
 otherwise touch the footer. The parts list moves to the opening. Revision 1f
 adds one Moodle assignment slide per topic, bringing the deck to 64 pages.
+Revision 1g adds the home checklist and separates RC plotting from capture,
+bringing the deck to 66 pages.
 Session 1 assignments are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
 
 Use the shared course introduction in Session 1 and the overview. E01 uses the
 on-board GPIO2 LED, with the documented external GPIO23 fallback. Use diagrams
 beside the practical schematics until owner photos are available. Confirm the
-physical LED and the proposed two-breadboard arrangement during rehearsal.
+physical LED and the fit of the female jumper sockets during rehearsal. The
+ESP32 lies beside one breadboard, with M–F leads to its rows and rails.
