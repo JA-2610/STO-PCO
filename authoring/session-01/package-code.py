@@ -11,7 +11,8 @@ template = (code / "platformio-template.ini").read_text()
 names = []
 archive = root / "resources/session-01-code.zip"
 with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
-    bundle.write(generated / "README.md", "README.md")
+    top = "session-01"
+    bundle.write(generated / "README.md", f"{top}/exercises/README.md")
     for source in sorted(code.glob("*/src/main.cpp")):
         name = source.parents[1].name
         text = source.read_text()
@@ -28,9 +29,10 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             target = project / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(contents)
-            bundle.writestr(f"{name}/{relative}", contents)
-        bundle.write(project / "README.md", f"{name}/README.md")
+            bundle.writestr(f"{top}/exercises/{name}/{relative}", contents)
+        bundle.write(project / "README.md", f"{top}/exercises/{name}/README.md")
         names.append(name)
-    bundle.write(root / "resources/plot-rc.py", "plot-rc.py")
-    bundle.writestr("projects.txt", "\n".join(names) + "\n")
+    for resource in ("plot-rc.py", "rc-example.csv"):
+        bundle.write(root / "resources" / resource, f"{top}/resources/{resource}")
+    bundle.writestr(f"{top}/projects.txt", "\n".join(names) + "\n")
 print(f"Packaged {len(names)} projects.")

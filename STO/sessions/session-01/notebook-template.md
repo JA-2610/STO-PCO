@@ -123,7 +123,7 @@ your pair's agreed fork. Upload no personal data (GDPR/DSG). Follow the
 
 - Pair number, resistor arrangement, effective resistance and capacitance:
 - Predicted time constant, SAMPLE_MS and PHASE_MS with justification:
-- Measured GPIO18 HIGH voltage, 63.2% crossing target and bracketing sample times and voltages:
+- Measured 3V3 rail voltage used for the HIGH drive, 63.2% crossing target and bracketing sample times and voltages:
 - Interpolated time, calculated time constant and percentage deviation:
 - Clipped samples, impact of part tolerance and impact of sample spacing:
 

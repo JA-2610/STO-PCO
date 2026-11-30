@@ -29,5 +29,5 @@ window trials, edit the e04-debounce starter using the values in the deck.
 - **[Exercise projects](exercises/README.md)** — Open the starter named in the tutorial. Each exercise has an independent starting point. Exercise 1.1 uses GPIO2 with USB only. If its LED does not blink after a successful upload, follow the deck's GPIO23 fallback and unplug USB before wiring.
 - **[Practical resources](resources/README.md)** — Find the board references, plotting script and optional project archive.
 
-The instructor supplies the 3.3 V Schmitt fixture on GPIO33. A shared
+If the optional demonstration runs, the instructor brings the 3.3 V Schmitt fixture and connects its output to GPIO33. A shared
 oscilloscope or logic analyser can show faster transitions during the demo.

@@ -17,10 +17,11 @@ Upload no personal data (GDPR/DSG).
 
 ## What to include in your results
 
-Record the measured drive HIGH voltage, your predicted time constant and
-the two consecutive phase 1 samples that bracket 63.2% of the measured drive
-voltage. Use matching voltage units. If a sample equals the target, use its
-timestamp directly. Otherwise, divide target minus lower voltage by upper
+Before capture, connect USB and measure the 3V3 rail in DC volts. Put the red
+probe on the + rail and the black probe on the − rail. Use that value for the
+HIGH drive voltage. Record it, your predicted time constant and the two
+consecutive phase 1 samples that bracket 63.2% of that voltage. Use matching
+voltage units. If a sample equals the target, use its timestamp directly. Otherwise, divide target minus lower voltage by upper
 minus lower voltage. Multiply that fraction by the time between the samples
 and add it to the first timestamp to estimate τ.
 

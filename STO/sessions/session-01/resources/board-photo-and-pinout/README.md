@@ -29,4 +29,4 @@ entry. Do not copy those into the course. Use
 for chip behaviour; distinguish 3.3 V GPIO logic from USB supply. Source/pin checks
 do not establish that the physical experiments have been rehearsed.
 
-The manual identifies the USB-to-serial bridge as CP2102 in its chip and driver sections and lists CP2104 elsewhere. Both use the same [Silicon Labs CP210x driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads). Confirm the exact bridge and the GPIO2 LED on the classroom unit.
+The manual identifies the USB-to-serial bridge as CP2102 in its chip and driver sections and lists CP2104 elsewhere. Both use the same [Silicon Labs CP210x driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads). The owner confirmed the on-board GPIO2 LED. Confirm the exact bridge on the classroom unit.

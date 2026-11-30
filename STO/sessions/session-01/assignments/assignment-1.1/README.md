@@ -13,7 +13,7 @@ Upload no personal data (GDPR/DSG).
 | Modified Blink source | `.cpp` or `.ino` | `s01-t01-p03-blink.cpp` |
 | Raw serial capture from reset | `.log` or `.txt` | `s01-t01-p03-blink.log` |
 | Predicted and measured periods, with your explanation | `.md`, `.txt` or `.pdf` | `s01-t01-p03-results.md` |
-| Photo of your wired setup with your pair number on a paper note | `.jpg` or `.png` | `s01-t01-p03-setup.jpg` |
+| Photo of your board and test setup with your pair number on a paper note | `.jpg` or `.png` | `s01-t01-p03-setup.jpg` |
 
 ## What to include in your results
 

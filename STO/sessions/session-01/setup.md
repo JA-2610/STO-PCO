@@ -255,7 +255,7 @@ if the CLI reports an unsupported port option.
   Match the reported version to the visible pulse count. Subtract consecutive
   timestamps to find the lit and dark intervals, and compare the first ON
   timestamp of successive groups to find the group period.
-- **RC curve.** From the `e03-rc` project folder run the command below. Replace
+- **RC curve.** From `exercises/e03-rc` in your clone or extracted ZIP, run the command below. Replace
   `PATH_TO_LOG` with the full path to the PlatformIO log or the Arduino plain-text
   capture. On Windows use `py` in place of `python3`.
 
