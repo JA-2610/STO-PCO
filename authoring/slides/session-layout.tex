@@ -1,0 +1,22 @@
+% Shared v2 tutorial layout. Give full-scale wiring a fixed right-hand column.
+\usepackage{twemojis}
+\setbeamercolor{tutorial check}{fg=black,bg=black!6}
+\newcommand{\checkpoint}[1]{\textcolor{fh-ooe-red}{$\checkmark$}\ \textbf{Checkpoint}\quad #1}
+\newcommand{\notebook}[1]{\twemoji{memo}\ \textbf{Notebook}\quad #1}
+\newcommand{\explore}[1]{\texorpdfstring{$\bigstar$}{Star} #1}
+\newcommand{\tutorialframe}[5]{%
+  \begin{frame}[t]{Tutorial #1}
+    \begin{minipage}[c][6.15cm][c]{\linewidth}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.41\textwidth}
+        \begin{enumerate}\setlength{\itemsep}{4pt}#2\end{enumerate}
+      \end{column}
+      \begin{column}{0.56\textwidth}
+        \centering #3
+      \end{column}
+    \end{columns}
+    \end{minipage}\par\vspace{3mm}
+    \begin{beamercolorbox}[sep=5pt]{tutorial check}
+      \small\checkpoint{#4}\par\smallskip\notebook{#5}
+    \end{beamercolorbox}
+  \end{frame}}

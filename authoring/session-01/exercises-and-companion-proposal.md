@@ -2,12 +2,7 @@
 
 Historical proposal. For the published layout and current project-link policy, use the [authoring guide](../README.md).
 
-Historical content proposal, 28 November 2026. Implementation now lives in
-[workshop-content.tex](../slides/session-01/workshop-content.tex), the [workshop PDF](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf),
-and the [companion PDF](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf). Their current procedures, circuits,
-code and validation supersede proposed slots below. Keep this file as a design
-record, not a second manuscript. See the [teaching guide](instructor-guide.md)
-for the four-unit timetable and remaining physical rehearsal.
+This design record describes the November 28 proposal. The [Session 1 deck](../slides/session-01-v2/session-01.tex) implements the subsequent [owner decision](../../planning/session-format-v2.md).
 
 ## What the student receives
 

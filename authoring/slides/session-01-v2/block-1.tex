@@ -1,0 +1,77 @@
+\part{ESP32 \& toolchain}
+\section{Identify the board and trace a build}
+\begin{frame}{Meet the board}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.52\textwidth}\centering
+      \begin{tikzpicture}
+        \node[inner sep=0] (photo) {\includegraphics[height=5.7cm]{\boardresource azdelivery-board-photo.jpg}};
+        \begin{scope}[shift={(photo.south west)},x=5.7cm,y=5.7cm,
+          every node/.style={font=\scriptsize,fill=white,inner sep=1.5pt},>=stealth]
+          \draw[->] (0.17,.80) node[left]{Module} -- (.50,.69);
+          \draw[->] (.63,.97) node[above]{3V3} -- (.57,.85);
+          \draw[->] (.96,.79) node[right]{GND} -- (.87,.68);
+          \draw[->] (.01,.48) node[left]{RST} -- (.13,.38);
+          \draw[->] (.08,.15) node[left]{USB-C} -- (.22,.28);
+          \draw[->] (.50,.08) node[right]{BOOT} -- (.36,.24);
+        \end{scope}
+      \end{tikzpicture}\par\smallskip{\scriptsize AZ-Delivery product photo · B0D8WB3C22}
+    \end{column}
+    \begin{column}{.44\textwidth}
+      \textbf{AZ-Delivery ESP32 Dev Kit C V2}\par
+      USB-C carries power and serial data. The metal shield covers the ESP32-WROOM-32 module.\par\medskip
+      \begin{tabular}{rl}GPIO & Connection\\\hline 23 & LED output\\18 & RC drive\\34 & ADC input\\32 & Raw button\end{tabular}\par\medskip
+      Match the printed GPIO name to the wire. GPIO number $\ne$ header position.\par\smallskip
+      Complete pinout: \CourseTarget{s01-pins}{appendix A1}.
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{From source to behaviour}
+  \centering\input{figures/build-flow}\par\bigskip
+  Build translates the source. Upload writes the program to flash. Reset starts it again.\par\medskip
+  GPIO outputs switch between approximately 0 and 3.3 V. Never apply 5 V to a GPIO.
+\end{frame}
+\section{Build, wire and change the blink}
+\tutorialframe{1.1 · Get the project}{
+  \item Open \CourseProject{e01-blink}{e01-blink} from your clone in PlatformIO. Choose the folder containing \texttt{platformio.ini}.
+  \item Find \texttt{src/main.cpp}. Predict whether Build needs a connected board.
+  \item Leave USB disconnected and select Build.
+}{
+  \textbf{Expected build status}\par\bigskip
+  {\large\ttfamily [SUCCESS]}\par\medskip
+  PlatformIO reports this in the build terminal.
+}{Build finishes successfully with the board unplugged.}{Record the project revision and build result.}
+\tutorialframe{1.2 · Wire the LED}{
+  \item Unplug USB. Find GPIO23 and GND on the labelled headers.
+  \item Wire GPIO23 through $330\,\Omega$ to the long LED leg (anode).
+  \item Return the cathode (flat package edge) to GND. Predict which GPIO level lights it.
+}{\LedCircuit{0}}{Trace one series path from GPIO23 through $R$ and $D_1$ to GND.}{Write your HIGH/LOW prediction before upload.}
+\tutorialframe{1.3 · Upload \& monitor}{
+  \item Connect USB-C, select the ESP32 port and upload.
+  \item Predict the time between opposite LED states.
+  \item Open the monitor at 115200 baud. Press RST and watch the external LED.
+}{
+  \textbf{Expected serial output}\par\medskip
+  \begin{tabular}{@{}l@{}}\ttfamily E01 baseline: GPIO23, 500/500 ms\\
+    \ttfamily 10,on\\\ttfamily 510,off\\\ttfamily 1010,on\end{tabular}\par\medskip
+  Example timestamps in milliseconds since reset.
+}{LED transitions agree with the on/off rows, about 500 ms apart.}{Record two successive intervals and your board/port.}
+\tutorialframe{1.4 · Make it yours}{
+  \item Predict cycles per 10 s at 500/500 and 500/1500 ms.
+  \item Set \texttt{OFF\_MS} to 1500. Edit the startup banner to identify your new rhythm.
+  \item Upload, count lit intervals and compare timestamp differences.
+}{
+  {\small\ttfamily constexpr uint32\_t ON\_MS = 500;\\constexpr uint32\_t OFF\_MS = 1500;}\par\medskip
+  \resizebox{\linewidth}{!}{\input{figures/e01-gpio-timing}}\par\smallskip
+  {\small Ideal GPIO23 levels relative to GND.}
+}{The LOW interval lengthens. The expected cycle count falls from about ten to five.}{Enter predicted and observed counts, banner and intervals.}
+\tutorialframe{1.5 · Break it on purpose}{
+  \item Predict what will change at the LED and at the monitor.
+  \item Set only the monitor to 9600 baud. Observe both, then restore 115200.
+  \item If the terminal stays silent, use the checks opposite.
+}{
+  \begin{tabular}{@{}lp{4.4cm}@{}}\textbf{Symptom} & \textbf{Check}\\\hline
+  Garbled text & Match monitor and firmware baud.\\[3pt]
+  Wrong port & Unplug, reconnect and select the port that reappears.\\[3pt]
+  Power only & Try a known data-capable cable.\\
+  \end{tabular}
+}{Readable output returns at 115200. Changing monitor baud leaves LED timing intact.}{Record the symptom, diagnosis and recovery.}

@@ -1,0 +1,91 @@
+\part{Buttons \& responsive code}
+\section{Define a level and accept a press}
+\begin{frame}{A defined input level}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      A disconnected input can drift. With $S_1$ open, $R_P$ pulls the GPIO toward 3.3 V. Closing the switch connects it to GND.\par\medskip
+      \textbf{Active-low}\quad A pressed button reads 0.\par\medskip
+      While pressed, the calculated current is
+      \[
+        I=3.3\,\mathrm V/10\,\mathrm{k}\Omega=0.33\,\mathrm{mA}.
+      \]
+      The internal pull-up provides the same bias direction with a different resistance.
+    \end{column}
+    \begin{column}{.46\textwidth}\centering\input{figures/pullup-model}\end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{One press, many edges}
+  \centering\input{figures/contact-bounce}\par\smallskip
+  {\small Illustrative contact sequence. Each closing edge pulls GPIO32 LOW.}\par\bigskip
+  \begin{minipage}{.88\linewidth}
+  A falling-edge interrupt can see each closing transition in one physical press.\par\medskip
+  \textbf{Hardware}\quad An RC filter smooths voltage. A Schmitt input interprets it using separate rising and falling thresholds.\par\smallskip
+  \textbf{Software}\quad Sample repeatedly and accept a level only after it stays stable.
+  \end{minipage}
+\end{frame}
+\begin{frame}{Debounce without \texttt{delay()}}
+  \centering\input{figures/acceptance-timing}\par\smallskip
+  {\small Illustrative GPIO32 input. The last change at 14 ms becomes an accepted LOW at 34 ms.}\par\medskip
+  \begin{minipage}{.46\linewidth}\small\ttfamily
+  const uint32\_t now = millis();\\
+  if (observed != candidate) \{\\
+  \hspace*{1em}candidate = observed;\\
+  \hspace*{1em}candidateSince = now;\\
+  \}
+  \end{minipage}\hfill
+  \begin{minipage}{.48\linewidth}\small
+    Accept a changed candidate after \texttt{STABLE\_MS}. Count accepted LOW transitions. A blocked loop misses taps between reads. In Session 3 the loop also services network events.
+  \end{minipage}
+\end{frame}
+\section{Compare raw edges and accepted presses}
+\tutorialframe{4.1 · Floating vs. pull-up}{
+  \item Open \CourseProject{e04-level}{e04-level}. With USB off, wire the button from GPIO32 to GND. Initially omit $R_P$.
+  \item Predict the released level. Upload in \texttt{INPUT} mode. Touch the free signal wire and watch for variation.
+  \item Power off, add the $10\,\mathrm{k}\Omega$ pull-up shown and retest.
+  \item Power off, remove $R_P$, set \texttt{INTERNAL\_PULLUP = true} and upload.
+}{\ButtonCircuit{1}{0}}{With either pull-up, open reads 1 and pressed reads 0. A floating input may appear steady.}{Compare released and pressed values in all three configurations.}
+\tutorialframe{4.2 · Count the bounces}{
+  \item Power off and restore the external $10\,\mathrm{k}\Omega$ pull-up. Upload \CourseProject{e04-edges}{e04-edges}.
+  \item Predict falling edges for ten slow presses with full releases.
+  \item At 115200 baud send \texttt{a}, press ten times and send \texttt{d}. Save the dump.
+}{
+  \textbf{Expected dump format}\par\smallskip
+  {\ttfamily\begin{tabular}{@{}l@{}}\# falling\_edges=13,overflow=0\\edge,t\_us\\0,123456\\1,123720\end{tabular}}\par\medskip
+  Illustrative counts and timestamps. Indexing starts at zero. Closely spaced edges may belong to one press.
+}{Read the count and overflow flag. An overflow means the 128-entry capture filled.}{Save edges.txt. Compare edge count with physical presses and flag overflow.}
+\tutorialframe{4.3 · Debounce in software}{
+  \item With power off, keep $R_P$ and add the GPIO23 heartbeat LED with $330\,\Omega$. Upload \CourseProject{e04-debounce}{e04-debounce}.
+  \item At \texttt{STABLE\_MS = 20}, press and release ten times. Watch count and heartbeat.
+  \item Predict what a 2 ms window might accept and a 200 ms window might miss. Upload and repeat for each.
+}{\ButtonCircuit{1}{1}}{At 20 ms expect ten accepted presses for ten deliberate presses while the LED blinks.}{Record counts, short-tap losses and lag for 2, 20 and 200 ms.}
+\tutorialframe{4.4 · Block the loop}{
+  \item Restore \texttt{STABLE\_MS = 20}. Predict whether a short tap inside a 500 ms wait can be observed.
+  \item Set the constant opposite to true, upload and try repeated short taps at different times.
+  \item Restore false and repeat the same taps. Compare accepted counts and response.
+}{
+  {\small\ttfamily constexpr bool BLOCKING\_LED = true;}\par\bigskip
+  \begin{tabular}{@{}ll@{}}\textbf{LED wait} & \textbf{Input sampling}\\\hline
+  true & Pauses during \texttt{delay(500)}\\[4pt]
+  false & Continues between toggles
+  \end{tabular}
+}{Look for missed or late taps during waits. Demonstrate the restored heartbeat and count.}{Record attempts and accepted taps for both runs.}
+\section{Demo a filtered button}
+\begin{frame}{\explore{Demo · Hardware debounce (a)}}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.37\textwidth}
+      \textbf{Instructor bench}\par\smallskip
+      $R_P=10\,\mathrm{k}\Omega$, $R_S=1\,\mathrm{k}\Omega$, $C=1\,\mu\mathrm F$ and $U_S=3.3$ V.\par\medskip
+      Open: $R_P$ charges $C$.\par
+      $\tau_\mathrm{open}=R_PC=10$ ms.\par\medskip
+      Closed: $R_S$ limits discharge.\par
+      $\tau_\mathrm{closed}=(R_P\parallel R_S)C\approx0.91$ ms.\par\medskip
+      The divider predicts $U_{C,\mathrm{closed}}=3.3(1/11)\,\mathrm V\approx0.30$ V.
+    \end{column}
+    \begin{column}{.60\textwidth}\centering\input{figures/button-rc-schmitt}\end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{\explore{Demo · Hardware debounce (b)}}
+  \centering\input{figures/debounce-signals}\par\smallskip
+  {\small Illustrative model. $S_1$: 1 open, 0 closed. The 1 V and 2 V thresholds illustrate hysteresis.}\par\medskip
+  At the falling threshold the buffer drives GPIO33 LOW. Returning HIGH requires crossing the higher threshold. Brief contact openings here leave the output LOW.
+\end{frame}

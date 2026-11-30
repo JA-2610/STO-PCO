@@ -1,0 +1,84 @@
+\part{Resistors, LED, divider}
+\section{Predict current and voltage}
+\begin{frame}{Ohm's law and the voltage loop}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.43\textwidth}
+      \textbf{Follow one charge around the loop.}\par\medskip
+      Going clockwise, start at GND and rise through the model source. The resistor and LED each use part of that potential rise.\par\medskip
+      Arrows define voltage from $+$ to $-$. For the resistor, $U_R=RI$.\par\medskip
+      Measure voltage in parallel. Put the red probe at the arrow tail and black at its head.
+    \end{column}
+    \begin{column}{.54\textwidth}\centering\input{figures/led-voltage-loop}\end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Why the LED needs a resistor}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.45\textwidth}
+      A small rise in forward voltage near 2 V produces a large rise in LED current. Let a series resistor take the remaining voltage.\par\medskip
+      For a red LED at a target 4 mA:\[
+        R=\frac{3.3-2.0}{0.004}\,\Omega=325\,\Omega .
+      \]
+      Choose $330\,\Omega$ for a calculated 3.9 mA. Keep the planned current within the GPIO drive rating.
+    \end{column}
+    \begin{column}{.51\textwidth}\centering\input{figures/led-iu-sketch}\end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Predict the divider voltage}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      The ADC draws very little current. Nearly the same current flows through $R_1$ and $R_2$.
+      \[
+        U_\mathrm{out}=U_\mathrm{in}\frac{R_2}{R_1+R_2}
+      \]
+      With two $10\,\mathrm{k}\Omega$ resistors, the calculated tap voltage is half of 3.3 V, or 1.65 V.\par\medskip
+      Use common GND for the ADC and the meter. In Session 2 a light-sensitive resistance can take the place of $R_2$.
+    \end{column}
+    \begin{column}{.48\textwidth}\centering\input{figures/divider-adc-model}\end{column}
+  \end{columns}
+\end{frame}
+\section{Measure the loop and divider}
+\tutorialframe{2.1 · Measure the LED loop}{
+  \item With USB off, wire GPIO23, $330\,\Omega$, LED and GND as shown. Upload \CourseProject{e02-led}{e02-led} (steady HIGH).
+  \item Predict $U_R$ for a 2 V LED. Set the meter to DC volts, leads in V and COM.
+  \item Measure across $R$, then the LED, then GPIO23 to GND. Keep polarity consistent.
+  \item Calculate $I=U_R/330\,\Omega$.
+}{\LedCircuit{1}\par\vspace{3mm}{\scriptsize\begin{tabular}{cccc}$U_R$ (V)&$U_\mathrm{LED}$ (V)&$U_\mathrm{GPIO}$ (V)&$I$ (mA)\\\hline\strut\ldots&\ldots&\ldots&\ldots\end{tabular}}}{Check how closely $U_R+U_\mathrm{LED}$ matches $U_\mathrm{GPIO}$.}{Enter the three voltages, inferred current and loop residual.}
+\tutorialframe{2.2 · Build the divider}{
+  \item Disconnect USB. Wire 3V3 through $R_1$ to the tap and through $R_2$ to GND. Use $10\,\mathrm{k}\Omega$ for each.
+  \item Connect the tap to GPIO34. Predict its voltage relative to GND.
+  \item Apply power. Measure at the tap with the black lead at board GND.
+}{\DividerCircuit}{A DC reading near half the actual 3V3 supply is expected.}{Record resistor values, supply and tap voltage.}
+\tutorialframe{2.3 · Let the ESP32 measure}{
+  \item Upload \CourseProject{e02-divider}{e02-divider}. Open the 115200-baud monitor and press RST.
+  \item Predict the ADC value in millivolts. Compare several rows with the meter.
+  \item Convert both readings to the same unit and calculate the difference.
+}{
+  \textbf{Expected format}\par\smallskip
+  {\ttfamily E02 divider: t\_ms,adc\_mV\\500,1650}\par
+  {\scriptsize Example row using the calculated voltage.}\par\medskip
+  \begin{tabular}{ll}Quantity & Value (mV)\\\hline
+    Calculated & 1650\\Meter & \ldots\\GPIO34 ADC & \ldots
+  \end{tabular}
+}{Meter and ADC should agree closely (tolerance to be confirmed in rehearsal).}{Record the meter and ADC readings and their difference.}
+\tutorialframe{2.4 · Measure more often vs. change the circuit}{
+  \item Predict what changes if \texttt{REPORT\_MS} goes from 500 to 100. Upload the edit and check timestamps.
+  \item Unplug USB. Keep $R_1=10\,\mathrm{k}\Omega$ and change $R_2$ to $22\,\mathrm{k}\Omega$.
+  \item Predict the new voltage, then power up and compare the meter and ADC.
+}{
+  \begin{tabular}{@{}lp{3.8cm}@{}}\textbf{Change} & \textbf{Prediction}\\\hline
+  100 ms reports & Five times as many rows, same voltage.\\[5pt]
+  $22\,\mathrm{k}\Omega$ below tap & $3.3\times22/(10+22)$ V $\approx 2.27$ V.
+  \end{tabular}
+}{Timestamp spacing follows the code. The DC voltage follows the resistor ratio.}{Complete both divider rows, including units and settings.}
+\section{Explore meter averaging and loading}
+\begin{frame}{\explore{Meters average, loads pull}}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.53\textwidth}
+      \textbf{At the LED}\quad Set \texttt{BLINK\_OUTPUT = true} in e02-led. Compare the display with the flashes. A DC meter can average over several states or update at different points in the cycle.\par\medskip
+      \textbf{At the divider}\quad Restore both resistors to $10\,\mathrm{k}\Omega$. With power off, add a $10\,\mathrm{k}\Omega$ load from the tap to GND.
+      The lower pair in parallel gives $5\,\mathrm{k}\Omega$. Predict $3.3\times5/15=1.10$ V, then check.\par\smallskip
+      At the tap, $I_1=I_2+I_L$.
+    \end{column}
+    \begin{column}{.43\textwidth}\centering\input{figures/divider-branch-currents}\end{column}
+  \end{columns}
+\end{frame}

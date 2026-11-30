@@ -2,12 +2,12 @@
 
 Each planned card specifies an independent starting point.
 Session timings are authoritative in [the STO schedule](special-topics.md).
-E01–E04 now have complete projects and PDFs; later experiments remain planned.
+Sessions 1 and 2 have published projects and teaching materials. Sessions 3–6 remain planned.
 See [session 1](../STO/sessions/session-01/README.md) for the GitHub download route and actual files.
 
 The [first-session guide](../authoring/session-01/instructor-guide.md) and detailed E01-E04
 entry pages expand these cards for Tuesday, 1 December 2026. The cards retain
-course-wide summaries; the workshop/companion source owns the first-session practical steps.
+course-wide summaries; the Session 1 deck owns the first-session practical steps.
 
 For each card, students record the circuit or message path, their purposeful
 change, measured/observed evidence, and an explanation. Rotate practical roles.

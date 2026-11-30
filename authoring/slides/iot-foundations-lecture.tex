@@ -58,7 +58,7 @@
 \ifdefined\StandaloneSession
   \edef\StartSession{\noexpand\begin{document}[without titlepage][\StandaloneSession]}\StartSession
   \PublicationRoot
-  \ifdefined\SessionContent\input{\SessionContent}\else\input{session-01/workshop-content}\fi
+  \input{\SessionContent}
 \else
   \begin{document}[with titlepage]
 \begingroup
@@ -86,7 +86,7 @@
   \par\medskip
   19 units of 45 minutes: 14 hours 15 minutes. Breaks are additional.
   \par\smallskip
-  Sessions 1 and 2 materials are available. Sessions 3--6 are planned.
+  Session 1 uses one deck. Sessions 2--6 retain the three-PDF format until migration. Session 2 is available and Sessions 3--6 are planned.
 \end{frame}
 
 \section{From STO experiments to PCO systems}
@@ -166,8 +166,8 @@ Connect a circuit to an ESP32 code change and explain the observed result.
       debounce; explain why blocking delays affect responsiveness.
   \end{itemize}
   \medskip
-  Keep short test records, voltage comparisons and labelled response curves.
-  Use the separate Session 1 lecture, exercise deck and companion for the details.
+  Keep voltage comparisons and labelled response curves in your session notebook.
+  Use the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session 1 deck} for theory, wiring and notebook checkpoints.
 \end{frame}
 
 

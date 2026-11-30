@@ -1,0 +1,56 @@
+\part{Capacitor \& RC}
+\section{Separate circuit response from sampling}
+\begin{frame}{A capacitor needs time}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.43\textwidth}
+      Stored charge is $Q=C U_C$. The switch selects supply or return. $R$ limits the charge flowing each second, so $U_C$ changes gradually.\par\medskip
+      $\tau=RC=10\,\mathrm{k}\Omega\times100\,\mu\mathrm F=1$ s.\par\medskip
+      From zero, the calculated charge reaches 63\% at $1\tau$, 95\% at $3\tau$, and 99\% at $5\tau$.\par\medskip
+      Keep the electrolytic's negative lead at GND during both phases.
+    \end{column}
+    \begin{column}{.54\textwidth}\centering\input{figures/rc-changeover-switch}\end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Physical time vs. sample time}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.40\textwidth}
+      After the drive goes HIGH,
+      \[
+        U_C(t)=3.3\,\mathrm V(1-e^{-t/(1\,\mathrm s)}).
+      \]
+      Both panels describe the same capacitor. The code chooses which instants to observe.\par\medskip
+      \textbf{Grey bands: outside usable ADC range.} Below about 0.15 V or above 3.10 V, flag clipping. Check endpoints with the meter.
+    \end{column}
+    \begin{column}{.56\textwidth}\centering\input{figures/rc-sampling}\end{column}
+  \end{columns}
+\end{frame}
+\section{Acquire, plot and compare}
+\tutorialframe{3.1 · Wire RC}{
+  \item Unplug USB. Route GPIO18 through $10\,\mathrm{k}\Omega$ to the capacitor's positive lead.
+  \item Connect the striped negative lead of the $100\,\mu\mathrm F$ capacitor to GND. Take the positive node to GPIO34.
+  \item Predict the node's direction of change when GPIO18 switches HIGH.
+}{\RCCircuit}{Trace GPIO18 to the capacitor through $R$ and GPIO34 directly to its positive lead.}{Enter $R$, $C$, predicted $\tau$ and the drive/ADC pins.}
+\tutorialframe{3.2 · Capture \& plot}{
+  \item Upload \CourseProject{e03-rc}{e03-rc}, open the monitor at 115200 and reset. Predict the order of the two curves.
+  \item Wait through initial discharge. Phase 1 charges, phase 2 discharges, then GPIO18 stays LOW.
+  \item Save the capture as \texttt{rc-10k.csv}. In the notebook folder run the command opposite.
+}{
+  \textbf{Expected CSV format}\quad{\scriptsize illustrative rows}\par\smallskip
+  \begin{tabular}{@{}l@{}}\ttfamily phase,t\_ms,adc\_mV\\\ttfamily 1,200,598\\\ttfamily 1,220,652\\\ttfamily 2,200,2702\end{tabular}\par\medskip
+  Copy the supplied \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/plot-rc.py}{plot-rc.py} beside the CSV, then run:\par\smallskip
+  {\small\ttfamily python3 plot-rc.py rc-10k.csv rc-10k.svg}
+}{Open the SVG. Both phases have samples against time since their own step.}{Keep the raw CSV and its SVG. Flag clipped ranges.}
+\tutorialframe{3.3 · Read $\tau$ from your own curve}{
+  \item Predict $0.632\times3.3$ V. On your charge trace find the samples bracketing that level.
+  \item Read their times from the phase-1 step at $t=0$. Estimate the crossing time.
+  \item Compare your estimate with $RC=1$ s. Note sample spacing and part tolerances.
+}{
+  \resizebox{\linewidth}{!}{\begin{minipage}{11.7cm}\input{figures/rc-response-curves}\end{minipage}}\par\smallskip
+  {\small Calculated reference. A charge from zero reaches $U_C/U_S\approx0.63$ at $t/\tau=1$.}
+}{Identify the crossing near 2.09 V in your own data and state its time in seconds.}{Record the bracketing samples, estimate and difference from 1 s.}
+\tutorialframe{3.4 · Change code, then physics}{
+  \item Set \texttt{SAMPLE\_MS = 200}. Predict the point spacing and $\tau$, then upload and inspect a run.
+  \item Disconnect USB after discharge. Replace $R$ with $22\,\mathrm{k}\Omega$. Predict the new $\tau$.
+  \item Restore 20 ms samples, set \texttt{PHASE\_MS = 12000}, upload and capture again.
+  \item Plot \texttt{rc-22k.csv} as \texttt{rc-22k.svg} and read the crossing.
+}{\input{figures/rc-tau-compare}}{Coarser samples leave $RC$ unchanged. The larger resistor predicts a 2.2 s crossing.}{Enter both crossing times and explain which change affects the circuit.}

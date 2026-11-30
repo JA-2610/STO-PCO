@@ -1,0 +1,46 @@
+\PassOptionsToPackage{european,RPvoltages}{circuitikz}
+\documentclass[article=,twoscreens=,10pt]{fh-ooe}
+\input{course-metadata}
+\input{course-repository}
+\input{session-layout}
+\input{figures/workshop-circuits}
+\ctikzset{bipoles/length=1.4cm,label distance=1mm}
+\pgfplotsset{compat=1.18}
+\def\insertlecturepartnumbername{Session}
+\def\insertlecturehead{Session 1}
+\def\fhfootlineright{\insertframenumber/\inserttotalframenumber\hspace*{2ex}}
+\withlecturepage\withpartpage\nosectionpage
+\newcommand{\boardresource}{../../STO/sessions/session-01/resources/board-photo-and-pinout/}
+\begin{document}[without titlepage][sto-session-01]
+\date{1 December 2026}
+\lecture[Circuits and ESP32]{Physical circuits and ESP32 behaviour}{sto-session-01}
+\begin{frame}{From STO to PCO}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \textbf{How would you know a sensor buoy was running your program?}\par\medskip
+      Before trusting a remote dashboard, make one change you can see at the device.
+      Today an LED and a serial timestamp give you two ways to check it.\par\bigskip
+      Predict $\to$ change code $\to$ observe $\to$ explain.
+    \end{column}
+    \begin{column}{.47\textwidth}\centering
+      \includegraphics[height=4.9cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}
+      \par\smallskip{\scriptsize Illustration from the earlier PCO water-monitoring project.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{Today \& how we work}
+  \centering\input{figures/block-map}\par\bigskip
+  \begin{minipage}{.90\linewidth}
+    \textbf{Before you start}\quad Have PlatformIO installed and your fork cloned locally.\par\medskip
+    \textbf{At the bench}\quad The builder traces and wires the circuit. The coder changes, builds and uploads the program. Swap roles each block.\par\medskip
+    \textbf{Keep one notebook}\quad Copy the
+    \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{session template}
+    to \texttt{results/session-01/README.md}. Predict before powering up. Each block starts from a supplied project.
+  \end{minipage}
+\end{frame}
+\input{session-01-v2/block-1}
+\input{session-01-v2/block-2}
+\input{session-01-v2/block-3}
+\input{session-01-v2/block-4}
+\input{session-01-v2/wrap-appendix}
+\end{document}
