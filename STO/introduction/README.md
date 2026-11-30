@@ -60,10 +60,13 @@ Pending and give the reason.
    plots and notes give you the raw material for assignments.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates
    a predicted change.
-4. **Graded work.** Use the pair number P you receive in class and submit once per
-   pair and topic in Moodle. Include the required raw logs and a setup photo with
-   a paper note showing P. The [Session 1 submission guide](../sessions/session-01/submission/README.md)
-   lists Assignments 1.1–1.4, file names and deadline (Thu, 10 Dec 2026,
+4. **Graded work.** Agree on one GitHub fork for your pair and tell your
+   lecturer its URL when you receive P. Use your pair number and commit one
+   set of files per topic under `STO/assignments/session-NN/assignment-YY/`.
+   Push to the fork's default branch and check the files on GitHub. Include
+   the raw logs and a setup photo with a paper note showing P. The
+   [Session 1 submission guide](../sessions/session-01/submission/README.md)
+   lists Assignments 1.1–1.4, file names and the deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
 
 ### One short record per exercise (legacy sessions)

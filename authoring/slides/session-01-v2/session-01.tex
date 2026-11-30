@@ -55,11 +55,12 @@
 \newcommand{\sessiondeadline}{\mbox{Thu, 10 Dec 2026, 23:59} (Europe/Vienna)}
 \newcommand{\sessionhandin}[1]{%
   \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{#1}}
-\newcommand{\assignmentfiles}[1]{%
-  #1 Photograph your real setup with a paper note showing your pair number
-  in the frame. Upload once per pair in Moodle.
+\newcommand{\assignmentfiles}[2]{%
+  #2 Add a setup photo with your pair number on a paper note.
+  Commit these files in \code{assignment-#1/} in your pair's
+  \CourseTarget{s01-submit}{assignment folder} and push.
   See \CourseTarget{s01-log-workflow}{serial capture} and the
-  \sessionhandin{submission guide for file names}.}
+  \mbox{\sessionhandin{submission guide}.}}
 \newcommand{\tryagain}[1]{\mbox{\textbf{If not:}} #1}
 
 \date{1 December 2026}
@@ -85,8 +86,9 @@
       and demonstrates a predicted change. Mark a missed check Pending
       and give the reason.\par\medskip
       \textbf{At home.} Take the kit for Assignments \ref*{topic:blink}–\ref*{topic:button} and bring it back
-      to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax. Use your pair number $P$. Submit one graded Moodle upload
-      per pair and topic by \sessiondeadline. See \CoursePage{s01-submit}{How to submit}.
+      to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax. Use your pair number $P$.
+      Commit and push one set of graded files per topic to your pair's agreed fork by
+      \sessiondeadline. See \mbox{\CoursePage{s01-submit}{How to submit}.}
     \end{column}
   \end{columns}
   \medskip

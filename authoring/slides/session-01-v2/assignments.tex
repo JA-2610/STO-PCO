@@ -3,25 +3,31 @@
 \begin{frame}[label=s01-submit]{How to submit}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.50\textwidth}\raggedright
-      \textbf{Take the kit home.} Complete Assignments \ref*{topic:blink}–\ref*{topic:button} after class.
-      Bring the kit back to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax.\par\medskip
-      \textbf{Use your pair number.} Use $P$ from class to choose your settings
-      and label your files. Check each assignment's evidence list.\par\medskip
-      \textbf{Submit in Moodle.} Open Session \ref*{session:sto-session-01} and choose the matching
-      assignment. Upload once per pair and topic. Check that Moodle lists
-      the files for your group.\par\medskip
-      \textbf{Deadline.} \sessiondeadline.
+      \textbf{Choose one fork for your pair.} Tell your lecturer its GitHub URL
+      when you receive $P$. One partner commits and pushes all four assignments.\par\medskip
+      \textbf{Save your files.} In that fork's local clone, open
+      \code{STO/assignments/session-01/}. Create the matching subfolder
+      \code{assignment-01/} through \code{assignment-04/}. Use $P$ to choose your settings.\par\medskip
+      \textbf{Name each file.}\par
+      \code{s<session>-t<topic>-p<PP>-<content>.<ext>}.\par\medskip
+      \textbf{Show your setup.} Include your setup photo with $P$ on a paper note,
+      the original serial log and the other files listed for each assignment.
     \end{column}
     \begin{column}{.46\textwidth}\raggedright
-      \textbf{Name each file.}\par
-      \code{s<session>-t<topic>-p<PP>-<content>.<ext>}\par
-      For pair 03 in Assignment \ref*{assignment:blink}, use \code{s01-t01-p03-blink.log}.\par\medskip
-      \textbf{Show your real setup.} Put a paper note with your pair number
-      in the photo. Include all evidence requested on the assignment slide.\par\medskip
-      \textbf{Keep raw data.} Upload the original serial log as a file.
-      Use the \sessionhandin{submission guide} for formats and examples.
+      \textbf{Commit and push.} Open the clone's root folder in VS Code.
+      On the fork's default branch, use Source Control to stage only the assignment
+      files, enter a commit message, click Commit, then Sync Changes.\par\medskip
+      \textbf{Verify on GitHub.} Open your pair's fork on its default branch.
+      Open the matching folder and check that every file appears. If files are
+      missing, check the branch and push again. See the \mbox{\sessionhandin{submission guide}.}\par\medskip
+      \textbf{Deadline.} \sessiondeadline.\par\medskip
+      \textbf{Take the kit home.} Finish the assignments there and bring the kit
+      back to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax.
     \end{column}
   \end{columns}
+  \medskip
+  \textbf{Example for pair 03.}\enspace
+  \code{STO/assignments/session-01/assignment-01/s01-t01-p03-blink.log}
 \end{frame}
 
 \assignment[\sessionrun]{blink}{Give your program its own signature}{
@@ -40,7 +46,7 @@
   \item \textbf{Measure.} Close Monitor, save and follow Run. Start serial capture, then press RST. Keep the start message and at least four complete groups.
     Subtract the first \code{on} timestamp in each group from the first \code{on} in the next group. This gives at least three periods.
   \item \textbf{Explain.} In two sentences, explain why your pattern proves which program runs more clearly than a steady light.
-  \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}
+  \item \textbf{Submit.} \assignmentfiles{01}{Include your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}
   \item \textbf{Done when.} Your start message names your pair. Each logged period agrees within \qty{+-10}{\milli\second} of your prediction.
 }
 
@@ -72,7 +78,7 @@
     $U_{\mathrm{GPIO}}$, $U_R$ and $U_{\mathrm{LED}}$. Find $I=U_R/R$ and $P_R=I^2R$ (about \qty{5}{\milli\watt}).
   \item \textbf{Explain.} Account for the loop residual
     $\lvert U_{\mathrm{GPIO}}-U_R-U_{\mathrm{LED}}\rvert$ and the ADC reading minus the meter reading, in matching units.
-  \item \textbf{Upload.} \assignmentfiles{Send both predicted / meter / ADC tables
+  \item \textbf{Submit.} \assignmentfiles{02}{Include both predicted / meter / ADC tables
     and the serial log at the new interval. Mark LED values you measured only with the meter accordingly.}
   \item \textbf{Done when.} Both tables have units, the log matches \code{REPORT_MS}
     in consecutive timestamps, and you explain any residual at or above \qty{0.1}{\volt}.
@@ -104,7 +110,7 @@
     at \qty{63.2}{\percent} of $U_S$ to estimate $\tau$ from phase 1.
   \item \textbf{Explain.} Give the percentage deviation from your prediction.
     Discuss part tolerance and sample spacing. Mark readings flattened at the ADC limits.
-  \item \textbf{Upload.} \assignmentfiles{Send the raw CSV or log, the SVG plot and your $\tau$ calculation.}
+  \item \textbf{Submit.} \assignmentfiles{03}{Include the raw CSV or log, the SVG plot and your $\tau$ calculation.}
   \item \textbf{Done when.} The plot shows charge and discharge. Your measured
     $\tau$ is within \qty{+-20}{\percent} of the prediction and you justify both settings.
     If the bracket is missing, check units and clipping, then repeat.
@@ -140,7 +146,7 @@
     Watch the LED as you press and release ten times across several
     \code{alive} intervals. Hold down for about half a second and release for half a second.
   \item \textbf{Explain.} Make a table of ghost presses, double counts and missed presses. Give your hardware or software fix for each.
-  \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
+  \item \textbf{Submit.} \assignmentfiles{04}{Include your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
   \item \textbf{Done when.} The dump shows bounce. The counter log shows
     ten counts for ten presses and \code{alive} keeps its interval
     while you press. The LED toggles once per press, and \code{loop()} has no \code{delay()}.

@@ -84,11 +84,12 @@ Explain one difference between raw edges, accepted presses and missed taps:
 
 Fault investigated, recovery and remaining pending work:
 
-## Moodle assignment notes
+## Assignment notes
 
-Use these entries as the text for your [submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md). Fill in
-your own settings, predictions, measurements and explanations. Keep units
-and cite the appropriate log lines.
+Fill in your own settings, predictions, measurements and explanations. Keep
+units and cite the appropriate log lines. Use these entries to prepare the
+results file for each assignment under `STO/assignments/session-01/` in your
+pair's agreed fork. Follow the [submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md).
 
 ### Assignment 1.1 · Give your program its own signature
 

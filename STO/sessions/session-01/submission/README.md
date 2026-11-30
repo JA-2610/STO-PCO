@@ -1,11 +1,10 @@
-# Session 1 · Moodle submission
+# Session 1 · Submit from your GitHub fork
 
 Take the kit home after Exercises 1.1–1.4. Bring it back to Session 2.
 Assignments 1.1–1.4 are due **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**.
 Your instructor gives your pair a number **P** in class. Use it in your settings,
-file names and photos. Open Session 1 in Moodle and use the Assignment activity
-named S01 · Assignment 1.y for the matching exercise. One partner uploads for the pair. Check that
-Moodle shows the files as submitted for the group.
+file names and photos. Agree on one partner's GitHub fork for all four
+assignments. Give its URL to your lecturer when you receive your pair number.
 
 ## In class and after class
 
@@ -15,11 +14,45 @@ Moodle shows the files as submitted for the group.
 2. **Notebook.** Copy the [template](notebook-template.md) to
    `results/session-01/README.md` in your GitHub fork. Keep your readings, logs and
    plots there as you work. The notebook is your ungraded record. Its assignment
-   sections give you text to copy into the results files for Moodle.
+   sections give you text to copy into the graded results files.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates one
    predicted change. Mark a missed check Pending with the reason.
 4. **Graded work.** Repeat the corresponding exercise with the change for P. Submit
-   one set of files per pair and topic in Moodle. Collect fresh evidence with your pair-specific settings.
+   one set of files per pair and topic in the agreed fork. Collect fresh
+   evidence with your pair-specific settings.
+
+## Save and submit in your fork
+
+1. Open the root of the agreed fork's local clone in VS Code. In its terminal
+   run `git remote -v`. Both `origin` entries should point to the agreed fork.
+   If they point elsewhere, open the correct clone or follow the
+   [fork and clone steps](../tools.md#fork-and-clone-your-own-working-copy).
+2. Check the branch name at the bottom left of VS Code. It should match the
+   default branch shown when you open the fork on GitHub. If it differs, click
+   the branch name in VS Code and switch before copying your evidence.
+   Open the [Session 1 assignment directory](../../../assignments/session-01/README.md)
+   at `STO/assignments/session-01/`. Create the matching assignment subfolder
+   and save its graded files there. If your clone predates the assignment
+   directory, create the path in your clone.
+
+   | Assignment | Subfolder |
+   | --- | --- |
+   | 1.1 | `assignment-01/` |
+   | 1.2 | `assignment-02/` |
+   | 1.3 | `assignment-03/` |
+   | 1.4 | `assignment-04/` |
+
+   An example for pair 03 is
+   `STO/assignments/session-01/assignment-01/s01-t01-p03-blink.log`.
+3. In VS Code, open **Source Control** and stage the files in that subfolder with
+   **+**. Enter a message such as `Submit Assignment 1.1`, click **Commit**,
+   then **Sync Changes** to push. Repeat for each completed assignment.
+   If a raw `.log` file is missing from Source Control in an older clone,
+   run `git add -f` followed by that file's path from the clone root, then commit.
+4. Open the agreed fork on GitHub and select its default branch. Open the
+   matching subfolder and check that all required files appear and open.
+   If a file is missing, check your branch and **Source Control** for uncommitted
+   changes, then commit or push again as needed.
 
 ## Prepare your files
 
@@ -35,16 +68,16 @@ window before editing the loop.
 - In each submission, include a photo of your real setup with a paper note
   showing your pair number in the same frame. Keep the relevant parts and
   connections visible. Name it with a `-setup.jpg` or `-setup.png` suffix.
-- Upload serial output as a raw file. Follow the
+- Save serial output as a raw file. Follow the
   [PlatformIO and Arduino serial capture steps](../tools.md#save-output-you-can-evaluate)
   to get a log or save copied monitor text to a file. Keep the banner,
   column headings, timestamps and status lines that identify the run.
 - Copy predictions, measurements with units and explanations into a `-results.md`,
-  `-results.txt` or `-results.pdf` file. Review the files in Moodle before submitting.
+  `-results.txt` or `-results.pdf` file in the matching assignment subfolder.
 
 ## Assignment 1.1 · Give your program its own signature
 
-Upload the modified source (`.cpp` or `.ino`), the blink log, the setup photo and
+Include the modified source (`.cpp` or `.ino`), the blink log, the setup photo and
 your results. Include the expected period and the measured periods from at least
 three full cycles. Compare the first ON timestamp of each group with the
 first ON timestamp of the next group. Give two sentences explaining what the
@@ -54,7 +87,7 @@ the measured periods are within ±10 ms of the prediction.
 
 ## Assignment 1.2 · Swap the divider and check the energy budget
 
-Upload the divider log with the new report interval, the setup photo, and
+Include the divider log with the new report interval, the setup photo, and
 two tables with predicted, meter and ADC columns and units. Use one table
 for the tap, and one for the LED loop. In the LED table, mark readings that
 have no ADC measurement. Include measured 3V3, GPIO output, resistor and LED
@@ -64,7 +97,7 @@ magnitude of the residual should be below 0.1 V or explained.
 
 ## Assignment 1.3 · Predict and measure your own time constant
 
-Upload the raw CSV or log, your SVG with both charge and discharge,
+Include the raw CSV or log, your SVG with both charge and discharge,
 the setup photo and your calculation. Include the two times and voltages
 bracketing 63.2% of the measured drive HIGH voltage, your estimated time
 constant and its percentage deviation. Justify `SAMPLE_MS` and `PHASE_MS`,
@@ -81,12 +114,12 @@ the measurement.
 
 ## Assignment 1.4 · Build a counter you can trust
 
-Upload the modified source (`.cpp` or `.ino`), the raw edge dump for ten presses,
+Include the modified source (`.cpp` or `.ino`), the raw edge dump for ten presses,
 the modified counter log for ten presses, the setup photo and a table covering
 ghost presses, double counts and missed presses with the fix for each.
 In the edge dump, keep the falling-edge count, overflow flag and timestamps.
 If the first dump shows no bounce or reports overflow, keep it in your
-notebook and repeat ten presses. If neither of two dumps shows usable bounce evidence, upload both and mark
+notebook and repeat ten presses. If neither of two dumps shows usable bounce evidence, include both and mark
 that evidence Pending. Explain what you observed. Check for bounce
 in the submitted dump and for ten accepted presses and regular
 `alive <ms>` lines in the counter log. Subtract consecutive

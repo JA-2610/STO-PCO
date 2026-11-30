@@ -38,10 +38,12 @@ conflicts with a later section, this section wins for v2 sessions.
   Use consistent list spacing and split a list that would crowd a page.
 - R8. In the Assignments part, use a How to submit slide and one slide
   per **Assignment N.y · <what you prove>**. Link to the corresponding exercise.
-  Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Upload
-  and Done when. Use the pair number P to vary the task and submit one Moodle
-  upload per pair and topic. Include a setup photo with the pair number on
-  a paper note and upload original serial data as a file. Name uploads
+  Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Submit
+  and Done when. Use the pair number P to vary the task. Each pair commits
+  and pushes one set of files per topic to one agreed GitHub fork under
+  `STO/assignments/session-NN/assignment-YY/`. Use the fork's default branch.
+  Include a setup photo with the pair number on a paper note and retain
+  original serial data as a file. Name the evidence files
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,
   Needs correction and Pending.
 - R9. Use a shared, compact Run line for both supported toolchains on
@@ -105,8 +107,8 @@ conflicts with a later section, this section wins for v2 sessions.
 - One notebook per session: `results/session-NN/README.md`, created from a
   supplied template with prefilled tables, plus the plots/CSV it lists. Keep this
   ungraded working record in the GitHub fork. Each partner shows the board and
-  port, uploads and demonstrates a predicted change in class. Moodle assignments
-  are the graded hand-ins for v2 sessions.
+  port, uploads and demonstrates a predicted change in class. Submit graded
+  v2 assignments in the session-specific assignment directory of the pair's fork.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
 - Session 1 has a hard limit of 78 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.

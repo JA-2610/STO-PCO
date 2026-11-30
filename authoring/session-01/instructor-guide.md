@@ -32,9 +32,9 @@ PlatformIO route or the Arduino IDE alternative, Python and Git, fork and clone,
 check origin and build Blink at home.
 [Toolchain and serial capture guide](../../STO/sessions/session-01/tools.md).
 
-Assign pair numbers P = 1, 2, 3, … in class. Record both partners against P
-for the S01 pairs Moodle grouping. Pairs use their number for the changes,
-setup photo and file names. Confirm who will upload for each pair.
+Assign pair numbers P = 1, 2, 3, … in class. Record both partners and
+the agreed GitHub fork URL against P. Pairs use their number for the changes,
+setup photo and file names. Confirm which partner will push all four assignments.
 
 ### Theory before the break
 
@@ -82,7 +82,8 @@ setup photo and file names. Confirm who will upload for each pair.
 
 ### Assignments at home
 
-Use How to submit (p. 71) to check the deadline and file naming. Preview the
+Use How to submit (p. 71) to confirm the submission fork, assignment folder,
+deadline and file naming. Preview the
 P-derived pulse pattern for Assignment 1.1, the shared ground and separate
 strips for Assignment 1.2, the odd/even resistor network for Assignment 1.3,
 and the accepted-press and report branches for Assignment 1.4. Hand out one
@@ -135,31 +136,14 @@ pair needs to revise them, and **Pending** if a run or evidence is missing.
   alive interval maintained during the trial. Check that there is no
   delay() in loop() and that the table addresses all three problems.
 
-## Moodle setup for publication
+## Find the submitted assignments
 
-In the Session 1 section, create these four Assignment activities. Use the
-goal below as the description and link the
-[Session 1 submission README](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md)
-in each description.
-
-| Activity title | Description goal |
-| --- | --- |
-| S01 · Assignment 1.1 – Give your program its own signature | Prove that your firmware runs using your own blink code and its serial timestamps. |
-| S01 · Assignment 1.2 – Swap the divider and check the energy budget | Calculate before you connect. Then check the LED and divider with your meter and ESP32. |
-| S01 · Assignment 1.3 – Predict and measure your own time constant | Separate the physical time constant τ from the effect of sampling. |
-| S01 · Assignment 1.4 – Build a counter you can trust | Count each press once while the rest of your program keeps running. |
-
-| Setting | Value for all four activities |
-| --- | --- |
-| Submission types | File submissions on |
-| Accepted files | .cpp, .ino, .log, .txt, .csv, .svg, .md, .pdf, .jpg, .png |
-| File limits | 20 files, maximum submission size 20 MB |
-| Students submit in groups | Yes |
-| Require group to make submission | Yes |
-| Grouping for student groups | S01 pairs |
-| Restrict access | Date from 1 Dec 2026, 06:00 (Europe/Vienna), matching the Session 1 resource. Hide from students until the restriction is met. |
-| Due date | Thu, 10 Dec 2026, 23:59 (Europe/Vienna) |
-| Cut-off date | Disabled |
+For each pair, open the agreed fork's default branch and go to
+`STO/assignments/session-01/`. Review `assignment-01/` through
+`assignment-04/` against the checklist above. Match the files and setup photo
+to the recorded pair number. All four are due Thu, 10 Dec 2026, 23:59
+(Europe/Vienna). Use the [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md)
+to check the evidence layout students see.
 
 ## Instructor bench and rehearsal
 
