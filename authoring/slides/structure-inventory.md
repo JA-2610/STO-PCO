@@ -1,7 +1,9 @@
 # Session opening inventory
 
 Session 1 opens with the native title, course introduction and session page.
-The kit list is on page 7. Native part openings are on pages 8, 15, 36 and 76.
+Today & how we work (page 6) and Parts per pair (page 7) are single-slide
+parts linked from the session page. Native part openings are on pages 8, 15,
+36 and 76.
 
 - **Theory.** Topic openings are on pages 16, 21, 26 and 31.
 - **Exercises.** Before you start opens on page 37. Exercise openings are on

@@ -62,10 +62,11 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   breadboard row and side or rail. Name the jumper type for connections
   to the board and state part orientation when it affects the circuit.
   For meter readings, name the positions of the red and black probes.
-- R12. Under the session show Parts per pair as a single slide, then the
-  native parts Before Session N – do this at home, Topics in Theory,
-  Exercises, and Assignments, followed by Wrap-up and Appendix. Each of
-  those four part pages lists its sections.
+- R12. List Parts per pair under the session as a single-slide part. In
+  Session 1, precede it with the single-slide part Today & how we work.
+  Follow with the native parts Before Session N – do this at home, Topics
+  in Theory, Exercises, and Assignments, then Wrap-up and Appendix. Each
+  of those four part pages lists its sections.
 - R13. Number the matched Topic, Exercise and Assignment N.y by session and
   topic. A theory topic has a problem story, laws, and an exemplary problem
   that names the concrete solution in hardware and software, with values and
