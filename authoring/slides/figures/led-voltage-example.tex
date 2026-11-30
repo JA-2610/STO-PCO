@@ -1,7 +1,7 @@
 % Worked case of the same simplified output model as the voltage-loop schematic.
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[draw=gray!65,fill=gray!4,rounded corners=2mm]
-    (-2.9,-.65) rectangle (1.5,4.65);
+    (-3.2,-.65) rectangle (1.5,4.65);
   \node[above] at (-.7,4.65) {ESP32 output model};
   \draw (0,0) to[battery1] (0,4);
   \draw (0,4) to[short,-o] (1.5,4);
@@ -10,7 +10,7 @@
   \node[below right=2mm] at (1.5,0) {GND};
   \draw (1.5,4) -- (4,4) to[R,l_=\qty{330}{\ohm},i>^=$I$] (4,2)
     to[led,l_=$D_1$] (4,0) -- (1.5,0);
-  \node[anchor=east] at (-.18,2) {$U_{\mathrm{GPIO}}=\qty{3.3}{\volt}$};
-  \node[anchor=west] at (4.5,1) {$U_{\mathrm{LED}}=\qty{2.0}{\volt}$};
-  \node[anchor=west] at (4.5,4) {$I\approx\qty{3.9}{\milli\ampere}$};
+  \node[anchor=east] at (-.68,2) {$U_{\mathrm{GPIO}}=\qty{3.3}{\volt}$};
+  \node[anchor=west] at (5.20,1) {$U_{\mathrm{LED}}=\qty{2.0}{\volt}$};
+  \node[anchor=west] at (4.70,4) {$I\approx\qty{3.9}{\milli\ampere}$};
 \end{circuitikz}

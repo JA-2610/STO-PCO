@@ -7,8 +7,8 @@
   \begin{itemize}
     \item \textbf{Why.} Without a pull-up or a press, the pin has no reference.
     \item \textbf{Prepare.} If the RC circuit is in, \CoursePage{s01-rc-discharge}{check it has discharged}. USB out; clear it.
-    \item \textbf{Wire (USB out).} Find two button legs that beep only when
-      pressed (continuity, one probe per leg).
+    \item \textbf{Wire (USB out).} Find two legs that beep only when pressed.
+      In continuity mode, red goes on one leg and black on the other.
     \item \textbf{Wire.} Signal leg to row 15 F–J, return to row 17 F–J or
       another free row. M–M: return row to \mbox{$-$ rail}.
     \item \textbf{Wire.} \railjumpers\ M–F: GPIO32 pin to F15. Leave the pull-up out.
@@ -24,7 +24,7 @@
     \item \textbf{Do.} Open \code{e04-level} and follow Run. Predict the
       released level. In Monitor, move a finger near the GPIO32~wire.
     \item \textbf{Expect.} Released readings may vary or sit at either value by chance; pressed is 0.
-    \item \textbf{If not.} Check the GPIO32 lead and the selected switch legs.
+    \item \textbf{If not.} Check the GPIO32 wire and button legs.
   \end{itemize}
 \end{enumerate}
 \medskip
@@ -84,9 +84,9 @@
     \item \textbf{Wire (USB out).} Restore $R_P$ (\qty{10}{\kilo\ohm}) between rows 10 and 15 F–J. Keep the wire from row 10 F–J to the \mbox{$+$ rail}.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Open \CourseProject{e04-edges}{e04-edges}. Follow Run.
-        \item Enable capture at \qty{115200}{\baud}. See \sessioncapture.
-        \item Predict the edges from ten presses. Send \code{a} in PlatformIO Monitor. In Arduino Serial Monitor, select No line ending, enter \code{a} and press Enter.
+        \item Open \CourseProject{e04-edges}{e04-edges}, follow Run and start \sessioncapture.
+        \item Predict the edges from ten presses. In PlatformIO Monitor, type \code{a}.
+          In Arduino, select No line ending, type \code{a} and press Enter.
         \item Wait for \mbox{\texttt{\# armed}}. Press and release ten times. Send \code{d} the same way.
       \end{enumerate}
     \item \textbf{Expect.} An interrupt stores each falling-edge timestamp in microseconds.

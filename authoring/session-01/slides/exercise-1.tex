@@ -4,13 +4,19 @@
 \begin{enumerate}
   \item \textbf{Use the on-board LED · start with USB alone}
   \begin{itemize}
-    \item \textbf{Why.} The on-board resistor limits the LED current.
-    \item \textbf{Do.} Reconnect only USB. Watch the program you uploaded in \CoursePage{s01-workflow}{the workflow}. Predict what
-      GPIO2 HIGH does. Trace the model's path to GND.
-    \item \textbf{Expect.} One short flash per group on the on-board LED, if fitted.
-    \item \textbf{If not.} Check the upload and serial speed. If the
-      banner and timestamps are right but the LED is dark, use the fallback.
+    \item \textbf{Why.} The series resistor limits current to GND.
+    \item \textbf{Do.} Reconnect only USB. Predict what GPIO2 HIGH does.
+      Watch the LED from your \CoursePage{s01-workflow}{first upload}.
+    \item \textbf{Expect.} One short flash per group, if the LED is fitted.
+    \item \textbf{If not.} Check port and speed. Banner right but LED dark?
+      Use the fallback.
   \end{itemize}
+\end{enumerate}
+\vspace{3mm}
+  \input{figures/e01-onboard-led}
+}{
+\begin{enumerate}
+  \setcounter{enumi}{1}
   \item \textbf{Use the fallback · keep the blink visible}
   \begin{itemize}
     \item \textbf{Wire (USB out).} \railjumpers\ M–F: GPIO23 pin to B10.
@@ -22,8 +28,6 @@
     \item \textbf{Expect.} The external LED displays the same pulse group.
   \end{itemize}
 \end{enumerate}
-}{
-  \input{figures/e01-onboard-led}
 }{
   Trace the built-in path to GND.
 }{
@@ -101,7 +105,7 @@
         \item Press RST after the monitor is open.
       \end{enumerate}
     \item \textbf{Expect.} Version 3 is readable again and the blink rhythm stays the same.
-    \item \textbf{If not.} Check the selected port and use a known data cable.
+    \item \textbf{If not.} Check the port and try another data cable.
   \end{itemize}
 \end{enumerate}
   \textbf{The program sets its bit rate here}\excerpt{blink-speed}
