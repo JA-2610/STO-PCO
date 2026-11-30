@@ -41,7 +41,7 @@
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright
       \input{figures/build-flow}\par\medskip
-      When you build, PlatformIO compiles C++ into firmware with the board unplugged. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
+      Building turns C++ into firmware. You can build without connecting the board. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
       HIGH is about \qty{3.3}{\volt} and LOW about \qty{0}{\volt}. The pins cannot tolerate \qty{5}{\volt}. Applying that voltage can destroy the chip.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
@@ -123,7 +123,7 @@
 \end{frame}
 
 \subsubsection{Currents at a junction, the divider and its load}
-\begin{frame}{Currents at a junction, the divider and its load}
+\begin{frame}[label=s01-divider-theory]{Currents at a junction, the divider and its load}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.47\textwidth}\raggedright
       \input{figures/divider-branch-currents}\par\vspace{3mm}
@@ -160,7 +160,8 @@
       \begin{block}{In hardware}
         Put $R$ in series to set the current $I$ through the LED, marked $D_1$. A red LED's forward
         voltage stays near \qtyrange{1.8}{2.1}{\volt} as current rises steeply.
-        Use a divider to turn a sensor resistance into a~voltage.
+        Use a \CoursePage{s01-divider-theory}{divider} to turn sensor resistance into voltage.
+        Two \qty{10}{\kilo\ohm} resistors give a \qty{1.65}{\volt} tap at \qty{3.30}{\volt}.
       \end{block}
       \ledlaw
       For \qty{3.3}{\volt} drive, a \qty{2.0}{\volt} LED and a
@@ -169,11 +170,9 @@
     \end{column}
     \begin{column}{.47\textwidth}\raggedright
       \begin{block}{In software}
-        Two \qty{10}{\kilo\ohm} resistances give a \qty{1.65}{\volt}
-        tap at \qty{3.30}{\volt}. Report calibrated millivolts at a
-        regular interval.
+        Report calibrated millivolts at a regular interval.
       \end{block}
-      \vspace{3.4mm}\input{figures/led-voltage-loop}
+      \vspace{3.4mm}\input{figures/led-voltage-example}
     \end{column}
   \end{columns}
   \par\medskip \textbf{Next topic.} In Topic \ref*{topic:rc} you will see why a voltage reading can take time to settle.
@@ -185,7 +184,7 @@
   {Your greenhouse light sensor uses a capacitor to smooth flicker. The dashboard now reacts seconds after clouds pass. Your log also misses short changes because it saves one reading every \qty{2}{\second}.}
   {You can lose a change in two ways. The circuit can respond too slowly, or your program can look too infrequently.}
   {Choose a response time and a time between readings that let you see the changes you care about.}
-  {\input{figures/rc-sampling}\par\vspace{3mm}Both panels show the same response. Each dot is one reading; wider spacing hides more detail.}
+  {\input{figures/rc-sampling}\par\vspace{3mm}Each dot is one reading. Wider spacing hides detail. The grey bands mark where the ADC may clip: below \qty{0.15}{\volt} or above \qty{3.10}{\volt}, its reading may stop tracking the voltage.}
 
 \subsection[Theory · How a capacitor responds]{Theory · How a capacitor charges and discharges}
 \subsubsection{The capacitor equation and its time constant}
@@ -230,8 +229,7 @@
       \crosslaw
       Use the logarithm to reverse the exponential and find the crossing
       time. At one time constant the charge reaches \qty{63.2}{\percent} of
-      the step. With \qty{10}{\kilo\ohm} and \qty{100}{\micro\farad},
-      $RC=\qty{1}{\second}$.\par\medskip
+      the step.\par\medskip
       \begin{tabular}{@{}ll@{}}\textbf{Elapsed} & \textbf{Share of final voltage}\\\hline
       $1\tau$ & About \qty{63}{\percent}\\
       $3\tau$ & About \qty{95}{\percent}\\
@@ -261,15 +259,17 @@
     \begin{column}{.46\textwidth}\raggedright
       \begin{block}{In software}
         The two-second log missed changes because it sampled too slowly.
-        Take at least ten samples per $\tau$, or average your readings in
-        software instead of smoothing them with hardware. Our lab uses
-        \(\tau=\qty{1}{\second}\) on purpose so you can see the lag.
+        To average out flicker in software, sample well above twice its
+        frequency, for example every \qty{1}{\milli\second} or less, and
+        average over whole \qty{10}{\milli\second} periods. With slower
+        sampling, flicker can appear as false slow changes (aliasing).
+        Averaging cannot undo aliasing. An analog RC filter before the ADC
+        suppresses the flicker before it can alias.
       \end{block}
+      \nyquistlaw
       \samplelaw
-      The grey bands on the earlier plot show expected ADC
-      clipping. Below \qty{0.15}{\volt} and above \qty{3.10}{\volt}, the
-      conversion can saturate and stop tracking the voltage. These samples
-      show a limit of the conversion rather than the full voltage change.
+      Ten samples per $\tau$ help record the shape of the curve.
+      Our lab uses $\tau=\qty{1}{\second}$ so you can see the lag.
     \end{column}
   \end{columns}
   \par\medskip \textbf{Next topic.} In Topic \ref*{topic:button} you will turn a button press into a reliable event.
@@ -295,8 +295,8 @@
     \end{column}
     \begin{column}{.42\textwidth}\raggedright
       \resizebox{\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
-      A floating input has no defined voltage. Bouncing contacts open and close
-      repeatedly, as in this illustrative trace. A blocking wait stops the
+      A floating input has no defined voltage. \textbf{Double counts.} Each closure briefly brings the input pin LOW.
+      Follow the contacts in the illustrative trace to count the transitions. A blocking wait stops the
       program from checking inputs until the wait ends.
     \end{column}
   \end{columns}
@@ -329,9 +329,9 @@
 \begin{frame}{Contact bounce and switching thresholds}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright
-      \resizebox{.92\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
-      \textbf{Double counts.} Each closure briefly brings the input pin LOW. Follow
-      the illustrative contacts to count the resulting transitions.
+      \input{figures/rc-threshold-crossing}\par\vspace{3mm}
+      The falling voltage crosses $U_{\rm th}$ before reaching its final
+      level $U_\infty$. The dotted guides mark the crossing time~$t$.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       When you press the button, its metal contacts can spring back several

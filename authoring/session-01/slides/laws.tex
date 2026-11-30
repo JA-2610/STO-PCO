@@ -35,8 +35,12 @@
   {Initial $U_0$ and node $u$ in \unit{\volt}, $t$ and $\tau$ in \unit{\second}.}{\unit{\volt}, \unit{\second}}}
 \newcommand{\crosslaw}{\lawentry{Crossing time}{t=\tau\ln\!\left(\frac{U_S}{U_S-u}\right),\lawline 1-e^{-1}\approx0.632}
   {Target $u$ and step $U_S$ in \unit{\volt}, crossing time $t$ and $\tau$ in \unit{\second}.}{\unit{\second}, \unit{\volt}}}
-\newcommand{\samplelaw}{\lawentry{Uniform sampling}{t_k=kT_s,\quad \tau/T_s\geq10\ \text{(guide)}}
+\newcommand{\samplelaw}{\lawentry{Recording a curve}{t_k=kT_s,\quad \tau/T_s\geq10}
   {Sample index $k$ is unitless. Times $t_k$, $T_s$ and $\tau$ in \unit{\second}.}{\unit{\second}, count}}
+\newcommand{\nyquistlaw}{\lawentry{Avoid aliasing}
+  {f_s=1/T_s>2f_{\max}}
+  {Sample rate $f_s$ and highest frequency $f_{\max}$ in \unit{\hertz}; $T_s$ in \unit{\second}.}
+  {\unit{\hertz}, \unit{\second}}}
 \newcommand{\cornerlaw}{\lawentry{Corner frequency}
   {f_c=1/(2\pi RC)}
   {$f_c$ in \unit{\hertz}, $R$ in \unit{\ohm}, $C$ in \unit{\farad}.}{\unit{\hertz}, \unit{\ohm}, \unit{\farad}}}

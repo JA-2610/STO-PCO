@@ -18,7 +18,7 @@
     to[led,l_={LED}] (4,0) -- (1.5,0);
   % Voltage references run from positive to negative.
   \draw[->] (-1,3.75) -- (-1,0.25)
-    node[midway,left=1mm] {$U_{\mathrm{Output pin}}$};
+    node[midway,left=1mm] {$U_{\mathrm{GPIO}}$};
   \node[right=1mm] at (-1,3.75) {\scriptsize $+$};
   \node[right=1mm] at (-1,0.25) {\scriptsize $-$};
   \draw[->] (5,3.75) -- (5,2.25)
@@ -34,5 +34,5 @@
     arc[start angle=90,end angle=-220,x radius=0.45,y radius=0.8];
   \node[font=\scriptsize,align=center] at (3.7,-0.8) {clockwise traversal};
   \node[font=\large] at (1.75,-1.55)
-    {$U_{\mathrm{Output pin}}-U_R-U_{\mathrm{LED}}=0$};
+    {$U_{\mathrm{GPIO}}-U_R-U_{\mathrm{LED}}=0$};
 \end{circuitikz}

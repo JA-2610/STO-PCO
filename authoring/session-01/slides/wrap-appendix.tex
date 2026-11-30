@@ -34,6 +34,7 @@
         \dischargelaw\lawseparator
         \crosslaw\lawseparator
         \samplelaw\lawseparator
+        \nyquistlaw\lawseparator
         \cornerlaw\lawseparator
         \filterlaw\lawseparator
         \openlaw\lawseparator
@@ -90,6 +91,8 @@
       \input{figures/breadboard-strips}\par\vspace{3.2mm}
       For a circuit fault, unplug USB. In continuity mode, the red and black probes on two holes of the same strip should give a beep. Check divider order, GPIO34 and shared GND, or check the
       button's pull-up and restore the \qty{20}{\milli\second} window.
+      To identify a loose resistor with USB out, select $\Omega$ and put
+      the red and black probes on opposite legs. Compare with the kit label.
     \end{column}
   \end{columns}
 \end{frame}
