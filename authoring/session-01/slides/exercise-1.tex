@@ -1,14 +1,13 @@
 \exercise{blink}{Prove which firmware runs (e01-blink)}
 \subsection[Electronics · On-board LED]{Electronics · The LED that is already on the board}
-\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-1}{Topic \ref*{topic:blink}} you used light and serial text to identify firmware. Now upload Blink and verify both clues.}{\CourseProject{e01-blink}{e01-blink}}{\classwork{Build, upload and identify Blink.}{Terminal workflow and serial bit-time maths.}}}]{The LED that is already on the board}{
+\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-1}{Topic \ref*{topic:blink}} you used light and serial text to identify firmware. Now compare your first upload with a deliberately changed version.}{\CourseProject{e01-blink}{e01-blink}}{\classwork{Compare versions and check the serial log.}{Terminal workflow and serial bit-time maths.}}}]{The LED that is already on the board}{
 \begin{enumerate}
   \item \textbf{Use the on-board LED · start with USB alone}
   \begin{itemize}
     \item \textbf{Why.} The on-board resistor limits the LED current.
-    \item \textbf{Do.} Remove jumpers with USB out. Connect USB, predict
-      the LED response to GPIO2 HIGH, then follow Run and press RST.
-    \item \textbf{Expect.} The startup message names version 1 and GPIO2.
-      The model shows the current path to GND.
+    \item \textbf{Do.} Reconnect only USB. Watch the program you uploaded in \CoursePage{s01-workflow}{the workflow}. Predict what
+      GPIO2 HIGH does. Trace the model's path to GND.
+    \item \textbf{Expect.} One short flash per group on the on-board LED, if fitted.
     \item \textbf{If not.} Check the upload and serial speed. If the
       banner and timestamps are right but the LED is dark, use the fallback.
   \end{itemize}
@@ -17,7 +16,7 @@
     \item \textbf{Wire (USB out).} \railjumpers\ M–F: GPIO23 pin to B10.
       \qty{330}{\ohm}: E10 to E15. LED long leg to D15, short flat-side leg to D20.
       M–M: E20 to \mbox{$-$ rail}. See the resistor calculation in \CoursePage{s01-example-2}{Topic \ref*{topic:divider}}.
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3:
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line~\sourceline{blink-pin}:
       \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.
     \item \textbf{Do.} Close Monitor, save and follow Run.
     \item \textbf{Expect.} The external LED displays the same pulse group.
@@ -36,22 +35,15 @@
 \tutorialframe[\sessionrun]{Build, upload, read the start message and change the version}{\label{s01-blink-run}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
-  \item \textbf{Run Blink · prove which program is on the board}
+  \item \textbf{Keep the baseline · compare versions}
   \begin{itemize}
-    \setlength{\itemsep}{2pt}
-    \item \textbf{Why.} The version agrees when the output pattern and the start message match.
-    \item \textbf{Do.}
-      \begin{enumerate}
-        \item Open \CourseProject{e01-blink}{e01-blink}. Predict whether Build needs USB.
-        \item Follow Run. In Monitor at \qty{115200}{\baud}, press RST.
-      \end{enumerate}
-    \item \textbf{Expect.} After a successful build, look for version 1 and one pulse per group. If the banner is right but LED is dark, use the fallback.
-    \item \textbf{If not.} Check the selected folder or board, port and speed.
+    \item \textbf{Do.} Keep the banner from your workflow upload as the baseline:
+      version 1 on GPIO2, or GPIO23 with the fallback. Note one pulse per group.
   \end{itemize}
   \item \textbf{Change the version · make the pattern your own}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 4: \code{VERSION = 1} \mbox{$\to$ \code{3}}.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line~\sourceline{blink-version}: \code{VERSION = 1} \mbox{$\to$ \code{3}}.
     \item \textbf{Do.}
       \begin{enumerate}
         \item Predict the number and period of pulses.
@@ -62,8 +54,8 @@
   \end{itemize}
 \end{enumerate}
 }{
-  \textbf{The version sets the pulse count}\par A \code{constexpr} is fixed at build time.\excerpt{e01-blink}{3}{6}{0}
-  \excerpt{e01-blink}{15}{16}{4}
+  \textbf{The version sets the pulse count}\par A \code{constexpr} is fixed at build time.\excerpt{blink-settings}
+  \excerpt{blink-loop}
   \textbf{Expected banners and example timestamps}\par
   \code{E01 blink code: version 1 on GPIO2}\par\code{10,on}
   \quad\code{210,off}\par
@@ -85,7 +77,7 @@
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} Your monitor must sample bits at the sender's rate.
-    \item \textbf{Code.} VS Code: stop Monitor. In \code{platformio.ini}, line 6: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
+    \item \textbf{Code.} VS Code: stop Monitor. In \code{platformio.ini} under \code{[env:esp32dev]}: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
     \item \textbf{Do.}
       \begin{enumerate}
         \item Predict what changes in the text and LED.
@@ -95,6 +87,10 @@
       \end{enumerate}
     \item \textbf{Expect.} The blink rhythm continues. The text may be garbled or~absent.
   \end{itemize}
+\end{enumerate}
+}{
+\begin{enumerate}
+  \setcounter{enumi}{1}
   \item \textbf{Restore the speed · read the version again}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
@@ -108,8 +104,7 @@
     \item \textbf{If not.} Check the selected port and use a known data cable.
   \end{itemize}
 \end{enumerate}
-}{
-  \textbf{The program sets its bit rate here}\excerpt{e01-blink}{10}{10}{4}
+  \textbf{The program sets its bit rate here}\excerpt{blink-speed}
   \textbf{Expected after restoring the monitor}\par
   \code{E01 blink code: version 3 on GPIO2}\par
   With the fallback, expect GPIO23 in the banner.
@@ -148,7 +143,7 @@
     \item \textbf{If not.} Capture two full groups from before the first ON.
   \end{itemize}
 \end{enumerate}\par\medskip
-\textbf{A pulse waits here in the program}\excerpt{e01-blink}{18}{18}{8}
+\textbf{A pulse waits here in the program}\excerpt{blink-wait}
 }{
   Compare the measured period with your prediction.
 }{

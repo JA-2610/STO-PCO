@@ -1,6 +1,7 @@
 #include <Arduino.h>
 
 constexpr uint8_t LED_PIN = 23;
+// [s01:led-mode]
 constexpr bool BLINK_OUTPUT = false;
 constexpr uint32_t HALF_PERIOD_MS = 500;
 bool ledHigh = true;

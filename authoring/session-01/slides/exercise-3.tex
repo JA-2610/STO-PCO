@@ -6,16 +6,17 @@
   \item \textbf{Wire the RC path · give the capacitor a switchable source}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Prepare.} USB out. Clear all previous parts and signal leads, including GPIO23 if fitted. Keep only the 3V3 and GND rail feeds.
+    \item \textbf{Prepare.} USB out. Clear the old parts and signal leads. Keep the rail feeds.
     \item \textbf{Wire (USB out).}
       \begin{itemize}
         \item \railjumpers
         \item M–F: GPIO18 pin to B10 and GPIO34 pin to B15.
-        \item A–E: \qty{10}{\kilo\ohm} between rows 10 and 15. Place the \qty{100}{\micro\farad} capacitor with positive lead on row 15 and striped negative lead on row 20.
+        \item A–E: \qty{10}{\kilo\ohm} from row 10 to 15, either way round.
+        \item \qty{100}{\micro\farad}: positive to row 15 A–E, stripe ($-$) to row 20 A–E.
         \item M–M: row 20 A–E to \mbox{$-$ rail}.
       \end{itemize}
     \item \textbf{Do.} Predict which way the voltage moves when GPIO18 goes HIGH.
-    \item \textbf{Expect.} HIGH charges through R. LOW discharges through the same resistor.
+    \item \textbf{Expect.} HIGH charges through $R$. LOW discharges through $R$.
     \item \textbf{If not.} Trace GPIO18 through R and check that GPIO34 shares row 15 with the positive lead.
   \end{itemize}
 \end{enumerate}
@@ -33,24 +34,23 @@
 \tutorialframe[\sessionrun]{Capture the voltage during both phases}{
 \label{s01-rc-capture}
 \begin{enumerate}
-  \item \textbf{Record both phases · start from a discharged capacitor}
+  \item \textbf{Measure the supply · find the crossing target}
   \begin{itemize}
-    \item \textbf{Do.} Open \CourseProject{e03-rc}{e03-rc}. Follow Run.
-      Start capture using \sessioncapture. Predict the phase order, then press RST.
-    \item \textbf{Expect.} \code{PHASE_MS} sets each phase: initial LOW,
-      charge and discharge. At the default \qty{6}{\second} each,
-      the done line appears after about \qty{18}{\second}.
-    \item \textbf{If not.} Check the port and \qty{115200}{\baud}. Save from before RST to the done line. If needed, press RST and capture again.
+    \item \textbf{Why.} The \qty{10}{\kilo\ohm} load draws little current, so GPIO18 HIGH is close to 3V3.
+    \item \textbf{Do.} Connect USB before capturing. In DC volts, put red on the \mbox{$+$ rail} and black on the \mbox{$-$ rail}. Use that voltage as $U_S$.
+    \item \textbf{Expect.} About \qty{3.3}{\volt}. If not, check both rail feeds.
   \end{itemize}
-  \item \textbf{Measure the drive · find the crossing target}
+  \item \textbf{Record both phases · start at zero}
   \begin{itemize}
-    \item \textbf{Do.} Reset for a second run. In phase 1 use DC volts: red on row 10 A–E, black on \mbox{$-$ rail}. This measures GPIO18 HIGH, $U_S$.
-    \item \textbf{Expect.} About \qty{3.3}{\volt}. If it goes LOW before you read it, wait for the run to finish and reset again.
+    \item \textbf{Do.} Open \CourseProject{e03-rc}{e03-rc} and follow Run. Start \sessioncapture.
+      Predict the phase order and press RST.
+    \item \textbf{Expect.} Initial LOW, charge and discharge each take \qty{6}{\second}. The done line appears after about \qty{18}{\second}.
+    \item \textbf{If not.} Check the port and \qty{115200}{\baud}. Reopen capture and press RST.
   \end{itemize}
 \end{enumerate}
 }{
-  \textbf{Switch the drive and timestamp each phase}\excerpt{e03-rc}{25}{28}{4}
-  \excerpt{e03-rc}{36}{38}{8}
+  \textbf{Switch the drive and timestamp each phase}\excerpt{rc-switch}
+  \excerpt{rc-read}
   \textbf{Expected header and illustrative rows}\par
   \code{phase,t_ms,adc_mV}\par
   \code{1,980,2060}\quad\code{1,1000,2090}\quad\code{2,200,2702}\par\medskip
@@ -61,10 +61,10 @@
 }{
   Check that both phase numbers appear in the saved log.
 }{
-  Record the drive voltage and units.
+  Record the 3V3 rail voltage as $U_S$.
 }
 
-\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Plot your saved log or open its CSV in a spreadsheet.]{Plot both phases and estimate the crossing}{
+\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Plot your saved log or open its CSV in a spreadsheet.]{Plot the charging and discharging phases}{
 \label{s01-rc-plot}
 \begin{enumerate}
   \item \textbf{Plot the run · compare the rising and falling curves}
@@ -74,12 +74,7 @@
     \item \textbf{Expect.} Find \code{rc-10k.svg} in that folder. Open it in a browser, then copy it beside the notebook.
     \item \textbf{If not.} Check the log path in quotes and confirm the CSV contains numeric rows for both phases.
   \end{itemize}
-  \item \textbf{Read $\tau$ · locate the charging curve's crossing}
-  \begin{itemize}
-    \item \textbf{Do.} Use matching units and multiply measured $U_S$ by 0.632. Find adjacent phase 1 samples at or across that target.
-    \item \textbf{Expect.} For \qty{3.30}{\volt}, the target is about \qty{2086}{\milli\volt}. The example gives $\tau$ near \qty{1}{\second}.
-    \item \textbf{If not.} Check units, sample spacing and clipped readings. Repeat the capture if the bracket is missing.
-  \end{itemize}
+
 \end{enumerate}
 }{
   \textbf{Use the plot script}\par
@@ -90,39 +85,82 @@
   Open the CSV in LibreOffice Calc, Excel or Google Sheets with comma separation.
   Make one time column and two voltage columns, one per phase.
   Insert an XY scatter chart with time on X and voltage on Y for each phase.
-  Label both phases and axes. See \toolguide{evaluate-and-save-the-evidence}{spreadsheet and SVG export steps}.\par\medskip
-  \textbf{Interpolate between samples}\par
-  For target $u_*$ between $(t_1,u_1)$ and $(t_2,u_2)$, use
-  \(t_* = t_1+(t_2-t_1)(u_*-u_1)/(u_2-u_1)\).
-  At \qty{63.2}{\percent} of $U_S$, $t_*\approx\tau$. With the example log,
-  use \(t_1=980\), \(t_2=1000\) in ms and \(u_1=2060\), \(u_2=2090\) in mV.
+  Label both phases and axes. See \toolguide{plot-without-python}{spreadsheet and SVG export steps}.\par\medskip
+  \textbf{Try a supplied capture.} From the same project folder, use
+  \code{../../resources/rc-example.csv} as the log path. The ZIP preserves these folders.
 }{
-  Use phase 1 to estimate $\tau$.
+  Check the axes and both phases.
 }{
   Keep the raw log, CSV and labelled plot.
 }
 
+\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Use your saved phase 1 data.]{Read the time constant from two samples}{
+\label{s01-rc-crossing}
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item \textbf{Read $\tau$ · locate the charging curve's crossing}
+  \begin{itemize}
+    \item \textbf{Do.} Use matching units and multiply measured $U_S$ by 0.632. Find adjacent phase 1 samples at or across that target.
+    \item \textbf{Expect.} For \qty{3.30}{\volt}, the target is about \qty{2086}{\milli\volt}. The example gives $\tau$ near \qty{1}{\second}.
+    \item \textbf{If not.} Check units, sample spacing and clipped readings. Repeat the capture if the bracket is missing.
+  \end{itemize}
+\end{enumerate}
+\medskip
+\textbf{Interpolate between samples.}\par
+For target $u_*$ between $(t_1,u_1)$ and $(t_2,u_2)$, use
+\[
+  t_* = t_1+(t_2-t_1)(u_*-u_1)/(u_2-u_1).
+\]
+At \qty{63.2}{\percent} of $U_S$, $t_*$ estimates $\tau$ for a charge from zero.
+}{
+  \input{figures/rc-crossing-example}\par\vspace{3mm}
+  In the supplied example, use \qty{980}{\milli\second} at
+  \qty{2060}{\milli\volt} and \qty{1000}{\milli\second} at
+  \qty{2090}{\milli\volt}. The crossing at about \qty{2086}{\milli\volt}
+  gives $t_*\approx\qty{997}{\milli\second}$.
+}{
+  Use the two samples nearest the target.
+}{
+  Keep the bracket, estimate and units.
+}
+
 \subsubsection{Change the sampling, then change the resistor}
-\tutorialframe[\sessionrun]{Change the sampling, then change the resistor}{
+\tutorialframe[\sessionrun]{Change the sample spacing} {
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Sample less often · change what you observe}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5: \code{SAMPLE_MS = 20} \mbox{$\to$ \code{200}}.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line~\sourceline{rc-sample}: \code{SAMPLE_MS = 20} \mbox{$\to$ \code{200}}.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Predict sample spacing and $\tau$. Reset and plot as \code{rc-10k-slow.svg}.
+        \item Predict the spacing and $\tau$. Close Monitor, save and follow Run.
+        \item Start capture, press RST and plot as \code{rc-10k-slow.svg}.
         \item Bracket the same target.
       \end{enumerate}
-    \item \textbf{Expect.} The sample spacing increases. The physical response stays the same.
+    \item \textbf{Expect.} Sample spacing increases; physical lag stays the same.
+    \item \textbf{If not.} Check the new capture and the uploaded spacing.
   \end{itemize}
+\end{enumerate}
+}{
+  \textbf{Baseline durations in milliseconds}\excerpt{rc-settings}
+  At the done line GPIO18 stays LOW. Close Monitor before the next upload.
+  Start a new log with \sessioncapture.
+}{
+  Compare both sample spacings.
+}{
+  Record both estimates from the same resistor.
+}
+
+\tutorialframe[\sessionrun]{Change the resistor and compare both curves}{\label{s01-rc-discharge}
+\begin{enumerate}
+  \setcounter{enumi}{1}
   \item \textbf{Change the resistor · change the circuit response}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Prepare.} At the done line GPIO18 stays LOW. With DC volts, red on row 15 A–E and black on \mbox{$-$ rail}, wait for near \qty{0}{\volt}.
     \item \textbf{Wire (USB out).} Replace $R$ between rows 10 and 15 A–E with \qty{22}{\kilo\ohm}.
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5: \code{SAMPLE_MS = 200} \mbox{$\to$ \code{20}}; line 6: \code{PHASE_MS = 6000} \mbox{$\to$ \code{12000}}.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line~\sourceline{rc-sample}: \code{SAMPLE_MS = 200} \mbox{$\to$ \code{20}}; line~\sourceline{rc-phase}: \code{PHASE_MS = 6000} \mbox{$\to$ \code{12000}}.
     \item \textbf{Do.} Predict the crossing. Repeat the capture and plot. Use \code{rc-22k.csv} and \code{rc-22k.svg}.
     \item \textbf{Expect.} Each phase allows about $5\tau$. The crossing is
       later. Wait about \qty{36}{\second} for all three phases.
@@ -130,7 +168,7 @@
   \end{itemize}
 \end{enumerate}
 }{
-  \textbf{Baseline durations in milliseconds}\excerpt{e03-rc}{5}{6}{0}
+  \textbf{Baseline durations in milliseconds}\excerpt{rc-settings}
   \textbf{Expected when the run ends}\par
   \mbox{\texttt{\# }\code{done; GPIO18 LOW; discharge before unplugging}}\par\vspace{3mm}
   \input{figures/rc-tau-compare}\par\vspace{3mm}

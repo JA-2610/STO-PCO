@@ -30,7 +30,7 @@
   \end{columns}
   \medskip
   \textbf{Example for pair 03.}\enspace
-  \code{STO/sessions/session-01/assignments/assignment-1.1/p03/s01-t01-p03-blink.log}
+  \expanded{\noexpand\code{STO/sessions/session-01/assignments/assignment-\getrefnumber{topic:blink}/p03/s01-t01-p03-blink.log}}
 \end{frame}
 
 \assignment[\sessionrun]{blink}{Give your program its own signature}{
@@ -38,13 +38,13 @@
   \item \textbf{Change.} Open \CourseProject{e01-blink}{e01-blink}. Edit PlatformIO \code{src/main.cpp}
     or Arduino \code{e01_blink.ino}. The starter line numbers match.
     \begin{itemize}
-      \item Line 4: set \code{VERSION} (starter 1) to $N = (P \bmod 5) + 2$.
+      \item Line~\sourceline{blink-version}: set \code{VERSION} (starter 1) to $N = (P \bmod 5) + 2$.
         Use the remainder after dividing $P$ by 5. This gives 2–6 pulses.
-      \item Line 6: replace \code{PAUSE_MS = 1500} with $1000 + 100P$\,ms.
-      \item Line 11: change \code{Serial.printf} to print \code{E01 pair <P> version <N>} with your actual numbers.
+      \item Line~\sourceline{blink-pause}: replace \code{PAUSE_MS = 1500} with $1000 + 100P$\,ms.
+      \item Line~\sourceline{blink-banner}: change \code{Serial.printf} to print \code{E01 pair <P> version <N>} with your actual numbers.
     \end{itemize}
   \item \textbf{Predict.} Calculate $T = 2N t_{\mathrm{pulse}} + t_{\mathrm{pause}}$.
-    Keep \code{PULSE_MS = 200} on starter line~5.
+    Keep \code{PULSE_MS = 200} on starter line~\sourceline{blink-pulse}.
 }{
   \item \textbf{Measure.} Close Monitor, save and follow Run. Start serial capture, then press RST. Keep the start message and at least four complete groups.
     Subtract the first \code{on} timestamp in each group from the first \code{on} in the next group. This gives at least three periods.
@@ -65,10 +65,10 @@
     \end{itemize}
     \begin{itemize}
       \item In \CourseProject{e02-divider}{e02-divider}, edit PlatformIO \code{src/main.cpp}
-        or Arduino \code{e02_divider.ino}, line 4.
+        or Arduino \code{e02_divider.ino}, line~\sourceline{divider-interval}.
         Replace \code{REPORT_MS = 500} with $200 + 50P$\,ms.
       \item For \code{e02-led}, check or restore \code{BLINK_OUTPUT = false}
-        on line 4 of \code{src/main.cpp} or \code{e02_led.ino}.
+        on line~\sourceline{led-mode} of \code{src/main.cpp} or \code{e02_led.ino}.
     \end{itemize}
   \item \textbf{Predict.} Use $U_{\mathrm{out}}=U_{\mathrm{in}}\,(10/32)$, about
     \qty{1.03}{\volt}. Update $U_{\mathrm{in}}$ with measured 3V3. Use nominal values to
@@ -99,17 +99,17 @@
       \item Odd $P$: wire from row 10 to 12 and row 12 to 15 on A–E, giving \qty{20}{\kilo\ohm} in series.
       \item Even $P$: wire both from row 10 to 15 on A–E. In parallel you get \qty{5}{\kilo\ohm}.
       \item In \CourseProject{e03-rc}{e03-rc}, edit PlatformIO \code{src/main.cpp} or Arduino
-        \code{e03_rc.ino}. Line 5: change \code{SAMPLE_MS = 20} for at least ten samples per $\tau$.
-        Line 6: change \code{PHASE_MS = 6000} for at least $5\tau$.
+        \code{e03_rc.ino}. Line~\sourceline{rc-sample}: change \code{SAMPLE_MS = 20} for at least ten samples per $\tau$.
+        Line~\sourceline{rc-phase}: change \code{PHASE_MS = 6000} for at least $5\tau$.
     \end{itemize}
   \item \textbf{Predict.} Use $\tau=RC$ to predict \qty{2}{\second} for odd $P$ or
     \qty{0.5}{\second} for even $P$. Use $T_s\leq\tau/10$ and a phase of at least $5\tau$.
     Convert seconds to milliseconds before editing.
 }{
-  \item \textbf{Measure.} Save and follow Run. Capture from RST to done.
-    During charge, red on row 10 A–E and black on \mbox{$-$ rail} give $U_S$ in DC volts.
-    Reset and try again if charge ends before you read it. Plot both phases with
-    your assignment file name. Use \CoursePage{s01-rc-plot}{the crossing method}
+  \item \textbf{Measure.} With USB connected, measure the supply in DC volts:
+    red on the \mbox{$+$ rail}, black on the \mbox{$-$ rail}. Use it as $U_S$.
+    Save and follow Run. Capture from RST to done; plot both phases.
+    Use \CoursePage{s01-rc-crossing}{the crossing method}
     at \qty{63.2}{\percent} of $U_S$ to estimate $\tau$ from phase 1.
   \item \textbf{Explain.} Give the percentage deviation from your prediction.
     Discuss part tolerance and sample spacing. Mark readings flattened at the ADC limits.
@@ -127,14 +127,14 @@
     \CoursePage{s01-debounce-setup}{GPIO23 LED loop}.
     In \CourseProject{e04-debounce}{e04-debounce}, edit PlatformIO \code{src/main.cpp}
     or Arduino \code{e04_debounce.ino}. Use the starter line numbers below.
-    Keep \code{STABLE_MS = 20} on line~5.
+    Keep \code{STABLE_MS = 20} on line~\sourceline{debounce-window}.
     \begin{itemize}
-      \item Lines 6–7: replace \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
+      \item Lines~\sourceline{debounce-period}–\sourceline{debounce-blocking}: replace \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
         with \code{ALIVE_MS} set to $1000 + 100P$\,ms.
-      \item Move the two heartbeat statements that change \code{ledHigh} and call \code{digitalWrite} into the accepted LOW branch (lines 36–38). Keep the count print.
-      \item Replace the rest of lines 41–48 with \code{alive <ms>} at that interval.
+      \item Move the two heartbeat statements that change \code{ledHigh} and call \code{digitalWrite} into the accepted LOW branch (lines~\sourcerange{debounce-low}). Keep the count print.
+      \item Replace the rest of lines~\sourcerange{debounce-heartbeat} with \code{alive <ms>} at that interval.
         Keep the previous report time in \code{ledSince}. For the print,
-        reuse the \texttt{\%lu} and timestamp cast from line 39. See
+        reuse the \texttt{\%lu} and timestamp cast from line~\sourceline{debounce-count-print}. See
         \CoursePage{s01-divider-code}{divider timing} and \CoursePage{s01-debounce-code}{accepted LOW}.
     \end{itemize}
   \item \textbf{Predict.} Ten presses give ten counts. Predict the \code{alive} interval.

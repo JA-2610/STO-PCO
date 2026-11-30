@@ -41,7 +41,7 @@
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright
       \input{figures/build-flow}\par\medskip
-      Building turns C++ into firmware. You can build without connecting the board. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
+      Building turns C++ into firmware. You can build without connecting the board. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once. Then \code{loop()} runs continuously.\par\medskip
       HIGH is about \qty{3.3}{\volt} and LOW about \qty{0}{\volt}. The pins cannot tolerate \qty{5}{\volt}. Applying that voltage can destroy the chip.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright

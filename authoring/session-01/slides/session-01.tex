@@ -13,10 +13,11 @@
 \setbeamertemplate{itemize subitem}{\textbullet}
 \setbeamertemplate{itemize subsubitem}{\textbullet}
 \input{laws}
-% Line ranges select the firmware itself; teaching comments stay outside it.
-\newcommand{\excerpt}[4]{%
-  \VerbatimInput[firstline=#2,lastline=#3,gobble=#4,fontsize=\small,
-    xleftmargin=0pt]{../firmware/#1/src/main.cpp}}
+\usepackage{pgfplotstable}
+\input{session-01-source-references}
+\newcommand{\sourceline}[1]{\ifcsname s01-line-#1\endcsname\csname s01-line-#1\endcsname\else\PackageError{session-01}{Unknown source marker #1}{}\fi}
+\newcommand{\sourcerange}[1]{\sourceline{#1}–\csname s01-last-#1\endcsname}
+\newcommand{\excerpt}[1]{\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
 \input{figures/workshop-circuits}
 \input{figures/session-01-breadboards}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
@@ -27,7 +28,8 @@
 \withlecturepage\nopartpage\nosectionpage
 % The section title already carries its course number.
 \setbeamertemplate{section in toc}[ball unnumbered]
-\newcommand{\boardresource}{../../../STO/sessions/session-01/resources/board-photo-and-pinout/}
+\newcommand{\sessionresources}{../../../STO/sessions/session-01/resources/}
+\newcommand{\boardresource}{\sessionresources board-photo-and-pinout/}
 \newcommand{\waterfigure}{\includegraphics[height=7.0cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}}
 \newcommand{\demostar}{\texorpdfstring{\ensuremath{\bigstar}}{\unichar{9733}}}
 \newcommand{\toolguide}[2]{%
@@ -60,7 +62,7 @@
 \date{1 December 2026}
 \begin{document}[with titlepage]
 \input{course-introduction}
-\lecture[Circuits and ESP32]{Physical circuits and ESP32 behaviour}{sto-session-01}
+\lecture[Session \getrefnumber{session:sto-session-01} – \SessionOneTitle]{\SessionOneTitle}{sto-session-01}
 \label{session:sto-session-01}
 \begin{frame}{Today \& how we work}
   \begin{columns}[c,onlytextwidth]
