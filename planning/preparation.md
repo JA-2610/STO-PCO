@@ -48,7 +48,7 @@ not a priced shopping list or evidence that the equipment is already available.
 
 ## Session 1 implementation status
 
-The deck includes the selected-board photo and pinout, physical wiring and links to the seven base projects. The appendix lists the pair kit. Rehearse the physical GPIO2 LED and the proposed two-breadboard arrangement before teaching. The instructor prepares the optional Schmitt demonstration. Both source layouts compile through the pinned Arduino toolchain.
+The deck includes the selected-board photo and pinout, physical wiring and links to the seven base projects. The pair kit follows the introduction and includes access to a smartphone or camera for the Moodle setup photos. The listed kit covers the four assignments without additional purchases. Rehearse the physical GPIO2 LED and the proposed two-breadboard arrangement before teaching. The instructor prepares the optional Schmitt demonstration. Both source layouts compile through the pinned Arduino toolchain.
 See [validation](../authoring/session-01/validation.md); no physical upload,
 Arduino IDE GUI test, circuit measurement, or timing rehearsal is claimed.
 
