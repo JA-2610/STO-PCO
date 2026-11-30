@@ -9,7 +9,7 @@
   \node[above right=2mm] at (1.5,4) {Output pin};
   \node[below right=2mm] at (1.5,0) {GND};
   \draw (1.5,4) -- (4,4) to[R,l_=\qty{330}{\ohm},i>^=$I$] (4,2)
-    to[led,l_=LED] (4,0) -- (1.5,0);
+    to[led,l_=$D_1$] (4,0) -- (1.5,0);
   \node[anchor=east] at (-.18,2) {$U_{\mathrm{GPIO}}=\qty{3.3}{\volt}$};
   \node[anchor=west] at (4.5,1) {$U_{\mathrm{LED}}=\qty{2.0}{\volt}$};
   \node[anchor=west] at (4.5,4) {$I\approx\qty{3.9}{\milli\ampere}$};

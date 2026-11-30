@@ -9,11 +9,11 @@ the review; it does not maintain a second set of spacing constants.
 
 ## Session 1 v2 placements
 
-[Slide-to-figure assignment](../../../planning/session-format-v2.md). The transferred drawings retain their source geometry. The five new figures contain no circuit symbols.
+[Slide-to-figure assignment](../../../planning/session-format-v2.md). The worked LED circuit retains the 2 cm series pitch, 0.8 scale and separate pin labels. The breadboard review covers board-name and pin-label separation, the GPIO leads and the capacitor labels at the row-15 and row-20 leads.
 
 - **[divider-adc-model](divider-adc-model.tex)** — R1/R2 spacing, tap and paired ADC/GND terminals.
 - **[pullup-model](pullup-model.tex)** — Pull-up, switch, source and GPIO return.
-- **[e01-gpio-timing](e01-gpio-timing.tex)** — Aligned ideal GPIO23 levels and intervals.
+- **[e01-gpio-timing](e01-gpio-timing.tex)** — Aligned ideal GPIO2 levels and intervals.
 - **[contact-bounce](contact-bounce.tex)** — Illustrative S1 contact on a millisecond axis.
 - **[acceptance-timing](acceptance-timing.tex)** — Raw candidate and accepted levels on a shared clock.
 - **[debounce-signals](debounce-signals.tex)** — Contact, capacitor and GPIO33, with illustrative thresholds.
@@ -23,6 +23,10 @@ the review; it does not maintain a second set of spacing constants.
 - **[led-iu-sketch](led-iu-sketch.tex)** — Illustrative LED voltage/current working point.
 - **[rc-sampling](rc-sampling.tex)** — Calculated capacitor samples and ADC limits.
 - **[rc-tau-compare](rc-tau-compare.tex)** — Calculated crossings of the 63% level.
+- **[led-voltage-example](led-voltage-example.tex)** — Worked 330 Ω LED loop with the output-model enclosure and shared voltage symbols.
+- **[rc-threshold-crossing](rc-threshold-crossing.tex)** — Calculated fall toward a final level, with the threshold and crossing time marked.
+- **[rc-crossing-example](rc-crossing-example.tex)** — Charge samples and an interpolated crossing from the shipped example CSV.
+- **[session-01-breadboards](session-01-breadboards.tex)** — Bench and exercise views with row, rail, pin and polarity labels.
 
 ## Historical circuit reviews
 

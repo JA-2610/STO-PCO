@@ -72,7 +72,7 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 
 - **[divider-adc-model](divider-adc-model.tex)** — R1/R2 spacing, tap and paired ADC/GND terminals.
 - **[pullup-model](pullup-model.tex)** — Pull-up, switch, source and GPIO return.
-- **[e01-gpio-timing](e01-gpio-timing.tex)** — Aligned ideal GPIO23 levels and intervals.
+- **[e01-gpio-timing](e01-gpio-timing.tex)** — Aligned ideal GPIO2 levels and intervals.
 - **[contact-bounce](contact-bounce.tex)** — Illustrative S1 contact on a millisecond axis.
 - **[acceptance-timing](acceptance-timing.tex)** — Raw candidate and accepted levels on a shared clock.
 - **[debounce-signals](debounce-signals.tex)** — Contact, capacitor and GPIO33, with illustrative thresholds.
@@ -82,3 +82,7 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 - **[led-iu-sketch](led-iu-sketch.tex)** — Illustrative LED voltage/current working point.
 - **[rc-sampling](rc-sampling.tex)** — Calculated capacitor samples and ADC limits.
 - **[rc-tau-compare](rc-tau-compare.tex)** — Calculated crossings of the 63% level.
+- **[led-voltage-example](led-voltage-example.tex)** — Worked 330 Ω LED loop with the output-model enclosure and shared voltage symbols.
+- **[rc-threshold-crossing](rc-threshold-crossing.tex)** — Calculated fall toward a final level, with the threshold and crossing time marked.
+- **[rc-crossing-example](rc-crossing-example.tex)** — Charge samples and an interpolated crossing from the shipped example CSV.
+- **[session-01-breadboards](session-01-breadboards.tex)** — Bench and exercise views with row, rail, pin and polarity labels.

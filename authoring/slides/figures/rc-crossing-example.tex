@@ -1,0 +1,21 @@
+% The plotted samples are the same as in the packaged illustrative CSV.
+\pgfplotstableread[col sep=comma]{\sessionresources rc-example.csv}\rccsv
+\pgfplotstablegetelem{4}{t_ms}\of\rccsv\edef\rcfirsttime{\pgfplotsretval}
+\pgfplotstablegetelem{4}{adc_mV}\of\rccsv\edef\rcfirstvoltage{\pgfplotsretval}
+\pgfplotstablegetelem{5}{t_ms}\of\rccsv\edef\rcsecondtime{\pgfplotsretval}
+\pgfplotstablegetelem{5}{adc_mV}\of\rccsv\edef\rcsecondvoltage{\pgfplotsretval}
+\pgfmathsetmacro\rctarget{3300*.632}
+\pgfmathsetmacro\rccrossing{\rcfirsttime+(\rcsecondtime-\rcfirsttime)*(\rctarget-\rcfirstvoltage)/(\rcsecondvoltage-\rcfirstvoltage)}
+\begin{tikzpicture}
+  \begin{axis}[width=.94\linewidth,height=4.6cm,xmin=973,xmax=1008,ymin=2051,ymax=2103,
+    xlabel={Time (\unit{\milli\second})},ylabel={$u(t)$ (\unit{\milli\volt})},
+    xtick={\rcfirsttime,\rcsecondtime},
+    ytick={2060,2086,2100},scaled ticks=false,
+    title={Charging near the crossing · example log}]
+    \addplot[fh-ooe-red,mark=*,thick] coordinates
+      {(\rcfirsttime,\rcfirstvoltage) (\rcsecondtime,\rcsecondvoltage)};
+    \draw[dashed] (axis cs:973,\rctarget) -| (axis cs:\rccrossing,2051);
+    \node[font=\small,fill=white,inner sep=1pt] at (axis cs:991,2058) {$t_*$};
+    \draw[->] (axis cs:993,2058) -- (axis cs:\rccrossing,2058);
+  \end{axis}
+\end{tikzpicture}
