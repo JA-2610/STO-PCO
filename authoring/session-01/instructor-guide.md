@@ -72,8 +72,10 @@ Have each pair agree on the fork that will contain all four assignments.
 - **Exercise 1.2 (pp. 50–58).** Unplug before each wiring change. Measure the
   three LED voltages, compute current and check the loop residual. Wire the
   divider, compare the ADC with the meter and vary REPORT_MS and R2 separately.
-  If time allows, compare the meter's display with a blinking LED and use
-  the extra 10 kΩ resistor to test loading.
+  If time allows, compare the meter's display with a blinking LED. For the
+  optional light trial, replace the upper 10 kΩ resistor with a 5516 LDR after
+  the baseline ADC reading. Compare covered and room-light readings, then
+  restore the resistor.
 - **Exercise 1.3 (pp. 59–66).** Verify capacitor polarity and shared GND.
   Measure the 3V3 rail as the HIGH drive estimate before recording. Capture
   both phases, check capacitor endpoints for clipping, plot and bracket the
@@ -103,7 +105,7 @@ against Parts per pair. Collect the kits at Session 2.
 
 - One AZ-Delivery ESP32 Dev Kit C V2 / USB-C with soldered headers, one data-capable cable, a suitable laptop and a hub or adapter if required.
 - One breadboard with numbered rows, 20 male–male and 10 male–female jumpers, one red LED and one breadboard-fit normally open push-button. Place the board beside the breadboard on a non-conductive surface.
-- One 330 Ω, three 10 kΩ and one 22 kΩ resistor. Reuse the LED and passives between blocks. The third 10 kΩ resistor is for the optional load.
+- One 330 Ω, two 10 kΩ and one 22 kΩ resistor, plus one 5516 LDR. Reuse the LED and passives between blocks.
 - One 100 µF electrolytic rated at least 6.3 V, one DC multimeter with probes
   and access to a smartphone or camera. Disconnect USB for wiring and discharge
   through R before rebuilding.
@@ -117,7 +119,8 @@ against Parts per pair. Collect the kits at Session 2.
 | Breadboards and jumpers | Wiring and probe access in Exercises 1.1–1.4 | Use separate strips for both circuits in Assignment 1.2. Assignment 1.3 and Assignment 1.4 reuse the strips. Assignment 1.1 uses USB only unless the LED fallback is needed. Assignments 1.2–1.4 use four M–F jumpers each, including the two rail leads. |
 | Multimeter and probes | LED, divider, RC drive and button continuity | Assignment 1.2 measures both circuits in succession. Assignment 1.3 measures the 3V3 rail as the HIGH drive estimate. |
 | One red LED and one 330 Ω resistor | Exercise 1.1 fallback, Exercise 1.2 LED loop and Exercise 1.4 heartbeat | Assignment 1.1 fallback if needed. Assignment 1.2 LED loop alongside the divider. Assignment 1.4 LED alongside the button. |
-| One 22 kΩ and three 10 kΩ resistors | Exercise 1.2 unloaded/loaded divider, Exercise 1.3 timing and Exercise 1.4 pull-up | Assignment 1.2 uses 22 kΩ and one 10 kΩ with the LED loop. Assignment 1.3 uses two 10 kΩ at once, in series or in parallel. Assignment 1.4 uses one 10 kΩ pull-up. |
+| One 22 kΩ and two 10 kΩ resistors | Exercise 1.2 divider, Exercise 1.3 timing and Exercise 1.4 pull-up | Assignment 1.2 uses 22 kΩ and one 10 kΩ with the LED loop. Assignment 1.3 uses two 10 kΩ at once, in series or in parallel. Assignment 1.4 uses one 10 kΩ pull-up. |
+| One 5516 LDR | Optional Exercise 1.2 light-sensor trial | Reuse in Session 2 E05. |
 | One 100 µF capacitor | Exercise 1.3 RC response | Assignment 1.3 with either resistor arrangement |
 | One normally open push-button | Exercise 1.4 input and edge capture | Assignment 1.4 button and pull-up on GPIO32, plus LED and 330 Ω on GPIO23 |
 | Smartphone or camera | Available at the bench | One setup photo for each of Assignments 1.1–1.4, with the paper pair-number note in view |

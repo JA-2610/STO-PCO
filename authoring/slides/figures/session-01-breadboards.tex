@@ -51,22 +51,16 @@
         node[below,breadboard label]{Black probe};
     \fi
   \end{tikzpicture}}
-\newcommand{\DividerBreadboard}[1][0]{%
+\newcommand{\DividerBreadboard}[1][$R_1$]{%
   \begin{tikzpicture}[x=.77cm,y=1cm]
     \breadboardbase
     \draw[breadboard wire,red!75!black] (1.415,1.74)--(1.415,2.0)--(7.45,2.0)--(7.45,1.74);
     \draw[breadboard wire] (3.14,1.74)--(3.14,1.16)
-      node[midway,breadboard resistor]{$R_1$};
+      node[midway,breadboard resistor]{#1};
     \draw[breadboard wire] (2.565,1.16)--(2.565,.58)
       node[midway,breadboard resistor]{$R_2$};
     \draw[breadboard wire] (3.14,.58)--(3.14,.22)--(8.55,.22)--(8.55,.58);
     \breadboardinput{1.415}{1.16}{GPIO34}
-    \ifnum#1=1
-      \draw[breadboard wire] (1.99,1.16)--(1.99,1.02)--(1.75,1.02)
-        --(1.75,.12)--(1.99,.12)--(1.99,0);
-      \node[breadboard resistor] at (1.75,.40) {$R_L$};
-      \draw[breadboard wire] (3.14,0)--(3.14,-.25)--(8.55,-.25)--(8.55,0);
-    \fi
   \end{tikzpicture}}
 \newcommand{\RCBreadboard}{%
   \begin{tikzpicture}[x=.77cm,y=1cm]

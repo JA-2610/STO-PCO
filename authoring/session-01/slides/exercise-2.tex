@@ -1,7 +1,7 @@
 \exercise{divider}{Protect an LED, read a divider (e02-led, e02-divider)}
 \subsection[Electronics · Wire LED and divider]{Electronics · Wire your own LED and a divider}
 \subsubsection{Measure the voltages around your LED}
-\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Check the circuit with USB out.][{\exerciselead{In \CoursePage{s01-example-2}{Topic \ref*{topic:divider}} you sized an LED resistor. Now build the circuit, measure its three voltages and check a divider.}{\CourseProject{e02-led}{e02-led}, \CourseProject{e02-divider}{e02-divider}}{\classwork{Measure the LED and divider, then compare ADC readings.}{Blinking-LED meter and divider load.}}}]{Measure the voltages around your LED}{
+\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Check the circuit with USB out.][{\exerciselead{In \CoursePage{s01-example-2}{Topic \ref*{topic:divider}} you sized an LED resistor. Now build the circuit, measure its three voltages and check a divider.}{\CourseProject{e02-led}{e02-led}, \CourseProject{e02-divider}{e02-divider}}{\classwork{Measure the LED and divider, then compare ADC readings.}{Blinking-LED meter and light sensor.}}}]{Measure the voltages around your LED}{
 \label{s01-external-led}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
@@ -116,29 +116,6 @@
   Record the resistors, supply and tap voltage.
 }
 
-\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace USB power and DC volts.]{\demostar\ Measure what a load does to the divider}{
-\begin{enumerate}
-  \setcounter{enumi}{2}
-  \item \textbf{\demostar\ Test a load · add a path to ground}
-  \begin{itemize}
-    \setlength{\itemsep}{2pt}
-    \item \textbf{Wire (USB out).} Add \qty{10}{\kilo\ohm} from C15 to C25. M–M: E25 to \mbox{$-$ rail}.
-    \item \textbf{Do.} USB in. DC volts: red on row 15 A–E, black on \mbox{$-$ rail}.
-    \item \textbf{Expect.} At a \qty{3.30}{\volt} supply the loaded tap is near \qty{1.10}{\volt}.
-    \item \textbf{If not.} Check both ends of the added resistor.
-    \item \textbf{Prepare for ADC.} USB out. Remove the load and its E25 lead.
-  \end{itemize}
-\end{enumerate}
-}{
-  \DividerBreadboard[1]\par\vspace{3mm}
-  Use the marked tap at row 15 and the spare row 25 for the added branch. Compare with the
-  \CoursePage{s01-divider-theory}{calculated loaded divider}.
-}{
-  Remove the extra branch before the ADC exercise.
-}{
-  Record both tap voltages.
-}
-
 \subsection[Code · Measure with the ESP32]{Code · Let the ESP32 measure the divider}
 \subsubsection{Compare the ADC reading with the multimeter}
 \tutorialframe[\sessionrun]{Compare the ADC reading with the multimeter}{\label{s01-divider-code}
@@ -169,6 +146,29 @@
   Compare both voltages in millivolts.
 }{
   Record the meter, ADC and difference.
+}
+
+\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Keep \code{e02-divider} and reopen Monitor at \qty{115200}{\baud}.]{\demostar\ Turn the divider into a light sensor}{
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item \textbf{Sense light · replace the upper resistor}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} A light-dependent resistor (LDR) has less resistance in brighter light. Predict what happens to the tap voltage.
+    \item \textbf{Wire (USB out).} Replace $R_1$ with a 5516 LDR from E10 to E15, either way round. Keep $R_2$ at \qty{10}{\kilo\ohm} and GPIO34 at B15.
+    \item \textbf{Do.} Reconnect USB. In DC volts, put red on row 15 A–E and black on the \mbox{$-$ rail}. Record meter and serial readings with the LDR covered and in room light.
+    \item \textbf{Expect.} The tap voltage rises in brighter light. If the ADC reading flattens, use the meter to check whether the tap still changes.
+    \item \textbf{If not.} Check that the LDR connects the \mbox{$+$ rail} to the tap through rows 10 and 15.
+    \item \textbf{Prepare.} USB out. Put the upper \qty{10}{\kilo\ohm} resistor back for the next trial.
+  \end{itemize}
+\end{enumerate}
+}{
+  \DividerCircuit[photoresistor,l=$R_\mathrm{LDR}$]\par\vspace{3.4mm}
+  \DividerBreadboard[LDR]
+}{
+  Compare covered and room-light readings.
+}{
+  Record both meter and ADC readings.
 }
 
 \subsubsection{Report more often – or change a resistor?}

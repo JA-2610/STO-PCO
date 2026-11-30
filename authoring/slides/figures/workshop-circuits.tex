@@ -23,7 +23,7 @@
   \fi
 \end{circuitikz}}
 
-\newcommand{\DividerCircuit}{%
+\newcommand{\DividerCircuit}[1][R,l=$R_1$]{%
 \begin{circuitikz}[scale=0.8,transform shape]
   \WorkshopBoard{-2.5}{4.5}{1}
   \node[above=2mm] at (-2,4.5) {GND};
@@ -31,7 +31,7 @@
   \node[above=2mm] at (3.5,4.5) {GPIO34};
   \draw (-2,4.5) to[short,o-] (-2,0) -- (0,0);
   \draw (0,4.5) to[short,o-] (0,4)
-    to[R,l=$R_1$] (0,2) to[R,l=$R_2$] (0,0);
+    to[#1] (0,2) to[R,l=$R_2$] (0,0);
   \draw (0,2) to[short,*-] (3.5,2) to[short,-o] (3.5,4.5);
   \draw[->] (-0.25,4) -- (-1.75,4) node[midway,below=1mm] {$U_\mathrm{in}$};
   \draw[->] (1,1.75) -- (1,0.25) node[midway,right=1mm] {$U_\mathrm{out}$};

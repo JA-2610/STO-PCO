@@ -165,7 +165,7 @@ From S2 onward, follow the light reading through each system. Plan an independen
 | 15–35 | Topics in Theory | Native part and four topic pages. Buoy 17, board anatomy 18, build chain 19, LED current curve 22, LED voltage loop 23, worked LED loop 25, divider branches 24, RC samples 27, RC equivalent 28, charge/discharge curves 29, contact bounce 32, calculated threshold crossing 34, pull-up model 33, stable-input timing 35 |
 | 36–43 | Exercises · Before you start | Native part and section pages. VS Code drawing 38, port recovery 39, optional CLI 40, Arduino IDE drawing 41, bench and pin table 42, serial capture 43 |
 | 44–49 | Exercise 1.1 | On-board LED schematic 45, ideal blink plot and version trial 46, monitor fault 47, blink log 48, Learned 49 |
-| 50–58 | Exercise 1.2 | LED circuit and breadboard 51, meter probes 52, optional blink comparison 53, divider 54, optional load 55, ADC and report timing 56–57, Learned 58 |
+| 50–58 | Exercise 1.2 | LED circuit and breadboard 51, meter probes 52, optional blink comparison 53, divider 54, ADC comparison 55, optional LDR divider 56, report timing 57, Learned 58 |
 | 59–66 | Exercise 1.3 | RC circuit and breadboard 60, capture 61, plotting 62, example log crossing 63, sample spacing 64, time-constant comparison 65, Learned 66 |
 | 67–75 | Exercise 1.4 | Floating input 68, pull-ups 69, edge dump 70, button/LED circuit 71, acceptance windows 72, blocking delay 73, optional Schmitt circuit and traces 74, Learned 75 |
 | 76–81 | Assignments | Native part page, How to submit, Assignments 1.1–1.4 |
