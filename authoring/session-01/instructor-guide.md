@@ -163,7 +163,8 @@ photograph its wiring and paper note.
 
 ## Software verification
 
-The seven exercise starters use the pinned ESP32 Dev Module toolchain.
+All seven exercise starters compile with PlatformIO Core 6.2.0.post1
+and Arduino CLI 1.6.0 using Arduino-ESP32 2.0.11 for ESP32 Dev Module.
 The packaged Arduino sketch and PlatformIO source are byte-identical to
 the canonical program for each exercise. Run `make code` to regenerate
 the student files and ZIP, `make check-logic` for the debounce host tests

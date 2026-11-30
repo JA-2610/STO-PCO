@@ -1,3 +1,5 @@
 # Description-list inventory
 
-Session 1 v2 uses no description lists. The course overview uses the native widest-label sample `Pervasive Computing` for the STO/PCO comparison on page 4. Check its common label edge, body start and wrapped lines when editing that frame.
+The [Session 1 sources](../session-01/slides/) use standard numbered steps and
+nested bullet lists. The course overview uses paragraphs for the shared
+STO and PCO comparison. They contain no Beamer description lists.

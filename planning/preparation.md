@@ -49,8 +49,7 @@ not a priced shopping list or evidence that the equipment is already available.
 ## Session 1 implementation status
 
 The deck includes the selected-board photo and pinout, physical wiring and links to the seven base projects. The pair kit follows the introduction and includes access to a smartphone or camera for the assignment setup photos. The listed kit covers the four assignments without additional purchases. The owner confirmed the course board has a GPIO2 LED. Rehearse female jumper fit with one breadboard beside the ESP32 before teaching. The instructor prepares the optional Schmitt demonstration. Both source layouts compile through the pinned Arduino toolchain.
-See [validation](../authoring/session-01/validation.md); no physical upload,
-Arduino IDE GUI test, circuit measurement, or timing rehearsal is claimed.
+See the [instructor guide](../authoring/session-01/instructor-guide.md#software-verification) for software checks. Physical uploads, GUI operation, circuit measurements and classroom timing still require rehearsal.
 
 ## Starter material to prepare
 

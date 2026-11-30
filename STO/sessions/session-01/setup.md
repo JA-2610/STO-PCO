@@ -8,7 +8,7 @@ the compiled program to the ESP32.
 Install your toolchain, Python 3 and Git. Fork and clone the course repository,
 check origin, then build e01-blink with USB unplugged. The first build can
 download several hundred MB. Leave it time to finish before class.
-The [project index](projects/README.md) links both source layouts.
+The [project index](exercises/README.md) links both source layouts.
 
 ## Install and check your toolchain
 
@@ -104,7 +104,7 @@ and retry. You can now run the same commands inside or outside VS Code.
    or the matching `.ino` in Arduino IDE. Save edits in that working copy.
 
 In your clone, create `results/session-01/`. Copy the
-[notebook template](submission/notebook-template.md) there as `README.md`.
+[notebook template](notebook-template.md) there as `README.md`.
 Use it to record the course source revision and your changes. To save your work to your fork from a terminal in your clone, run
 `git status`, stage `git add results/session-01`, commit with
 `git commit -m "Record Session 1 trials"`, then run `git push`. For your first
@@ -114,8 +114,8 @@ set `git config user.name "Your Name"` and `git config user.email "you@example.o
 inside the clone, using your own details. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
-[Session 1 submission guide](submission/README.md) to commit and push graded files under
-`STO/assignments/session-01/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
+[Session 1 submission guide](assignments/README.md) to commit and push graded files under
+`STO/sessions/session-01/assignments/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
 Take the kit home
 for the assignments and bring it back to Session 2.
 
@@ -128,7 +128,7 @@ board. Monitor shows the text the running program sends back.
 ### Use the VS Code buttons
 
 1. Choose **File → Open Folder** and open
-   `STO/sessions/session-01/projects/e01-blink` in your clone. Explorer
+   `STO/sessions/session-01/exercises/e01-blink` in your clone. Explorer
    should show `platformio.ini` and `src/main.cpp`. Click the status-bar
    **✓ Build** button. The first build downloads the toolchain pinned by
    the project. Look for **[SUCCESS]** in Terminal. If the button is
@@ -153,7 +153,7 @@ From your clone, use the PlatformIO terminal or the system terminal you
 configured above. With USB unplugged, change into the starter and build.
 
 ```sh
-cd "STO/sessions/session-01/projects/e01-blink"
+cd "STO/sessions/session-01/exercises/e01-blink"
 pio run
 ```
 
@@ -176,7 +176,7 @@ change to its project folder before running these commands.
 ### Use Arduino IDE
 
 1. Choose **File → Open** and open
-   `STO/sessions/session-01/projects/e01-blink/arduino/e01_blink/e01_blink.ino`.
+   `STO/sessions/session-01/exercises/e01-blink/arduino/e01_blink/e01_blink.ino`.
    Check **Tools → Board** for **ESP32 Dev Module**. Click **✓ Verify**
    with USB unplugged. The bottom **Output** pane should report the compiled
    sketch size. If Verify fails, check the first error, board and core version.
@@ -277,7 +277,7 @@ if the CLI reports an unsupported port option.
 
 Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
 notebook. Record the source version, settings, expected and observed results.
-Use the [submission checklist](submission/README.md) for your graded assignment files.
+Use the [submission checklist](assignments/README.md) for your graded assignment files.
 
 ### Plot without Python
 

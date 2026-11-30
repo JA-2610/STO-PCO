@@ -7,9 +7,9 @@
       the course repository's list of forks. Your pair number in the folder
       and file names identifies your pair. One partner pushes all four.\par\medskip
       \textbf{Save your files.} In that fork's local clone, open
-      \code{STO/assignments/session-01/}. Create your pair folder
+      \code{STO/sessions/session-01/assignments/}. Create your pair folder
       \code{p<PP>/} (for example, \code{p03/}) and put
-      \code{assignment-01/} through \code{assignment-04/} inside.
+      \code{assignment-1.1/} through \code{assignment-1.4/} inside.
       Use $P$ to choose your settings.\par\medskip
       \textbf{Name each file.}\par
       \code{s<session>-t<topic>-p<PP>-<content>.<ext>}.\par\medskip
@@ -31,7 +31,7 @@
   \end{columns}
   \medskip
   \textbf{Example for pair 03.}\enspace
-  \code{STO/assignments/session-01/p03/assignment-01/s01-t01-p03-blink.log}
+  \code{STO/sessions/session-01/assignments/p03/assignment-1.1/s01-t01-p03-blink.log}
 \end{frame}
 
 \assignment[\sessionrun]{blink}{Give your program its own signature}{
@@ -50,7 +50,7 @@
   \item \textbf{Measure.} Close Monitor, save and follow Run. Start serial capture, then press RST. Keep the start message and at least four complete groups.
     Subtract the first \code{on} timestamp in each group from the first \code{on} in the next group. This gives at least three periods.
   \item \textbf{Explain.} In two sentences, explain why your pattern proves which program runs more clearly than a steady light.
-  \item \textbf{Submit.} \assignmentfiles{01}{Include your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}
+  \item \textbf{Submit.} \assignmentfiles{Include your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}
   \item \textbf{Done when.} Your start message names your pair. Each logged period agrees within \qty{+-10}{\milli\second} of your prediction.
 }
 
@@ -82,7 +82,7 @@
     $U_{\mathrm{GPIO}}$, $U_R$ and $U_{\mathrm{LED}}$. Find $I=U_R/R$ and $P_R=I^2R$ (about \qty{5}{\milli\watt}).
   \item \textbf{Explain.} Account for the loop residual
     $\lvert U_{\mathrm{GPIO}}-U_R-U_{\mathrm{LED}}\rvert$ and the ADC reading minus the meter reading, in matching units.
-  \item \textbf{Submit.} \assignmentfiles{02}{Include both predicted / meter / ADC tables
+  \item \textbf{Submit.} \assignmentfiles{Include both predicted / meter / ADC tables
     and the serial log at the new interval. Mark LED values you measured only with the meter accordingly.}
   \item \textbf{Done when.} Both tables have units, the log matches \code{REPORT_MS}
     in consecutive timestamps, and you explain any residual at or above \qty{0.1}{\volt}.
@@ -114,7 +114,7 @@
     at \qty{63.2}{\percent} of $U_S$ to estimate $\tau$ from phase 1.
   \item \textbf{Explain.} Give the percentage deviation from your prediction.
     Discuss part tolerance and sample spacing. Mark readings flattened at the ADC limits.
-  \item \textbf{Submit.} \assignmentfiles{03}{Include the raw CSV or log, the SVG plot and your $\tau$ calculation.}
+  \item \textbf{Submit.} \assignmentfiles{Include the raw CSV or log, the SVG plot and your $\tau$ calculation.}
   \item \textbf{Done when.} The plot shows charge and discharge. Your measured
     $\tau$ is within \qty{+-20}{\percent} of the prediction and you justify both settings.
     If the bracket is missing, check units and clipping, then repeat.
@@ -150,7 +150,7 @@
     Watch the LED as you press and release ten times across several
     \code{alive} intervals. Hold down for about half a second and release for half a second.
   \item \textbf{Explain.} Make a table of ghost presses, double counts and missed presses. Give your hardware or software fix for each.
-  \item \textbf{Submit.} \assignmentfiles{04}{Include your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
+  \item \textbf{Submit.} \assignmentfiles{Include your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
   \item \textbf{Done when.} The dump shows bounce. The counter log shows
     ten counts for ten presses and \code{alive} keeps its interval
     while you press. The LED toggles once per press, and \code{loop()} has no \code{delay()}.

@@ -31,7 +31,7 @@
 \newcommand{\waterfigure}{\includegraphics[height=7.0cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}}
 \newcommand{\demostar}{\texorpdfstring{\ensuremath{\bigstar}}{\unichar{9733}}}
 \newcommand{\toolguide}[2]{%
-  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/tools.md\##1}{#2}}
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md\##1}{#2}}
 % Use one run line for each set of actions; page links follow frame movement.
 \newcommand{\sessionrun}{%
   \runline{s01-workflow}{Build · Upload · Monitor}{s01-arduino-workflow}{Verify · Upload · Serial Monitor}}
@@ -45,19 +45,12 @@
   #3\quad\textbf{Projects.} #2}
 \newcommand{\railjumpers}{%
   M–F: red 3V3 pin to \mbox{$+$ rail}; black GND pin to \mbox{$-$ rail}.}
-\newcommand{\benchphoto}[2]{%
-  \IfFileExists{../../../STO/sessions/session-01/resources/photos/#1.jpg}{%
-    \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../../STO/sessions/session-01/resources/photos/#1.jpg}%
-  }{%
-    \IfFileExists{../../../STO/sessions/session-01/resources/photos/#1.png}{%
-      \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../../STO/sessions/session-01/resources/photos/#1.png}%
-    }{#2}}}
 \newcommand{\sessiondeadline}{\mbox{Thu, 10 Dec 2026, 23:59} (Europe/Vienna)}
 \newcommand{\sessionhandin}[1]{%
-  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{#1}}
-\newcommand{\assignmentfiles}[2]{%
-  #2 Add a setup photo with your pair number on a paper note.
-  Commit and push these files from \code{p<PP>/assignment-#1/} in the
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/assignments/README.md}{#1}}
+\newcommand{\assignmentfiles}[1]{%
+  #1 Add a setup photo with your pair number on a paper note.
+  Commit and push these files from \expanded{\noexpand\code{p<PP>/assignment-\thesessionassignment/}} in the
   \CourseTarget{s01-submit}{session assignment directory}.
   Upload no personal data (GDPR/DSG).
   See \CourseTarget{s01-log-workflow}{serial capture} and the
@@ -79,7 +72,7 @@
       take a break, then do Exercises \ref*{topic:blink}–\ref*{topic:button}. The builder wires and checks
       the circuit. The coder edits, builds and uploads. Swap roles each time.\par\medskip
       \textbf{Notebook.} Copy the
-      \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{notebook template}
+      \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/notebook-template.md}{notebook template}
       to \code{results/session-01/README.md} in your clone. Save the
       ungraded notebook and tutorial captures to your fork. Collect fresh
       evidence for your assignments.\par\medskip

@@ -7,8 +7,8 @@
 
 ## Before Session 1
 
-1. **[Install your toolchain](../sessions/session-01/tools.md#install-and-check-your-toolchain).** Use PlatformIO in VS Code. Arduino IDE is the alternative and PlatformIO CLI is optional.
-2. **[Get your working copy](#get-the-material-from-github).** Fork the course repository and clone your own fork. Then [build the supplied Blink program](../sessions/session-01/tools.md#build-and-run-the-same-blink-program) with USB unplugged.
+1. **[Install your toolchain](../sessions/session-01/setup.md#install-and-check-your-toolchain).** Use PlatformIO in VS Code. Arduino IDE is the alternative and PlatformIO CLI is optional.
+2. **[Get your working copy](#get-the-material-from-github).** Fork the course repository and clone your own fork. Then [build the supplied Blink program](../sessions/session-01/setup.md#build-and-run-the-same-blink-program) with USB unplugged.
 3. **Check Python 3.** In a terminal run `python3 --version` (on Windows, `py --version`). You will use it to plot the capacitor response.
 4. **[Start Session 1](../sessions/session-01/README.md).** Bring your board, a data-capable USB-C cable and the laptop on which you built Blink.
 
@@ -63,10 +63,10 @@ Pending and give the reason.
 4. **Graded work.** Submit in the fork you agreed on as a pair. Your lecturer
    finds it through the course repository's list of forks. Your pair number in
    the folder and file names identifies your pair. Commit one set of files per
-   topic under `STO/assignments/session-NN/p<PP>/assignment-YY/`. Push to the
+   topic under `STO/sessions/session-NN/assignments/p<PP>/assignment-N.y/`. Push to the
    fork's default branch and check the files on GitHub.
    Upload no personal data (GDPR/DSG). Include the raw logs and a setup photo with a paper note showing P. The
-   [Session 1 submission guide](../sessions/session-01/submission/README.md)
+   [Session 1 submission guide](../sessions/session-01/assignments/README.md)
    lists Assignments 1.1–1.4, file names and the deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
 

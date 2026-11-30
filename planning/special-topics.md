@@ -22,7 +22,7 @@ Session 1 uses one teaching deck and notebook. Session 2 retains its three publi
 
 ## Session 1 - Physical circuits and ESP32 behaviour
 
-**[Session deck format v2](session-format-v2.md)** — Follow the four-block route and the assigned figures. The [instructor guide](../authoring/session-01/instructor-guide.md) gives the soft classroom budget.
+**[Session deck format v2](session-format-v2.md)** — Follow the theory, exercises and assignments sequence and the assigned figures. The [instructor guide](../authoring/session-01/instructor-guide.md) gives the soft classroom budget.
 
 Purpose: establish the development workflow, recap only the electronics needed for
 the experiments, and connect circuit behaviour to observable program behaviour.

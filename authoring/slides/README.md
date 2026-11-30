@@ -5,13 +5,13 @@
 
 ## First session
 
-- **[Session deck source](session-01-v2/session-01.tex)** — The master title and shared introduction lead to the native session opening. The main source includes the home setup, theory topics, bench preparation, paired exercises, assignments, formulas and appendix in that order.
+- **[Session deck source](../session-01/slides/session-01.tex)** — The master title and shared introduction lead to the native session opening. The main source includes the home setup, theory topics, bench preparation, paired exercises, assignments, formulas and appendix in that order.
 - **[Reusable tutorial layout](session-layout.tex)** — Keep tutorial actions, the assigned figure or output, checkpoint and notebook together.
 - **[Session format and page plan](../../planning/session-format-v2.md)** — Check the page budget and the owner’s slide plan.
 - **[Figure inventory](figures/README.md)** — Reuse the conceptual and practical diagrams at their specified scale.
-- **[Student entry](../../STO/sessions/session-01/README.md)** — Open the deck, notebook and projects.
+- **[Student entry](../../STO/sessions/session-01/README.md)** — Open the deck, setup guide, notebook template, exercises and assignments.
 
-Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. The course guides read topic numbers from the Session 1 build’s LaTeX labels. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 retain the three-PDF structure until migration. Sessions 3–6 are planned.
+Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. The Session 1 source uses this directory for shared TeX, the theme, figures and assets. The course guides read topic numbers from the Session 1 build’s LaTeX labels. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 retain the three-PDF structure until migration. Sessions 3–6 are planned.
 
 ## Story and teaching direction across the six sessions
 

@@ -5,7 +5,7 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.log
-!/STO/assignments/**/*.log
+!/STO/sessions/*/assignments/**/*.log
 *.nav
 *.out
 *.snm
