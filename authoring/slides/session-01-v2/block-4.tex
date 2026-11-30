@@ -1,119 +1,207 @@
-\part{A dependable button}
-\section{Problem and story}
-\storyframe{B4.1 · A dependable button}
-  {A museum exhibit counts visitors with a push button. At night it counts presses nobody made. By day some presses count twice, and presses during its LED animation get lost.}
-  {Raw electrical inputs are not yet events. Floating inputs, bouncing contacts and blocking code corrupt the count.}
-  {Every user input and every event counter needs these three fixes.}
-\section{Theory}
-\begin{frame}{B4.2 · Theory · Floating input and pull-up}
+\topic[4 · Can I trust one press?]{4 Can I trust one press?}{Turn a button into exactly one event}
+\section[Problem · Ghosts, doubles and misses]{Problem · A visitor counter counts ghosts, doubles and misses}
+\begin{frame}{A visitor counter counts ghosts, doubles and misses}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.40\textwidth}\centering\input{figures/pullup-model}\end{column}
+    \begin{column}{.54\textwidth}\raggedright\large
+      Your museum exhibit counts visitors with a push-button. You
+      compare its count with what people actually do.\par\medskip
+      \begin{alertblock}{Problem}
+        \begin{tabular}{@{}L{6.25cm}L{4.0cm}@{}}
+          \textbf{Symptom} & \textbf{Cause}\\\hline
+          Presses at night nobody made & Floating input\\[3pt]
+          Some presses count twice & Contact bounce\\[3pt]
+          Presses lost during animation & \code{delay()} blocks~the~loop
+        \end{tabular}
+      \end{alertblock}
+      \medskip\textbf{In your project}\quad Follow each symptom to its cause
+      before you change the input or the code.
+    \end{column}
+    \begin{column}{.42\textwidth}\raggedright
+      \resizebox{\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
+      A floating input has no defined voltage. Bouncing contacts open and close
+      repeatedly, as in this illustrative trace. A blocking wait stops the
+      program from checking inputs until the wait ends.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section[Theory · Turn levels into events]{Theory · Why raw inputs are not yet events}
+\subsection{Floating inputs and pull-up resistors}
+\begin{frame}{Floating inputs and pull-up resistors}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.40\textwidth}\raggedright
+      \input{figures/pullup-model}\par\vspace{3mm}
+      \textbf{Ghost presses.} Trace the input voltage with the switch open
+      and closed. With no path to define the voltage, the input~floats.
+    \end{column}
     \begin{column}{.55\textwidth}\raggedright
-      A GPIO input has very high resistance. A disconnected (floating) input picks up stray charge, even from a nearby finger. Its reading can wander between 0 and 1.\par\medskip
-      A pull-up weakly connects GPIO32 to \qty{3.3}{\volt}, so a released button reads 1. When pressed, the switch connects it to GND through much less resistance than \qty{10}{\kilo\ohm}. Pressed reads 0: the input is active-low.\par\medskip
-      \code{INPUT_PULLUP} enables the same idea inside the chip. Its weaker resistor is typically about \qty{45}{\kilo\ohm}.
+      A GPIO input has high resistance. If you leave it disconnected, stray
+      charge from a nearby finger can move its reading between 0 and 1.\par\medskip
+      A pull-up weakly connects GPIO32 to \qty{3.3}{\volt}, so release reads 1.
+      A closed switch connects it to GND with much lower resistance than the
+      \qty{10}{\kilo\ohm} resistor. Pressed reads 0, so the input is active-low.\par\medskip
+      \code{INPUT_PULLUP} enables a resistor inside the chip, typically about
+      \qty{45}{\kilo\ohm}. For the external pull-up, calculate the closed-switch
+      current through \qty{10}{\kilo\ohm}.
       \pulllaw
-      For the external resistor, use \qty{3.3}{\volt} and \qty{10}{\kilo\ohm} while the switch is closed.
     \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}{B4.3 · Theory · Bounce and threshold timing}
+
+\subsection{Contact bounce and switching thresholds}
+\begin{frame}{Contact bounce and switching thresholds}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.48\textwidth}\centering\input{figures/contact-bounce}\par\medskip\raggedright
-      Illustrative contact sequence. Each closure pulls GPIO32 LOW.
+    \begin{column}{.48\textwidth}\raggedright
+      \resizebox{.92\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
+      \textbf{Double counts.} Each closure briefly brings GPIO32 LOW. Follow
+      the illustrative contacts to count the resulting transitions.
     \end{column}
-    \begin{column}{.49\textwidth}\raggedright
-      Metal contacts spring back and can open and close several times within milliseconds. An interrupt calls a function promptly on each configured edge. Each falling-edge interrupt records a HIGH-to-LOW transition.\par\medskip
-      With a capacitor, the voltage moves gradually toward a final level. A digital input changes state at a threshold. Predict when the RC voltage crosses it:
+    \begin{column}{.48\textwidth}\raggedright
+      When you press the button, its metal contacts can spring back several
+      times in milliseconds. An interrupt runs a function promptly when a
+      configured event occurs. A falling edge is the change from HIGH to LOW.
+      You'll use interrupts to record these edges.\par\medskip
+      An RC circuit moves a voltage toward a final level. A digital input
+      flips at a threshold, the voltage it uses to decide between 0 and 1.
+      Use a threshold strictly between the starting and final voltages.
       \thresholdlaw
-      Use a threshold strictly between the initial and final voltages.
     \end{column}
   \end{columns}
 \end{frame}
-\section{Idea}
-\begin{frame}{B4.4 · Idea · Turn a level into an event}
-  \ideacolumns{Use a pull-up to define the open level. An RC filter smooths contact bounce. A Schmitt input switches at two separated thresholds so small voltage reversals can leave its output unchanged.}
-  {\code{INPUT_PULLUP} supplies the internal bias. Treat a new raw level as a candidate and accept it only after \code{STABLE_MS} unchanged. Compare elapsed \code{millis()} time since startup instead of waiting in \code{delay()}. The loop stays free to read the button.}
-  \bigskip\centering\input{figures/acceptance-timing}\par\medskip\raggedright
-  Illustrative GPIO32 levels. The last bounce at \qty{14}{\milli\second} restarts the timer. The LOW candidate is accepted at \qty{34}{\milli\second}.
-\end{frame}
-\section{Electronics}
-\tutorialframe{B4.5 · Electronics · Floating vs. pull-up}{
-  \begin{enumerate}
-    \item With USB off, wire the switch between GPIO32 and GND. Initially omit $R_P$. Upload \CourseProject{e04-level}{e04-level} and predict the released reading.
-    \item Touch the free wire and watch the level. Unplug USB and add the \qty{10}{\kilo\ohm} pull-up. Test both button states.
-    \item Power off, remove $R_P$ and set \code{INTERNAL_PULLUP} to true. Upload and repeat both readings.
-  \end{enumerate}
-  \why{\code{INPUT} mode enables no internal resistor, so without $R_P$ the pin floats. Touching the wire couples charge from your body. A floating level may also appear steady.}
-}{\centering\ButtonCircuit{1}{0}}
-{With either pull-up, release reads 1 and press reads 0.}
-{Record open and pressed readings for all three input configurations.}
-\section{Code}
-\tutorialframe{B4.6 · Code · Count the bounces}{
-  \begin{enumerate}
-    \item Power off and restore the external \qty{10}{\kilo\ohm} pull-up. Upload \CourseProject{e04-edges}{e04-edges} and open the monitor at \qty{115200}{\baud}.
-    \item Predict falling edges for ten full presses and releases. Send \code{a}, press ten times, then send \code{d}.
-    \item Save the dump. Compare neighbouring microsecond timestamps for closely spaced edges.
-  \end{enumerate}
-  \why{After \code{a}, the interrupt stores a timestamp on each falling edge. Command \code{d} prints them. The buffer holds 128 timestamps. An overflow flag of 1 means another edge arrived after it filled.}
-}{
-  \textbf{The handler stores time until the buffer fills}\excerpt{e04-edges}{12}{17}{4}
-  \textbf{Expected dump · illustrative numbers}\par
-  \mbox{\texttt{\# }\code{falling_edges=13,overflow=0}}\par\code{edge,t_us}\par
-  \code{0,123456}\par\code{1,123720}
-}{Read the edge count and overflow flag. Compare the count with ten physical presses.}
-{Save \code{edges.txt} and record the count, timing and overflow flag.}
-\tutorialframe{B4.7 · Code · Debounce in software}{
-  \begin{enumerate}
-    \item With USB off, wire the GPIO23 LED and \qty{330}{\ohm} resistor. Upload the \CourseProject{e04-debounce}{e04-debounce} project.
-    \item Predict the count for ten deliberate presses at \qty{20}{\milli\second}. Watch the count and heartbeat.
-    \item Test \code{STABLE_MS} at 2 and 200. Compare short taps and lag.
-  \end{enumerate}
-  \medskip\textbf{Restart on change, then count each accepted LOW}\excerpt{e04-debounce}{30}{38}{4}
-}{
-  \centering\ButtonCircuit{1}{1}\par\medskip\raggedright
-  \why{The heartbeat LED shows that \code{loop()} keeps running. Too short a stable window accepts bounces. Too long a window ignores short taps and adds lag.}\par\medskip
-  \textbf{Expected serial row}\quad\code{820,0,1}\par
-  Example time in milliseconds, accepted LOW, first press.
-}{Expect ten counts for ten deliberate presses with the baseline window while the heartbeat continues.}
-{Record accepted presses and missed or late taps at all three settings.}
-\tutorialframe{B4.8 · Code · Block the loop}{
-  \begin{enumerate}
-    \item Restore \code{STABLE_MS} to 20. Predict whether the loop can see a tap that starts and finishes during an LED wait.
-    \item Set \code{BLOCKING_LED} to true, upload and try short taps at different times. Restore false and repeat.
-  \end{enumerate}
-  \why{With blocking enabled, \code{delay(500)} waits for \qty{500}{\milli\second}. The loop does not read the button during that wait.}
-}{
-  \textbf{A blocking wait after the LED toggles}\excerpt{e04-debounce}{45}{47}{8}
-  \begin{tabular}{@{}lL{6.3cm}@{}}\textbf{Setting}&\textbf{Expected response}\\\hline
-    true & Short taps during the wait may produce no accepted row.\\[5pt]
-    false & Polling continues between toggles, so eligible taps can be accepted.
-  \end{tabular}
-}{Compare accepted counts and timing. Show the heartbeat after restoring nonblocking operation.}
-{Record attempts and accepted taps from both runs.}
-\section{Demo}
-\begin{frame}{B4.9 · \explore{Demo · Hardware debounce (a)}}
-  \begin{alertblock}{Problem}A capacitor alone slows the voltage but does not guarantee one clean transition.\end{alertblock}
+
+\section[Idea · Fix three causes]{Idea · Three causes, solved in hardware and in software}
+\begin{frame}{Three causes, solved in hardware and in software}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.45\textwidth}\centering\input{figures/button-rc-schmitt}\par\medskip\raggedright
-      Instructor bench. $R_P=\qty{10}{\kilo\ohm}$, $R_S=\qty{1}{\kilo\ohm}$, $C=\qty{1}{\micro\farad}$.
+    \begin{column}{.52\textwidth}\raggedright\large
+      \renewcommand{\arraystretch}{1.24}
+      \begin{tabular}{@{}L{2.4cm}L{3.6cm}L{4.55cm}@{}}
+        \textbf{Symptom} & \textbf{In hardware} & \textbf{In software}\\\hline
+        Ghosts & Add a pull-up resistor. & Use \code{INPUT_PULLUP}.\\
+        Doubles & Use an RC filter and Schmitt input. & Accept a level only
+        after it stays stable.\\
+        Misses & — & Use \code{millis()} to time the LED without blocking.
+      \end{tabular}\par\medskip
+      A Schmitt input uses two thresholds so a small voltage reversal does not
+      flip its output. A program can similarly wait for stability by checking
+      elapsed time each time through the loop.
     \end{column}
-    \begin{column}{.51\textwidth}\raggedright
-      Open, $R_P$ charges $C$. Closed, $R_S$ limits discharge current through the contacts and sets the faster closing time. The parallel symbol means both resistors contribute to the discharge resistance.
-      \openlaw\closedlaw\finallaw
+    \begin{column}{.44\textwidth}\raggedright
+      \resizebox{\linewidth}{!}{\input{figures/acceptance-timing}}\par\vspace{3mm}
+      A new raw level is a candidate. In this example the bounce at
+      \qty{14}{\milli\second} restarts the timer, so the code accepts LOW at
+      \qty{34}{\milli\second}. Next you give the input a defined level.
     \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}{B4.10 · \explore{Demo · Hardware debounce (b)}}
-  \begin{alertblock}{Problem}A slowly changing voltage near one threshold can make an input flip back and forth.\end{alertblock}
-  \bigskip\centering\input{figures/debounce-signals}\par\medskip\raggedright
-  Illustrative model. For $S_1$, 1 means open and 0 means closed. The dashed thresholds are \qty{1}{\volt} and \qty{2}{\volt} in this example.\par\medskip
-  A Schmitt input switches LOW only below the lower threshold and HIGH only above the upper one. Between them the output holds its previous state. This memory is called hysteresis.
+
+\section[Electronics · Define the level]{Electronics · Give the button a defined level}
+\tutorialframe{Give the button a defined level}{
+  \textbf{Ghost presses · Start with a floating input.} If your RC circuit
+  is still connected, let it discharge, unplug USB and clear those rows.
+  With USB out, put
+  the switch between rows 15 and 20 on F–J. Bring GPIO32 to row 15 and
+  the GND rail to row 20. Connect that rail to board GND. Choose legs that connect only when pressed. Leave $R_P$
+  out and upload \CourseProject{e04-level}{e04-level}. Predict the
+  released level. Open Monitor; bring your finger near the input wire
+  and see whether the reading moves. It may also appear steady.\par\medskip
+  \textbf{Give the pin a reference.} Unplug USB. Add \qty{10}{\kilo\ohm}
+  from row 10 to 15 and connect row 10 to the 3V3 rail and that rail to board 3V3. Reconnect USB and reopen Monitor. You should
+  see 1 released and 0 pressed. \tryagain{With USB out, check the button legs in continuity mode. You should hear a beep only when pressed.}\par\medskip
+  \textbf{Try the resistor inside the chip.} With USB out, remove $R_P$.
+  In \code{e04-level/src/main.cpp} line 4 set \code{INTERNAL_PULLUP} true.
+  Save, build and upload. Expect the same two levels. \tryagain{Check
+  GPIO32 and the saved setting.}
+}{
+  \ButtonCircuit{1}{0}\par\vspace{3.4mm}
+  \ButtonBreadboard{0}
+}{
+  Check release reads 1 and press reads 0 with each pull-up.
+}{
+  Record readings with and without a pull-up.
+}
+
+\section[Code · Count reliable presses]{Code · From raw edges to reliable presses}
+\subsection{Count the bounces of one press}
+\tutorialframe{Count the bounces of one press}{
+  \textbf{Double counts · Capture the transitions.} Power off and restore
+  the external \qty{10}{\kilo\ohm} pull-up. Open
+  \CourseProject{e04-edges}{e04-edges}, build and upload. In Monitor at
+  \qty{115200}{\baud}, predict the edges from ten full presses. Type
+  \code{a} in the Monitor terminal. Wait for \mbox{\texttt{\# armed}} before ten full presses, then type \code{d}.
+  \tryagain{Check Monitor focus, speed and GPIO32, then arm again.}\par\medskip
+  \textbf{Read the timestamp dump.} Each interrupt stores a time in
+  microseconds. The buffer holds 128 timestamps. An overflow flag of 1
+  means another edge arrived after it filled. Keep the flagged dump or retry with fewer presses. Compare consecutive timestamps
+  for closely spaced edges. Close Monitor and copy the dump from the
+  \code{logs/} file it named, into \code{edges.txt} beside the notebook.
+}{
+  \textbf{The interrupt records time until the buffer fills}\excerpt{e04-edges}{12}{17}{4}
+  \textbf{Expected text and illustrative values}\par
+  \code{E04 falling edges: a=arm, d=stop and dump}\par
+  \mbox{\texttt{\# }\code{armed; make ten presses, then send d}}\par
+  \mbox{\texttt{\# }\code{falling_edges=13,overflow=0}}\par
+  \code{edge,t_us}\quad\code{0,123456}\quad\code{1,123720}\par\medskip
+  This example counts more edges than presses. Next you will accept a
+  state change only if it lasts long enough.
+}{
+  Compare the edge count with ten presses.
+}{
+  Keep the dump, edge count and overflow flag.
+}
+
+\subsection{Accept a stable press – and see what a blocking delay costs}
+\tutorialframe{Accept a stable press and see what a blocking delay costs}{
+  \textbf{Doubles · Start with a stable window.} With USB out, add the
+  GPIO23 LED and \qty{330}{\ohm} on A–E as shown. Keep the pull-up on F–J.
+  Upload \CourseProject{e04-debounce}{e04-debounce} with its \qty{20}{\milli\second} stable window. Predict the count for
+  ten deliberate presses. In Monitor look for one increment per press
+  while the heartbeat LED flashes. \tryagain{Check the pull-up and both
+  LED legs.}\par\smallskip
+  \textbf{Doubles · Compare short and long windows.} In
+  \code{src/main.cpp} line 5 try \code{STABLE_MS} at 2 then 200.
+  For each, save, build, upload and reopen Monitor. Try ten separated presses and a few short taps. A short window can accept bounces. A long one adds lag or misses taps.\par\smallskip
+  \textbf{Misses · Block the loop.} Restore \code{STABLE_MS = 20}, set
+  \code{BLOCKING_LED} true on line 7 and upload. Predict and try taps
+  quicker than the \qty{500}{\milli\second} wait while the LED holds one state. Restore false, upload and repeat. The loop can now keep checking the pin. \tryagain{Check both edited values.}\par\smallskip
+  \textbf{Accept a change and count only LOW}\excerpt{e04-debounce}{34}{37}{4}
+  \textbf{The wait prevents button polling}\excerpt{e04-debounce}{45}{46}{8}
+}{
+  \ButtonCircuit{1}{1}\par\vspace{3.3mm}
+  \ButtonBreadboard{1}\par\smallskip
+  \code{820,0,1}\quad Example: time in \unit{\milli\second}, LOW, first press.
+}{
+  Compare counts with and without the blocking wait.
+}{
+  Record misses, delays and heartbeat.
+}
+
+\section[\demostar{} Demo · Filter contact bounce]{\demostar{} Demo · Debounce in hardware with an RC filter and Schmitt input}
+\begin{frame}{Debounce in hardware with an RC filter and Schmitt input}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \input{figures/button-rc-schmitt}\par\vspace{3.2mm}
+      \resizebox{.87\linewidth}{!}{\input{figures/debounce-signals}}
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \textbf{Double counts · Follow the instructor's circuit.} Here
+      $R_P$ is \qty{10}{\kilo\ohm}, $R_S$ is \qty{1}{\kilo\ohm} and $C$
+      is \qty{1}{\micro\farad}. Open, $R_P$ charges $C$. Closed, $R_S$
+      limits contact current and the parallel pair sets the discharge time.
+      \openlaw
+      \closedlaw
+      \finallaw
+      In the model, $S_1$ is 1 when open. GPIO33 goes LOW below
+      \qty{1}{\volt} and HIGH above \qty{2}{\volt}. Between thresholds
+      it remembers its prior state. This is hysteresis. Count the closures in the top trace. Compare them with the one falling edge in the GPIO33 trace. \tryagain{Check which threshold the curve actually crosses.}
+    \end{column}
+  \end{columns}
 \end{frame}
-\section{What we learned}
-\learnedframe{B4.11}{
-  \item You can now define an input level with an external or internal pull-up.
-  \item You can now diagnose contact bounce from edge timestamps.
-  \item You can now implement nonblocking debounce while the heartbeat runs.
-  \item You can now explain hardware filtering and hysteresis alongside software acceptance.
-}{Use these checks for dependable user input and event counting.}{The divider becomes a light sensor. Read analog voltages, use the clocked I²C and SPI buses, and exchange serial bytes over UART.}
+
+\section[Learned · Count without blocking]{Learned · Dependable input without blocking}
+\learnedframe{Dependable input without blocking}{
+  \item You can stop ghost presses with an internal or external pull-up.
+  \item You can diagnose double counts from raw edge timestamps.
+  \item You can accept stable presses and keep polling while the heartbeat~flashes.
+  \item You can explain how hardware filtering and hysteresis deal with contact~bounce.
+}{Use these checks for dependable user inputs and event counters.}
+{In Session 2 the divider becomes a light sensor. You'll read its voltage and exchange data over the digital interfaces I²C, SPI and UART.}

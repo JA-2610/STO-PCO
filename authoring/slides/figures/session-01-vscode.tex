@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line join=round]
+  \draw[rounded corners,fill=black!4] (0,0) rectangle (9.3,3.55);
+  \fill[black!8] (0,3.10) rectangle (9.3,3.55);
+  \node[anchor=west] at (.23,3.32) {File \(\rightarrow\) Open Folder\ldots};
+  \fill[blue!8] (0,.48) rectangle (3.36,3.1);
+  \draw[gray!70] (.52,.48)--(.52,3.1) (3.36,.48)--(3.36,3.1);
+  \draw (.12,2.74) rectangle (.31,2.94) (.18,2.68) rectangle (.37,2.88);
+  \draw[rounded corners,orange!85!black,thick] (.10,2.29)--(.19,2.18)--(.29,2.23)--(.38,2.43)--(.26,2.37)--(.12,2.44)--cycle;
+  \node[anchor=west] at (.66,2.84) {Explorer};
+  \node[anchor=west] at (.66,2.37) {PlatformIO icon};
+  \node[anchor=west] at (.66,1.80) {\code{e01-blink}};
+  \node[anchor=west] at (.83,1.40) {\code{platformio.ini}};
+  \node[anchor=west] at (.83,1.02) {\code{src/main.cpp}};
+  \node[anchor=west] at (3.56,2.81) {\code{src/main.cpp}};
+  \draw[gray!70] (3.36,1.76)--(9.30,1.76);
+  \node[anchor=west] at (3.56,1.46) {Terminal / Monitor};
+  \node[anchor=west,teal!55!black] at (3.56,.94) {\code{[SUCCESS]}};
+  \fill[blue!60!black] (0,0) rectangle (9.3,.48);
+  \node[anchor=west,text=white] at (.18,.24) {$\checkmark$ Build};
+  \node[anchor=west,text=white] at (1.95,.24) {$\rightarrow$ Upload};
+  \draw[white,thick] (4.03,.30)--(4.03,.22)--(4.23,.22)--(4.23,.30)
+    (4.08,.30)--(4.08,.37) (4.18,.30)--(4.18,.37) (4.13,.22)--(4.13,.12);
+  \node[anchor=west,text=white] at (4.30,.24) {Monitor};
+  \node[anchor=west,text=white] at (6.37,.24) {Port selector};
+\end{tikzpicture}

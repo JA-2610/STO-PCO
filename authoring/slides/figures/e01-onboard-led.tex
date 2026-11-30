@@ -1,0 +1,9 @@
+% Functional model inside the board outline; no external wiring in E01.
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (-.5,-.8) rectangle (8,4.5);
+  \node at (3.75,3.85) {ESP32 Dev Kit C V2 / USB-C};
+  \draw (1,2) node[left=1mm]{GPIO2} to[short,o-] (1.5,2)
+    to[R,l={on board}] (4,2) to[led] (6.3,2) -- (6.3,.25)
+    to[short,-o] (1,.25) node[left=1mm]{GND};
+  \node[below] at (4,-1.1) {On-board LED path · manufacturer model};
+\end{circuitikz}

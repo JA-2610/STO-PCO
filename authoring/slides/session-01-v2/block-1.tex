@@ -1,11 +1,13 @@
-\part{Is my program running?}
-\section{Problem and story}
-\storyframe{B1.1 · Is my program running?}
-  {A buoy on a lake reports water data to a dashboard. After a firmware update the values keep arriving, but nobody can tell whether the new program runs. Someone rows out to check.}
-  {Without a visible sign we cannot tell which program a board is running.}
-  {You will flash many nodes. Each device needs a quick identity check after you write its new program.}
-\section{Theory}
-\begin{frame}{B1.2 · Theory · Meet the board}
+\topic[1 · Is my program running?]{1 Is my program running?}{Prove which firmware runs on the board}
+\section[Problem · Unknown firmware]{Problem · A buoy runs unknown firmware}
+\storyframe{A buoy runs unknown firmware}
+  {Your team updates a buoy that sends water readings to a dashboard, the screen where you see its data. The readings keep arriving, but someone has to row out to check the update.}
+  {You can't tell from the shore which firmware, or stored program, runs. A status LED blinking a version-specific code would have answered it from the shore.}
+  {Give each device an identity check you can repeat after an update.}
+  {\waterfigure\par\vspace{3mm}Illustrated water-monitoring system.}
+\section[Theory · From laptop to pin]{Theory · How code gets from your laptop onto the pin}
+\subsection{Meet the ESP32 board and its pins}
+\begin{frame}{Meet the ESP32 board and its pins}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.44\textwidth}\centering
       \begin{tikzpicture}
@@ -23,94 +25,198 @@
       \par\medskip AZ-Delivery product photo · B0D8WB3C22
     \end{column}
     \begin{column}{.53\textwidth}\raggedright
-      \textbf{ESP32 Dev Kit C V2.} The module holds the ESP32 chip and flash memory under the shield. The radio antenna is at its end. USB-C carries power and serial data.\par\medskip
+      \textbf{ESP32 Dev Kit C V2.} Find the module on your board. Its shield covers the processor and flash memory. At the end is the radio antenna. USB-C carries power and serial data, one bit at a time.\par\medskip
       \textbf{3V3} is the regulator output that powers our small circuits. \textbf{GND} is their shared voltage reference. \textbf{RST} restarts the program. \textbf{BOOT} selects flashing mode, which PlatformIO triggers automatically.\par\medskip
-      Code names general-purpose input/output pins by GPIO number. Header order differs, so always read the printed label.\par\medskip
+      Code names general-purpose input/output pins by GPIO number. Find the printed labels beside the rows of pins, called headers.\par\medskip
       \begin{tabular}{@{}ll@{\qquad}ll@{}}\textbf{GPIO} & \textbf{Connection} & \textbf{GPIO} & \textbf{Connection}\\
-      23 & LED output & 34 & Analog input\\18 & Capacitor drive & 32 & Button input\end{tabular}\par\medskip
-      \CourseTarget{s01-pins}{Complete pinout in A1a}
+      2 & On-board LED & 23 & External LED\\34 & Analog input & 18 & Capacitor drive\\32 & Button input & &\end{tabular}\par\medskip
+      \tryagain{Find the labels in the \CourseTarget{s01-pins}{full board pinout}, a map of the header labels.}
     \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}{B1.3 · Theory · From source to pin}
+\subsection{From source code to a running program}
+\begin{frame}{From source code to a running program}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright
       \input{figures/build-flow}\par\medskip
-      Build compiles C++ into firmware without a board. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
+      When you build, PlatformIO compiles C++ into firmware with the board unplugged. Upload sends it over USB to flash memory, which retains it without power. After reset, \code{setup()} runs once and \code{loop()} repeats forever.\par\medskip
       HIGH is about \qty{3.3}{\volt} and LOW about \qty{0}{\volt}. The pins cannot tolerate \qty{5}{\volt}. Applying that voltage can destroy the chip.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \blinklaw
-      One period includes the lit and dark times. Frequency counts cycles per second and duty fraction gives the share spent lit.\par\medskip
+      A period is a group of $N$ lit/dark pairs and one long pause. Frequency counts groups per second and duty fraction gives the share spent lit.\par\medskip
       \bitlaw
-      Baud sets the serial symbol rate. Here each symbol carries one bit. With 8N1, one start bit, eight data bits, no parity and one stop bit use ten bits per character. At \qty{115200}{\baud}, expect about \qty{11520}{\character\per\second}.
+      Set baud to the number of serial symbols per second, one bit each here. The 8N1 setting sends one start bit, eight data bits, no parity bit and one stop bit, ten bits per character. At \qty{115200}{\baud}, expect about \qty{11520}{\character\per\second}.
     \end{column}
   \end{columns}
 \end{frame}
-\section{Idea}
-\begin{frame}{B1.4 · Idea · Give the firmware an identity}
-  \ideacolumns{A light-emitting diode (LED) on GPIO23 makes the output visible. Give it a distinctive rhythm you can count at the buoy.}
-  {Print an identity banner, a short startup message naming the program. Send each LED state with \code{millis()}, the milliseconds since reset, so you can check both identity and rhythm at the laptop.}
+\section[Idea · Give firmware an identity]{Idea · Let the program show its identity}
+\begin{frame}{Let the program show its identity}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        You can use the light-emitting diode (LED) on GPIO2, if fitted, to
+        show a version number you can count on the board.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Give each build a version. Print it and the pin at startup. At each
+        LED change, print the state and \code{millis()}, the milliseconds
+        since the board started.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \begin{block}{Why Blink?}
+    \large Blink is the “Hello, World” of embedded systems. The smallest useful
+    program proves you can build, upload, run code on the processor and configure
+    a pin.\par\medskip
+    A steady light could come from the power LED or an output stuck HIGH. A
+    pattern you chose identifies your code. You'll use the same idea as a
+    heartbeat LED that flashes regularly in Topic 4 and as a status LED on every
+    PCO node.
+  \end{block}
 \end{frame}
-\section{Electronics}
-\tutorialframe{B1.5 · Electronics · Wire the LED}{
-  \begin{enumerate}
-  \item Unplug USB to avoid a short between supply and ground. Find GPIO23 and GND by their labels.
-  \item Wire GPIO23 through \qty{330}{\ohm} to the long leg of the LED. Connect its flat-edge side to GND.
-  \item Predict which output level will light it. Follow the whole path with your finger.
-  \end{enumerate}
-  \why{An LED conducts from anode (long leg) to cathode (flat edge). Reversed, it stays dark. Five holes in one breadboard strip are connected. Block 2 explains the \qty{330}{\ohm} resistor.}
-}{\centering\LedCircuit{0}}
-{Trace a single path through the resistor and LED to GND.}
-{Write the level you predict will light the LED.}
-\section{Code}
-\tutorialframe{B1.6 · Code · Build, upload, observe}{
-  \begin{enumerate}
-  \item Open \CourseProject{e01-blink}{e01-blink} in your clone. Predict whether Build needs a board, then build and look for \code{[SUCCESS]}.
-  \item Connect USB, select the new serial port and upload. A port is the board's connection name, such as \code{COM3} or \code{/dev/ttyUSB0}.
-  \item Open the monitor at \qty{115200}{\baud}, press RST and compare each line with the external LED.
-  \end{enumerate}
-  \why{The folder with \code{platformio.ini} is one project. The repository root contains many projects. Program and monitor need the same baud. RST runs startup again and prints the banner.}
+
+\section[Workflow · Set up your tools]{Workflow · Work with VS Code, PlatformIO, breadboard and meter}
+\subsection{Open, build, upload and monitor – and fix connection problems}
+\begin{frame}[t]{Open, build, upload and monitor}
+  \framesubtitle{Fix connection problems where they occur}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \input{figures/session-01-vscode}\par\vspace{3mm}
+      \textbf{Upload and talk to the board.} Connect a data USB cable. In the status-bar port selector choose the port that appears (\code{COM3} or \code{/dev/ttyUSB0}).
+      Click Upload. Click the plug to open Monitor at the speed in
+      \code{platformio.ini}. Keys typed there send characters to the board.
+      To free the port, press Ctrl+C in Monitor or click its trash~icon.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \textbf{Build before you connect.} In VS Code choose File $\to$ Open Folder
+      and select the folder containing \code{platformio.ini} under
+      \code{STO/sessions/session-01/projects/}. Explorer shows its files.
+      PlatformIO may take a minute on first open. Click the status-bar check
+      mark and look for a green \code{[SUCCESS]}. To switch projects, open the
+      next folder the same way.\par\medskip
+      \begin{tabular}{@{}L{2.55cm}L{7.25cm}@{}}
+        \textbf{If you see} & \textbf{Do this}\\\hline
+        Port busy & Close Monitor before you upload.\\[2pt]
+        Failed to connect & If upload reports boot mode, hold BOOT while
+        \code{Connecting...} appears. Release when writing starts.\\[2pt]
+        No port or access denied & Try a data cable. On Linux check your user
+        is in \code{dialout} (run \code{groups}). On Windows or macOS install the
+        \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}
+        for the CP2102 USB-to-serial chip if the port is missing.
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Place parts on the breadboard and measure with the meter}
+\tutorialframe{Place parts on the breadboard and measure with the meter}{
+  \textbf{Leave room to wire.} Unplug USB. Put the ESP32 across two breadboards
+  placed side by side so both headers have holes you can reach. The five holes
+  A–E in one numbered row connect, as do F–J on the other side of the gap.
+  Long edge strips are power rails. Use red for 3V3 and black for GND.
+  \tryagain{With USB unplugged, use continuity mode. A beep finds a connection.
+  Check for splits along each rail.}\par\medskip
+  \textbf{Read voltage across a part.} Set the meter dial to DC volts
+  (V with a solid line over a dashed line), black in COM and red in V. With the circuit powered, touch the probes to opposite ends of the part. A minus sign means red is at the
+  lower voltage. Swap probes for a positive reading. Never put the meter in
+  current (A) mode across a voltage, where it can short the circuit.
 }{
-  \textbf{Pin and timing constants}\excerpt{e01-blink}{3}{5}{0}
-  \textbf{Set up the output and serial link once}\excerpt{e01-blink}{7}{11}{0}
-  \textbf{Start each cycle by lighting the LED}\excerpt{e01-blink}{13}{14}{0}
-  \textbf{Expected monitor output · example times}\par
-  \code{E01 baseline: GPIO23, 500/500 ms}\par
-  \code{10,on}\par\code{510,off}\par\code{1010,on}
-}{The banner identifies the build. LED and serial states change about every \qty{500}{\milli\second}.}
-{Record board, port, build result and two timestamp intervals.}
-\tutorialframe{B1.7 · Code · Make it yours}{
-  \begin{enumerate}
-  \item Predict the cycle count in \qty{10}{\second} with equal on and off times.
-  \item Change \code{OFF_MS} to 1500. Edit the banner to identify the new rhythm, rebuild and upload.
-  \item Count again. Use timestamps to compare both intervals.
-  \end{enumerate}
-  \why{\code{constexpr} defines a named constant fixed at build time. A source edit takes effect after you rebuild and upload.}\par\medskip
-  \textbf{Baseline constants to edit}\excerpt{e01-blink}{4}{5}{0}
-}{\centering\input{figures/e01-gpio-timing}\par\medskip\raggedright
-  Ideal GPIO23 voltage relative to GND. The changed program spends longer at LOW.}
-{Expect roughly ten cycles before the edit and five afterward. The lit interval stays the same.}
-{Enter predicted and observed counts, intervals and banner.}
-\tutorialframe{B1.8 · Code · Break it on purpose}{
-  \begin{enumerate}
-  \item Predict which will change if you alter only the monitor baud: LED rhythm or text.
-  \item Set the monitor to \qty{9600}{\baud}. Compare the text with the LED, then restore \qty{115200}{\baud}.
-  \end{enumerate}
-  \why{At the wrong baud the monitor samples bits at the wrong moments. Text becomes garbage while the program continues normally.}
+  \TwoBreadboards\par\vspace{4mm}
+  \textbf{Proposed top view.} The socket strips by the board stay exposed.
+  In the next circuit you only need the USB cable.
 }{
-  \textbf{The firmware fixes its own bit rate here}\excerpt{e01-blink}{9}{9}{4}
-  \begin{tabular}{@{}lL{6.3cm}@{}}\textbf{Symptom}&\textbf{Check}\\\hline
-    Garbled text & Match the monitor to the firmware baud.\\[4pt]
-    Wrong port & Reconnect USB. Select the new port.\\[4pt]
-    Board lit, no port & A charge-only cable has no data wires. Try a known data cable.
-  \end{tabular}
-}{Readable output returns at the firmware baud while LED timing stays the same.}
-{Record the symptom, diagnosis and recovery.}
-\section{What we learned}
-\learnedframe{B1.9}{
-  \item You can now identify the board and find GPIOs by their printed labels.
-  \item You can now trace a program from build to flash, reset and serial monitor.
-  \item You can now identify running firmware from its LED, banner and timestamps.
-  \item You can now distinguish a monitor fault from a program fault.
-}{Give every node an identity check you can repeat after an update.}{Why does the LED need its resistor?}
+  You can reach both headers.
+}{
+  Note the usable rows and rails.
+}
+
+\section[Electronics · On-board LED]{Electronics · The LED that is already on the board}
+\tutorialframe{The LED that is already on the board}{
+  \textbf{Start with the smallest circuit.} Connect only the USB data cable
+  between your laptop and the ESP32. In the manufacturer model, GPIO2 drives
+  the LED through a resistor. The resistor limits current, the flow of
+  electric charge. Predict what the LED does when GPIO2 goes HIGH.\par\medskip
+  \textbf{If no LED on your board blinks:} set \code{LED_PIN = 23} and wire
+  \mbox{GPIO23 – \qty{330}{\ohm} – LED – GND} (Topic 2 explains the resistor).
+  Disconnect USB before wiring and follow
+  \CourseTarget{s01-external-led}{the external LED drawing}. Then build and
+  upload with the new pin.
+}{
+  \input{figures/e01-onboard-led}
+}{
+  Trace the built-in path to GND.
+}{
+  Predict the level and note the pin you use.
+}
+
+\section[Code · Prove the firmware version]{Code · Upload a blink code and identify your program}
+\subsection{Build, upload, read the start message and change the version}
+\tutorialframe{Build, upload, read the start message and change the version}{
+  \textbf{Prove the starter builds.} In VS Code choose File $\to$ Open Folder
+  and select \CourseProject{e01-blink}{e01-blink} in your clone. Before you click
+  the Build check mark, predict whether the board needs to be plugged in. Look
+  for a green \code{[SUCCESS]} in Terminal. \tryagain{Open the folder with
+  \code{platformio.ini} and read the first error.}\par\medskip
+  \textbf{Identify the running program.} Connect USB, select its port, click
+  Upload then the Monitor plug. Press RST and read the banner at
+  \qty{115200}{\baud}. Compare one flash per group with a pair of timestamps.
+  \tryagain{Check the port and speed using the previous workflow.}\par\medskip
+  \textbf{Make it yours.} In \code{src/main.cpp} line 4, change \code{VERSION}
+  from 1 to 3. A \code{constexpr} is a named value fixed when you build. Predict
+  the pulse count and period, then save, close Monitor, build and upload. Reopen
+  Monitor and press RST. Check for three flashes and banner version 3.
+  \tryagain{Check the edit was saved and upload succeeded.}
+}{
+  \textbf{The version sets the pulse count}\excerpt{e01-blink}{3}{6}{0}
+  \excerpt{e01-blink}{15}{16}{4}
+  \textbf{Expected banners and example timestamps}\par
+  \code{E01 blink code: version 1 on GPIO2}\par\code{10,on}
+  \quad\code{210,off}\par
+  \code{E01 blink code: version 3 on GPIO2}\par\vspace{3.5mm}
+  \input{figures/e01-gpio-timing}\par
+  Expected periods are \qty{1.9}{\second} and \qty{2.7}{\second}. Each flash lasts \qty{200}{\milli\second}.
+}{
+  Match the banner and blink count.
+}{
+  Record both versions and intervals.
+}
+
+\subsection{Break the serial link on purpose and repair it}
+\tutorialframe{Break the serial link on purpose and repair it}{
+  \textbf{Predict what will fail.} Your monitor must sample each bit at the
+  sender's rate. Predict what happens to text and blinks if only Monitor slows
+  down. Stop Monitor. In Explorer open \code{platformio.ini} and set
+  \code{monitor_speed = 9600} on line 6. Save, open Monitor and press RST.\par\medskip
+  \textbf{Repair the link.} You may see garbled or missing text at the wrong speed
+  while the blink code continues. Stop Monitor, restore
+  \code{monitor_speed = 115200}, save, reopen and press RST. Read the start
+  message again. \tryagain{Check the new port and try a known data cable if you
+  see no port.}
+}{
+  \textbf{The program sets its bit rate here}\excerpt{e01-blink}{10}{10}{4}
+  \textbf{Expected after restoring the monitor}\par
+  \code{E01 blink code: version 3 on GPIO2}\par
+  The GPIO field is GPIO23 if you wired the fallback. Use the readable
+  timestamps to measure the pattern. Subtract ON time from the next OFF
+  time for the lit interval. Measure from OFF to the next ON for each dark
+  interval. After the last pulse the dark interval is about
+  \qty{1700}{\milli\second}. Measure a period between the first ON timestamps
+  of consecutive groups.
+}{
+  Show the restored banner.
+}{
+  Record the fault, prediction and recovery.
+}
+
+\section[Learned · Identify the program]{Learned · Proving which program runs}
+\learnedframe{Proving which program runs}{
+  \item You can find the board controls and identify GPIOs from the printed~labels.
+  \item You can trace the path from source code through flash and reset to the serial~monitor.
+  \item You can verify a program from its LED, start message and the serial~timestamps.
+  \item You can tell a monitor fault from a change in the program.
+}{Give each node a visible identity and a way to verify it after an update.}
+{The on-board LED came with its resistor. Now you add your own LED and choose that resistor yourself.}

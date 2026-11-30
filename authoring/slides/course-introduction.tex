@@ -1,4 +1,5 @@
 % Shared introduction for the overview and the Session 1 deck.
+\providecommand{\SessionIndexNumber}[1]{#1}
 \nopartpage
 \part[Welcome]{Welcome to IoT Foundations}
 \section[Your lecturer]{Who teaches this course}
@@ -11,8 +12,7 @@
       My education spans theoretical particle physics (subnuclear physics),
       pervasive computing and electrical engineering.\par\medskip
       Outside teaching, I enjoy swimming, physics and all aspects of computer
-      and network sciences. Next, you'll see how your lab work connects to a
-      complete system.
+      and network sciences. Next, see how your lab work leads to a complete~system.
     \end{column}
     \begin{column}{.34\textwidth}
       \includegraphics[width=\linewidth,height=8.6cm,keepaspectratio]{assets/Foto.jpg}
@@ -30,12 +30,10 @@
       experiments. Predict what a change will do, observe it and explain the
       result. Keep that evidence to justify your design choices later.\par\medskip
       \textbf{In PCO (Pervasive Computing)}, you design, build and evaluate
-      one complete system as a team. You combine the circuits, firmware,
+      one complete system as a team. You combine the circuits, firmware (programs on the board),
       communication and energy choices you tested in STO.\par\medskip
       \textbf{Follow one water reading.} A sensor buoy can send a reading by
-      LoRaWAN radio to a gateway and through satellite backhaul to The Things
-      Network. MQTT messaging takes it to a Raspberry Pi; a database keeps
-      it and a dashboard displays it.\par\medskip
+      LoRaWAN, a long-range radio network, to a gateway. A satellite link can carry it to The Things Network. MQTT carries readings as messages to a Raspberry Pi. A database keeps them and a dashboard displays them.\par\medskip
       A completed water-hyacinth project used nine sessions of four units.
       Green energy is another possible context. Your PCO theme remains open.
       Now look at how STO builds up those skills.
@@ -54,12 +52,12 @@
       \renewcommand{\arraystretch}{1.35}
       \begin{tabular}{@{}rL{.80\linewidth}r@{}}
         \textbf{Session} & \textbf{What you will do} & \textbf{Units}\\\hline
-        1 & Change ESP32 firmware and explain what you see on a pin. & 4\\
-        2 & Read sensors, check their accuracy and compare digital interfaces. & 3\\
-        3 & Send a reading over a network and display it in a browser. & 3\\
-        4 & Exchange messages securely and check what the device actually did. & 3\\
-        5 & Send readings over radio and verify an AI answer against the data. & 3\\
-        6 & Drive a load, estimate its energy use and explain a PCO design choice. & 3
+        \SessionIndexNumber{1} & Change ESP32 firmware and explain what you see on a pin. & 4\\
+        \SessionIndexNumber{2} & Read sensors, check their accuracy and compare digital interfaces. & 3\\
+        \SessionIndexNumber{3} & Send a reading over a network and display it in a browser. & 3\\
+        \SessionIndexNumber{4} & Exchange messages securely and check what the device actually did. & 3\\
+        \SessionIndexNumber{5} & Send readings over radio and verify an AI answer against the data. & 3\\
+        \SessionIndexNumber{6} & Drive a load, estimate its energy use and explain a PCO design choice. & 3
       \end{tabular}
     \end{column}
     \begin{column}{.22\textwidth}\raggedright

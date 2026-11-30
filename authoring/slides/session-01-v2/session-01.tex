@@ -4,49 +4,108 @@
 \input{course-repository}
 \input{session-layout}
 \input{session-01-v2/laws}
-% Line ranges select real firmware; teaching annotations live outside the listing.
+% Line ranges select the firmware itself; teaching comments stay outside it.
 \newcommand{\excerpt}[4]{%
   \VerbatimInput[firstline=#2,lastline=#3,gobble=#4,fontsize=\small,
     xleftmargin=0pt]{../session-01/firmware/#1/src/main.cpp}}
 \input{figures/workshop-circuits}
+\input{figures/session-01-breadboards}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
 \pgfplotsset{compat=1.18}
 \def\insertlecturepartnumbername{Session}
 \def\insertlecturehead{Session 1}
-\def\fhfootlineright{\insertframenumber/\inserttotalframenumber\hspace*{2ex}}
+\def\fhfootlineright{\insertpagenumber/\insertdocumentendpage\hspace*{2ex}}
 \withlecturepage\nopartpage\nosectionpage
 \newcommand{\boardresource}{../../STO/sessions/session-01/resources/board-photo-and-pinout/}
-\begin{document}[without titlepage][sto-session-01]
+\newcommand{\waterfigure}{\includegraphics[height=7.0cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}}
+\newcommand{\demostar}{\texorpdfstring{\ensuremath{\bigstar}}{\unichar{9733}}}
+\newcommand{\tryagain}[1]{\mbox{\textbf{If not:}} #1}
+
+\newcommand{\topic}[3][]{%
+  \def\TopicQuestion{#2}\def\TopicGoal{#3}%
+  \part[#1]{#2 – #3}%
+}
+
+\makeatletter
+% Keep the native frame, TOC and title theme. Supply the topic goal as its subtitle.
+\let\SessionNativePartFrame\makepartframe
+\renewcommand{\makepartframe}{%
+  \let\SessionLongPart\insertpart
+  \let\SessionShortLecture\insertshortlecture
+  \let\insertpart\TopicQuestion
+  \let\insertshortlecture\TopicGoal
+  \SessionNativePartFrame
+  \let\insertpart\SessionLongPart
+  \let\insertshortlecture\SessionShortLecture
+}
+% The native cover is excluded from Beamer's frame total.
+\patchcmd{\maketitle}{\orig@maketitle}{%
+  \addtobeamertemplate{footline}{\begingroup\let\inserttotalframenumber\insertdocumentendpage}{\endgroup}%
+  \orig@maketitle
+}{}{\errmessage{Could not use the PDF page count on the cover}}
+% The theme's option wrappers consume Beamer's short titles. Use the saved
+% Beamer entry points; page switches are explicit in this document.
+\let\part\orig@part
+\let\section\orig@section
+\patchcmd{\beamer@part}
+  {\Hy@writebookmark{\the\c@part}{#1}}
+  {\Hy@writebookmark{\the\c@part}{#2}}
+  {}{\errmessage{Could not select full topic bookmarks}}
+\apptocmd{\beamer@atbeginpart}{%
+  \setbeamertemplate{headline}[fh-ooe theme section slide page]%
+  \addtobeamertemplate{headline}{\begingroup\let\insertpart\insertshortpart}{\endgroup}%
+}{}{\errmessage{Could not select the running topic header}}
+\let\SessionWriteBookmark\Hy@writebookmark
+\def\Hy@writebookmark#1#2#3#4#5{%
+  \edef\SessionBookmarkDestination{#3}%
+  \ifdefstring{\SessionBookmarkDestination}{Inhalt-sto-session-01.0}{%
+    \SessionWriteBookmark{#1}{Session 1 – Physical circuits and ESP32 behaviour}{#3}{0}{#5}%
+  }{%
+    \ifnum#4>0\relax
+      \ifnum\c@lecture=1\relax
+        \SessionWriteBookmark{#1}{#2}{#3}{#4}{#5}%
+      \else
+        \SessionWriteBookmark{#1}{#2}{#3}{\number\numexpr#4-1\relax}{#5}%
+      \fi
+    \else
+      \SessionWriteBookmark{#1}{#2}{#3}{#4}{#5}%
+    \fi
+  }%
+}
+\makeatother
+
 \date{1 December 2026}
+\begin{document}[with titlepage]
+\input{course-introduction}
 \lecture[Circuits and ESP32]{Physical circuits and ESP32 behaviour}{sto-session-01}
-\begin{frame}{From STO to PCO}
+\begin{frame}{Today \& how we work}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.49\textwidth}
-      \begin{alertblock}{Problem}A dashboard can show plausible values while the device runs old firmware --- or none at all.\end{alertblock}\par\medskip
-      A dashboard displays readings sent from the buoy. Firmware is the program stored on the board. Before trusting the display, make one change you can see at the device.
-      A light-emitting diode (LED) lights up. A serial timestamp sends the time of each change to the laptop.\par\bigskip
-      Predict $\to$ change code $\to$ observe $\to$ explain.
+    \begin{column}{.51\textwidth}\raggedright
+      \input{figures/block-map}
     \end{column}
-    \begin{column}{.47\textwidth}\centering
-      \includegraphics[height=4.9cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}
-      \par\smallskip{\scriptsize Illustration from the earlier PCO water-monitoring project.}
+    \begin{column}{.45\textwidth}\raggedright
+      \textbf{Run one trial at a time.} In your local clone of your GitHub fork,
+      open each topic's starter project. Predict first. The builder wires and checks the circuit. The coder edits, builds and uploads. Swap roles each topic.\par\medskip
+      \textbf{Keep one notebook.} Copy the
+      \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{notebook template}
+      to \code{results/session-01/README.md}. Record readings and units.
+      Keep \code{rc-10k.csv}, \code{rc-10k.svg}, \code{rc-22k.csv},
+      \code{rc-22k.svg} and \code{edges.txt} beside it.\par\medskip
+      \textbf{Show and hand in.} Each partner shows the board and port, builds
+      and uploads, and demonstrates a predicted change. Mark missed trials or
+      checks Pending with a reason. Commit the notebook and evidence, push to
+      your fork and submit \textbf{one commit link} using the
+      \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{submission guide}.
     \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}{Today \& how we work}
-  \centering\input{figures/block-map}\par\bigskip
-  \begin{minipage}{.90\linewidth}\raggedright
-    \textbf{Before you start}\quad PlatformIO builds and uploads your program. Open your cloned fork, the local copy of your own course repository. GPIO numbers name the board connections.\par\medskip
-    \textbf{On the map}\quad A resistor limits current. In an RC circuit, it controls how fast a capacitor stores charge.\par\medskip
-    \textbf{At the bench}\quad The builder traces and wires the circuit. The coder changes, builds and uploads the program. Swap roles each block.\par\medskip
-    \textbf{Keep one notebook}\quad Copy the
-    \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{session template}
-    to \code{results/session-01/README.md}. Predict before powering up. Each block starts from its own project.\par\medskip\textbf{Each topic:} Problem $\to$ Theory $\to$ Idea (hardware $\vert$ software) $\to$ Circuit $\to$ Code $\to$ What we learned.
-  \end{minipage}
-\end{frame}
+\withpartpage
 \input{session-01-v2/block-1}
 \input{session-01-v2/block-2}
 \input{session-01-v2/block-3}
 \input{session-01-v2/block-4}
+% Wrap-up is outside the topics listed on the native lecture opening.
+\value{lecture}=2\relax
+\nopartpage
 \input{session-01-v2/wrap-appendix}
 \end{document}

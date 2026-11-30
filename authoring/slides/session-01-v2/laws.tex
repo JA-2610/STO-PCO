@@ -1,7 +1,7 @@
 % Identical mathematical expressions in the teaching panels and on W2.
-\newcommand{\blinklaw}{\lawentry{Blink timing}
-  {T=t_{\rm on}+t_{\rm off},\quad f=1/T,\quad D=t_{\rm on}/T}
-  {Times in \unit{\second}, frequency $f$ in \unit{\hertz}, duty fraction $D$ unitless.}
+\newcommand{\blinklaw}{\lawentry{Blink-code timing}
+  {T=2Nt_{\rm pulse}+t_{\rm pause},\quad f=1/T,\quad D=Nt_{\rm pulse}/T}
+  {$N$ is \code{VERSION}; times in \unit{\second}, $f$ in \unit{\hertz}, lit fraction $D$ unitless.}
   {\unit{\second}, \unit{\hertz}, fraction}}
 \newcommand{\bitlaw}{\lawentry{Serial bit time}
   {t_{\rm bit}=1/b,\quad r_{\rm char}=b/10}
@@ -24,7 +24,7 @@
   {Equivalent $R$ and the two branch resistances in \unit{\ohm}.}{\unit{\ohm}}}
 \newcommand{\ledlaw}{\lawentry{LED series resistor}{R=(U_{\rm GPIO}-U_{\rm LED})/I}
   {Voltages in \unit{\volt}, target current in \unit{\ampere}, series resistance in \unit{\ohm}.}{\unit{\ohm}, \unit{\volt}, \unit{\ampere}}}
-\newcommand{\caplaw}{\lawentry{Capacitor charge and current}{q=Cu,\quad i=C\,\mathrm du/\mathrm dt}
+\newcommand{\caplaw}{\lawentry{Capacitor charge and~current}{q=Cu,\quad i=C\,\mathrm du/\mathrm dt}
   {Charge in \unit{\coulomb}, $C$ in \unit{\farad}, $u$ in \unit{\volt}, $i$ in \unit{\ampere}, $t$ in \unit{\second}.}{\unit{\coulomb}, \unit{\farad}, \unit{\volt}, \unit{\ampere}, \unit{\second}}}
 \newcommand{\rclaw}{\lawentry{RC loop equation}{U_S=Ri+u\quad\Rightarrow\quad \tau\,\mathrm du/\mathrm dt+u=U_S,\quad \tau=RC}
   {$U_S,u$ in \unit{\volt}, $R$ in \unit{\ohm}, $i$ in \unit{\ampere}, $C$ in \unit{\farad}, $\tau,t$ in \unit{\second}.}{\unit{\volt}, \unit{\second}}}
@@ -36,15 +36,21 @@
   {Target $u$ and step $U_S$ in \unit{\volt}, crossing time $t$ and $\tau$ in \unit{\second}.}{\unit{\second}, \unit{\volt}}}
 \newcommand{\samplelaw}{\lawentry{Uniform sampling}{t_k=kT_s,\quad \tau/T_s\geq10\ \text{(guide)}}
   {Sample index $k$ is unitless. Times $t_k$, $T_s$ and $\tau$ in \unit{\second}.}{\unit{\second}, samples per $\tau$}}
+\newcommand{\cornerlaw}{\lawentry{Corner frequency}
+  {f_c=1/(2\pi RC)}
+  {$f_c$ in \unit{\hertz}, $R$ in \unit{\ohm}, $C$ in \unit{\farad}.}{\unit{\hertz}, \unit{\ohm}, \unit{\farad}}}
+\newcommand{\filterlaw}{\lawentry{Filter rule}
+  {5\tau\leq t_{\rm acceptable}}
+  {$\tau$ and acceptable settling time in \unit{\second}.}{\unit{\second}}}
 \newcommand{\pulllaw}{\lawentry{Pull-up current}{I=U_S/R_P=\qty{0.33}{\milli\ampere}}
   {Supply $U_S$ in \unit{\volt}, pull-up $R_P$ in \unit{\ohm}, switch current $I$ in \unit{\ampere}.}{\unit{\ampere}, \unit{\volt}, \unit{\ohm}}}
-\newcommand{\thresholdlaw}{\lawentry{Time to reach a threshold}
+\newcommand{\thresholdlaw}{\lawentry{Time to reach~a~threshold}
   {t=\tau\ln\!\frac{U_0-U_\infty}{U_{\rm th}-U_\infty}}
   {Start $U_0$, final $U_\infty$, threshold $U_{\rm th}$ in \unit{\volt}; $t,\tau$ in \unit{\second}.}{\unit{\second}, \unit{\volt}}}
-\newcommand{\openlaw}{\lawentry{Open-switch time constant}{\tau_{\rm open}=R_PC=\qty{10}{\milli\second}}
+\newcommand{\openlaw}{\lawentry{Open-switch time~constant}{\tau_{\rm open}=R_PC=\qty{10}{\milli\second}}
   {$R_P$ in \unit{\ohm}, $C$ in \unit{\farad}, $\tau_{\rm open}$ in \unit{\second}.}{\unit{\second}, \unit{\ohm}, \unit{\farad}}}
-\newcommand{\closedlaw}{\lawentry{Closed-switch time constant}{\tau_{\rm closed}=(R_P\parallel R_S)C\approx\qty{0.91}{\milli\second}}
+\newcommand{\closedlaw}{\lawentry{Closed-switch time~constant}{\tau_{\rm closed}=(R_P\parallel R_S)C\approx\qty{0.91}{\milli\second}}
   {$R_P,R_S$ in \unit{\ohm}, $C$ in \unit{\farad}, $\tau_{\rm closed}$ in \unit{\second}.}{\unit{\second}, \unit{\ohm}, \unit{\farad}}}
 \newcommand{\finallaw}{\lawentry{Closed-switch voltage}{U_{C,\rm closed}=U_S R_S/(R_P+R_S)\approx\qty{0.30}{\volt}}
   {$U_C,U_S$ in \unit{\volt}, pull-up $R_P$ and discharge resistor $R_S$ in \unit{\ohm}.}{\unit{\volt}, \unit{\ohm}}}
-\newcommand{\lawrow}[4]{#1 & \(#2\) & #4\\}
+\newcommand{\lawrow}[4]{#1 & \(#2\)\par #4\\}

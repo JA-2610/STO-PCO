@@ -16,7 +16,6 @@
 \newcommand{\code}[1]{\mbox{\texttt{\detokenize{#1}}}}
 \newcommand{\checkpoint}[1]{\textcolor{fh-ooe-red}{$\checkmark$}\ \textbf{Checkpoint}\quad #1}
 \newcommand{\notebook}[1]{\twemoji{memo}\ \textbf{Notebook}\quad #1}
-\newcommand{\explore}[1]{\texorpdfstring{$\bigstar$}{Star} #1}
 \setbeamercolor{tutorial check}{fg=black,bg=black!6}
 \newcommand{\tutorialframe}[5]{%
   \begin{frame}[t]{#1}
@@ -28,25 +27,31 @@
       \end{columns}
     \end{minipage}\par
     \begin{beamercolorbox}[sep=5pt]{tutorial check}
-      \checkpoint{#4}\par\smallskip\notebook{#5}
+      \checkpoint{#4}\hfill\notebook{#5}
     \end{beamercolorbox}
   \end{frame}}
-\newcommand{\why}[1]{\par\medskip\textbf{Why:} #1}
-\newcommand{\storyframe}[4]{%
+\newcommand{\storyframe}[5]{%
   \begin{frame}{#1}
-    \large #2\par\bigskip
-    \begin{alertblock}{Problem}#3\end{alertblock}
-    \bigskip\textbf{In your project:} #4
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{.525\textwidth}\raggedright\large
+        #2\par\medskip
+        \begin{alertblock}{Problem}#3\end{alertblock}
+        \medskip\textbf{In your project}\quad #4
+      \end{column}
+      \begin{column}{.44\textwidth}\raggedright #5\end{column}
+    \end{columns}
   \end{frame}}
-\newcommand{\ideacolumns}[2]{%
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.48\textwidth}\raggedright\begin{block}{In hardware}#1\end{block}\end{column}
-    \begin{column}{.48\textwidth}\raggedright\begin{block}{In software}#2\end{block}\end{column}
-  \end{columns}}
 \newcommand{\learnedframe}[4]{%
-  \begin{frame}{#1 · What we learned}
-    \large\begin{itemize}\setlength{\itemsep}{5pt}#2\end{itemize}
-    \bigskip\textbf{In PCO:} #3\par\medskip\textbf{Next:} #4
+  \begin{frame}{#1}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{.54\textwidth}\raggedright\large
+        \begin{itemize}\setlength{\itemsep}{8pt}#2\end{itemize}
+      \end{column}
+      \begin{column}{.42\textwidth}\raggedright\large
+        \begin{block}{In PCO}#3\end{block}
+        \begin{block}{Next}#4\end{block}
+      \end{column}
+    \end{columns}
   \end{frame}}
 % The fourth argument is the compact unit key used on the formula sheet.
 \newcommand{\lawentry}[4]{%
