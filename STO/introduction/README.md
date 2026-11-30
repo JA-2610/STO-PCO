@@ -34,7 +34,7 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## How to work through a session
 
-**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four topics and record the checkpoints in one notebook. You start by identifying a program from its on-board LED blink code and serial start message. The appendix has the board pinout, pair kit and workflow fixes.
+**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four topics and record the checkpoints in one notebook. You start by identifying a program from its on-board LED blink code and serial start message. The pair kit follows the introduction. The appendix has the board pinout and workflow fixes.
 
 ### Sessions using the legacy three-PDF format
 
@@ -47,15 +47,24 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## Submission rules
 
-Use the provided course firmware. Build and upload it in PlatformIO or Arduino IDE.
-Submit records and evidence in your own fork. Record both partners' names and
-rotate wiring, programming and explanation roles.
+Use the provided course firmware in PlatformIO or Arduino IDE. Record both
+partners' names and rotate wiring, programming and explanation roles. Open
+your session's submission guide for its required evidence. Mark a missing run
+Pending and give the reason.
 
-Each session has a submission README with its required results directory and
-exercise evidence.
-For a missing run, record the reason and mark its test Pending.
+### Sessions using the v2 deck
 
-**[Session 1 notebook](../sessions/session-01/submission/README.md)** — Use a single session README and keep its evidence files together. The live check below applies to every session.
+1. **Guided tutorial.** In class follow Do, Expect and If not. Predict the result,
+   run the trial and check what you observe.
+2. **Notebook.** Keep an ungraded working record in your GitHub fork. Its logs,
+   plots and notes give you the raw material for assignments.
+3. **Live check.** Each partner shows the board and port, uploads and demonstrates
+   a predicted change.
+4. **Graded work.** Use the pair number P you receive in class and submit once per
+   pair and topic in Moodle. Include the required raw logs and a setup photo with
+   a paper note showing P. The [Session 1 submission guide](../sessions/session-01/submission/README.md)
+   lists the four assignments, file names and deadline (Thu, 10 Dec 2026,
+   23:59 Europe/Vienna).
 
 ### One short record per exercise (legacy sessions)
 
@@ -83,12 +92,14 @@ Screenshots can support an IDE fault, display or dashboard observation.
 When a live check is impractical, attach a successful-upload screenshot and mark
 the live check pending instructor review. Retain raw files for measurement work.
 
-### Live check and submission
+### Live check for all sessions
 
 Have the instructor check the wiring and a short demonstration. Be ready to
 show the selected board and port, build/upload the provided firmware, locate the changed setting, predict a small
 requested change and demonstrate its result. Both partners must explain the
 work. Exchange roles between exercises.
+
+### Submission for legacy sessions
 
 Commit your result files and records and push to your fork. The provided firmware
 is already available in the course repository and requires no resubmission. Submit
@@ -96,6 +107,8 @@ one GitHub commit link per session through the course submission channel. That
 link identifies the evidence. The notebook or exercise record identifies the course firmware commit
 or release and local settings used for its runs. Record the steps needed
 to reproduce each run. Write the record during practice and interpretation.
+
+### Feedback
 
 Feedback is Complete when source, results and explanation agree, Needs correction
 when evidence requires repair, or Pending when a required run or evidence is

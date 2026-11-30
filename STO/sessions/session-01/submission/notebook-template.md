@@ -1,6 +1,6 @@
 # Session 1 notebook
 
-- Date and partners:
+- Date, partners and pair number P:
 - Course firmware commit or release:
 - Board, port, IDE/platform version and serial speed:
 
@@ -83,3 +83,56 @@ Explain one difference between raw edges, accepted presses and missed taps:
 | | | | |
 
 Fault investigated, recovery and remaining pending work:
+
+## Moodle assignment notes
+
+Use these entries as the text for your [submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md). Fill in
+your own settings, predictions, measurements and explanations. Keep units
+and cite the appropriate log lines.
+
+### Assignment 1 · Firmware signature
+
+- Pair number, VERSION, PULSE_MS, PAUSE_MS and exact start message:
+- Predicted period and calculation:
+- Four or more group-start timestamps and the periods between them:
+- Predicted vs. measured period and deviation (ms):
+- What the pattern proves compared with a steady light (two sentences):
+
+### Assignment 2 · Divider and LED loop
+
+- Pair number, REPORT_MS and measured 3V3:
+- Tap prediction using the measured supply, observed log intervals and explanation of the ADC–meter difference:
+
+| Divider | Predicted | Meter | ADC |
+| --- | --- | --- | --- |
+| Tap voltage (V or mV) | | | |
+
+| LED loop | Predicted | Meter or derived from meter | ADC (mark if unused) |
+| --- | --- | --- | --- |
+| GPIO output (V) | | | |
+| Resistor voltage (V) | | | |
+| LED voltage (V) | | | |
+| LED current (mA) | | | |
+| Resistor power (mW) | | | |
+
+- LED loop residual (V) and interpretation:
+
+### Assignment 3 · Your time constant
+
+- Pair number, resistor arrangement, effective resistance and capacitance:
+- Predicted time constant, SAMPLE_MS and PHASE_MS with justification:
+- Measured GPIO18 HIGH voltage, 63.2% crossing target and bracketing sample times and voltages:
+- Interpolated time, calculated time constant and percentage deviation:
+- Clipped samples, impact of part tolerance and impact of sample spacing:
+
+### Assignment 4 · One accepted event per press
+
+- Pair number, alive interval and predicted count for ten presses:
+- Edge count, overflow flag and timestamps showing bounce:
+- Accepted count, LED behaviour and observed alive intervals while pressing:
+
+| Problem | Your hardware or software fix and why it works |
+| --- | --- |
+| Ghost presses | |
+| Double counts | |
+| Misses | |

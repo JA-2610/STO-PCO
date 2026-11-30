@@ -83,12 +83,14 @@ and retry. You can now run the same commands inside or outside VS Code.
 4. Work inside the clone. Open its folder with `platformio.ini` for PlatformIO
    or the matching `.ino` in Arduino IDE. Save edits in that working copy.
 
-Use your notebook to record the course source revision and your changes. To
-submit from a terminal in your clone, run `git status`, stage
-`git add results/session-01`, commit with `git commit -m "Record Session 1 trials"`,
-then run `git push`. For your first push on a new branch, use the upstream
-command Git prints. Open your fork on GitHub and copy the URL of that commit.
-The same stage, commit and push steps are available in VS Code Source Control.
+Use your ungraded notebook to record the course source revision and your
+changes. To save your work to your fork from a terminal in your clone, run
+`git status`, stage `git add results/session-01`, commit with
+`git commit -m "Record Session 1 trials"`, then run `git push`. For your first
+push on a new branch, use the upstream command Git prints. In VS Code you can
+stage, commit and push from Source Control. Use the
+[Session 1 submission guide](submission/README.md) to submit the graded files
+in Moodle.
 
 ## Build and run the same blink program
 
@@ -219,6 +221,7 @@ if the CLI reports an unsupported port option.
 ### Evaluate and save the evidence
 
 - **Blink code.** Keep the banner and at least two complete groups for comparison.
+  For Assignment 1 save at least four complete groups from your edited program.
   Match the reported version to the visible pulse count. Subtract consecutive
   timestamps to find the lit and dark intervals, and compare the first ON
   timestamp of successive groups to find the group period.
@@ -242,4 +245,4 @@ if the CLI reports an unsupported port option.
 
 Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
 notebook. Record the source version, settings, expected and observed results.
-Review the [submission checklist](submission/README.md) before you commit the evidence.
+Review the [submission checklist](submission/README.md) before you upload your assignment files in Moodle.
