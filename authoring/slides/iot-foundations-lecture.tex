@@ -1,79 +1,18 @@
-\PassOptionsToPackage{european,RPvoltages}{circuitikz}
 \documentclass[article=,twoscreens=,10pt]{fh-ooe}
 \input{course-metadata.tex}
-\ifdefined\StandaloneSession\else
-  \usepackage{xr}
-  \externaldocument[deck:]{session-01}
-\fi
+\usepackage{xr}
+\externaldocument[deck:]{session-01}
 \input{session-layout.tex}
-\def\insertlecturepartnumbername{Session}
-\ctikzset{bipoles/length=1.4cm,label distance=1mm}
-\pgfplotsset{compat=1.18}
-\lstset{language=C++,basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,
-  numbers=left,numberstyle=\tiny,numbersep=5pt,breaklines=true,
-  columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,
-  backgroundcolor=\color{white},frame=none,aboveskip=4pt,belowskip=4pt}
-\withlecturepage\withpartpage\nosectionpage
-
-\ifdefined\WorkshopEdition
-  \input{figures/workshop-circuits.tex}
-\fi
-\makeatletter
-\newcommand{\CourseSessionID}{\beamer@currentlecturelabel}
-\makeatother
-\newcommand{\WorkshopFrame}[4]{%
-  \begin{frame}[label=\CourseSessionID-#1]\frametitle{#2}%
-    \begingroup#3\par\endgroup
-  \end{frame}}
 \input{course-repository.tex}
-\ifdefined\WorkshopEdition
-  \newcommand{\PublicationTitle}{Exercises}
-  \newcommand{\PublicationID}{exercises}
-\else
-  \newcommand{\PublicationTitle}{Course overview}
-  \newcommand{\PublicationID}{lectures}
-\fi
-\input{publication-structure.tex}
-\def\insertlecturenumberintitle{\insertlecturenumber\space--- \PublicationTitle}
-\def\insertlecturehead{\PublicationTitle}
+\withlecturepage\withpartpage\nosectionpage
+\hypersetup{bookmarksdepth=6}
+\def\insertlecturehead{Course overview}
 
-\pretocmd{\lecturepage}{\label{\CourseSessionID-session-opening}}{}{\errmessage{Session label hook failed}}
-\pretocmd{\partpage}{\label{\CourseSessionID-unit-\arabic{part}-opening}}{}{\errmessage{Unit label hook failed}}
-
-\newcommand{\WorkshopSectionFrame}[3]{%
-  \begingroup
-  \pretocmd{\tableofcontents}{\label{\CourseSessionID-#1}}{}{\errmessage{Section label hook failed}}%
-  \makesectionframe
-  \endgroup}
-
-\newif\ifLectureDeck
-\ifdefined\WorkshopEdition\else\LectureDecktrue\fi
-\ifLectureDeck
-  \newcommand{\ExerciseHandoff}[2]{%
-    \begin{frame}{Do \insertsection}
-      Open the exercise in the
-      \CourseLink{\CoursePDFRoot\SessionPDFDirectory exercises.pdf\#nameddest=exercises-\CourseSessionID-#1}{exercise deck}
-      or the
-      \CourseLink{\CoursePDFRoot\SessionPDFDirectory companion.pdf\#nameddest=companion-#1}{companion}.
-      \medskip
-
-      \textbf{You have #2 minutes.}\ifstrequal{#1}{e07}{\par 14 minutes SPI, then 14 minutes UART.}{}
-    \end{frame}}
-\fi
-\ifdefined\StandaloneSession
-  \edef\StartSession{\noexpand\begin{document}[without titlepage][\StandaloneSession]}\StartSession
-  \PublicationRoot
-  \input{\SessionContent}
-\else
-  \begin{document}[with titlepage]
+\begin{document}[with titlepage]
 \begingroup
 \date[WS 2026/27]{Winter Semester 2026/27}
 \def\fhfootlineright{Overview \insertframenumber/\inserttotalframenumber\hspace*{2ex}}
 
-% Course-level sections remain separate from the session lecture hierarchy.
-\makeatletter
-\let\Hy@writebookmark\CourseWriteBookmark
-\makeatother
 \pdfbookmark[1]{Course overview}{course-overview}
 \newcommand{\SessionIndexNumber}[1]{\CourseTarget{summary-session-0#1}{#1}}
 \input{course-introduction}
@@ -273,5 +212,4 @@ Relate physical action, local limits and energy demand to a useful PCO system.
 
 
 \endgroup
-\fi
 \end{document}
