@@ -13,7 +13,9 @@ Upload no personal data (GDPR/DSG).
 | Raw charge and discharge capture | `.csv`, `.log` or `.txt` | `s01-t03-p03-rc.csv` |
 | Plot of both phases | `.svg` | `s01-t03-p03-rc.svg` |
 | Time-constant calculation and explanation | `.md`, `.txt` or `.pdf` | `s01-t03-p03-results.md` |
-| Photo of your wired setup with your pair number on a paper note | `.jpg` or `.png` | `s01-t03-p03-setup.jpg` |
+| Setup photo | `.jpg` or `.png` | `s01-t03-p03-setup.jpg` |
+
+Show only the board, breadboard and the paper note with P – no people, no documents, no screens. Remove location data before committing (most phones: share without location).
 
 ## What to include in your results
 

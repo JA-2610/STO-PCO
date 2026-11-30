@@ -4,7 +4,7 @@
 - Course firmware commit or release:
 - Board, port, IDE/platform version and serial speed:
 
-Enter predictions first. Record actual observations with units. Mark each trial Pass, Fail or Pending and explain a missing run.
+Record builder and coder as partner A/B. Enter predictions first. Record actual observations with units. Mark each trial Pass, Fail or Pending and explain a missing run.
 
 | Exercise | Builder | Coder | Starter and local settings changed |
 | --- | --- | --- | --- |

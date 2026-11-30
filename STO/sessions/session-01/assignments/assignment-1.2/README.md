@@ -12,7 +12,9 @@ Upload no personal data (GDPR/DSG).
 | --- | --- | --- |
 | Raw divider capture at the new `REPORT_MS` interval | `.log` or `.txt` | `s01-t02-p03-divider.log` |
 | Divider and LED results tables, with your explanations | `.md`, `.txt` or `.pdf` | `s01-t02-p03-results.md` |
-| Photo of your wired setup with your pair number on a paper note | `.jpg` or `.png` | `s01-t02-p03-setup.jpg` |
+| Setup photo | `.jpg` or `.png` | `s01-t02-p03-setup.jpg` |
+
+Show only the board, breadboard and the paper note with P – no people, no documents, no screens. Remove location data before committing (most phones: share without location).
 
 ## What to include in your results
 

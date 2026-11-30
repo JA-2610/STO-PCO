@@ -109,9 +109,8 @@ Use it to record the course source revision and your changes. To save your work 
 `git status`, stage `git add results/session-01`, commit with
 `git commit -m "Record Session 1 trials"`, then run `git push`. For your first
 push on a new branch, use the upstream command Git prints. In VS Code you can
-stage, commit and push from Source Control. If Git prompts for an identity,
-set `git config user.name "Your Name"` and `git config user.email "you@example.org"`
-inside the clone, using your own details. If the push needs authentication,
+stage, commit and push from Source Control. If Git prompts for a commit identity, use your coursework alias and the
+GitHub-provided no-reply address from **Settings → Emails**. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
 [Session 1 submission guide](assignments/README.md) to commit and push graded files under

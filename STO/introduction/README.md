@@ -65,7 +65,9 @@ Pending and give the reason.
    the folder and file names identifies your pair. Commit one set of files per
    topic under `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Push to the
    fork's default branch and check the files on GitHub.
-   Upload no personal data (GDPR/DSG). Include the raw logs and a setup photo with a paper note showing P. The
+   Upload no personal data (GDPR/DSG). Include the raw logs and a setup photo.
+   Show only the board, breadboard and the paper note with P – no people, no documents, no screens. Remove location data before committing (most phones: share without location).
+   The
    [Session 1 submission guide](../sessions/session-01/assignments/README.md)
    lists Assignments 1.1–1.4, file names and the deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
@@ -74,7 +76,7 @@ Pending and give the reason.
 
 Keep each record about one page and include the following fields.
 
-- Exercise ID, date, both names and the roles each student performed.
+- Exercise ID and pair number P. Record roles as partner A/B.
 - Link to the provided project and its course firmware commit or release.
   Record any settings changed locally; the provided firmware is accessed in the course repository.
 - IDE/tool version, board, board-core/platform version, library versions and

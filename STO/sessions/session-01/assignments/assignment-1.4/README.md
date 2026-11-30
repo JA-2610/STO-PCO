@@ -14,7 +14,9 @@ Upload no personal data (GDPR/DSG).
 | Raw `e04-edges` dump for ten presses | `.log` or `.txt` | `s01-t04-p03-edges.log` |
 | Raw counter log from your modified `e04-debounce` for ten presses, including `alive` lines | `.log` or `.txt` | `s01-t04-p03-counter.log` |
 | Table of problems and fixes | `.md`, `.txt` or `.pdf` | `s01-t04-p03-results.md` |
-| Photo of your wired setup with your pair number on a paper note | `.jpg` or `.png` | `s01-t04-p03-setup.jpg` |
+| Setup photo | `.jpg` or `.png` | `s01-t04-p03-setup.jpg` |
+
+Show only the board, breadboard and the paper note with P – no people, no documents, no screens. Remove location data before committing (most phones: share without location).
 
 ## What to include in your results
 

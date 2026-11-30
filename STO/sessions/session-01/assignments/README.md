@@ -67,9 +67,8 @@ window before editing the loop.
 - Name each file `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use two digits for the
   session, topic and pair number (for example, pair 3 uses `p03`).
   An Assignment 1.1 example is `s01-t01-p03-blink.log`.
-- In each submission, include a photo of your real setup with a paper note
-  showing your pair number in the same frame. Keep the relevant parts and
-  connections visible. Name it with a `-setup.jpg` or `-setup.png` suffix.
+- Include a setup photo with a `-setup.jpg` or `-setup.png` suffix.
+  Show only the board, breadboard and the paper note with P – no people, no documents, no screens. Remove location data before committing (most phones: share without location).
 - Save serial output as a raw file. Follow the
   [PlatformIO and Arduino serial capture steps](../setup.md#save-output-you-can-evaluate)
   to get a log or save copied monitor text to a file. Keep the banner,
