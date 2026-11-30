@@ -1,5 +1,21 @@
 # Session 1 validation
 
+## Revision 1h
+
+The 78-page deck gives home preparation, theory, exercises and assignments
+their own navigation. All four theory topics appear before the break.
+The exercise leads link to their worked examples. The assignment slides
+link to their respective exercises and the shared capture and submission
+instructions. The assignment part begins with kit return and upload details.
+
+The session and full slide builds, debounce logic tests and format check
+passed. All three updated PDFs were rendered at 110 dpi and inspected.
+The theory text scan found no bench instructions or numbered GPIO references.
+The repeated novice walk-through checked the shared toolchain handoff,
+fallback banner, RC sampling timeline, discharge sequence and counter edits.
+All internal PDF links and local course paths resolved. Public links to the
+deck, tools guide and notebook template await publication on main.
+
 ## Revision 1g
 
 The 66-page deck starts pre-work with a home build checklist. It uses one
