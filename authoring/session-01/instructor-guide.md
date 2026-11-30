@@ -16,10 +16,10 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 
 | Topic | Opening, problem, theory, idea | Workflow | Electronics and code | Flex, live checks or ★ | Learned | Assignment preview |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 · pp. 12–26 | 6 min | 5 min | 12 min | 8 min | 2 min | 2 min |
-| 2 · pp. 27–38 | 11 min | — | 21 min | 13 min | 3 min | 2 min |
-| 3 · pp. 39–48 | 8 min | — | 15 min | 8 min | 2 min | 2 min |
-| 4 · pp. 49–61 | 10 min | — | 19 min | 11 min | 3 min | 2 min |
+| 1 · pp. 13–27 | 6 min | 5 min | 12 min | 8 min | 2 min | 2 min |
+| 2 · pp. 28–39 | 11 min | — | 21 min | 13 min | 3 min | 2 min |
+| 3 · pp. 40–50 | 8 min | — | 15 min | 8 min | 2 min | 2 min |
+| 4 · pp. 51–63 | 10 min | — | 19 min | 11 min | 3 min | 2 min |
 
 Use about 70% of each slot for the core path. Protect the final explanation.
 Let fast pairs use the remaining time for a recovery, comparison or live
@@ -36,11 +36,11 @@ and use the same pair number for a group in the S01 pairs Moodle grouping.
 Add both partners to that group. Each pair uses P on the setup paper note, in file names and in its assignment changes.
 Confirm who will upload for each pair.
 
-Before the first build, give students time to follow the
+Send the home checklist before class. Students install the main VS Code/PlatformIO route or the Arduino IDE alternative, Python and Git, fork and clone, check origin and build Blink at home. Share the
 [toolchain and serial capture guide](../../STO/sessions/session-01/tools.md).
-After installing, have each pair fork, clone and check origin. Have pairs confirm PlatformIO Core with `pio --version` or show ESP32 Dev
-Module in Arduino IDE, then build the starter with USB unplugged. Ask the
-first pair on each route to show where their serial capture is saved.
+In class, have each pair show a completed build with USB unplugged. Keep the
+system terminal route optional. Ask the first pair on each editor route to
+show where their serial capture is saved.
 
 ### Topic 1 · Identify the firmware
 
@@ -48,12 +48,12 @@ first pair on each route to show where their serial capture is saved.
    prove, then use the board photo and build chain to separate build, upload
    and monitoring. Have pairs propose independent visible and serial signs.
 2. Tour Explorer, the build/upload/monitor controls and port selector. Open
-   the starter and build with the board unplugged. Show the proposed two-board
-   arrangement and meter sockets. Connect only USB for the GPIO2 trial.
+   the starter and show the build result with the board unplugged. Show the single
+   breadboard, ESP32 beside it, rail feeds and meter sockets. Connect only USB for the GPIO2 trial.
 3. Read the banner for version 1, change VERSION to 3, upload and count the
    groups. Compare timestamps and then break and restore monitor speed. Use
    the GPIO23 fallback if the GPIO2 LED is unavailable. Ask each pair what
-   observations identify its uploaded program. On p. 26 have each pair calculate its own pulse count and pause.
+   observations identify its uploaded program. On p. 27 have each pair calculate its own pulse count and pause.
 
 ### Topic 2 · Check current and voltage
 
@@ -65,7 +65,7 @@ first pair on each route to show where their serial capture is saved.
 3. Wire the divider and compare ADC and meter readings. Change REPORT_MS and
    then R2 separately. Ask which change affected time and which affected
    voltage. Use an extra 10 kΩ from tap to GND to check the loading example.
-   On p. 38 show how the LED and divider occupy independent strips with
+   On p. 39 show how the LED and divider occupy independent strips with
    a common ground. Switch sketches for the two measurements.
 
 ### Topic 3 · Record the lag
@@ -78,7 +78,7 @@ first pair on each route to show where their serial capture is saved.
 3. Change SAMPLE_MS to 200 and repeat. After discharge and USB removal, swap
    to 22 kΩ, restore the 20 ms sample interval and extend each phase to 12 s.
    Check both CSV/SVG pairs and ask what changed the physical response.
-   On p. 48 have pairs identify their series or parallel branch and estimate
+   On p. 50 have pairs identify their series or parallel branch and estimate
    a sample interval and phase length.
 
 ### Topic 4 · Count one event per press
@@ -91,13 +91,13 @@ first pair on each route to show where their serial capture is saved.
 3. Restore the 20 ms window, compare BLOCKING_LED true and false, then leave
    false. Ask how the heartbeat and press count show which loop is running.
    If time allows, use the single-slide RC/Schmitt model and return to Learned. If the physical fixture has been rehearsed, compare it with the raw edge run using e04-hardware. Connect the prepared buffer output to GPIO33 and share GND. Use a and d to capture the same ten presses.
-   On p. 61 locate the accepted-press arm and heartbeat branch. Ask where the LED
+   On p. 63 locate the accepted-press arm and heartbeat branch. Ask where the LED
    change and the periodic report belong.
 
 ## Prepare each pair's kit
 
 - One AZ-Delivery ESP32 Dev Kit C V2 / USB-C with soldered headers, one data-capable cable, a suitable laptop and a hub or adapter if required.
-- Two side-by-side breadboards for the proposed arrangement, or an equivalent layout that exposes both headers, 20 male–male and 10 male–female jumpers, one red LED and one normally open push-button.
+- One breadboard with numbered rows, 20 male–male and 10 male–female jumpers, one red LED and one breadboard-fit normally open push-button. Place the board beside the breadboard on a non-conductive surface.
 - One 330 Ω, three 10 kΩ and one 22 kΩ resistor. Reuse the LED and passives between blocks. The third 10 kΩ resistor is for the optional load.
 - One 100 µF electrolytic rated at least 6.3 V, one DC multimeter with probes
   and access to a smartphone or camera. Disconnect USB for wiring and discharge
@@ -109,7 +109,7 @@ first pair on each route to show where their serial capture is saved.
 | Parts per pair | Tutorial use | Assignment use |
 | --- | --- | --- |
 | ESP32, data cable, laptop | All topics | All four assignments |
-| Breadboards and jumpers | Wiring and probe access in Topics 1–4 | Use separate strips for both circuits in A2. A3 and A4 reuse the strips. A1 uses USB only unless the LED fallback is needed. |
+| Breadboards and jumpers | Wiring and probe access in Topics 1–4 | Use separate strips for both circuits in A2. A3 and A4 reuse the strips. A1 uses USB only unless the LED fallback is needed. Assignments 2–4 use four M–F jumpers each, including the two rail leads. |
 | Multimeter and probes | LED, divider, RC drive and button continuity | A2 measures both circuits in succession. A3 measures GPIO18 HIGH. |
 | One red LED and one 330 Ω resistor | Topic 1 fallback, Topic 2 LED loop and Topic 4 heartbeat | A1 fallback if needed. A2 LED loop alongside the divider. A4 LED alongside the button. |
 | One 22 kΩ and three 10 kΩ resistors | Topic 2 unloaded/loaded divider, Topic 3 timing and Topic 4 pull-up | A2 uses 22 kΩ and one 10 kΩ with the LED loop. A3 uses two 10 kΩ at once, in series or in parallel. A4 uses one 10 kΩ pull-up. |
@@ -170,7 +170,7 @@ in each description.
 
 Reserve the 3.3 V SN74LVC1G17DBV breakout for the optional demonstration. Use a 10 kΩ pull-up, 1 kΩ series discharge resistor, 1 µF filter and 100 nF local bypass. Confirm the breakout mapping (2 A, 4 Y, 5 VCC, 3 GND, 1 NC), supply, common return and output to GPIO33. Bring a scope/probes if available.
 
-Verify uploads, cable and port selection on the actual laptops. Confirm that the selected unit has a working GPIO2 LED, and verify its polarity or use the GPIO23 fallback. Check that the two side-by-side breadboards hold the board and leave accessible rows at both headers. Confirm the chosen push-button orientation and intact rail paths. Measure GPIO HIGH, LED forward drop and drive current against the part rating. Establish meter/ADC agreement tolerance, usable ADC range, RC crossing spread, capture cadence and clipping with both resistors. Rehearse the ten-press trials and short taps across all three windows and blocking modes. Check the fixture stock, actual Schmitt thresholds and press/release margins. Time the core path, role changes and live checks with the intended pair count. All bench values and teaching timings remain rehearsal items.
+Verify uploads, cable and port selection on the actual laptops. Confirm that the selected unit has a working GPIO2 LED, and verify its polarity or use the GPIO23 fallback. Check that the female jumper sockets seat securely on the board pins and that one rail segment works for each supply return. Confirm the chosen push-button orientation and intact rail paths. Measure GPIO HIGH, LED forward drop and drive current against the part rating. Establish meter/ADC agreement tolerance, usable ADC range, RC crossing spread, capture cadence and clipping with both resistors. Rehearse the ten-press trials and short taps across all three windows and blocking modes. Check the fixture stock, actual Schmitt thresholds and press/release margins. Time the core path, role changes and live checks with the intended pair count. All bench values and teaching timings remain rehearsal items.
 Rehearse the three-period ±10 ms check, the 0.1 V loop residual and ADC
 difference, both ±20% RC crossings, and ten full presses with a visible
 bounce capture and uninterrupted serial heartbeat. Confirm each pair can

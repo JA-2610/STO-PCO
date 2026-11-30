@@ -1,5 +1,24 @@
 # Session 1 validation
 
+## Revision 1g
+
+The 66-page deck starts pre-work with a home build checklist. It uses one
+breadboard, with the board beside it and M–F jumpers to the rails and rows.
+The wiring inventory peaks at four M–F leads, including the two rail feeds.
+No owner bench photos were present, so the deck uses its drawings.
+
+The final build and formatting checks passed. The formula sheet uses thin
+gray row separators with padding on both sides. Law labels, equations and
+units are vertically centred in each row. Confirmed the capacitor schematic
+voltage U_C matches u(t) in equations and plots, aligned divider supply and
+tap labels, and recalculated the numerical examples for all four topics.
+Checked starter pins, constants and serial configuration in both toolchains.
+The Python plot script produced an SVG from a synthetic capture with both phases.
+
+The repeated novice walkthrough resolved the setup, bench handoff, capture,
+crossing and assignment gaps. Physical checks, including jumper fit,
+remain in the [instructor guide](instructor-guide.md#instructor-bench-and-rehearsal).
+
 ## Revision 1f
 
 The 64-page deck adds one Moodle assignment after Learned in each topic.
