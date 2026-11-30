@@ -377,7 +377,7 @@
 }
 
 \subsection{Save serial output and evaluate a run}
-\begin{frame}[t]{Save serial output and evaluate a run}
+\begin{frame}[t,label=s01-log-workflow]{Save serial output and evaluate a run}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
 \begin{enumerate}
@@ -430,3 +430,24 @@
   \item You can tell a monitor fault from a change in the program.
 }{Give each node a visible identity and a way to verify it after an update.}
 {The on-board LED came with its resistor. Now you add your own LED and choose that resistor yourself.}
+
+\section[Assignment · Sign your firmware]{Assignment · Give your program its own signature}
+\assignmentframe{Assignment 1 · Give your program its own signature}{
+  \item \textbf{Goal.} Prove that your firmware runs using your own blink code and its serial timestamps.
+  \item \textbf{Change.} Open \CourseProject{e01-blink}{e01-blink}. Edit PlatformIO \code{src/main.cpp}
+    or Arduino \code{e01_blink.ino}. The starter line numbers match.
+    \begin{itemize}
+      \item Line 4: set \code{VERSION} (now 1) to $N = (P \bmod 5) + 2$.
+        Use the remainder after dividing $P$ by 5. This gives 2–6 pulses.
+      \item Line 6: replace \code{PAUSE_MS = 1500} with $1000 + 100P$\,ms.
+      \item Line 11: change \code{Serial.printf} to print \code{E01 pair <P> version <N>} with your actual numbers.
+    \end{itemize}
+  \item \textbf{Predict.} Calculate $T = 2N t_{\mathrm{pulse}} + t_{\mathrm{pause}}$.
+    Keep \code{PULSE_MS = 200} on starter line~5.
+}{
+  \item \textbf{Measure.} Save, build and upload the edit. Start serial capture, then press RST. Keep the start message and at least four complete groups.
+    Subtract the first \code{on} timestamp in each group from the first \code{on} in the next group. This gives at least three periods.
+  \item \textbf{Explain.} In two sentences, explain why your pattern proves which program runs more clearly than a steady light.
+  \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}
+  \item \textbf{Done when.} Your start message names your pair. Each logged period agrees within \qty{+-10}{\milli\second} of your prediction.
+}

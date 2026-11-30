@@ -38,6 +38,14 @@
   Arduino Verify · Upload · Serial Monitor.}
 \newcommand{\bothlogs}{PlatformIO: \code{log2file} or \code{pio device monitor}.\newline
   Arduino: copy output or use \code{arduino-cli monitor}.}
+\newcommand{\sessiondeadline}{\mbox{Thu, 10 Dec 2026, 23:59} (Europe/Vienna)}
+\newcommand{\sessionhandin}[1]{%
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{#1}}
+\newcommand{\assignmentfiles}[1]{%
+  #1 Photograph your real setup with a paper note showing your pair number
+  in the frame. Upload once per pair in Moodle.
+  See \CourseTarget{s01-log-workflow}{serial capture} and the
+  \sessionhandin{submission guide for file names}.}
 \newcommand{\tryagain}[1]{\mbox{\textbf{If not:}} #1}
 
 \newcommand{\topic}[3][]{%
@@ -103,18 +111,21 @@
       \input{figures/block-map}
     \end{column}
     \begin{column}{.45\textwidth}\raggedright
-      \textbf{Run one trial at a time.} In your local clone of your GitHub fork,
-      open each topic's starter project. Predict first. The builder wires and checks the circuit. The coder edits, builds and uploads. Swap roles each topic.\par\medskip
-      \textbf{Keep one notebook.} Copy the
+      \textbf{Guided tutorial.} Follow Do, Expect and If not in class. The
+      builder wires and checks the circuit. The coder edits the starter in
+      the local clone, builds and uploads. Swap roles each topic.\par\medskip
+      \textbf{Notebook.} Copy the
       \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{notebook template}
-      to \code{results/session-01/README.md}. Record readings and units.
-      Keep \code{rc-10k.csv}, \code{rc-10k.svg}, \code{rc-22k.csv},
-      \code{rc-22k.svg} and \code{edges.txt} beside it.\par\medskip
-      \textbf{Show and hand in.} Each partner shows the board and port, builds
-      and uploads, and demonstrates a predicted change. Mark missed trials or
-      checks Pending with a reason. Commit the notebook and evidence, push to
-      your fork and submit \textbf{one commit link} using the
-      \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{submission guide}.
+      to \code{results/session-01/README.md} in your clone. Save the
+      ungraded notebook and tutorial captures to your fork. Collect fresh
+      evidence for your assignments.\par\medskip
+      \textbf{Live check.} Each partner shows the board and port, uploads
+      and demonstrates a predicted change. Mark a missed check Pending
+      and give the reason.\par\medskip
+      \textbf{Graded work.} Use the pair number $P$ you get in class.
+      Submit four Moodle assignments, one upload per pair and topic.
+      All are due \sessiondeadline. See the
+      \sessionhandin{Moodle submission guide}.
     \end{column}
   \end{columns}
   \medskip

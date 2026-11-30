@@ -211,3 +211,32 @@
   \item You can mark clipped samples and check the endpoints with a~meter.
 }{Choose the filter and sampling interval for the changes your sensor must show.}
 {Next you'll use similar timing ideas to turn a button press into a dependable event.}
+
+\section[Assignment · Measure your time constant]{Assignment · Predict and measure your own time constant}
+\assignmentframe{Assignment 3 · Predict and measure your own time constant}{
+  \item \textbf{Goal.} Separate the physical time constant $\tau$ from your choice of sampling interval.
+  \item \textbf{Change.} Start from the RC tutorial circuit. If it is still
+    powered, hold GPIO18 LOW until row 15 to GND is near \qty{0}{\volt}.
+    Unplug USB. Replace $R$ with two \qty{10}{\kilo\ohm} resistors. Keep the
+    \qty{100}{\micro\farad} capacitor and its orientation.
+    \begin{itemize}
+      \item Odd $P$: wire from row 10 to 12 and row 12 to 15 on A–E, giving \qty{20}{\kilo\ohm} in series.
+      \item Even $P$: wire both from row 10 to 15 on A–E. In parallel you get \qty{5}{\kilo\ohm}.
+      \item In \CourseProject{e03-rc}{e03-rc}, edit PlatformIO \code{src/main.cpp} or Arduino
+        \code{e03_rc.ino}. Line 5: change \code{SAMPLE_MS = 20} for at least ten samples per $\tau$.
+        Line 6: change \code{PHASE_MS = 6000} for at least $5\tau$.
+    \end{itemize}
+  \item \textbf{Predict.} Use $\tau=RC$ to predict \qty{2}{\second} for odd $P$ or
+    \qty{0.5}{\second} for even $P$. Justify both settings in milliseconds.
+}{
+  \item \textbf{Measure.} Save, build and upload. Start capture, press RST
+    and record until the done line. During charge, measure GPIO18 to GND for
+    $U_S$. Plot both phases as in the RC tutorial, using your assignment file name.
+    Find the phase 1 samples just below and above \qty{63.2}{\percent} of $U_S$.
+    Interpolate between them and use \(t=\tau\ln\bigl(U_S/(U_S-u)\bigr)\) to estimate $\tau$.
+  \item \textbf{Explain.} Give the percentage deviation from your prediction.
+    Discuss part tolerance and sample spacing. Mark readings flattened at the ADC limits.
+  \item \textbf{Upload.} \assignmentfiles{Send the raw CSV or log, the SVG plot and your $\tau$ calculation.}
+  \item \textbf{Done when.} The plot shows charge and discharge. Your measured
+    $\tau$ is within \qty{+-20}{\percent} of the prediction and you justify both settings.
+}

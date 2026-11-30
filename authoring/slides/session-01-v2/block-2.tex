@@ -277,3 +277,36 @@
   \item You can tell a faster report from a changed circuit voltage.
 }{Calculate voltages and current limits when you connect a new sensor or actuator.}
 {The divider output can change quickly. Next you'll see why a capacitor makes a reading lag.}
+
+\section[Assignment · Check the divider and LED]{Assignment · Swap the divider and check the energy budget}
+\assignmentframe{Assignment 2 · Swap the divider and check the energy budget}{
+  \item \textbf{Goal.} Calculate before you connect. Then check the LED and divider with your meter and ESP32.
+  \item \textbf{Change.} USB out. Clear the old divider and rebuild the
+    \CourseTarget{s01-external-led}{LED loop} on A–E. Build the new divider
+    on F–J with a shared ground.
+    \begin{itemize}
+      \item F–J: 3V3 to row 10. Use $R_1$ (\qty{22}{\kilo\ohm}) between rows 10 and 15
+        and $R_2$ (\qty{10}{\kilo\ohm}) between 15 and 20.
+      \item Connect row 15 to GPIO34 and row 20 to GND.
+    \end{itemize}
+    \begin{itemize}
+      \item In \CourseProject{e02-divider}{e02-divider}, edit PlatformIO \code{src/main.cpp}
+        or Arduino \code{e02_divider.ino}, line 4.
+        Replace \code{REPORT_MS = 500} with $200 + 50P$\,ms.
+      \item For the LED use \code{e02-led} with \code{BLINK_OUTPUT = false}
+        on line 4 of \code{src/main.cpp} or \code{e02_led.ino}.
+    \end{itemize}
+  \item \textbf{Predict.} Use $U_{\mathrm{out}}=U_{\mathrm{3V3}}\,(10/32)$, about
+    \qty{1.03}{\volt}. Update it with measured 3V3. Use nominal values to
+    predict LED current and resistor power before wiring.
+}{
+  \item \textbf{Measure.} Save, build and upload the divider program. Start serial capture and press RST. Measure 3V3 and the tap (row 15, F–J), both to GND.
+    Save the capture, close the monitor and upload the LED program. Use the \CourseTarget{s01-external-led}{LED probe points} for
+    $U_{\mathrm{GPIO}}$, $U_R$ and $U_{\mathrm{LED}}$. Find $I=U_R/R$ and $P_R=I^2R$ (about \qty{5}{\milli\watt}).
+  \item \textbf{Explain.} Account for the loop residual
+    $\lvert U_{\mathrm{GPIO}}-U_R-U_{\mathrm{LED}}\rvert$ and the ADC reading minus the meter reading, in matching units.
+  \item \textbf{Upload.} \assignmentfiles{Send both predicted / meter / ADC tables
+    and the serial log at the new interval. Mark LED values you measured only with the meter accordingly.}
+  \item \textbf{Done when.} Both tables have units, the log matches \code{REPORT_MS}
+    in consecutive timestamps, and you explain any residual at or above \qty{0.1}{\volt}.
+}

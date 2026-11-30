@@ -63,3 +63,23 @@
   \begin{block}{#1}\centering{\large\(\displaystyle #2\)}\par\smallskip
     #3
   \end{block}}
+
+\newcommand{\assignmentframe}[3]{%
+  \begin{frame}[t]{#1}
+    \vspace{2mm}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.51\textwidth}\raggedright
+        \begin{enumerate}
+          \item \textbf{Plan your trial}
+            \begin{itemize}#2\end{itemize}
+        \end{enumerate}
+      \end{column}
+      \begin{column}{.46\textwidth}\raggedright
+        \begin{enumerate}
+          \setcounter{enumi}{1}
+          \item \textbf{Check and submit your evidence}
+            \begin{itemize}#3\end{itemize}
+        \end{enumerate}
+      \end{column}
+    \end{columns}
+  \end{frame}}

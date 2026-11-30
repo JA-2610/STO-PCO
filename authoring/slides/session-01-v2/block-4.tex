@@ -323,3 +323,32 @@
   \item You can explain how hardware filtering and hysteresis deal with contact~bounce.
 }{Use these checks for dependable user inputs and event counters.}
 {In Session 2 the divider becomes a light sensor. You'll read its voltage and exchange data over the digital interfaces I²C, SPI and UART.}
+
+\section[Assignment · Count presses without blocking]{Assignment · Build a counter you can trust}
+\assignmentframe{Assignment 4 · Build a counter you can trust}{
+  \item \textbf{Goal.} Register every press once while your program keeps running.
+  \item \textbf{Change.} USB out to rebuild the GPIO32 external pull-up and GPIO23 LED loop from the tutorial.
+    In \CourseProject{e04-debounce}{e04-debounce}, edit PlatformIO \code{src/main.cpp}
+    or Arduino \code{e04_debounce.ino}. Use the starter line numbers below.
+    Keep \code{STABLE_MS = 20} on line~5.
+    \begin{itemize}
+      \item Lines 6–7: replace \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
+        with \code{ALIVE_MS} set to $1000 + 100P$\,ms.
+      \item Lines 36–38: toggle the LED on each accepted LOW, alongside \code{++pressCount}.
+      \item Lines 41–48: replace the heartbeat with \code{alive <ms>} at that interval.
+        Use \code{millis()} for the timestamp and time the report without \code{delay()}.
+    \end{itemize}
+  \item \textbf{Predict.} Ten full presses give ten counts. Write down your expected time between \code{alive} lines.
+}{
+  \item \textbf{Measure.} Run \code{e04-edges} with capture on. Send \code{a},
+    wait for the armed message, press and release ten times, then send \code{d}.
+    More falling edges than presses show bounce. Save the dump.
+    Save, build and upload your counter. Start a new log and press RST.
+    Watch the LED as you press and release ten times across several
+    \code{alive} intervals. Hold each state for longer than \qty{20}{\milli\second}.
+  \item \textbf{Explain.} Make a table of ghost presses, double counts and missed presses. Give your hardware or software fix for each.
+  \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
+  \item \textbf{Done when.} The dump shows bounce. The counter log shows
+    ten counts for ten presses and \code{alive} keeps its interval
+    while you press. The LED toggles once per accepted press. \code{loop()} contains no \code{delay()}.
+}
