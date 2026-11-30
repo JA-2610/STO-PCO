@@ -45,10 +45,6 @@
       HIGH is about \qty{3.3}{\volt} and LOW about \qty{0}{\volt}. The pins cannot tolerate \qty{5}{\volt}. Applying that voltage can destroy the chip.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
-      \blinklaw
-      One period has $N$ lit/dark pairs and a pause. Use seconds for
-      pulse time $t_{\rm pulse}$ and pause time $t_{\rm pause}$.
-      Frequency counts groups per second; duty fraction is the share spent lit.\par\medskip
       \begin{block}{\demostar\ Why \qty{115200}{\baud}?}
         Baud counts serial symbols per second. Each symbol carries one bit here.
         8N1 uses one start, eight data and one stop bit with no parity bit.
@@ -60,17 +56,22 @@
 \end{frame}
 \subsection[Exemplary problem]{Exemplary problem · Show which program runs}
 \begin{frame}[label=s01-example-1]{Exemplary problem · Show which program runs}
-  After an update you cannot see which firmware is active. Use the
-  \CoursePage{s01-code-theory}{blink-code timing law} to make the version visible.\par\medskip
+  After you \CoursePage{s01-code-theory}{build and upload} an update,
+  use a blink pattern to verify which version runs.\par\medskip
+  \blinklaw
+  One period includes all $N$ lit/dark pairs and the pause. For version 3,
+  $T=2\cdot3\cdot\qty{0.2}{\second}+\qty{1.5}{\second}=\qty{2.7}{\second}$.
+  That is about \qty{0.37}{\hertz}, with the LED lit for \qty{22}{\percent}
+  of the period.\par\medskip
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{.48\textwidth}\raggedright\large
+    \begin{column}{.48\textwidth}\raggedright
       \begin{block}{In hardware}
         Use the on-board light-emitting diode (LED), if fitted.
         For version $N$, show $N$ pulses of \qty{200}{\milli\second} on
         and \qty{200}{\milli\second} off, then pause for \qty{1.5}{\second}.
       \end{block}
     \end{column}
-    \begin{column}{.48\textwidth}\raggedright\large
+    \begin{column}{.48\textwidth}\raggedright
       \begin{block}{In software}
         Give each build a version. Print it and the pin at startup. At each
         LED change, print the state and \code{millis()}, the milliseconds
@@ -78,15 +79,10 @@
       \end{block}
     \end{column}
   \end{columns}
-  \medskip
   \begin{block}{Why Blink?}
-    \large Blink is the “Hello, World” of embedded systems. The smallest useful
-    program proves you can build, upload, run code on the processor and configure
-    a pin.\par\medskip
-    A steady light could come from the power LED or an output stuck HIGH. A
-    pattern you chose identifies your code. You'll use the same idea as a
-    heartbeat LED that flashes regularly in Topic \ref*{topic:button} and as a status LED on every
-    PCO node.
+    A steady light could be the power LED or a pin stuck HIGH. A pattern
+    you chose identifies your code. The same idea gives you a heartbeat
+    in Topic \ref*{topic:button} and a status LED on a PCO node.
   \end{block}
   \par\medskip \textbf{Next topic.} In Topic \ref*{topic:divider} you protect an LED and turn resistance into voltage.
 \end{frame}
@@ -244,7 +240,7 @@
 \begin{frame}[label=s01-example-3]{Exemplary problem · Filter without hiding changes}
   The greenhouse needs to suppress grow-light flicker and still show passing
   clouds. Choose the filter using the \CoursePage{s01-rc-theory}{RC time constant}.\par\medskip
-  \begin{columns}[c,onlytextwidth]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{.50\textwidth}\raggedright
       \begin{block}{In hardware}
         Grow-light flicker repeats every \qty{10}{\milli\second}
