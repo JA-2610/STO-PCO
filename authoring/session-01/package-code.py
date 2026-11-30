@@ -11,8 +11,7 @@ template = (code / "platformio-template.ini").read_text()
 examples = [(path.parent.parent.name, path, {})
             for path in sorted(code.glob("*/src/main.cpp"))]
 changes = [
-    ("e01-changed", "e01-blink", {"OFF_MS = 500": "OFF_MS = 1500",
-       "E01 baseline: GPIO23, 500/500 ms": "E01 changed: GPIO23, 500/1500 ms"}),
+    ("e01-changed", "e01-blink", {"VERSION = 1": "VERSION = 3"}),
     ("e02-led-blink", "e02-led", {"BLINK_OUTPUT = false": "BLINK_OUTPUT = true",
        "HALF_PERIOD_MS = 500": "HALF_PERIOD_MS = 1000"}),
     ("e02-divider-fast", "e02-divider", {"REPORT_MS = 500": "REPORT_MS = 100"}),
@@ -38,9 +37,11 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             text = text.replace(before, after)
         project = generated / name
         sketch_name = name.replace("-", "_")
+        filters = "monitor_filters = log2file" if source.parents[1].name in {"e03-rc", "e04-edges"} else ""
+        settings = template.replace("@monitor_filters@", filters).rstrip() + "\n"
         files = {
             "src/main.cpp": text,
-            "platformio.ini": template,
+            "platformio.ini": settings,
             f"arduino/{sketch_name}/{sketch_name}.ino": text,
         }
         for relative, contents in files.items():

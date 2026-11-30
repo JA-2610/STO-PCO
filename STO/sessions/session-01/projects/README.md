@@ -14,7 +14,7 @@ Choose the project named on your exercise slide. Each folder is a complete proje
 
 | Project | Exercise | Role | What to observe |
 | --- | --- | --- | --- |
-| **[e01-blink](e01-blink/)** | E01 | Starter | GPIO23 external LED with 330 ohm series resistor; 500/500 ms |
+| **[e01-blink](e01-blink/)** | E01 | Starter | On-board GPIO2 LED; version 1, one pulse per group |
 | **[e02-led](e02-led/)** | E02 | Starter | Same LED circuit; steady HIGH for voltage measurements |
 | **[e02-divider](e02-divider/)** | E02 | Starter | Two 10 kilohm resistors from 3V3 to GND; tap at GPIO34 |
 | **[e03-rc](e03-rc/)** | E03 | Starter | GPIO18 through 10 kilohm to 100 microfarad; tap GPIO34; 20 ms samples |
@@ -26,7 +26,7 @@ Choose the project named on your exercise slide. Each folder is a complete proje
 
 | Project | Exercise | Role | What to observe |
 | --- | --- | --- | --- |
-| **[e01-changed](e01-changed/)** | E01 | Worked comparison | Same circuit; changed banner and 500/1500 ms rhythm |
+| **[e01-changed](e01-changed/)** | E01 | Worked comparison | Same GPIO2 LED; version 3, three pulses per group and matching banner |
 | **[e02-led-blink](e02-led-blink/)** | E02 | Worked comparison | Same circuit; one-second HIGH/LOW for the meter comparison |
 | **[e02-divider-fast](e02-divider-fast/)** | E02 | Worked comparison | Same circuit; reports every 100 ms instead of 500 ms |
 | **[e03-slow-sampling](e03-slow-sampling/)** | E03 | Worked comparison | Same circuit; 200 ms samples |

@@ -1,20 +1,24 @@
 #include <Arduino.h>
 
-constexpr uint8_t LED_PIN = 23;
-constexpr uint32_t ON_MS = 500;
-constexpr uint32_t OFF_MS = 500;
+constexpr uint8_t LED_PIN = 2; // On-board LED (LED_BUILTIN).
+constexpr uint8_t VERSION = 1;
+constexpr uint32_t PULSE_MS = 200;
+constexpr uint32_t PAUSE_MS = 1500;
 
 void setup() {
     pinMode(LED_PIN, OUTPUT);
     Serial.begin(115200);
-    Serial.println("E01 baseline: GPIO23, 500/500 ms");
+    Serial.printf("E01 blink code: version %u on GPIO%u\n", VERSION, LED_PIN);
 }
 
 void loop() {
-    digitalWrite(LED_PIN, HIGH);
-    Serial.printf("%lu,on\n", static_cast<unsigned long>(millis()));
-    delay(ON_MS);
-    digitalWrite(LED_PIN, LOW);
-    Serial.printf("%lu,off\n", static_cast<unsigned long>(millis()));
-    delay(OFF_MS);
+    for (uint8_t pulse = 0; pulse < VERSION; ++pulse) {
+        digitalWrite(LED_PIN, HIGH);
+        Serial.printf("%lu,on\n", static_cast<unsigned long>(millis()));
+        delay(PULSE_MS);
+        digitalWrite(LED_PIN, LOW);
+        Serial.printf("%lu,off\n", static_cast<unsigned long>(millis()));
+        delay(PULSE_MS);
+    }
+    delay(PAUSE_MS);
 }
