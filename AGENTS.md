@@ -27,13 +27,20 @@ conflicts with a later section, this section wins for v2 sessions.
   1. **Problem & story** (one slide). Tell a realistic project story in three or four sentences. Use a native Beamer `alertblock` titled “Problem” for the observable symptom (one or two sentences). End with “In your project:” and its consequence.
   2. **Theory** (one or two slides). Teach the basic mathematics alongside the assigned conceptual circuit or figure.
   3. **Idea** (one slide). Compare the solution in two columns headed “In hardware” and “In software”.
-  4. **Electronics** (one or two tutorial slides). Wire and measure the assigned circuit.
-  5. **Code** (two or three tutorial slides). Include steps, prediction, expected output and a commented ESP32 excerpt of at most 12 verbatim firmware lines on every Code slide. Put teaching comments beside literal excerpts when firmware has no comments.
-  6. **What we learned** (one slide). Give three or four “You can now …” bullets, one “In PCO:” line and one “Next:” line. Optional ★ Explore/Demo slides come immediately before this closing slide.
-- Explain every new component, term, setting or symptom at its first use in one or two plain sentences. Give its meaning, consequence and practical handling. Use an action clause or one “Why:” line on tutorials. Remove unexplained extras.
+  4. **Workflow** (optional). Introduce the tools and working steps for the topic.
+  5. **Electronics** (one or two tutorial slides). Wire and measure the assigned circuit.
+  6. **Code** (two or three tutorial slides). Include steps, prediction, expected output and a commented ESP32 excerpt of at most 12 verbatim firmware lines on every Code slide. Put teaching comments beside literal excerpts when firmware has no comments.
+  7. **Learned** (one slide). Give three or four “You can now …” bullets, one “In PCO:” line and one “Next:” line. Optional ★ Explore/Demo slides come immediately before this closing slide.
+- Address the student as “you” in full sentences and short paragraphs. Explain
+  new terms on first use. In two or three steps per tutorial slide, give the
+  reason before the action, the exact menu, control, file and line, pin or row,
+  the expected result and its meaning, and an “If not:” recovery. Use short
+  transitions that connect each result to the next task.
+- Give Problem, Idea and Learned slides enough visual weight with larger text
+  and balanced columns. Show a visual of the symptom on each Problem slide.
 - Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
 - Set quantities and units with siunitx (`\qty`, `\unit`), unbreakable and in the slide’s sans font in text, math, captions, labels and tables. Keep firmware literals verbatim. Use unbreakable `\code{}` for identifiers and settings. Set text and tables ragged right, disable hyphenation, and keep operators with their expressions. Write paragraphs of two or three sentences. Reword or widen to avoid single-word final lines, never shrink fonts or circuits.
-- Top-align Electronics and Code tutorials with one small top skip. Allocate 0.50 of the text width to the left and 0.46 to the right. Include up to four numbered actions with a prediction. Keep the observable checkpoint and notebook bar at the bottom. Link the supplied project at its first tutorial use; show only the assigned figure. Practical circuits use the established board rectangle and scale 0.8. Label model, expected and observed data distinctly.
+- Top-align Electronics and Code tutorials with one small top skip. Use two columns that fit the assigned figures and student steps. Keep the checkpoint and notebook on one footer line. Link the supplied project at its first tutorial use. Avoid repeating a fact on the same page. Practical circuits use the established board rectangle and scale 0.8. Label model, expected and observed data distinctly.
 - No minute counts on student slides. A soft time budget lives in the instructor
   guide. The core path takes about 70% of a block; ★ slides are optional and
   absorb fast pairs. Every block starts from its own supplied project, so a late
@@ -43,8 +50,8 @@ conflicts with a later section, this section wins for v2 sessions.
 - One notebook per session: `results/session-NN/README.md`, created from a
   supplied template with prefilled tables, plus the plots/CSV it lists. One commit
   link per session. The live check is unchanged.
-- Breadboard views are a later improvement.
-- Session 1 has a 48-page ceiling and a target of 47, including the pinout, parts and troubleshooting appendix. The three-unit ceiling remains 36.
+- Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
+- Session 1 has a hard ceiling of 50 pages, including introduction, topic openings, formula sheet and appendix. Merge related content using two columns and the available slide area. Preserve explanations, tutorial cues and the existing body size. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
   code change; independent starts; all circuit-drawing rules (European CircuitikZ,
   spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
@@ -60,7 +67,7 @@ conflicts with a later section, this section wins for v2 sessions.
   appendix); per-exercise record.md in "Student records and evidence"; the
   invariant "keep source listings out of all PDFs" (replaced by the excerpt rule
   above); the rule that the complete pinout appears in the teaching introduction
-  (v2: photo in block 1, complete pinout in appendix A1a, referenced from block 1).
+  (v2: photo in Topic 1 and complete pinout in the appendix, linked from Topic 1).
 
 ## Document responsibilities
 
