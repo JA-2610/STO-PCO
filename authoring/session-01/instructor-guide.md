@@ -13,7 +13,7 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 | 13:55–14:10 | 15 | Topic 1.4 · Pull-up, contact bounce and thresholds |
 | 14:10–14:25 | 15 | Break |
 | 14:25–14:35 | 10 | Before you start · Tool controls, bench and serial capture |
-| 14:35–14:54 | 19 | Exercise 1.1 · Upload, verify version, repair baud and evaluate the log |
+| 14:35–14:54 | 19 | Exercise 1.1 · Compare versions, repair baud and evaluate the log |
 | 14:54–15:18 | 24 | Exercise 1.2 · LED loop, divider, ADC and report timing |
 | 15:18–15:41 | 23 | Exercise 1.3 · Capture, plot, estimate τ and vary sampling and resistance |
 | 15:41–16:07 | 26 | Exercise 1.4 · Levels, edge dump, acceptance and blocking |
@@ -45,34 +45,37 @@ Have each pair agree on the fork that will contain all four assignments.
   monitor. Calculate the series resistor, voltage drops and loop residual.
   Contrast the unloaded and loaded divider from their branch currents.
 - **Topic 1.3 (pp. 26–30).** Use the greenhouse story to distinguish a
-  low-pass filter from sampling. Work the nominal time constant, charge
-  crossing, discharge crossing and settling time.
+  low-pass filter from sampling. Explain aliasing and why software averaging
+  needs several samples per flicker period and whole-period windows. Use the
+  ten-samples-per-time-constant guide to record the curve shape. Work the
+  nominal time constant, charge crossing, discharge crossing and settling time.
 - **Topic 1.4 (pp. 31–35).** Map ghost presses, doubles and misses to their
   causes. Draw the paths for floating and pulled-up inputs, then illustrate
   bounce, switching thresholds and non-blocking timing.
 
 ### Exercises after the break
 
-- **Before you start (pp. 37–42).** Check a completed build with USB
+- **Before you start (pp. 37–43).** Check a completed build with USB
   unplugged. Tour both editors' build, upload and monitor controls. Put the
   ESP32 beside one breadboard and identify the rail leads, meter sockets and
   typical pin assignments. Demonstrate how to find the saved serial file.
   Keep the system terminal route optional.
-- **Exercise 1.1 (pp. 43–48).** Connect USB only. Read the version 1 banner,
+- **Exercise 1.1 (pp. 44–49).** Keep the version 1 banner from the workflow, then
   change VERSION to 3, upload and count the groups. Break and restore the baud
   setting and compare timestamps. The course board has an owner-confirmed
   GPIO2 LED. Use the GPIO23 fallback for other boards without it.
-- **Exercise 1.2 (pp. 49–55).** Unplug before each wiring change. Measure the
+- **Exercise 1.2 (pp. 50–58).** Unplug before each wiring change. Measure the
   three LED voltages, compute current and check the loop residual. Wire the
   divider, compare the ADC with the meter and vary REPORT_MS and R2 separately.
   If time allows, compare the meter's display with a blinking LED and use
   the extra 10 kΩ resistor to test loading.
-- **Exercise 1.3 (pp. 56–61).** Verify capacitor polarity and shared GND.
-  Capture both phases, plot them and bracket the charge crossing. Compare the
-  measured drive voltage and check clipping. Change SAMPLE_MS to 200, then
+- **Exercise 1.3 (pp. 59–66).** Verify capacitor polarity and shared GND.
+  Measure the 3V3 rail as the HIGH drive estimate before recording. Capture
+  both phases, check capacitor endpoints for clipping, plot and bracket the
+  charge crossing. Change SAMPLE_MS to 200, then
   after discharge and USB removal swap to 22 kΩ, restore 20 ms and use a 12 s
   phase. Check whether sample spacing or physical lag changed.
-- **Exercise 1.4 (pp. 62–69).** Compare floating, external and internal pull-ups.
+- **Exercise 1.4 (pp. 67–75).** Compare floating, external and internal pull-ups.
   Restore the external pull-up, arm raw capture and save ten presses to
   edges.txt. Compare acceptance windows of 20, 2 and 200 ms and contrast
   BLOCKING_LED true and false. Leave the 20 ms setting and blocking off.
@@ -83,7 +86,7 @@ Have each pair agree on the fork that will contain all four assignments.
 
 ### Assignments at home
 
-Use How to submit (p. 71) to confirm the submission fork, assignment folder,
+Use How to submit (p. 77) to confirm the submission fork, assignment folder,
 deadline and file naming. Preview the
 P-derived pulse pattern for Assignment 1.1, the shared ground and separate
 strips for Assignment 1.2, the odd/even resistor network for Assignment 1.3,
@@ -107,7 +110,7 @@ against Parts per pair. Collect the kits at Session 2.
 | --- | --- | --- |
 | ESP32, data cable, laptop | All topics | All four assignments |
 | Breadboards and jumpers | Wiring and probe access in Exercises 1.1–1.4 | Use separate strips for both circuits in Assignment 1.2. Assignment 1.3 and Assignment 1.4 reuse the strips. Assignment 1.1 uses USB only unless the LED fallback is needed. Assignments 1.2–1.4 use four M–F jumpers each, including the two rail leads. |
-| Multimeter and probes | LED, divider, RC drive and button continuity | Assignment 1.2 measures both circuits in succession. Assignment 1.3 measures GPIO18 HIGH. |
+| Multimeter and probes | LED, divider, RC drive and button continuity | Assignment 1.2 measures both circuits in succession. Assignment 1.3 measures the 3V3 rail as the HIGH drive estimate. |
 | One red LED and one 330 Ω resistor | Exercise 1.1 fallback, Exercise 1.2 LED loop and Exercise 1.4 heartbeat | Assignment 1.1 fallback if needed. Assignment 1.2 LED loop alongside the divider. Assignment 1.4 LED alongside the button. |
 | One 22 kΩ and three 10 kΩ resistors | Exercise 1.2 unloaded/loaded divider, Exercise 1.3 timing and Exercise 1.4 pull-up | Assignment 1.2 uses 22 kΩ and one 10 kΩ with the LED loop. Assignment 1.3 uses two 10 kΩ at once, in series or in parallel. Assignment 1.4 uses one 10 kΩ pull-up. |
 | One 100 µF capacitor | Exercise 1.3 RC response | Assignment 1.3 with either resistor arrangement |

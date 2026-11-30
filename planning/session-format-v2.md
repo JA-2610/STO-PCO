@@ -112,6 +112,10 @@ conflicts with a later section, this section wins for v2 sessions.
   guide. The core path takes about 70% of a block; ★ slides are optional and
   absorb fast pairs. Every block starts from its own supplied project, so a late
   pair can join the next block.
+- Derive published starter-code line numbers and excerpts at build time from
+  unique source comment markers. Use the same source in both toolchains.
+- Keep practical lists near twelve lines per column by rebalancing the layout
+  or splitting slides. Preserve the body text size.
 - One project per block where possible, with constants students change.
   Distribute the starters used in the deck and guides. Show any changes as tutorial steps.
 - One notebook per session: `results/session-NN/README.md`, created from a
@@ -120,7 +124,7 @@ conflicts with a later section, this section wins for v2 sessions.
   port, uploads and demonstrates a predicted change in class. Submit graded
   v2 assignments in the session-specific assignment directory of the pair's fork.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 78 pages, including its four assignment
+- Session 1 has a hard limit of 84 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.
   Keep the quantity-only parts list immediately after the session introduction.
   Pairs take the Session 1 kit home for the assignments and bring it back to Session 2. The three-unit ceiling remains 36.
@@ -154,20 +158,20 @@ conflicts with a later section, this section wins for v2 sessions.
 
 From S2 onward, follow the light reading through each system. Every session supplies its own starter. Session 2 retains its existing practical equipment until migration. Sessions 3–6 are planned.
 
-## Session 1 revision 1h page and figure plan
+## Session 1 revision 1l page and figure plan
 
 | Pages | Part | Slides and figures |
 | --- | --- | --- |
 | 1–7 | Introduction and parts | Master title, lecturer photo, water-monitoring illustration, six sessions, session opening, day plan and quantity-only kit |
 | 8–14 | Before Session 1 | Native part page, home checklist, PlatformIO in VS Code, Python, optional CLI, Arduino IDE and fork/clone |
-| 15–35 | Topics in Theory | Native part and four topic pages. Buoy 17, board anatomy 18, build chain 19, LED current curve 22, LED voltage loop 23 and 25, divider branches 24, RC samples 27, RC equivalent 28, charge/discharge curves 29, contact bounce 32 and 34, pull-up model 33, stable-input timing 35 |
-| 36–42 | Exercises · Before you start | Native part and section pages. VS Code drawing 38, optional CLI 39, Arduino IDE drawing 40, one-breadboard bench and pin table 41, general serial capture 42 |
-| 43–48 | Exercise 1.1 | On-board LED schematic 44, ideal blink plot and version trial 45, monitor fault 46, blink capture evaluation 47, Learned 48 |
-| 49–55 | Exercise 1.2 | LED circuit and probe drawing 50, optional blink and plain LED breadboard 51, divider circuit and breadboard 52, ADC comparison and timing changes 53–54, Learned 55 |
-| 56–61 | Exercise 1.3 | RC circuit and breadboard 57, capture 58, plotting 59, time-constant comparison 60, Learned 61 |
-| 62–69 | Exercise 1.4 | Floating input 63 and external pull-up 64 with schematics and breadboards, edge dump 65, button/LED circuit and breadboard 66, blocking comparison 67, optional Schmitt circuit and calculated traces 68, Learned 69 |
-| 70–75 | Assignments | Native part page, How to submit, Assignments 1.1–1.4 |
-| 76–78 | Wrap-up and appendix | Formula sheet, cropped pinout, workflow table and breadboard strips |
+| 15–35 | Topics in Theory | Native part and four topic pages. Buoy 17, board anatomy 18, build chain 19, LED current curve 22, LED voltage loop 23, worked LED loop 25, divider branches 24, RC samples 27, RC equivalent 28, charge/discharge curves 29, contact bounce 32, calculated threshold crossing 34, pull-up model 33, stable-input timing 35 |
+| 36–43 | Exercises · Before you start | Native part and section pages. VS Code drawing 38, port recovery 39, optional CLI 40, Arduino IDE drawing 41, bench and pin table 42, serial capture 43 |
+| 44–49 | Exercise 1.1 | On-board LED schematic 45, ideal blink plot and version trial 46, monitor fault 47, blink log 48, Learned 49 |
+| 50–58 | Exercise 1.2 | LED circuit and breadboard 51, meter probes 52, optional blink comparison 53, divider 54, optional load 55, ADC and report timing 56–57, Learned 58 |
+| 59–66 | Exercise 1.3 | RC circuit and breadboard 60, capture 61, plotting 62, example log crossing 63, sample spacing 64, time-constant comparison 65, Learned 66 |
+| 67–75 | Exercise 1.4 | Floating input 68, pull-ups 69, edge dump 70, button/LED circuit 71, acceptance windows 72, blocking delay 73, optional Schmitt circuit and traces 74, Learned 75 |
+| 76–81 | Assignments | Native part page, How to submit, Assignments 1.1–1.4 |
+| 82–84 | Wrap-up and appendix | Formula sheet, cropped pinout, workflow table and breadboard strips |
 
 Page 7 lists one breadboard per pair. Place the ESP32 beside it and route
 M–F leads to the stated holes. The owner confirmed the course board has a GPIO2 LED. Rehearse female socket fit.
