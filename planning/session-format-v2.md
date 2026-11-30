@@ -7,23 +7,22 @@ conflicts with a later section, this section wins for v2 sessions.
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
   companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
-- Begin with the native fh-ooe master title and the course introduction. Use
-  a native lecture page to list session topics and \withpartpage for the native
-  topic openings. Keep guiding questions, goal subtitles and short running
-  headings. Omit section and subsection opening pages.
+- Begin with the native fh-ooe master title, course introduction and
+  session opening. Use short running headings and the full headings in the
+  outlines. Use the native part and section pages specified in R12–R15.
 - Put tool installation and readiness checks before the first build or
-  editor workflow. When both IDEs are supported, show how to open the complete
-  project or sketch, verify the build, upload, monitor and save serial evidence.
-  Include the PlatformIO terminal route and link the detailed student guide.
-- Teach each topic in this order:
-  1. **Problem & story** (one slide). Tell a realistic project story in three or four sentences. Use a native Beamer `alertblock` titled “Problem” for the observable symptom (one or two sentences). End with “In your project:” and its consequence.
-  2. **Theory** (one or two slides). Teach the basic mathematics alongside the assigned conceptual circuit or figure.
-  3. **Idea** (one slide). Compare the solution in two columns headed “In hardware” and “In software”.
-  4. **Workflow** (optional). Introduce the tools and working steps for the topic.
-  5. **Electronics** (one or two tutorial slides). Wire and measure the assigned circuit.
-  6. **Code** (two or three tutorial slides). Include steps, prediction, expected output and a commented ESP32 excerpt of at most 12 verbatim firmware lines on every Code slide. Put teaching comments beside literal excerpts when firmware has no comments.
-  7. **Learned** (one slide). Give three or four “You can now …” bullets, one “In PCO:” line and one “Next:” line. Optional ★ Explore/Demo slides come immediately before this closing slide.
-  8. **Assignment** (one slide). Apply R8 immediately after Learned.
+  editor workflow. Explain opening, building, uploading, monitoring and
+  capturing serial evidence in both IDEs. Mark the terminal route optional.
+- R4. Teach each topic with one Problem story, one or two Theory slides
+  and one Exemplary problem. Tell the story in three or four sentences,
+  show the symptom in a native Problem alert block and close with the
+  consequence under “In your project”.
+  After the break, pairs complete Electronics and Code tutorials and
+  optional ★ exploration or demo. On each Code slide include a prediction,
+  expected results and at most 12 verbatim lines of ESP32 code. Place
+  teaching comments beside the excerpt when the source has no comments.
+  Close each exercise with three or four Learned outcomes, a PCO connection
+  and the next exercise or an assignment handoff. Do the assignments at home.
 - Address the student as “you” in full sentences and short paragraphs. Explain
   new terms on first use. In two or three steps per tutorial slide, give the
   reason before the action, the exact menu, control, file and line, pin or row,
@@ -37,29 +36,51 @@ conflicts with a later section, this section wins for v2 sessions.
   and rows. Give the file, line and old and new settings for code edits.
   Refer to Workflow for the two toolchains and keep serial examples verbatim.
   Use consistent list spacing and split a list that would crowd a page.
-- R8. End each topic with an **Assignment · <what you prove>** step, listed
-  on the topic page and in the PDF bookmarks. Use one slide in the R7 nested
-  list format with Goal, Change, Predict, Measure, Explain, Upload and Done when
-  in that order. Repeat the tutorial with a modification that depends on
-  the pair number P assigned in class. Use one Moodle group submission per
-  pair and topic. Include a photo of the real setup with a paper note showing
-  P in the frame and submit serial output as a log file. Name each upload
-  `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use the feedback states
-  Complete, Needs correction and Pending.
+- R8. In the Assignments part, use a How to submit slide and one slide
+  per **Assignment N.y · <what you prove>**. Link to the corresponding exercise.
+  Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Upload
+  and Done when. Use the pair number P to vary the task and submit one Moodle
+  upload per pair and topic. Include a setup photo with the pair number on
+  a paper note and upload original serial data as a file. Name uploads
+  `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,
+  Needs correction and Pending.
 - R9. Use a shared, compact Run line for both supported toolchains on
   tutorial and assignment slides. Link the named workflows with automatic
   page references. Match the actions to the step, including build-only
   and monitor-only steps.
-- R10. Mark optional steps and slides with ★. On each Problem slide, give
+- R10. Mark optional steps and slides with ★. In each exercise lead, give
   one line describing the core class work and the optional activity.
 - R11. Name both endpoints on every wire instruction, including the
   breadboard row and side or rail. Name the jumper type for connections
   to the board and state part orientation when it affects the circuit.
   For meter readings, name the positions of the red and black probes.
+- R12. Under the session show Parts per pair as a single slide, then the
+  native parts Before Session N – do this at home, Topics in Theory,
+  Exercises, and Assignments, followed by Wrap-up and Appendix. Each of
+  those four part pages lists its sections.
+- R13. Number the matched Topic, Exercise and Assignment N.y by session and
+  topic. A theory topic has a problem story, laws, and an exemplary problem
+  that names the concrete solution in hardware and software, with values and
+  a link to the theory. Each exemplary problem ends with the next topic or
+  the transition to the exercises. Native section pages for each topic,
+  Before you start, and each exercise list their subsections. Use no
+  assignment section pages.
+- R14. Keep Topics in Theory conceptual. Omit breadboard views, rows,
+  columns, power rails, jumpers, numbered GPIO pins apart from relevant
+  board anatomy, project names, code excerpts, file edits, run lines, lab
+  footers, serial examples, probe instructions and core/★ class-work lines.
+  Conceptual circuits, laws, calculated figures and named software concepts
+  belong here.
+- R15. On the first Electronics slide of each exercise, give a short lead
+  that links to its exemplary problem with an automatic page reference,
+  states what students will build, identifies starter projects, and gives
+  the core/★ line. Follow with Code, optional exploration or demo, and
+  Learned. Use the shared Before you start section for the two IDEs, optional
+  terminal steps, bench setup and serial capture.
 - Put all installation routes before the fork-and-clone walkthrough. Show
   how to check that origin points to the student's own fork before opening
   the local starter.
-- Give Problem, Idea and Learned slides enough visual weight with larger text
+- Give Problem, Exemplary problem and Learned slides enough visual weight with larger text
   and balanced columns. Show a visual of the symptom on each Problem slide.
 - Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
 - Set quantities and units with siunitx (`\qty`, `\unit`), unbreakable and in the slide’s sans font in text, math, captions, labels and tables. Keep firmware literals verbatim. Use unbreakable `\code{}` for identifiers and settings. Set text and tables ragged right, disable hyphenation, and keep operators with their expressions. Write paragraphs of two or three sentences. Reword or widen to avoid single-word final lines, never shrink fonts or circuits.
@@ -76,9 +97,10 @@ conflicts with a later section, this section wins for v2 sessions.
   port, uploads and demonstrates a predicted change in class. Moodle assignments
   are the graded hand-ins for v2 sessions.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 66 pages, including its four assignment
+- Session 1 has a hard limit of 78 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.
-  Keep the quantity-only parts list immediately after the session introduction. The three-unit ceiling remains 36.
+  Keep the quantity-only parts list immediately after the session introduction.
+  Pairs take the Session 1 kit home for the assignments and bring it back to Session 2. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
   code change; independent starts; all circuit-drawing rules (European CircuitikZ,
   spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
@@ -109,27 +131,22 @@ conflicts with a later section, this section wins for v2 sessions.
 
 From S2 onward, follow the light reading through each system. Every session supplies its own starter. Session 2 retains its existing practical equipment until migration. Sessions 3–6 are planned.
 
-## Session 1 revision 1g page plan
+## Session 1 revision 1h page and figure plan
 
-| Pages | Part | Content |
+| Pages | Part | Slides and figures |
 | --- | --- | --- |
-| 1–12 | Introduction and setup | Native master and session openings, course introduction, lab routine, parts, home build checklist, Python, the three installation routes, fork and clone |
-| 13–27 | Topic 1 | Board and Blink, VS Code / terminal / Arduino workflows, breadboard and meter, version trial, monitor fault, log capture and evaluation, Assignment 1 |
-| 28–39 | Topic 2 | LED and divider, loaded tap, meter measurements and averaging, changing report interval and resistance, Assignment 2 |
-| 40–50 | Topic 3 | Greenhouse, capacitor equations, RC wiring, plots, crossings and sampling, Assignment 3 |
-| 51–63 | Topic 4 | Ghosts, bounce and misses, pull-ups, raw edges, stable and blocking modes, Schmitt demo, Assignment 4 |
-| 64–66 | Wrap-up and appendix | Formula sheet, two cropped headers, workflow and troubleshooting |
+| 1–7 | Introduction and parts | Master title, lecturer photo, water-monitoring illustration, six sessions, session opening, day plan and quantity-only kit |
+| 8–14 | Before Session 1 | Native part page, home checklist, PlatformIO in VS Code, Python, optional CLI, Arduino IDE and fork/clone |
+| 15–35 | Topics in Theory | Native part and four topic pages. Buoy 17, board anatomy 18, build chain 19, LED current curve 22, LED voltage loop 23 and 25, divider branches 24, RC samples 27, RC equivalent 28, charge/discharge curves 29, contact bounce 32 and 34, pull-up model 33, stable-input timing 35 |
+| 36–42 | Exercises · Before you start | Native part and section pages. VS Code drawing 38, optional CLI 39, Arduino IDE drawing 40, one-breadboard bench and pin table 41, general serial capture 42 |
+| 43–48 | Exercise 1.1 | On-board LED schematic 44, ideal blink plot and version trial 45, monitor fault 46, blink capture evaluation 47, Learned 48 |
+| 49–55 | Exercise 1.2 | LED circuit and probe drawing 50, optional blink and plain LED breadboard 51, divider circuit and breadboard 52, ADC comparison and timing changes 53–54, Learned 55 |
+| 56–61 | Exercise 1.3 | RC circuit and breadboard 57, capture 58, plotting 59, time-constant comparison 60, Learned 61 |
+| 62–69 | Exercise 1.4 | Floating input 63 and external pull-up 64 with schematics and breadboards, edge dump 65, button/LED circuit and breadboard 66, blocking comparison 67, optional Schmitt circuit and calculated traces 68, Learned 69 |
+| 70–75 | Assignments | Native part page, How to submit, Assignments 1.1–1.4 |
+| 76–78 | Wrap-up and appendix | Formula sheet, cropped pinout, workflow table and breadboard strips |
 
-The earlier 50-page deck gains four setup pages, two separate tool workflows,
-one log-evaluation page and three continuations where the step lists would
-otherwise touch the footer. The parts list moves to the opening. Revision 1f
-adds one Moodle assignment slide per topic, bringing the deck to 64 pages.
-Revision 1g adds the home checklist and separates RC plotting from capture,
-bringing the deck to 66 pages.
-Session 1 assignments are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
-
-Use the shared course introduction in Session 1 and the overview. E01 uses the
-on-board GPIO2 LED, with the documented external GPIO23 fallback. Use diagrams
-beside the practical schematics until owner photos are available. Confirm the
-physical LED and the fit of the female jumper sockets during rehearsal. The
-ESP32 lies beside one breadboard, with M–F leads to its rows and rails.
+Page 7 lists one breadboard per pair. Place the ESP32 beside it and route
+M–F leads to the stated holes. Rehearse the GPIO2 LED and female socket fit.
+Pairs take the kit home and return it at Session 2. The assignments are due
+Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
