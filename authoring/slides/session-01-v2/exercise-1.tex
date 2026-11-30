@@ -1,0 +1,165 @@
+\sessionsection{s01-exercise-1}{Exercise 1.1}{Exercise 1.1 · Prove which firmware runs (e01-blink)}
+\subsection[Electronics · On-board LED]{Electronics · The LED that is already on the board}
+\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-1}{Topic 1.1} you used light and serial text to identify firmware. Now upload Blink and verify both clues.}{\CourseProject{e01-blink}{e01-blink}}{\classwork{Build, upload and identify Blink.}{Terminal workflow and serial bit-time maths.}}}]{The LED that is already on the board}{
+\begin{enumerate}
+  \item \textbf{Use the on-board LED · start with USB alone}
+  \begin{itemize}
+    \item \textbf{Why.} The on-board resistor limits the LED current.
+    \item \textbf{Do.} Remove jumpers with USB out. Connect USB, predict
+      the LED response to GPIO2 HIGH, then follow Run and press RST.
+    \item \textbf{Expect.} The startup message names version 1 and GPIO2.
+      The model shows the current path to GND.
+    \item \textbf{If not.} Check the upload and serial speed. If the
+      banner and timestamps are right but the LED is dark, use the fallback.
+  \end{itemize}
+  \item \textbf{Use the fallback · keep the blink visible}
+  \begin{itemize}
+    \item \textbf{Wire (USB out).} \railjumpers\ M–F: GPIO23 pin to B10.
+      \qty{330}{\ohm}: E10 to E15. LED long leg to D15, short flat-side leg to D20.
+      M–M: E20 to \mbox{$-$ rail}. See the resistor calculation in \CoursePage{s01-example-2}{Topic 1.2}.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3:
+      \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.
+    \item \textbf{Do.} Close Monitor, save and follow Run.
+    \item \textbf{Expect.} The external LED displays the same pulse group.
+  \end{itemize}
+\end{enumerate}
+}{
+  \input{figures/e01-onboard-led}
+}{
+  Trace the built-in path to GND.
+}{
+  Predict the level and note the pin you use.
+}
+
+\subsection[Code · Prove the firmware version]{Code · Upload a blink code and identify your program}
+\subsubsection{Build, upload, read the start message and change the version}
+\tutorialframe[\sessionrun]{Build, upload, read the start message and change the version}{\label{s01-blink-run}
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Run Blink · prove which program is on the board}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} The version agrees when the output pattern and the start message match.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Open \CourseProject{e01-blink}{e01-blink}. Predict whether Build needs USB.
+        \item Follow Run. In Monitor at \qty{115200}{\baud}, press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} After a successful build, look for version 1 and one pulse per group. If the banner is right but LED is dark, use the fallback.
+    \item \textbf{If not.} Check the selected folder or board, port and speed.
+  \end{itemize}
+  \item \textbf{Change the version · make the pattern your own}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 4: \code{VERSION = 1} \mbox{$\to$ \code{3}}.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Predict the number and period of pulses.
+        \item Close Monitor, save and follow Run again. Press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} Version 3 and three flashes per group.
+    \item \textbf{If not.} Check the saved change and the upload result.
+  \end{itemize}
+\end{enumerate}
+}{
+  \textbf{The version sets the pulse count}\par A \code{constexpr} is fixed at build time.\excerpt{e01-blink}{3}{6}{0}
+  \excerpt{e01-blink}{15}{16}{4}
+  \textbf{Expected banners and example timestamps}\par
+  \code{E01 blink code: version 1 on GPIO2}\par\code{10,on}
+  \quad\code{210,off}\par
+  \code{E01 blink code: version 3 on GPIO2}\par
+  With the fallback, both banners say GPIO23.\par\vspace{3.5mm}
+  \input{figures/e01-gpio-timing}\par
+  Expected periods are \qty{1.9}{\second} and \qty{2.7}{\second}. Each flash lasts \qty{200}{\milli\second}.
+}{
+  Match the banner and blink count.
+}{
+  Record both versions and intervals.
+}
+
+\subsubsection{Break the serial link on purpose and repair it}
+\tutorialframe[\sessionmonitor]{Break the serial link on purpose and repair it}{
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Change the monitor speed · test the serial link}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} Your monitor must sample bits at the sender's rate.
+    \item \textbf{Code.} VS Code: stop Monitor. In \code{platformio.ini}, line 6: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Predict what changes in the text and LED.
+        \item PlatformIO CLI: restart Monitor with \code{--baud 9600}.
+        \item Arduino Serial Monitor: choose \qty{9600}{\baud}.
+        \item Press RST after changing the monitor speed.
+      \end{enumerate}
+    \item \textbf{Expect.} The blink rhythm continues. The text may be garbled or~absent.
+  \end{itemize}
+  \item \textbf{Restore the speed · read the version again}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item PlatformIO: close Monitor, restore \qty{115200}{\baud} in the file or CLI flag, then reopen Monitor.
+        \item Arduino: choose \qty{115200}{\baud} in Serial Monitor.
+        \item Press RST after the monitor is open.
+      \end{enumerate}
+    \item \textbf{Expect.} Version 3 is readable again and the blink rhythm stays the same.
+    \item \textbf{If not.} Check the selected port and use a known data cable.
+  \end{itemize}
+\end{enumerate}
+}{
+  \textbf{The program sets its bit rate here}\excerpt{e01-blink}{10}{10}{4}
+  \textbf{Expected after restoring the monitor}\par
+  \code{E01 blink code: version 3 on GPIO2}\par
+  With the fallback, expect GPIO23 in the banner.
+}{
+  Show the restored banner.
+}{
+  Record the fault, prediction and recovery.
+}
+
+\subsubsection{Evaluate a blink run}
+\tutorialframe[\sessionmonitor]{Evaluate a blink run}{
+\begin{enumerate}
+  \item \textbf{Capture version 3 · collect two groups}
+  \begin{itemize}
+    \item \textbf{Do.} Follow \sessioncapture. Open Monitor before pressing RST.
+      Save the banner and at least two groups as \code{blink-v3.log}.
+    \item \textbf{Expect.} The version in the startup message matches the pulse count.
+    \item \textbf{If not.} Check that version 3 was uploaded and use \qty{115200}{\baud}.
+  \end{itemize}
+\end{enumerate}
+}{
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{1}
+  \item \textbf{Compare the timestamps · check your prediction}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Match the startup version to the pulse count.
+        \item Subtract each ON time from its OFF time.
+        \item Use OFF to next ON for the dark intervals.
+        \item Use first ON to next group's first ON for the period.
+      \end{enumerate}
+    \item \textbf{Expect.} Expected illustrative lines: \code{10,on} and \code{210,off} give \qty{200}{\milli\second}. The long dark gap is about \qty{1700}{\milli\second}.
+    \item \textbf{If not.} Capture two full groups from before the first ON.
+  \end{itemize}
+\end{enumerate}\par\medskip
+\textbf{A pulse waits here in the program}\excerpt{e01-blink}{18}{18}{8}
+}{
+  Compare the measured period with your prediction.
+}{
+  Keep the log and both timing comparisons.
+}
+
+\subsection[Learned · Identify the program]{Learned · Proving which program runs}
+\learnedframe{Proving which program runs}{
+  \item You can find the board controls and identify GPIOs from the printed~labels.
+  \item You can trace the path from source code through flash and reset to the serial~monitor.
+  \item You can verify a program from its LED, start message and the serial~timestamps.
+  \item You can tell a monitor fault from a change in the program.
+}{Give each node a visible identity and a way to verify it after an update.}
+{In \CourseTarget{s01-exercise-2}{Exercise 1.2} you add your own LED and choose the resistor yourself.}

@@ -1,4 +1,5 @@
-\pdfbookmark[1]{Before Session 1 – do this at home}{s01-install}
+\part[Before Session 1]{Before Session 1 – do this at home}
+\section{Home checklist}
 \begin{frame}[t,label=s01-prework]{Before Session 1 – do this at home}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
@@ -8,7 +9,7 @@
     \item \textbf{Do.} Use \CoursePage{s01-install-vscode}{PlatformIO in VS Code}.
       \CoursePage{s01-install-arduino}{Arduino IDE} is the supported alternative.
       \mbox{\demostar\ Optional: \CoursePage{s01-install-core}{PlatformIO CLI}.}
-    \item \textbf{Do.} Install \CoursePage{s01-install-vscode}{Python 3} and
+    \item \textbf{Do.} Install \CoursePage{s01-install-python}{Python 3} and
       \CourseLink{https://git-scm.com/downloads}{Git}. Check \code{git --version} in a new terminal.
     \item \textbf{Expect.} Your terminal prints both version numbers.
     \item \textbf{If not.} Reopen the terminal after installation and run the checks again.
@@ -31,10 +32,13 @@
       Do it at home with internet access and USB unplugged.
     \item \textbf{Do.} In your clone, open \code{e01-blink} under
       \code{STO/sessions/session-01/projects/}.
-    \item \sessionbuild
+    \item \textbf{Run \ensuremath{\blacktriangleright}.} In VS Code, choose
+      File \mbox{$\to$ Open} Folder and select that folder. Click the Build check mark.
+      In Arduino IDE, choose File \mbox{$\to$ Open}, open
+      \code{arduino/e01_blink/e01_blink.ino} inside it and click Verify.
     \item \textbf{Expect.} VS Code Terminal ends with \code{[SUCCESS]}.
       Arduino Output shows the compiled sketch size.
-    \item \textbf{If not.} Follow the linked build page and check the first error in Terminal or Output.
+    \item \textbf{If not.} Check the first error in Terminal or Output. Verify that you opened the starter folder or sketch.
   \end{itemize}
   \item \textbf{Pack for the bench · check you can connect}
   \begin{itemize}
@@ -47,7 +51,7 @@
 \end{frame}
 
 
-\pdfbookmark[2]{Install PlatformIO in VS Code}{s01-setup-vscode}
+\section{Install PlatformIO in VS Code}
 \begin{frame}[t,label=s01-install-vscode]{Install PlatformIO in VS Code}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
@@ -97,6 +101,16 @@
     \item \textbf{Expect.} The Core version appears. You can use buttons or commands in VS Code.
     \item \textbf{If not.} Wait for setup and reopen the PlatformIO terminal.
   \end{itemize}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{Install Python 3}
+\begin{frame}[t,label=s01-install-python]{Install Python 3}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}\raggedright
+\begin{enumerate}
   \item \textbf{Install Python 3 · run the plot tool}
   \begin{itemize}
     \item \textbf{Why.} Python runs the supplied script that plots your measurements.
@@ -114,10 +128,17 @@
   \end{itemize}
 \end{enumerate}
 \end{column}
+\begin{column}{.46\textwidth}\raggedright
+  \textbf{Open your terminal.} Use PowerShell on Windows, Terminal on macOS
+  or your terminal app on Linux. Run the check after installing, so the
+  new terminal can find the command.\par\medskip
+  You will use Python to plot the capacitor's measured charging curve. If
+  you cannot install it, you can still plot the CSV in a spreadsheet.
+\end{column}
 \end{columns}
 \end{frame}
 
-\pdfbookmark[2]{\demostar\ Install PlatformIO for a system terminal}{s01-setup-core}
+\section{\demostar\ Install PlatformIO for a system terminal}
 \begin{frame}[t,label=s01-install-core]{\demostar\ Install PlatformIO for a system terminal}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
@@ -129,7 +150,7 @@
     \item \textbf{Why.} You can reuse the Core that came with VS Code. A terminal-only setup needs its own Core installation.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Install Python 3. Save the official \CourseLink{https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py}{get-platformio.py} installer.
+        \item Check \CoursePage{s01-install-python}{Python 3}, then save the official \CourseLink{https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py}{get-platformio.py} installer.
         \item Use \code{cd} to enter the directory with the download.
         \item macOS/Linux: \code{python3 get-platformio.py}
         \item Windows: \code{py get-platformio.py}
@@ -160,7 +181,7 @@
 \end{columns}
 \end{frame}
 
-\pdfbookmark[2]{Alternative · Install Arduino IDE and add ESP32 support}{s01-setup-arduino}
+\section{Alternative · Install Arduino IDE and add ESP32 support}
 \begin{frame}[t,label=s01-install-arduino]{Alternative · Install Arduino IDE and add ESP32 support}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
@@ -204,7 +225,7 @@
         \item In Tools \mbox{$\to$ Board} select ESP32 Dev Module.
         \item In Tools check Flash Size 4MB (32Mb) and Upload Speed \code{115200}.
       \end{enumerate}
-    \item \textbf{Run \ensuremath{\blacktriangleright}.} After cloning, \CoursePage{s01-arduino-workflow}{Verify Blink} with USB unplugged.
+    \item \textbf{Run \ensuremath{\blacktriangleright}.} After cloning, open the Blink sketch from the home checklist and Verify with USB unplugged.
     \item \textbf{Expect.} ESP32 Dev Module is selected. Output shows the compiled size when you Verify.
     \item \textbf{If not.} Check the package address and installed version, then reopen the IDE.
   \end{itemize}
@@ -213,7 +234,7 @@
 \end{columns}
 \end{frame}
 
-\pdfbookmark[2]{Fork and clone your own working copy}{s01-fork}
+\section{Fork and clone your own working copy}
 \begin{frame}[t,label=s01-tools]{Fork and clone your own working copy}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
