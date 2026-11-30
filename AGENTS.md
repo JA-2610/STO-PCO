@@ -22,7 +22,14 @@ conflicts with a later section, this section wins for v2 sessions.
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
   companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
-- Begin with the native session title and at most two framing slides. Each teaching unit is one topic. Keep its native `\part` for navigation and bookmarks and use `\nopartpage`. The problem opens the block directly. Omit section and subsection opening pages.
+- Begin with the native fh-ooe master title and the course introduction. Use
+  a native lecture page to list session topics and \withpartpage for the native
+  topic openings. Keep guiding questions, goal subtitles and short running
+  headings. Omit section and subsection opening pages.
+- Put tool installation and readiness checks before the first build or
+  editor workflow. When both IDEs are supported, show how to open the complete
+  project or sketch, verify the build, upload, monitor and save serial evidence.
+  Include the PlatformIO terminal route and link the detailed student guide.
 - Teach each topic in this order:
   1. **Problem & story** (one slide). Tell a realistic project story in three or four sentences. Use a native Beamer `alertblock` titled “Problem” for the observable symptom (one or two sentences). End with “In your project:” and its consequence.
   2. **Theory** (one or two slides). Teach the basic mathematics alongside the assigned conceptual circuit or figure.
@@ -36,6 +43,17 @@ conflicts with a later section, this section wins for v2 sessions.
   reason before the action, the exact menu, control, file and line, pin or row,
   the expected result and its meaning, and an “If not:” recovery. Use short
   transitions that connect each result to the next task.
+- R7. Write Workflow, Electronics, Code, Demo and setup with ordinary
+  nested LaTeX `enumerate` and `itemize` lists. Give each numbered step
+  a short task and purpose. In Topic 4 begin it with the problem tag.
+  Use only the needed inline labels in order: Why, Prepare, Wire,
+  Code, Do, Expect, If not. Mark wiring “USB out” and give the exact pins
+  and rows. Give the file, line and old and new settings for code edits.
+  Refer to Workflow for the two toolchains and keep serial examples verbatim.
+  Use consistent list spacing and split a list that would crowd a page.
+- Put all installation routes before the fork-and-clone walkthrough. Show
+  how to check that origin points to the student's own fork before opening
+  the local starter.
 - Give Problem, Idea and Learned slides enough visual weight with larger text
   and balanced columns. Show a visual of the symptom on each Problem slide.
 - Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
@@ -51,7 +69,10 @@ conflicts with a later section, this section wins for v2 sessions.
   supplied template with prefilled tables, plus the plots/CSV it lists. One commit
   link per session. The live check is unchanged.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard ceiling of 50 pages, including introduction, topic openings, formula sheet and appendix. Merge related content using two columns and the available slide area. Preserve explanations, tutorial cues and the existing body size. The three-unit ceiling remains 36.
+- Session 1 may exceed 54 pages when needed for readable setup, workflow and
+  tutorial lists. Preserve the existing body size, explanations and schematic
+  scale. Keep the quantity-only parts list immediately after the session
+  introduction. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
   code change; independent starts; all circuit-drawing rules (European CircuitikZ,
   spacing baseline, voltage arrows, junction dots, GND returns, upright meters,

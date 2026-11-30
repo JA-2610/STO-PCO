@@ -7,7 +7,14 @@ conflicts with a later section, this section wins for v2 sessions.
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
   companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
-- Begin with the native session title and at most two framing slides. Each teaching unit is one topic. Keep its native `\part` for navigation and bookmarks and use `\nopartpage`. The problem opens the block directly. Omit section and subsection opening pages.
+- Begin with the native fh-ooe master title and the course introduction. Use
+  a native lecture page to list session topics and \withpartpage for the native
+  topic openings. Keep guiding questions, goal subtitles and short running
+  headings. Omit section and subsection opening pages.
+- Put tool installation and readiness checks before the first build or
+  editor workflow. When both IDEs are supported, show how to open the complete
+  project or sketch, verify the build, upload, monitor and save serial evidence.
+  Include the PlatformIO terminal route and link the detailed student guide.
 - Teach each topic in this order:
   1. **Problem & story** (one slide). Tell a realistic project story in three or four sentences. Use a native Beamer `alertblock` titled “Problem” for the observable symptom (one or two sentences). End with “In your project:” and its consequence.
   2. **Theory** (one or two slides). Teach the basic mathematics alongside the assigned conceptual circuit or figure.
@@ -21,6 +28,17 @@ conflicts with a later section, this section wins for v2 sessions.
   reason before the action, the exact menu, control, file and line, pin or row,
   the expected result and its meaning, and an “If not:” recovery. Use short
   transitions that connect each result to the next task.
+- R7. Write Workflow, Electronics, Code, Demo and setup with ordinary
+  nested LaTeX `enumerate` and `itemize` lists. Give each numbered step
+  a short task and purpose. In Topic 4 begin it with the problem tag.
+  Use only the needed inline labels in order: Why, Prepare, Wire,
+  Code, Do, Expect, If not. Mark wiring “USB out” and give the exact pins
+  and rows. Give the file, line and old and new settings for code edits.
+  Refer to Workflow for the two toolchains and keep serial examples verbatim.
+  Use consistent list spacing and split a list that would crowd a page.
+- Put all installation routes before the fork-and-clone walkthrough. Show
+  how to check that origin points to the student's own fork before opening
+  the local starter.
 - Give Problem, Idea and Learned slides enough visual weight with larger text
   and balanced columns. Show a visual of the symptom on each Problem slide.
 - Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
@@ -36,7 +54,10 @@ conflicts with a later section, this section wins for v2 sessions.
   supplied template with prefilled tables, plus the plots/CSV it lists. One commit
   link per session. The live check is unchanged.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard ceiling of 50 pages, including introduction, topic openings, formula sheet and appendix. Merge related content using two columns and the available slide area. Preserve explanations, tutorial cues and the existing body size. The three-unit ceiling remains 36.
+- Session 1 may exceed 54 pages when needed for readable setup, workflow and
+  tutorial lists. Preserve the existing body size, explanations and schematic
+  scale. Keep the quantity-only parts list immediately after the session
+  introduction. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
   code change; independent starts; all circuit-drawing rules (European CircuitikZ,
   spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
@@ -67,16 +88,20 @@ conflicts with a later section, this section wins for v2 sessions.
 
 From S2 onward, follow the light reading through each system. Every session supplies its own starter. Session 2 retains its existing practical equipment until migration. Sessions 3–6 are planned.
 
-## Session 1 revision 1d page plan
+## Session 1 revision 1e page plan
 
 | Pages | Part | Content |
 | --- | --- | --- |
-| 1–6 | Introduction | Master title, lecturer, STO to PCO and water example, six sessions, native session opening, today and hand-in |
-| 7–17 | Topic 1 | Part opening, buoy, board, build chain, blink idea, two workflow pages, on-board LED, two code pages, learned |
-| 18–27 | Topic 2 | Part opening, plant monitor, loop laws, divider and loading, idea, LED with meter, divider, two code pages, learned |
-| 28–36 | Topic 3 | Part opening, greenhouse, capacitor law, curves, filter and sampling, RC wiring, two code pages, learned |
-| 37–46 | Topic 4 | Part opening, counter symptoms, pull-up, bounce, three fixes, button wiring, two code pages, one Schmitt demo, learned |
-| 47–50 | Wrap-up and appendix | Formulas, board pinout, pair parts, workflow and troubleshooting |
+| 1–11 | Introduction and setup | Native master and session openings, course introduction, lab routine, parts, the three installation routes, fork and clone |
+| 12–25 | Topic 1 | Board and Blink, VS Code / terminal / Arduino workflows, breadboard and meter, version trial, monitor fault, log capture and evaluation |
+| 26–36 | Topic 2 | LED and divider, loaded tap, meter measurements and averaging, changing report interval and resistance |
+| 37–45 | Topic 3 | Greenhouse, capacitor equations, RC wiring, plots, crossings and sampling |
+| 46–57 | Topic 4 | Ghosts, bounce and misses, pull-ups, raw edges, stable and blocking modes, Schmitt demo |
+| 58–60 | Wrap-up and appendix | Formula sheet, two cropped headers, workflow and troubleshooting |
+
+The earlier 50-page deck gains four setup pages, two separate tool workflows,
+one log-evaluation page and three continuations where the step lists would
+otherwise touch the footer. The parts list moves to the opening.
 
 Use the shared course introduction in Session 1 and the overview. E01 uses the
 on-board GPIO2 LED, with the documented external GPIO23 fallback. Use diagrams
