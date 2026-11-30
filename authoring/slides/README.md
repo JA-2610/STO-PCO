@@ -11,7 +11,7 @@
 - **[Figure inventory](figures/README.md)** — Reuse the conceptual and practical diagrams at their specified scale.
 - **[Student entry](../../STO/sessions/session-01/README.md)** — Open the deck, notebook and projects.
 
-Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 retain the three-PDF structure until migration. Sessions 3–6 are planned.
+Run `make session-01` for the single session deck, or `make slides` for both course guides and the current session publications. The course guides read topic numbers from the Session 1 build’s LaTeX labels. Session 1 and guide intermediates go to `/tmp/codex/build/STO-PCO-planing/session-01/`. Sessions 2–6 retain the three-PDF structure until migration. Sessions 3–6 are planned.
 
 ## Story and teaching direction across the six sessions
 

@@ -22,9 +22,11 @@
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
 \pgfplotsset{compat=1.18}
 \def\insertlecturepartnumbername{Session}
-\def\insertlecturehead{Session 1}
+\def\insertlecturehead{Session \ref*{session:sto-session-01}}
 \def\fhfootlineright{\insertpagenumber/\insertdocumentendpage\hspace*{2ex}}
 \withlecturepage\nopartpage\nosectionpage
+% The section title already carries its course number.
+\setbeamertemplate{section in toc}[ball unnumbered]
 \newcommand{\boardresource}{../../STO/sessions/session-01/resources/board-photo-and-pinout/}
 \newcommand{\waterfigure}{\includegraphics[height=7.0cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}}
 \newcommand{\demostar}{\texorpdfstring{\ensuremath{\bigstar}}{\unichar{9733}}}
@@ -60,68 +62,19 @@
   \sessionhandin{submission guide for file names}.}
 \newcommand{\tryagain}[1]{\mbox{\textbf{If not:}} #1}
 
-\newcommand{\sessionsection}[3]{%
-  \def\SessionSectionLabel{#1}%
-  \def\insertshortsection{#3}%
-  \section[#2]{#3}%
-}
-
-\makeatletter
-% Use the theme's native section page with one section and its subsections.
-\patchcmd{\makesectionframe}{sectionstyle=\sectionstyle}%
-  {sectionstyle=hide/hide,subsubsectionstyle=hide}%
-  {}{\errmessage{Could not scope the section outline}}
-\patchcmd{\makesectionframe}{\end{frame}}%
-  {\label{\SessionSectionLabel}\end{frame}}%
-  {}{\errmessage{Could not label the native section page}}
-% The native cover is excluded from Beamer's frame total.
-\patchcmd{\maketitle}{\orig@maketitle}{%
-  \addtobeamertemplate{footline}{\begingroup\let\inserttotalframenumber\insertdocumentendpage}{\endgroup}%
-  \orig@maketitle
-}{}{\errmessage{Could not use the PDF page count on the cover}}
-% The theme's option wrappers consume Beamer's short titles. Use the saved
-% Beamer entry points; page switches are explicit in this document.
-\let\part\orig@part
-\let\section\orig@section
-\patchcmd{\beamer@part}
-  {\Hy@writebookmark{\the\c@part}{#1}}
-  {\Hy@writebookmark{\the\c@part}{#2}}
-  {}{\errmessage{Could not select full topic bookmarks}}
-\apptocmd{\beamer@atbeginpart}{%
-  \setbeamertemplate{headline}[fh-ooe theme section slide page]%
-  \addtobeamertemplate{headline}{\begingroup\let\insertpart\insertshortpart}{\endgroup}%
-}{}{\errmessage{Could not select the running topic header}}
-\let\SessionWriteBookmark\Hy@writebookmark
-\def\Hy@writebookmark#1#2#3#4#5{%
-  \edef\SessionBookmarkDestination{#3}%
-  \ifdefstring{\SessionBookmarkDestination}{Inhalt-sto-session-01.0}{%
-    \SessionWriteBookmark{#1}{Session 1 – Physical circuits and ESP32 behaviour}{#3}{0}{#5}%
-  }{%
-    \ifnum#4>0\relax
-      \ifnum\c@lecture=1\relax
-        \SessionWriteBookmark{#1}{#2}{#3}{#4}{#5}%
-      \else
-        \SessionWriteBookmark{#1}{#2}{#3}{\number\numexpr#4-1\relax}{#5}%
-      \fi
-    \else
-      \SessionWriteBookmark{#1}{#2}{#3}{#4}{#5}%
-    \fi
-  }%
-}
-\makeatother
-
 \date{1 December 2026}
 \begin{document}[with titlepage]
 \input{course-introduction}
 \lecture[Circuits and ESP32]{Physical circuits and ESP32 behaviour}{sto-session-01}
+\label{session:sto-session-01}
 \begin{frame}{Today \& how we work}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.51\textwidth}\raggedright
       \input{figures/block-map}
     \end{column}
     \begin{column}{.45\textwidth}\raggedright
-      \textbf{Together, then in pairs.} We cover Topics 1.1–1.4 together,
-      take a break, then do Exercises 1.1–1.4. The builder wires and checks
+      \textbf{Together, then in pairs.} We cover Topics \ref*{topic:blink}–\ref*{topic:button} together,
+      take a break, then do Exercises \ref*{topic:blink}–\ref*{topic:button}. The builder wires and checks
       the circuit. The coder edits, builds and uploads. Swap roles each time.\par\medskip
       \textbf{Notebook.} Copy the
       \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/notebook-template.md}{notebook template}
@@ -131,8 +84,8 @@
       \textbf{Live check.} Each partner shows the board and port, uploads
       and demonstrates a predicted change. Mark a missed check Pending
       and give the reason.\par\medskip
-      \textbf{At home.} Take the kit for Assignments 1.1–1.4 and bring it back
-      to Session 2. Use your pair number $P$. Submit one graded Moodle upload
+      \textbf{At home.} Take the kit for Assignments \ref*{topic:blink}–\ref*{topic:button} and bring it back
+      to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax. Use your pair number $P$. Submit one graded Moodle upload
       per pair and topic by \sessiondeadline. See \CoursePage{s01-submit}{How to submit}.
     \end{column}
   \end{columns}
@@ -154,7 +107,7 @@
 \nosectionpage
 \input{session-01-v2/assignments}
 % Wrap-up is outside the topics listed on the native lecture opening.
-\value{lecture}=2\relax
+\stepcounter{lecture}
 \nopartpage
 \input{session-01-v2/wrap-appendix}
 \end{document}

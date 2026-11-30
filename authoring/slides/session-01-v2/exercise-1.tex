@@ -1,6 +1,6 @@
-\sessionsection{s01-exercise-1}{Exercise 1.1}{Exercise 1.1 · Prove which firmware runs (e01-blink)}
+\exercise{blink}{Prove which firmware runs (e01-blink)}
 \subsection[Electronics · On-board LED]{Electronics · The LED that is already on the board}
-\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-1}{Topic 1.1} you used light and serial text to identify firmware. Now upload Blink and verify both clues.}{\CourseProject{e01-blink}{e01-blink}}{\classwork{Build, upload and identify Blink.}{Terminal workflow and serial bit-time maths.}}}]{The LED that is already on the board}{
+\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-1}{Topic \ref*{topic:blink}} you used light and serial text to identify firmware. Now upload Blink and verify both clues.}{\CourseProject{e01-blink}{e01-blink}}{\classwork{Build, upload and identify Blink.}{Terminal workflow and serial bit-time maths.}}}]{The LED that is already on the board}{
 \begin{enumerate}
   \item \textbf{Use the on-board LED · start with USB alone}
   \begin{itemize}
@@ -16,7 +16,7 @@
   \begin{itemize}
     \item \textbf{Wire (USB out).} \railjumpers\ M–F: GPIO23 pin to B10.
       \qty{330}{\ohm}: E10 to E15. LED long leg to D15, short flat-side leg to D20.
-      M–M: E20 to \mbox{$-$ rail}. See the resistor calculation in \CoursePage{s01-example-2}{Topic 1.2}.
+      M–M: E20 to \mbox{$-$ rail}. See the resistor calculation in \CoursePage{s01-example-2}{Topic \ref*{topic:divider}}.
     \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3:
       \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.
     \item \textbf{Do.} Close Monitor, save and follow Run.
@@ -162,4 +162,4 @@
   \item You can verify a program from its LED, start message and the serial~timestamps.
   \item You can tell a monitor fault from a change in the program.
 }{Give each node a visible identity and a way to verify it after an update.}
-{In \CourseTarget{s01-exercise-2}{Exercise 1.2} you add your own LED and choose the resistor yourself.}
+{In \CourseTarget{exercise:divider}{Exercise \ref*{exercise:divider}} you add your own LED and choose the resistor yourself.}

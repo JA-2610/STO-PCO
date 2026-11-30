@@ -1,6 +1,10 @@
 \PassOptionsToPackage{european,RPvoltages}{circuitikz}
 \documentclass[article=,twoscreens=,10pt]{fh-ooe}
 \input{course-metadata.tex}
+\ifdefined\StandaloneSession\else
+  \usepackage{xr}
+  \externaldocument[deck:]{session-01}
+\fi
 \input{session-layout.tex}
 \def\insertlecturepartnumbername{Session}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
@@ -74,21 +78,21 @@
 \newcommand{\SessionIndexNumber}[1]{\CourseTarget{summary-session-0#1}{#1}}
 \input{course-introduction}
 \part[Session summaries]{Session summaries}
-\subsection[Session 1 -- Circuits and ESP32]{Session 1 -- Circuits and ESP32}
-\begin{frame}[label=summary-session-01]{Session 1 -- Circuits and ESP32}
+\subsection[Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32]{Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32}
+\begin{frame}[label=summary-session-01]{Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32}
   \textbf{Physical circuits and ESP32 behaviour}\par
   4 units / 180 minutes\par\medskip
   \begin{enumerate}
-    \item Topic 1.1 · Identify firmware by its on-board blink code and start message
-    \item Topic 1.2 · Resistors, LEDs and dividers
-    \item Topic 1.3 · Capacitors and RC response
-    \item Topic 1.4 · Defined inputs, debounce and responsive timing
+    \item Topic \ref*{deck:topic:blink} · Identify firmware by its on-board blink code and start message
+    \item Topic \ref*{deck:topic:divider} · Resistors, LEDs and dividers
+    \item Topic \ref*{deck:topic:rc} · Capacitors and RC response
+    \item Topic \ref*{deck:topic:button} · Defined inputs, debounce and responsive timing
   \end{enumerate}
   \medskip
-After the four theory topics and a break, complete Exercises 1.1–1.4 in pairs.
-  Take the kit home for Moodle Assignments 1.1–1.4 and bring it back to Session 2.
-  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-01}{Session 1 plan}
-  \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/README.md}{Start Session 1}
+After the four theory topics and a break, complete Exercises \ref*{deck:topic:blink}–\ref*{deck:topic:button} in pairs.
+  Take the kit home for Moodle Assignments \ref*{deck:topic:blink}–\ref*{deck:topic:button} and bring it back to Session \number\numexpr\getrefnumber{deck:session:sto-session-01}+1\relax.
+  \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-01}{Session \getrefnumber{deck:session:sto-session-01} plan}
+  \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/README.md}{Start Session \getrefnumber{deck:session:sto-session-01}}
 \end{frame}
 \begin{frame}[label=detail-session-01]{From a changed program to a physical observation}
   A small indicator is useful only when its behaviour matches the program you
@@ -96,7 +100,7 @@ After the four theory topics and a break, complete Exercises 1.1–1.4 in pairs.
   \begin{itemize}
     \item Use the ESP32 build, upload and serial workflow to identify that program
       and count the on-board LED blink code and read the matching start message.
-      In Exercise 1.2 you wire your own LED and choose its resistor.
+      In Exercise \ref*{deck:exercise:divider} you wire your own LED and choose its resistor.
     \item Predict resistor currents and divider voltages with Ohm's and
       Kirchhoff's laws; compare the calculation, meter and ADC reading.
     \item Record capacitor charging and discharging. Separate a changed RC time
@@ -106,7 +110,7 @@ After the four theory topics and a break, complete Exercises 1.1–1.4 in pairs.
   \end{itemize}
   \medskip
   Keep voltage comparisons and labelled response curves in your session notebook.
-  Use the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session 1 deck} for theory, wiring and notebook checkpoints.
+  Use the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session \getrefnumber{deck:session:sto-session-01} deck} for theory, wiring and notebook checkpoints.
 \end{frame}
 
 

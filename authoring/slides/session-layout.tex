@@ -21,6 +21,33 @@
     \mbox{\ttfamily \tl_use:N \l_tmpa_tl}
   }
 \ExplSyntaxOff
+% Each topic owns the ordinal shared by its exercise and assignment.
+\newcounter{sessiontopic}[lecture]
+\newcounter{sessionexercise}[lecture]
+\newcounter{sessionassignment}[lecture]
+\renewcommand{\thesessiontopic}{\thelecture.\arabic{sessiontopic}}
+\renewcommand{\thesessionexercise}{\thelecture.\arabic{sessionexercise}}
+\renewcommand{\thesessionassignment}{\thelecture.\arabic{sessionassignment}}
+
+\newcommand{\sessionsection}[2]{%
+  \def\insertshortsection{#1}%
+  \section{#2}%
+  \undef\insertshortsection}
+
+\newcommand{\topic}[2]{%
+  \refstepcounter{sessiontopic}\label{topic:#1}%
+  \sessionsection{Topic \thesessiontopic}{Topic \thesessiontopic\ · #2}}
+% A topic label contains the session number, a dot and the ordinal.
+% Use zero while the reference resolves on the first LaTeX pass.
+\def\topicordinal#1.#2\relax{#2}
+\newcommand{\refsteptopiccounter}[3]{%
+  \refused{topic:#2}%
+  \setcounter{#1}{\numexpr\expanded{\noexpand\topicordinal\getrefbykeydefault{topic:#2}{}{0.0}}\relax-1\relax}%
+  \refstepcounter{#1}\label{#3:#2}}
+\newcommand{\exercise}[2]{%
+  \refsteptopiccounter{sessionexercise}{#1}{exercise}%
+  \sessionsection{Exercise \thesessionexercise}{Exercise \thesessionexercise\ · #2}}
+
 \newcommand{\checkpoint}[1]{\textbf{Checkpoint}\enspace #1}
 \newcommand{\notebook}[1]{\textbf{Notebook}\enspace #1}
 % Navigation links and printed page numbers share the same frame label.
@@ -71,21 +98,23 @@
     #3
   \end{block}}
 
-\newcommand{\assignmentframe}[4][]{%
-  \begin{frame}[t]{#2}
+\NewDocumentCommand{\assignment}{O{} m m +m +m}{%
+  \refsteptopiccounter{sessionassignment}{#2}{assignment}%
+  \section{Assignment \thesessionassignment\ · #3}%
+  \begin{frame}[t]{Assignment \thesessionassignment\ · #3}
     \vspace{2mm}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{.51\textwidth}\raggedright
         \begin{enumerate}
           \item \textbf{Plan your trial}
-            \begin{itemize}#3\end{itemize}
+            \begin{itemize}#4\end{itemize}
         \end{enumerate}
       \end{column}
       \begin{column}{.46\textwidth}\raggedright
         \begin{enumerate}
           \setcounter{enumi}{1}
           \item \textbf{Check and submit your evidence}
-            \begin{itemize}#4\end{itemize}
+            \begin{itemize}#5\end{itemize}
         \end{enumerate}
       \end{column}
     \end{columns}

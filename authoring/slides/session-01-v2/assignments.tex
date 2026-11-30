@@ -3,11 +3,11 @@
 \begin{frame}[label=s01-submit]{How to submit}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.50\textwidth}\raggedright
-      \textbf{Take the kit home.} Complete Assignments 1.1–1.4 after class.
-      Bring the kit back to Session 2.\par\medskip
+      \textbf{Take the kit home.} Complete Assignments \ref*{topic:blink}–\ref*{topic:button} after class.
+      Bring the kit back to Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax.\par\medskip
       \textbf{Use your pair number.} Use $P$ from class to choose your settings
       and label your files. Check each assignment's evidence list.\par\medskip
-      \textbf{Submit in Moodle.} Open Session 1 and choose the matching
+      \textbf{Submit in Moodle.} Open Session \ref*{session:sto-session-01} and choose the matching
       assignment. Upload once per pair and topic. Check that Moodle lists
       the files for your group.\par\medskip
       \textbf{Deadline.} \sessiondeadline.
@@ -15,7 +15,7 @@
     \begin{column}{.46\textwidth}\raggedright
       \textbf{Name each file.}\par
       \code{s<session>-t<topic>-p<PP>-<content>.<ext>}\par
-      For pair 03 in Assignment 1.1, use \code{s01-t01-p03-blink.log}.\par\medskip
+      For pair 03 in Assignment \ref*{assignment:blink}, use \code{s01-t01-p03-blink.log}.\par\medskip
       \textbf{Show your real setup.} Put a paper note with your pair number
       in the photo. Include all evidence requested on the assignment slide.\par\medskip
       \textbf{Keep raw data.} Upload the original serial log as a file.
@@ -24,9 +24,8 @@
   \end{columns}
 \end{frame}
 
-\section[Assignment 1.1]{Assignment 1.1 · Give your program its own signature}
-\assignmentframe[\sessionrun]{Assignment 1.1 · Give your program its own signature}{
-  \item \textbf{Goal.} Prove that your firmware runs using your own blink code and its serial timestamps. Repeat \CoursePage{s01-exercise-1}{Exercise 1.1}.
+\assignment[\sessionrun]{blink}{Give your program its own signature}{
+  \item \textbf{Goal.} Prove that your firmware runs using your own blink code and its serial timestamps. Repeat \CoursePage{exercise:blink}{Exercise \ref*{exercise:blink}}.
   \item \textbf{Change.} Open \CourseProject{e01-blink}{e01-blink}. Edit PlatformIO \code{src/main.cpp}
     or Arduino \code{e01_blink.ino}. The starter line numbers match.
     \begin{itemize}
@@ -45,9 +44,8 @@
   \item \textbf{Done when.} Your start message names your pair. Each logged period agrees within \qty{+-10}{\milli\second} of your prediction.
 }
 
-\section[Assignment 1.2]{Assignment 1.2 · Swap the divider and check the energy budget}
-\assignmentframe[\sessionrun]{Assignment 1.2 · Swap the divider and check the energy budget}{
-  \item \textbf{Goal.} Calculate before you connect. Then check the LED and divider with your meter and ESP32. Repeat \CoursePage{s01-exercise-2}{Exercise 1.2}.
+\assignment[\sessionrun]{divider}{Swap the divider and check the energy budget}{
+  \item \textbf{Goal.} Calculate before you connect. Then check the LED and divider with your meter and ESP32. Repeat \CoursePage{exercise:divider}{Exercise \ref*{exercise:divider}}.
   \item \textbf{Change.} USB out. Clear the old divider and rebuild the
     \CourseTarget{s01-external-led}{LED loop} on A–E. Build the new divider
     on F–J. Keep both rail jumpers from the LED circuit.
@@ -81,9 +79,8 @@
     If the meter differs greatly, check the side of row 15 and shared \mbox{$-$ rail}.
 }
 
-\section[Assignment 1.3]{Assignment 1.3 · Predict and measure your own time constant}
-\assignmentframe[\sessionrun]{Assignment 1.3 · Predict and measure your own time constant}{
-  \item \textbf{Goal.} Separate the physical time constant $\tau$ from your choice of sampling interval. Repeat \CoursePage{s01-exercise-3}{Exercise 1.3}.
+\assignment[\sessionrun]{rc}{Predict and measure your own time constant}{
+  \item \textbf{Goal.} Separate the physical time constant $\tau$ from your choice of sampling interval. Repeat \CoursePage{exercise:rc}{Exercise \ref*{exercise:rc}}.
   \item \textbf{Change.} If the RC circuit is powered, wait for its done
     line. Check near \qty{0}{\volt} in DC volts: red on row 15 A–E and
     black on \mbox{$-$ rail}. Unplug USB before rebuilding the
@@ -113,9 +110,8 @@
     If the bracket is missing, check units and clipping, then repeat.
 }
 
-\section[Assignment 1.4]{Assignment 1.4 · Build a counter you can trust}
-\assignmentframe[\sessionrun]{Assignment 1.4 · Build a counter you can trust}{
-  \item \textbf{Goal.} Register every press once while your program keeps running. Repeat \CoursePage{s01-exercise-4}{Exercise 1.4}.
+\assignment[\sessionrun]{button}{Build a counter you can trust}{
+  \item \textbf{Goal.} Register every press once while your program keeps running. Repeat \CoursePage{exercise:button}{Exercise \ref*{exercise:button}}.
   \item \textbf{Change.} If the RC circuit is still in place, discharge it
     as shown on \CoursePage{s01-floating-button}{the button setup page}.
     With USB out, build that circuit, add the \CoursePage{s01-pullup}{external pull-up} and

@@ -1,6 +1,6 @@
-\sessionsection{s01-exercise-4}{Exercise 1.4}{Exercise 1.4 · Count every press once (e04-level, e04-edges, e04-debounce)}
+\exercise{button}{Count every press once (e04-level, e04-edges, e04-debounce)}
 \subsection[Electronics · Define the level]{Electronics · Give the button a defined level}
-\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-4}{Topic 1.4} you separated ghosts, bounce and blocking delays. Now wire a button and test all three.}{\CourseProject{e04-level}{e04-level}, \CourseProject{e04-edges}{e04-edges}, \CourseProject{e04-debounce}{e04-debounce}}{\classwork{Wire a pull-up, capture bounce and test stable presses.}{RC/Schmitt hardware demo.}}}]{Observe a floating button input}{\label{s01-floating-button}
+\tutorialframe[\sessionrun][{\exerciselead{In \CoursePage{s01-example-4}{Topic \ref*{topic:button}} you separated ghosts, bounce and blocking delays. Now wire a button and test all three.}{\CourseProject{e04-level}{e04-level}, \CourseProject{e04-edges}{e04-edges}, \CourseProject{e04-debounce}{e04-debounce}}{\classwork{Wire a pull-up, capture bounce and test stable presses.}{RC/Schmitt hardware demo.}}}]{Observe a floating button input}{\label{s01-floating-button}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Ghost presses · watch a floating input}
@@ -228,4 +228,4 @@
   \item You can accept stable presses and keep polling while the heartbeat~flashes.
   \item You can explain how hardware filtering and hysteresis deal with contact~bounce.
 }{Use these checks for dependable user inputs and event counters.}
-{Take the kit home for the \CourseTarget{s01-submit}{assignments}. Bring it back for Session 2, where the divider becomes a light sensor and you exchange data over I²C, SPI and~UART.}
+{Take the kit home for the \CourseTarget{s01-submit}{assignments}. Bring it back for Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax, where the divider becomes a light sensor and you exchange data over I²C, SPI and~UART.}

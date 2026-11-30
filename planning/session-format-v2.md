@@ -77,6 +77,17 @@ conflicts with a later section, this section wins for v2 sessions.
   the core/★ line. Follow with Code, optional exploration or demo, and
   Learned. Use the shared Before you start section for the two IDEs, optional
   terminal steps, bench setup and serial capture.
+- R16. Generate displayed session, topic, exercise and assignment numbers
+  in v2 slide sources from LaTeX metadata and labels. Use the existing lecture
+  number and the shared `\topic`, `\exercise` and `\assignment` commands.
+  Use stable topic keys. The exercise and assignment take their number from
+  the matching topic label. Use `\ref`, `\pageref` or `\CoursePage` for
+  cross-references. Keep numbers out of authored headings and link text.
+- R17. Use the native fh-ooe structure page switches and templates.
+  Course sources must not patch fh-ooe or Beamer internals at runtime.
+  Native section pages show the part title, short section subtitle,
+  shaded peer sections and the current section's subsections. Display
+  each section number once.
 - Put all installation routes before the fork-and-clone walkthrough. Show
   how to check that origin points to the student's own fork before opening
   the local starter.

@@ -1,7 +1,7 @@
 \part[Theory]{Topics in Theory}
 \withsectionpage
 
-\sessionsection{s01-topic-1}{Topic 1.1}{Topic 1.1 · Is my program running? – Prove which firmware runs on the board}
+\topic{blink}{Is my program running? – Prove which firmware runs on the board}
 \subsection[Problem · Unknown firmware]{Problem · A buoy runs unknown firmware}
 \storyframe{A buoy runs unknown firmware}
   {Your team updates a buoy that sends water readings to a dashboard, the screen where you see its data. The readings keep arriving, but someone has to take a boat out to check the update.}
@@ -85,13 +85,13 @@
     a pin.\par\medskip
     A steady light could come from the power LED or an output stuck HIGH. A
     pattern you chose identifies your code. You'll use the same idea as a
-    heartbeat LED that flashes regularly in Topic 1.4 and as a status LED on every
+    heartbeat LED that flashes regularly in Topic \ref*{topic:button} and as a status LED on every
     PCO node.
   \end{block}
-  \par\medskip \textbf{Next topic.} In Topic 1.2 you protect an LED and turn resistance into voltage.
+  \par\medskip \textbf{Next topic.} In Topic \ref*{topic:divider} you protect an LED and turn resistance into voltage.
 \end{frame}
 
-\sessionsection{s01-topic-2}{Topic 1.2}{Topic 1.2 · How much current may flow? – Protect an LED and turn resistance into voltage}
+\topic{divider}{How much current may flow? – Protect an LED and turn resistance into voltage}
 \subsection[Problem · A pin fails]{Problem · A plant monitor kills its LED pin and cannot read its sensor}
 \storyframe{A plant monitor kills its LED pin}
   {The on-board LED came with its resistor. Now you add your own LED and must choose that resistor yourself. On your plant monitor the LED connects straight to an output pin. It shines brightly for a day, then the pin stops working.}
@@ -176,10 +176,10 @@
       \vspace{3.4mm}\input{figures/led-voltage-loop}
     \end{column}
   \end{columns}
-  \par\medskip \textbf{Next topic.} In Topic 1.3 you will see why a voltage reading can take time to settle.
+  \par\medskip \textbf{Next topic.} In Topic \ref*{topic:rc} you will see why a voltage reading can take time to settle.
 \end{frame}
 
-\sessionsection{s01-topic-3}{Topic 1.3}{Topic 1.3 · Why does a reading need time? – Filter noise without hiding real changes}
+\topic{rc}{Why does a reading need time? – Filter noise without hiding real changes}
 \subsection[Problem · The dashboard lags]{Problem · A greenhouse dashboard lags behind the clouds}
 \storyframe{A greenhouse dashboard lags behind the clouds}
   {Your greenhouse light sensor uses a capacitor to smooth flicker. The dashboard now reacts seconds after clouds pass. Your log also misses short changes because it saves one reading every \qty{2}{\second}.}
@@ -272,10 +272,10 @@
       show a limit of the conversion rather than the full voltage change.
     \end{column}
   \end{columns}
-  \par\medskip \textbf{Next topic.} In Topic 1.4 you will turn a button press into a reliable event.
+  \par\medskip \textbf{Next topic.} In Topic \ref*{topic:button} you will turn a button press into a reliable event.
 \end{frame}
 
-\sessionsection{s01-topic-4}{Topic 1.4}{Topic 1.4 · Can I trust one press? – Turn a button into exactly one event}
+\topic{button}{Can I trust one press? – Turn a button into exactly one event}
 \subsection[Problem · Ghosts, doubles and misses]{Problem · A visitor counter counts ghosts, doubles and misses}
 \begin{frame}{A visitor counter counts ghosts, doubles and misses}
   \begin{columns}[c,onlytextwidth]
