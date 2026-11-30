@@ -12,11 +12,11 @@
 \setbeamertemplate{itemize item}{\textbullet}
 \setbeamertemplate{itemize subitem}{\textbullet}
 \setbeamertemplate{itemize subsubitem}{\textbullet}
-\input{session-01-v2/laws}
+\input{laws}
 % Line ranges select the firmware itself; teaching comments stay outside it.
 \newcommand{\excerpt}[4]{%
   \VerbatimInput[firstline=#2,lastline=#3,gobble=#4,fontsize=\small,
-    xleftmargin=0pt]{../session-01/firmware/#1/src/main.cpp}}
+    xleftmargin=0pt]{../firmware/#1/src/main.cpp}}
 \input{figures/workshop-circuits}
 \input{figures/session-01-breadboards}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
@@ -27,7 +27,7 @@
 \withlecturepage\nopartpage\nosectionpage
 % The section title already carries its course number.
 \setbeamertemplate{section in toc}[ball unnumbered]
-\newcommand{\boardresource}{../../STO/sessions/session-01/resources/board-photo-and-pinout/}
+\newcommand{\boardresource}{../../../STO/sessions/session-01/resources/board-photo-and-pinout/}
 \newcommand{\waterfigure}{\includegraphics[height=7.0cm,width=\linewidth,keepaspectratio]{assets/water-monitoring-system.png}}
 \newcommand{\demostar}{\texorpdfstring{\ensuremath{\bigstar}}{\unichar{9733}}}
 \newcommand{\toolguide}[2]{%
@@ -46,11 +46,11 @@
 \newcommand{\railjumpers}{%
   M–F: red 3V3 pin to \mbox{$+$ rail}; black GND pin to \mbox{$-$ rail}.}
 \newcommand{\benchphoto}[2]{%
-  \IfFileExists{../../STO/sessions/session-01/resources/photos/#1.jpg}{%
-    \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../STO/sessions/session-01/resources/photos/#1.jpg}%
+  \IfFileExists{../../../STO/sessions/session-01/resources/photos/#1.jpg}{%
+    \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../../STO/sessions/session-01/resources/photos/#1.jpg}%
   }{%
-    \IfFileExists{../../STO/sessions/session-01/resources/photos/#1.png}{%
-      \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../STO/sessions/session-01/resources/photos/#1.png}%
+    \IfFileExists{../../../STO/sessions/session-01/resources/photos/#1.png}{%
+      \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../../STO/sessions/session-01/resources/photos/#1.png}%
     }{#2}}}
 \newcommand{\sessiondeadline}{\mbox{Thu, 10 Dec 2026, 23:59} (Europe/Vienna)}
 \newcommand{\sessionhandin}[1]{%
@@ -97,21 +97,21 @@
   Before class, complete the \CoursePage{s01-prework}{home checklist}.
   Use PlatformIO in VS Code. Arduino IDE is supported. \demostar\ PlatformIO CLI is optional.
 \end{frame}
-\input{session-01-v2/parts}
+\input{parts}
 \withpartpage
-\input{session-01-v2/tool-setup}
-\input{session-01-v2/theory}
+\input{tool-setup}
+\input{theory}
 \part{Exercises}
 \withsectionpage
-\input{session-01-v2/before-exercises}
-\input{session-01-v2/exercise-1}
-\input{session-01-v2/exercise-2}
-\input{session-01-v2/exercise-3}
-\input{session-01-v2/exercise-4}
+\input{before-exercises}
+\input{exercise-1}
+\input{exercise-2}
+\input{exercise-3}
+\input{exercise-4}
 \nosectionpage
-\input{session-01-v2/assignments}
+\input{assignments}
 % Wrap-up is outside the topics listed on the native lecture opening.
 \stepcounter{lecture}
 \nopartpage
-\input{session-01-v2/wrap-appendix}
+\input{wrap-appendix}
 \end{document}

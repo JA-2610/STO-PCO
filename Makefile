@@ -16,7 +16,7 @@ LATEX = cd authoring/slides && TEXINPUTS="$$PWD/style//:" latexmk -pdf -interact
 .PHONY: slides session-01
 session-01:
 	mkdir -p "$(SESSION01_BUILD)"
-	$(LATEX) session-01-v2/session-01.tex
+	cd authoring/session-01/slides && TEXINPUTS="$(abspath authoring/slides):$(abspath authoring/slides/style)//:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(SESSION01_BUILD))" session-01.tex
 	cp "$(SESSION01_BUILD)/session-01.pdf" STO/sessions/session-01/session-01.pdf
 slides: session-01 session-02
 	$(LATEX) iot-foundations-lecture.tex
