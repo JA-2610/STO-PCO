@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.8,transform shape,>=stealth,
+  stage/.style={draw,rounded corners,align=center,minimum height=1cm,inner sep=6pt}]
+  \node[stage] (src) at (0,0) {\texttt{main.cpp}};
+  \node[stage] (build) at (3,0) {Build};
+  \node[stage] (upload) at (6,0) {Upload\\USB-C};
+  \node[stage] (board) at (10.5,0) {ESP32\\\texttt{setup()} once\\\texttt{loop()} forever};
+  \node[stage] (monitor) at (3,-2.3) {Laptop serial monitor\\115200 baud};
+  \draw[->] (src)--(build);
+  \draw[->] (build)--(upload);
+  \draw[->] (upload)--(board);
+  \draw[->] (board.south)|-(monitor.east);
+\end{tikzpicture}

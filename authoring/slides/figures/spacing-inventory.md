@@ -7,24 +7,24 @@ Spacing definitions are authoritative in [AGENTS.md](../../../AGENTS.md), under
 "Circuit spacing and review". This inventory identifies the pairs and records
 the review; it does not maintain a second set of spacing constants.
 
-## Current lecture placements
+## Session 1 v2 placements
 
-The lecture uses conceptual figures to teach the circuit laws and signal behaviour.
-Practical wiring figures appear in the workshop and its embedded companion slides.
-The course overview links to the separate session lecture; it contains no circuit
-placements or full session material.
+[Slide-to-figure assignment](../../../planning/session-format-v2.md). The transferred drawings retain their source geometry. The five new figures contain no circuit symbols.
 
-| Family | Session 1 lecture pages |
-| --- | --- |
-| GPIO voltage-loop model | 13–14 |
-| Loaded-divider current balance and conceptual divider | 15–16 |
-| Changeover switch model | 24 |
-| Pull-up and RC/Schmitt models | 33, 36 |
+- **[divider-adc-model](divider-adc-model.tex)** — R1/R2 spacing, tap and paired ADC/GND terminals.
+- **[pullup-model](pullup-model.tex)** — Pull-up, switch, source and GPIO return.
+- **[e01-gpio-timing](e01-gpio-timing.tex)** — Aligned ideal GPIO23 levels and intervals.
+- **[contact-bounce](contact-bounce.tex)** — Illustrative S1 contact on a millisecond axis.
+- **[acceptance-timing](acceptance-timing.tex)** — Raw candidate and accepted levels on a shared clock.
+- **[debounce-signals](debounce-signals.tex)** — Contact, capacitor and GPIO33, with illustrative thresholds.
+- **[breadboard-strips](breadboard-strips.tex)** — Continuity within two five-hole strips.
+- **[block-map](block-map.tex)** — Four independent blocks and GPIO names.
+- **[build-flow](build-flow.tex)** — USB upload and serial return path.
+- **[led-iu-sketch](led-iu-sketch.tex)** — Illustrative LED voltage/current working point.
+- **[rc-sampling](rc-sampling.tex)** — Calculated capacitor samples and ADC limits.
+- **[rc-tau-compare](rc-tau-compare.tex)** — Calculated crossings of the 63% level.
 
-Except for the revised GPIO output-model enclosure below, the theory figures retain their previous geometry. The current review checked
-the rendered schematic, arrows, labels and surrounding text on every listed page.
-The removed course-comparison slide also shifts subsequent workshop and companion
-placements by one page; their circuit geometry is unchanged.
+## Historical circuit reviews
 
 ## GPIO output-model enclosure: pair inventory before revision
 

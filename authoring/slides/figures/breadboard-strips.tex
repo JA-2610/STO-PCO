@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=0.85cm,y=0.8cm]
+  \draw[gray,line width=2pt] (0,0)--(4,0) (6,0)--(10,0);
+  \foreach \x/\label in {0/A,1/B,2/C,3/D,4/E,6/F,7/G,8/H,9/I,10/J}{
+    \draw[fill=white] (\x,0) circle (0.08);
+    \node[above] at (\x,0.2) {\label};
+  }
+  \node[below] at (2,-0.2) {one connected strip};
+  \node[below] at (8,-0.2) {another connected strip};
+  \node at (5,0) {gap};
+\end{tikzpicture}
