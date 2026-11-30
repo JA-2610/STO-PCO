@@ -37,8 +37,8 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             text = text.replace(before, after)
         project = generated / name
         sketch_name = name.replace("-", "_")
-        filters = "monitor_filters = log2file" if source.parents[1].name in {"e03-rc", "e04-edges"} else ""
-        settings = template.replace("@monitor_filters@", filters).rstrip() + "\n"
+        capture = source.parents[1].name in {"e03-rc", "e04-edges"}
+        settings = template + ("monitor_filters = log2file\n" if capture else "")
         files = {
             "src/main.cpp": text,
             "platformio.ini": settings,
