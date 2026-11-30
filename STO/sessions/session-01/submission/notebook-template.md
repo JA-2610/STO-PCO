@@ -15,13 +15,17 @@ Enter predictions first. Record actual observations with units. Mark each trial 
 
 ## E01 · Identify the running program
 
-| Trial | Predicted cycles / 10 s or symptom | Observed cycles or symptom | ON / OFF intervals (ms) and banner | Result |
+| Trial | Predicted pulses per group and period, or serial symptom | Observed pulses and period, or serial symptom | ON / short OFF / long dark intervals (ms) and exact banner | Result |
 | --- | --- | --- | --- | --- |
-| Baseline 500/500 ms | | | | |
-| OFF_MS = 1500, edited banner | | | | |
-| Monitor at 9600, then 115200 | | | | |
+| VERSION = 1 | | | | |
+| VERSION = 3 | | | | |
+| Monitor at 9600 baud, then restored to 115200 | | | | |
 
-Build result, wiring prediction and recovery:
+The long dark interval includes the final short OFF interval and the group pause.
+Use consecutive timestamps to compare them. Record the board, port, Build
+and Upload results and the GPIO you used. If you used the external GPIO23
+fallback, record why and how you wired it. Explain what changed when you
+broke and repaired the serial link.
 
 ## E02 · LED loop and divider
 
@@ -29,7 +33,7 @@ Build result, wiring prediction and recovery:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 330 Ω, red LED | | | | | | | |
 
-| R1 / R2 | REPORT_MS | Actual supply (V) | Predicted tap (V) | Meter (mV) | ADC (mV) | Difference (mV) | Observed interval (ms) | Result |
+| R1 / R2 | REPORT_MS | Actual supply (V) | Predicted tap (V) | Meter (mV) | ADC (mV) | ADC minus meter (mV) | Observed interval (ms) | Result |
 | --- | ---: | --- | --- | --- | --- | --- | --- | --- |
 | 10 kΩ / 10 kΩ | 500 | | | | | | | |
 | 10 kΩ / 10 kΩ | 100 | | | | | | | |
@@ -39,11 +43,11 @@ Which change affected timing? Which affected voltage?
 
 ## E03 · Read the time constant
 
-| R, C = 100 µF | SAMPLE_MS / PHASE_MS | Predicted τ (s) | Samples bracketing 2.09 V (ms, mV) | Estimated τ (s) | Clipping or other limitation | Result |
-| --- | --- | --- | --- | --- | --- | --- |
-| 10 kΩ | 20 / 6000 | | | | | |
-| 10 kΩ | 200 / 6000 | | | | | |
-| 22 kΩ | 20 / 12000 | | | | | |
+| R, C = 100 µF | SAMPLE_MS / PHASE_MS | Predicted τ (s) | GPIO18 HIGH (V) | Samples bracketing 63.2% of the step (ms, mV) | Estimated τ (s) | Clipping or other limitation | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 10 kΩ | 20 / 6000 | | | | | | |
+| 10 kΩ | 200 / 6000 | | | | | | |
+| 22 kΩ | 20 / 12000 | | | | | | |
 
 Keep `rc-10k.csv`, `rc-10k.svg`, `rc-22k.csv` and `rc-22k.svg` beside this notebook. Explain the effect of sampling interval versus resistance:
 

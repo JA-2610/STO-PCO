@@ -16,4 +16,4 @@ results/session-01/
 └── edges.txt
 ```
 
-Compare both raw RC files with their labelled plots. Keep actual phase timestamps, units, sample settings and observed clipping. Save the falling-edge count, overflow flag and timestamp rows in the edge dump. Finish the E01–E04 tables, identify the supplied firmware revision and your edits, then push and submit one link to this session commit.
+Compare both raw RC files with their labelled plots. Copy the CSV header and numeric rows from each named Monitor log. Keep the actual phase timestamps, units, sample settings and observed clipping. Save the falling-edge count, overflow flag and timestamp rows in the edge dump. Finish the E01–E04 tables, identify the supplied firmware revision and your edits, then push and submit one link to this session commit.

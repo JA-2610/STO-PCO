@@ -1,6 +1,6 @@
 # STO sessions
 
-**[Course introduction](../introduction/README.md)** — Start here on your first visit, then choose your session below. Session 1 uses one deck and a notebook. Sessions 2–6 retain the legacy three-PDF format until migration.
+**[Course introduction](../introduction/README.md)** — Start here on your first visit, then choose your session below. Session 1 uses one tutorial deck and one notebook. You verify the on-board blink code, wire an LED and a divider, record capacitor charging and count reliable button presses. Sessions 2–6 retain the legacy three-PDF format until migration.
 
 | Session | Date | Time | Status | Material |
 | --- | --- | --- | --- | --- |

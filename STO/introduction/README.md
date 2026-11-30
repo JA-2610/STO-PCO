@@ -1,6 +1,6 @@
 # Course introduction
 
-1. **[Course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)** — See how STO prepares you for PCO and what each session covers.
+1. **[Course lecture overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf)** — Meet Volker Christian, explore an example PCO system and see what you will do in all six STO sessions.
 2. **[Workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf)** — Follow the sequence of a lab, from your first prediction to the live check.
 3. **[Set up your working copy](#get-the-material-from-github)** — Fork the course repository and clone your fork before class.
 4. **[Session index](../sessions/README.md)** — Choose the current session when your working copy is ready.
@@ -9,8 +9,9 @@
 
 1. **[PlatformIO for VS Code](https://platformio.org/install/ide?install=vscode)** — Install Visual Studio Code and its PlatformIO IDE extension on the laptop you will bring.
 2. **[Fork and clone instructions](#get-the-material-from-github)** — Fork the course repository on GitHub, then clone your fork to that laptop.
-3. **[Blink starter](../sessions/session-01/projects/e01-blink/)** — In PlatformIO open `STO/sessions/session-01/projects/e01-blink` from the local clone. Run **Build** once and look for **SUCCESS**. The board can stay unplugged.
-4. **[Session 1 material](../sessions/session-01/README.md)** — Bring the ESP32 board, a data-capable USB-C cable and the laptop with the successful build.
+3. **[Blink starter](../sessions/session-01/projects/e01-blink/)** — In VS Code choose **File → Open Folder** and open `STO/sessions/session-01/projects/e01-blink` from the local clone. Click the PlatformIO **✓ Build** icon in the status bar and look for **[SUCCESS]** in Terminal. The board can stay unplugged.
+4. **Check Python 3.** In VS Code choose **Terminal → New Terminal** and run `python3 --version` (on Windows, `py --version`). You will use it to plot the capacitor response.
+5. **[Session 1 material](../sessions/session-01/README.md)** — Bring the ESP32 board, a data-capable USB-C cable and the laptop with the successful build.
 
 ## Get the material from GitHub
 
@@ -34,7 +35,7 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## How to work through a session
 
-**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four blocks and record checkpoints in the session notebook. A1a shows the pinout and A1b lists the kit.
+**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four topics and record the checkpoints in one notebook. You start by identifying a program from its on-board LED blink code and serial start message. The appendix has the board pinout, pair kit and workflow fixes.
 
 ### Sessions using the legacy three-PDF format
 

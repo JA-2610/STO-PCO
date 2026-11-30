@@ -1,6 +1,33 @@
 # Session 1 validation
 
-The [slide and figure assignment](../../planning/session-format-v2.md#session-1-slide-and-figure-assignment) covers the 47-page revision 1c. On 30 November 2026, the session and complete slide builds, debounce and timer-wrap logic checks, and format check passed. The session bookmarks open the four problem stories on pages 4, 13, 23 and 32. The board slide opens the full-width pinout on page 45.
+## Revision 1d
+
+Session 1 has 50 pages, with native master, session and topic openings. The
+16-page course overview uses the same three introduction frames. The final
+slide builds, normal and rollover debounce checks, and format check passed.
+The build logs contained no overfull boxes.
+
+All 66 pages were inspected after rendering at 110 dpi. Eight Code slides
+were checked against the canonical excerpts and 20 expected serial strings
+or example rows were matched to the print statements. The fresh student read
+led to clearer circuit handoffs, monitor actions, blink timing, RC evidence
+and button trials. The prose scan found no split quantities, hanging operators,
+single-word last lines or hyphenation. Tables, plot labels and literal code
+produce text-extraction flags.
+
+Both blink variants compiled in both source layouts using PlatformIO's
+Arduino toolchain. A host run checked the version banners, pulse counts and
+calculated group periods. The 17 generated sketch/source pairs and ZIP entries
+match, and a synthetic raw monitor log produced an RC plot.
+
+Internal PDF destinations and local student README links resolve. The
+public Session 1 deck and notebook-template links require publication of
+those paths on main. The physical checks remain in the
+[instructor guide](instructor-guide.md#instructor-bench-and-rehearsal).
+
+## Revision 1c
+
+Revision 1c had 47 pages. On 30 November 2026, the session and complete slide builds, debounce and timer-wrap logic checks, and format check passed. The session bookmarks open the four problem stories on pages 4, 13, 23 and 32. The board slide opens the full-width pinout on page 45.
 
 Reviewed all 47 session pages and four workshop-guide pages at 110 dpi. Both revised publications build without overfull boxes. The rendered session has all 21 teaching laws on the formula sheet and 11 Code slides with 1–10 source lines apiece. The excerpts select original firmware lines at build time. Checked the serial formats against the print calls and the base-project links against the repository. The number/unit, operator, single-word-ending and hyphenation review found no prose breaks. The circuit polarity labels, stacked divider fraction and separate unit-table rows produce text-extraction flags on pages 14, 15, 17, 27 and 44. Zoom checks on pages 14, 24 and 33 confirmed sans-serif units, including the resistance symbol.
 

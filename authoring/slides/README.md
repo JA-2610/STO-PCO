@@ -1,13 +1,13 @@
 # IoT Foundations slides
 
-- **[Course overview](iot-foundations-lecture.tex)** — Edit the course map, the STO–PCO introduction and session summaries.
+- **[Course overview](iot-foundations-lecture.tex)** — Edit the session summaries. The [shared introduction](course-introduction.tex) supplies the lecturer, STO–PCO example and six-session map in both the overview and Session 1.
 - **[Workshop guide](iot-foundations-workshop.tex)** — Maintain the reading and submission routes for both formats.
 
 ## First session
 
-- **[Session deck source](session-01-v2/session-01.tex)** — The native session opening leads into four block files, wrap-up and appendix.
+- **[Session deck source](session-01-v2/session-01.tex)** — The master title and shared introduction lead to the native session opening, four topic files, formula sheet and appendix.
 - **[Reusable tutorial layout](session-layout.tex)** — Keep tutorial actions, the assigned figure or output, checkpoint and notebook together.
-- **[Session format and figure assignment](../../planning/session-format-v2.md)** — Check the page budget and the owner’s slide plan.
+- **[Session format and page plan](../../planning/session-format-v2.md)** — Check the page budget and the owner’s slide plan.
 - **[Figure inventory](figures/README.md)** — Reuse the conceptual and practical diagrams at their specified scale.
 - **[Student entry](../../STO/sessions/session-01/README.md)** — Open the deck, notebook and projects.
 
