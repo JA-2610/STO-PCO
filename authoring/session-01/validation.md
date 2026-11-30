@@ -1,5 +1,18 @@
 # Session 1 validation
 
+## Revision 1f
+
+The 64-page deck adds one Moodle assignment after Learned in each topic.
+The quantity-only kit list follows the session introduction. Each assignment
+uses the listed parts, including a camera for the setup photo.
+
+Reference variants for pair numbers 3 and 4 compiled in both PlatformIO
+(Espressif32 6.4.0, esp32dev) and Arduino CLI 1.6.0 (ESP32 core 2.0.11,
+ESP32 Dev Module). The unmodified e02-led and e04-edges starters also
+compiled in both tools. The reference sources and binaries were discarded.
+These were compile checks. The tolerances and physical evidence remain
+open bench checks in the [instructor guide](instructor-guide.md#instructor-bench-and-rehearsal).
+
 ## Revision 1e
 
 The 60-page deck uses native nested LaTeX lists on the setup and tutorial
