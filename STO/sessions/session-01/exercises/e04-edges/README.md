@@ -1,8 +1,8 @@
-# e04-edges · Starter
+# e04-edges
 
-External pull-up; bounded falling-edge capture; `a` arm, `d` dump. Use the wiring and test in the E04 exercise.
+**Exercise 1.4 · Count every press once**
 
-- **[PlatformIO project settings](platformio.ini)** — Open this project folder in VS Code to work with the [program](src/main.cpp). Build, upload and monitor at 115200 baud.
-- **[Arduino IDE sketch](arduino/e04_edges/e04_edges.ino)** — Open the sketch in Arduino IDE. Select ESP32 Dev Module, Arduino-ESP32 2.0.11 and your board's port. Verify, upload and open the Serial Monitor at 115200 baud.
+Use this starter with the external pull-up to capture falling edges at GPIO32 as microsecond timestamps. Send `a` to arm, press and release ten times, then send `d` to see the count and check for bounce.
 
-With PlatformIO Monitor open, look for `Logging an output to`. This is the full path to the new `logs/device-monitor-YYMMDD-HHMMSS.log` file under the project. Close Monitor with Ctrl+C after collecting the data. In Arduino IDE, copy the Serial Monitor output to a file yourself.
+[PlatformIO settings](platformio.ini) · [C++ program](src/main.cpp) ·
+[Arduino sketch](arduino/e04_edges/e04_edges.ino) · [Toolchain steps](../README.md)

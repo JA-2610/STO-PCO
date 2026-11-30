@@ -6,7 +6,7 @@ your main toolchain. **Arduino IDE** is the supported alternative.
 the compiled program to the ESP32.
 
 Install your toolchain, Python 3 and Git. Fork and clone the course repository,
-check origin, then build e01-blink with USB unplugged. The first build can
+check origin, then build e01-blink. Building needs no connected board. The first build can
 download several hundred MB. Leave it time to finish before class.
 The [project index](exercises/README.md) links both source layouts.
 
@@ -103,13 +103,18 @@ and retry. You can now run the same commands inside or outside VS Code.
 4. Work inside the clone. Open its folder with `platformio.ini` for PlatformIO
    or the matching `.ino` in Arduino IDE. Save edits in that working copy.
 
-In your clone, create `results/session-01/`. Copy the
-[notebook template](notebook-template.md) there as `README.md`.
-Use it to record the course source revision and your changes. To save your work to your fork from a terminal in your clone, run
-`git status`, stage `git add results/session-01`, commit with
-`git commit -m "Record Session 1 trials"`, then run `git push`. For your first
-push on a new branch, use the upstream command Git prints. In VS Code you can
-stage, commit and push from Source Control. If Git prompts for a commit identity, use your coursework alias and the
+Once you have your pair number P in class, copy the
+[notebook template](notebook-template.md) in your clone to
+`STO/sessions/session-01/notebook/p<PP>/README.md`. For pair 3, use `STO/sessions/session-01/notebook/p03/README.md`.
+Keep your ungraded readings and plots beside it. Copy raw serial text for the
+notebook as `.txt`; use the assignment checklist when a graded run needs
+another extension.
+
+In VS Code, stage the notebook files in **Source Control**, click **Commit**,
+then **Sync Changes**. From the clone root, the terminal equivalent for pair 3
+is `git add STO/sessions/session-01/notebook/p03`, `git commit -m "Record Session 1 trials"`,
+then `git push`. Use your own pair folder. For the first push on a new branch,
+use the upstream command Git prints. If Git prompts for a commit identity, use your coursework alias and the
 GitHub-provided no-reply address from **Settings → Emails**. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
@@ -120,7 +125,7 @@ for the assignments and bring it back to Session 2.
 
 ## Build and run the same blink program
 
-At home, stop after one successful build with USB unplugged. After Topics 1.1–1.4 and the break, use these upload and monitor steps in Before you start. Then start Exercise 1.1.
+At home, stop after one successful build. You can build without connecting the board. After Topics 1.1–1.4 and the break, use these upload and monitor steps in Before you start. Then start Exercise 1.1.
 Build or Verify compiles the code. Upload writes the compiled program to the
 board. Monitor shows the text the running program sends back.
 
@@ -141,15 +146,15 @@ board. Monitor shows the text the running program sends back.
    the **Monitor** plug. For another upload, close Monitor first and reopen it
    after Upload. The starter uses **115200 baud**, the speed of
    the serial link, from `platformio.ini`.
-3. In Monitor, press **RST** on the board. Look for
-   `E01 blink code: version 1 on GPIO2` and then timestamped `on` and `off`
-   rows. To release the port, press **Ctrl+C** in Monitor or click its
+3. In Monitor, press **RST** on the board. Keep the
+   `E01 blink code: version 1 on GPIO2` banner as your Exercise 1.1 baseline.
+   Look for the timestamped `on` and `off` rows. To release the port, press **Ctrl+C** in Monitor or click its
    terminal trash icon. To switch projects, open the next project folder.
 
 ### Run the equivalent terminal commands
 
 From your clone, use the PlatformIO terminal or the system terminal you
-configured above. With USB unplugged, change into the starter and build.
+configured above. Change into the starter folder and build. You do not need a connected board.
 
 ```sh
 cd "STO/sessions/session-01/exercises/e01-blink"
@@ -177,12 +182,12 @@ change to its project folder before running these commands.
 1. Choose **File → Open** and open
    `STO/sessions/session-01/exercises/e01-blink/arduino/e01_blink/e01_blink.ino`.
    Check **Tools → Board** for **ESP32 Dev Module**. Click **✓ Verify**
-   with USB unplugged. The bottom **Output** pane should report the compiled
+   without needing a connected board. The bottom **Output** pane should report the compiled
    sketch size. If Verify fails, check the first error, board and core version.
 2. Connect the board, choose its new **Tools → Port** entry, then click
    **→ Upload**. When the IDE reports **Done uploading**, choose
    **Tools → Serial Monitor**, set **115200 baud**, and press **RST**.
-   Look for the same banner and timestamps. To send `a` or `d` for
+   Keep the same version 1 banner as your Exercise 1.1 baseline. To send `a` or `d` for
    Exercise 1.4, select **No line ending**, type in the monitor input and press **Enter**.
 3. Edit the setting named in the deck in your `.ino`. Its contents match
    `src/main.cpp`, including the cited line numbers. Save, Verify and Upload
@@ -274,8 +279,7 @@ if the CLI reports an unsupported port option.
   the PlatformIO VS Code or terminal monitor, or use Arduino IDE with
   No line ending. Arduino CLI capture is for output-only trials.
 
-Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
-notebook. Record the source version, settings, expected and observed results.
+Keep the CSVs, SVGs and `edges.txt` beside `STO/sessions/session-01/notebook/p<PP>/README.md` in your own pair folder. Record the source version, settings, expected and observed results.
 Use the [submission checklist](assignments/README.md) for your graded assignment files.
 
 ### Plot without Python

@@ -55,10 +55,10 @@
   before committing (most phones: share without location).}
 \newcommand{\assignmentfiles}[1]{%
   #1 Include a setup photo. \setupphotorule\space
-  Push to \expanded{\noexpand\code{assignment-\thesessionassignment/p<PP>/}}
-  in the \CourseTarget{s01-submit}{session assignment directory}.
+  Commit and push from \CourseTarget{s01-submit}{\code{assignments/}}%
+  \allowbreak\expanded{\noexpand\code{assignment-\thesessionassignment/p<PP>/}}.
   Upload no personal data (GDPR/DSG).
-  See the \mbox{\sessionhandin[assignment-\thesessionassignment/README.md]{assignment checklist}.}}
+  See \CourseTarget{s01-log-workflow}{serial capture} and the \mbox{\sessionhandin[assignment-\thesessionassignment/README.md]{assignment checklist}.}}
 \newcommand{\tryagain}[1]{\mbox{\textbf{If not:}} #1}
 
 \date{1 December 2026}
@@ -77,8 +77,7 @@
       the circuit. The coder edits, builds and uploads. Swap roles each time.\par\medskip
       \textbf{Notebook.} Copy the
       \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/notebook-template.md}{notebook template}
-      to \code{results/session-01/README.md} in your clone. Save the
-      ungraded notebook and tutorial captures to your fork. Collect fresh
+      to \code{STO/sessions/session-01/notebook/}\allowbreak\code{p<PP>/README.md} in your clone. Use your pair folder, e.g.\ \code{p03}. Save the notebook and captures to your fork. Collect fresh
       evidence for your assignments.\par\medskip
       \textbf{Live check.} Each partner shows the board and port, uploads
       and demonstrates a predicted change. Mark a missed check Pending

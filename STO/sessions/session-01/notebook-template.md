@@ -1,5 +1,9 @@
 # Session 1 notebook
 
+Save this file in your fork as `STO/sessions/session-01/notebook/p<PP>/README.md`.
+Replace `p<PP>` with your pair folder, for example `p03`. Save raw notebook
+captures as plain-text `.txt` or `.csv` files beside this README.
+
 - Date and pair number P:
 - Course firmware commit or release:
 - Board, port, IDE/platform version and serial speed:
@@ -13,7 +17,7 @@ Record builder and coder as partner A/B. Enter predictions first. Record actual 
 | Exercise 1.3 | | | e03-rc |
 | Exercise 1.4 | | | e04-level, e04-edges, e04-debounce |
 
-## Exercise 1.1 · Identify the running program
+## Exercise 1.1 · Prove which firmware runs
 
 | Trial | Predicted pulses per group and period, or serial symptom | Observed pulses and period, or serial symptom | ON / short OFF / long dark intervals (ms) and exact banner | Result |
 | --- | --- | --- | --- | --- |
@@ -27,7 +31,7 @@ and Upload results and the GPIO you used. If you used the external GPIO23
 fallback, record why and how you wired it. Explain what changed when you
 broke and repaired the serial link.
 
-## Exercise 1.2 · LED loop and divider
+## Exercise 1.2 · Protect an LED, read a divider
 
 | GPIO23 steady HIGH | Predicted current (mA) | U_GPIO (V) | U_R (V) | U_LED (V) | U_R / 330 Ω (mA) | Loop residual (V) | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +45,7 @@ broke and repaired the serial link.
 
 Which change affected timing? Which affected voltage?
 
-## Exercise 1.3 · Read the time constant
+## Exercise 1.3 · Record and read a charging curve
 
 | R, C = 100 µF | SAMPLE_MS / PHASE_MS | Predicted τ (s) | GPIO18 HIGH (V) | Samples bracketing 63.2% of the step (ms, mV) | Estimated τ (s) | Clipping or other limitation | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +55,7 @@ Which change affected timing? Which affected voltage?
 
 Keep `rc-10k.csv`, `rc-10k.svg`, `rc-22k.csv` and `rc-22k.svg` beside this notebook. Explain the effect of sampling interval versus resistance:
 
-## Exercise 1.4 · Count presses while the heartbeat runs
+## Exercise 1.4 · Count every press once
 
 | Input mode | Prediction | Released level | Pressed level | Result |
 | --- | --- | --- | --- | --- |
@@ -79,8 +83,8 @@ Explain one difference between raw edges, accepted presses and missed taps:
 
 | Partner | Board/port, build and upload | Predicted change and observed result | Live check status |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| A | | | |
+| B | | | |
 
 Fault investigated, recovery and remaining pending work:
 

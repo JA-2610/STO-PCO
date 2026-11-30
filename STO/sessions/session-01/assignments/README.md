@@ -13,7 +13,7 @@ pair number in the folder and file names identifies your pair.
    [session slides](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf).
    Predict first, compare with what happens and try the suggested check if it differs.
 2. **Notebook.** Copy the [template](../notebook-template.md) to
-   `results/session-01/README.md` in your GitHub fork. Keep your readings, logs and
+   `STO/sessions/session-01/notebook/p<PP>/README.md` in your GitHub fork. Use your own pair folder. Keep your readings, raw serial text and
    plots there as you work. The notebook is your ungraded record. Its assignment
    sections give you text to copy into the graded results files.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates one

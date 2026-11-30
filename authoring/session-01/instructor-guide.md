@@ -24,7 +24,7 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 Give pairs the core path first. Fast pairs can try a starred comparison
 or the hardware demo. In the practical block both partners show the board
 and port, upload and demonstrate a predicted change. Check the ungraded
-notebook for readings with units, the RC captures and plots and the edge dump.
+notebook at `STO/sessions/session-01/notebook/p<PP>/README.md` for readings with units, the RC captures and plots and the edge dump.
 Mark missing trials or live checks Pending.
 
 ## Run sheet

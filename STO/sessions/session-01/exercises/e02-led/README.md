@@ -1,6 +1,8 @@
-# e02-led · Starter
+# e02-led
 
-Wire the external LED to GPIO23 through 330 Ω as shown in Exercise 1.2. The starter holds GPIO23 HIGH for steady voltage measurements.
+**Exercise 1.2 · Protect an LED, read a divider**
 
-- **[PlatformIO project settings](platformio.ini)** — Open this project folder in VS Code to work with the [program](src/main.cpp). Build, upload and monitor at 115200 baud.
-- **[Arduino IDE sketch](arduino/e02_led/e02_led.ino)** — Open the sketch in Arduino IDE. Select ESP32 Dev Module, Arduino-ESP32 2.0.11 and your board's port. Verify, upload and open the Serial Monitor at 115200 baud.
+Use this starter to hold GPIO23 HIGH while you measure the external LED and its 330 Ω series resistor. Follow the deck’s wiring with USB out, then expect steady light and voltage drops that add to the output voltage.
+
+[PlatformIO settings](platformio.ini) · [C++ program](src/main.cpp) ·
+[Arduino sketch](arduino/e02_led/e02_led.ino) · [Toolchain steps](../README.md)

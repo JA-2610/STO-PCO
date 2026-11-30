@@ -133,7 +133,8 @@ conflicts with a later section, this section wins for v2 sessions.
   or splitting slides. Preserve the body text size.
 - One project per block where possible, with constants students change.
   Distribute the starters used in the deck and guides. Show any changes as tutorial steps.
-- One notebook per session: `results/session-NN/README.md`, created from a
+- One notebook per pair and session at
+  `STO/sessions/session-NN/notebook/p<PP>/README.md`, created from a
   supplied template with prefilled tables, plus the plots/CSV it lists. Keep this
   ungraded working record in the GitHub fork. Each partner shows the board and
   port, uploads and demonstrates a predicted change in class. Submit graded

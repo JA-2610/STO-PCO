@@ -1,33 +1,54 @@
 # Session 1 · Physical circuits and ESP32 behaviour
 
-On 1 December 2026 you will identify firmware from its on-board LED blink code and serial start message, wire an external LED and a divider, record capacitor charging and count reliable button presses. Before class, install your tools, clone your fork and successfully build Blink at home with USB unplugged. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a USB-C data cable and your laptop.
+**[Open the Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** for 1 December 2026.
+You will identify running firmware, wire an LED and divider, record capacitor
+charging and count reliable button presses.
 
-1. **[Install your toolchain and build Blink](setup.md)** — Use PlatformIO in VS Code. Arduino IDE is the supported alternative. PlatformIO CLI is optional. Install Python and Git, fork and clone the repository, then build with USB unplugged. The guide also covers serial capture.
-2. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — We cover Topics 1.1–1.4 together, then take a break. Open Before you start for bench setup and serial capture. Do Exercises 1.1–1.4 in pairs and take the kit home for Assignments 1.1–1.4. Bring it back to Session 2.
-3. **[Notebook template](notebook-template.md)** — Copy it to `results/session-01/README.md` in your fork and fill in the tables as you work.
-4. **[Submission checklist](assignments/README.md)** — Collect the files for Assignments 1.1–1.4. Commit and push one set per topic under `STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` in your pair's agreed GitHub fork. Use your assigned pair number. Upload no personal data (GDPR/DSG). All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
+## Parts per pair
 
-## At the bench
+Check the parts table directly after the introduction in the deck. Bring your
+AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a USB-C data cable and your laptop.
+Take the kit home for the assignments and return it at Session 2.
 
-Put the ESP32 beside one breadboard on a non-conductive surface away from
-metal and loose wires. With USB out, slide the female end of each M–F jumper
-onto the labelled board pin and plug the male end into the named hole.
-For wired circuits use red from 3V3 to the + rail and black from GND to the − rail.
-Use one continuous segment of each rail and keep all numbered rows accessible.
-Build and test the on-board Blink with USB only before adding jumpers.
+## Before Session 1
 
-You upload a program and identify it by its LED blink code and serial start
-message. Next you calculate current and voltage before wiring your own LED
-and sensing resistance. You record a capacitor charging to see how sampling
-affects what you observe. Finally you turn a mechanical button press into one
-event while the program keeps running.
+Use the [setup guide](setup.md) to install PlatformIO in VS Code, Python and Git.
+Arduino IDE is the supported alternative. PlatformIO CLI is optional. Fork
+the course repository, clone your fork and build Blink at home. Building needs
+no connected board.
 
-Open the supplied `.ino` in Arduino IDE or the folder with `platformio.ini` in
-PlatformIO. The files use the same program and line numbers. For the debounce
-window trials, edit the e04-debounce starter using the values in the deck.
+## Topics in Theory
 
-- **[Exercise projects](exercises/README.md)** — Open the starter named in the tutorial. Each exercise has an independent starting point. Exercise 1.1 uses GPIO2 with USB only. If its LED does not blink after a successful upload, follow the deck's GPIO23 fallback and unplug USB before wiring.
-- **[Practical resources](resources/README.md)** — Find the board references, plotting script and optional project archive.
+We work through the four topics together before the break. Predict how firmware
+identifies itself, what protects an LED, why a reading takes time and what makes
+one button press count once.
 
-If the optional demonstration runs, the instructor brings the 3.3 V Schmitt fixture and connects its output to GPIO33. A shared
-oscilloscope or logic analyser can show faster transitions during the demo.
+## Exercises
+
+After the break, open **Before you start** in the deck for the upload, bench and
+serial capture steps. Keep the version 1 banner from your first upload as the
+Exercise 1.1 baseline. If the LED stays dark with a correct banner, use the
+GPIO23 fallback. Disconnect USB before adding or moving wires.
+
+- **[Exercise starters](exercises/README.md)** — Open the project named in each
+  exercise. Use its folder in PlatformIO or its `.ino` in Arduino IDE. Both
+  versions use identical code and line numbers.
+- **[Board reference, plot tool and code ZIP](resources/README.md)** — Find the
+  pinout and the RC plotting resources before you need them.
+- **[Notebook template](notebook-template.md)** — Once you know your pair number
+  P, copy the template to `STO/sessions/session-01/notebook/p<PP>/README.md` in your fork. Use `p03` for pair 3, for
+  example. Keep your trials and plots there. This is your ungraded working record.
+
+Swap builder and coder. Each partner shows the board and port, uploads and
+demonstrates a predicted change. The optional Schmitt demo uses an instructor
+fixture.
+
+## Assignments
+
+Use the [assignment guide](assignments/README.md) to repeat each exercise with
+the change for your pair. In your agreed GitHub fork, commit and push one set
+of files per assignment under
+`STO/sessions/session-01/assignments/assignment-1.y/p<PP>/`.
+Upload no personal data (GDPR/DSG). All four assignments are due
+**Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**. See the
+[course submission rules](../../introduction/README.md#submission-rules).

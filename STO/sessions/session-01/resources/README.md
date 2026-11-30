@@ -1,6 +1,24 @@
 # Session 1 practical resources
 
-- **[Board photograph and pinout](board-photo-and-pinout/README.md)** — Identify the board and its labelled pins before wiring.
-- **[RC plotting script](plot-rc.py)** — Use this during Exercise 1.3. From the VS Code terminal in `exercises/e03-rc`, run `python3 ../../resources/plot-rc.py <log> rc-10k.svg`. Replace `<log>` with the quoted path to the PlatformIO log or Arduino plain-text capture. See [how to save serial output](../setup.md#save-output-you-can-evaluate). Windows users can use `py`. The script reads the raw Monitor log. Save the numeric CSV and the SVG beside your session notebook.
-- **[Example RC log](rc-example.csv)** — An illustrative CSV for testing the plot command and following the crossing calculation. From `exercises/e03-rc`, use `../../resources/rc-example.csv` in place of the log path. Collect your own evidence for the assignment.
-- **[Project archive](session-01-code.zip)** — Download the seven exercise projects and the plotting script with an illustrative RC capture. Extract it before opening a project. Inside the extracted `session-01/` folder, `exercises/` and `resources/` are siblings just as they are in a clone. Keep your working files in your fork. Use the [assignment submission guide](../assignments/README.md) for the assignment files.
+- **[Board photo and pinout](board-photo-and-pinout/README.md)** — Find the
+  labelled pins before wiring.
+- **[Code ZIP](session-01-code.zip)** — Extract it and open the `session-01/`
+  folder. Its `exercises/` and `resources/` directories sit beside one another,
+  just as they do in a clone.
+
+## Plot the capacitor response
+
+In Exercise 1.3, keep the [original serial capture](../setup.md#save-output-you-can-evaluate).
+From `exercises/e03-rc` in the clone or the extracted ZIP, run the
+[plot script](plot-rc.py) with the full path to your capture. Preserve the quotes
+around the path. On Windows, use `py` in place of `python3`.
+
+```sh
+python3 ../../resources/plot-rc.py "PATH_TO_LOG" rc-10k.svg
+```
+
+Try it with the [illustrative CSV](rc-example.csv) by using
+`../../resources/rc-example.csv` as the capture path. The script puts
+`rc-10k.svg` in the project folder. Copy your experiment’s CSV and SVG to
+your pair’s notebook folder. Collect your own data for the
+[assignment](../assignments/assignment-1.3/README.md).

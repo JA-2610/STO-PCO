@@ -1,13 +1,23 @@
-# e03-rc · Starter
+# e03-rc
 
-To see a capacitor charge and discharge, connect GPIO18 through 10 kΩ to the positive lead of a 100 µF capacitor and to GPIO34 at the same tap. Put the striped lead at GND. The program records samples every 20 ms.
+**Exercise 1.3 · Record and read a charging curve**
 
-- **[PlatformIO project settings](platformio.ini)** — Open this project folder in VS Code to work with the [program](src/main.cpp). Build, upload and monitor at 115200 baud.
-- **[Arduino IDE sketch](arduino/e03_rc/e03_rc.ino)** — Open the sketch in Arduino IDE. Select ESP32 Dev Module, Arduino-ESP32 2.0.11 and your board's port. Verify, upload and open the Serial Monitor at 115200 baud.
+Use this starter to charge and discharge a 100 µF capacitor through 10 kΩ and read the voltage at GPIO34. The serial output gives the phase, elapsed time and voltage every 20 ms so you can plot both curves.
 
-With PlatformIO Monitor open, look for `Logging an output to`. This is the full path to the new `logs/device-monitor-YYMMDD-HHMMSS.log` file under the project. Close Monitor with Ctrl+C after collecting the data. In Arduino IDE, copy the Serial Monitor output to a file yourself.
+[PlatformIO settings](platformio.ini) · [C++ program](src/main.cpp) ·
+[Arduino sketch](arduino/e03_rc/e03_rc.ino) · [Toolchain steps](../README.md)
 
-From this project folder in a clone or the extracted ZIP, run
-`python3 ../../resources/plot-rc.py "PATH_TO_LOG" rc-10k.svg` (Windows: `py`).
-Replace `PATH_TO_LOG` with the path to your capture. You can test the command
-with [the illustrative CSV](../../resources/rc-example.csv).
+## Plot your capture
+
+Save the PlatformIO log under `logs/` or copy the Arduino Serial Monitor
+output into a plain-text file. From `exercises/e03-rc` in your clone or
+extracted ZIP, run this command. Replace `PATH_TO_LOG` with the full path
+to your capture and keep the quotes. On Windows, use `py` in place of
+`python3`.
+
+```sh
+python3 ../../resources/plot-rc.py "PATH_TO_LOG" rc-10k.svg
+```
+
+To practise, use [the illustrative CSV](../../resources/rc-example.csv) at
+`../../resources/rc-example.csv` in place of the capture path.

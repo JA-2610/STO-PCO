@@ -1,6 +1,8 @@
-# e04-level · Starter
+# e04-level
 
-Button GPIO32 to GND; compare floating and external 10 kilohm pull-up. Use the wiring and test in the E04 exercise.
+**Exercise 1.4 · Count every press once**
 
-- **[PlatformIO project settings](platformio.ini)** — Open this project folder in VS Code to work with the [program](src/main.cpp). Build, upload and monitor at 115200 baud.
-- **[Arduino IDE sketch](arduino/e04_level/e04_level.ino)** — Open the sketch in Arduino IDE. Select ESP32 Dev Module, Arduino-ESP32 2.0.11 and your board's port. Verify, upload and open the Serial Monitor at 115200 baud.
+Use this starter to compare a floating GPIO32 input with an external 10 kΩ pull-up and the internal pull-up. Watch for 1 when the referenced button is released and 0 when pressed.
+
+[PlatformIO settings](platformio.ini) · [C++ program](src/main.cpp) ·
+[Arduino sketch](arduino/e04_level/e04_level.ino) · [Toolchain steps](../README.md)

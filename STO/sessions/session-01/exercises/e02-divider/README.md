@@ -1,6 +1,8 @@
-# e02-divider · Starter
+# e02-divider
 
-Two 10 kilohm resistors from 3V3 to GND; tap at GPIO34. Use the wiring and test in the E02 exercise.
+**Exercise 1.2 · Protect an LED, read a divider**
 
-- **[PlatformIO project settings](platformio.ini)** — Open this project folder in VS Code to work with the [program](src/main.cpp). Build, upload and monitor at 115200 baud.
-- **[Arduino IDE sketch](arduino/e02_divider/e02_divider.ino)** — Open the sketch in Arduino IDE. Select ESP32 Dev Module, Arduino-ESP32 2.0.11 and your board's port. Verify, upload and open the Serial Monitor at 115200 baud.
+Use this starter to report the voltage at GPIO34 from two 10 kΩ resistors between 3V3 and GND. Compare the calibrated millivolts in Monitor with the voltage you measure at the tap.
+
+[PlatformIO settings](platformio.ini) · [C++ program](src/main.cpp) ·
+[Arduino sketch](arduino/e02_divider/e02_divider.ino) · [Toolchain steps](../README.md)

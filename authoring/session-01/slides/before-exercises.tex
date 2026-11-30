@@ -75,7 +75,7 @@ Monitor reads its speed from \code{platformio.ini}.
 \begin{column}{.48\textwidth}\raggedright
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
-  \item \textbf{Enter the starter · build with USB unplugged}
+  \item \textbf{Enter the starter · build before connecting the board}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} Core reads the settings in the current project folder.
@@ -144,7 +144,7 @@ Monitor reads its speed from \code{platformio.ini}.
         \item In \code{e01-blink}, open \code{arduino/e01_blink/e01_blink.ino}.
         \item Check Tools \mbox{$\to$ Board} for ESP32 Dev Module.
       \end{enumerate}
-    \item \textbf{Run \ensuremath{\blacktriangleright}.} Click Verify with USB unplugged.
+    \item \textbf{Run \ensuremath{\blacktriangleright}.} Click Verify. No connected board is needed.
     \item \textbf{Expect.} Output shows the compiled sketch size.
     \item \textbf{If not.} Check the first error and the installed board core.
   \end{itemize}
