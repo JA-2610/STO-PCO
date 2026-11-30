@@ -33,7 +33,7 @@
   {Node $u$ and supply $U_S$ in \unit{\volt}, elapsed $t$ and time constant $\tau$ in \unit{\second}.}{\unit{\volt}, \unit{\second}}}
 \newcommand{\dischargelaw}{\lawentry{Discharging to~ground}{u(t)=U_0e^{-t/\tau}}
   {Initial $U_0$ and node $u$ in \unit{\volt}, $t$ and $\tau$ in \unit{\second}.}{\unit{\volt}, \unit{\second}}}
-\newcommand{\crosslaw}{\lawentry{Crossing time}{t=\tau\ln\!\frac{U_S}{U_S-u},\lawline 1-e^{-1}\approx0.632}
+\newcommand{\crosslaw}{\lawentry{Crossing time}{t=\tau\ln\!\left(\frac{U_S}{U_S-u}\right),\lawline 1-e^{-1}\approx0.632}
   {Target $u$ and step $U_S$ in \unit{\volt}, crossing time $t$ and $\tau$ in \unit{\second}.}{\unit{\second}, \unit{\volt}}}
 \newcommand{\samplelaw}{\lawentry{Uniform sampling}{t_k=kT_s,\quad \tau/T_s\geq10\ \text{(guide)}}
   {Sample index $k$ is unitless. Times $t_k$, $T_s$ and $\tau$ in \unit{\second}.}{\unit{\second}, count}}
@@ -46,7 +46,7 @@
 \newcommand{\pulllaw}{\lawentry{Pull-up current}{I=U_S/R_P=\qty{0.33}{\milli\ampere}}
   {Supply $U_S$ in \unit{\volt}, pull-up $R_P$ in \unit{\ohm}, switch current $I$ in \unit{\ampere}.}{\unit{\ampere}, \unit{\volt}, \unit{\ohm}}}
 \newcommand{\thresholdlaw}{\lawentry{Time to reach~a~threshold}
-  {t=\tau\ln\!\frac{U_0-U_\infty}{U_{\rm th}-U_\infty}}
+  {t=\tau\ln\!\left(\frac{U_0-U_\infty}{U_{\rm th}-U_\infty}\right)}
   {Start $U_0$, final $U_\infty$, threshold $U_{\rm th}$ in \unit{\volt}; $t,\tau$ in \unit{\second}.}{\unit{\second}, \unit{\volt}}}
 \newcommand{\openlaw}{\lawentry{Open-switch time~constant}{\tau_{\rm open}=R_PC=\qty{10}{\milli\second}}
   {$R_P$ in \unit{\ohm}, $C$ in \unit{\farad}, $\tau_{\rm open}$ in \unit{\second}.}{\unit{\second}, \unit{\ohm}, \unit{\farad}}}
@@ -54,4 +54,7 @@
   {$R_P,R_S$ in \unit{\ohm}, $C$ in \unit{\farad}, $\tau_{\rm closed}$ in \unit{\second}.}{\unit{\second}, \unit{\ohm}, \unit{\farad}}}
 \newcommand{\finallaw}{\lawentry{Voltage with switch~closed}{U_{C,\rm closed}=U_S R_S/(R_P+R_S)\lawline \approx\qty{0.30}{\volt}}
   {$U_C,U_S$ in \unit{\volt}, pull-up $R_P$ and discharge resistor $R_S$ in \unit{\ohm}.}{\unit{\volt}, \unit{\ohm}}}
-\newcommand{\lawrow}[4]{#1 & \(\begin{gathered}#2\end{gathered}\) & \mbox{#4}\\[3pt]}
+\newcommand{\lawrow}[4]{%
+  \parbox[c]{.29\linewidth}{\raggedright #1} &
+  \parbox[c]{.46\linewidth}{\raggedright \(\begin{gathered}#2\end{gathered}\)} &
+  \parbox[c]{.21\linewidth}{\raggedright \mbox{#4}}\\}

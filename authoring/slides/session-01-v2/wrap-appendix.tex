@@ -1,26 +1,44 @@
 \part{Wrap-up}
 \section{Formulas at a glance}
-\begin{frame}{Formulas at a glance}
+\begin{frame}[label=s01-formulas]{Formulas at a glance}
   \let\lawentry\lawrow
   \renewcommand{\lawline}{\\}
+  \newcommand{\lawseparator}{%
+    \noalign{\vskip2.75pt\begingroup\color{black!55}\hrule height .25pt\endgroup\vskip2.75pt}}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.50\textwidth}
       \renewcommand{\arraystretch}{1.02}
-      \begin{tabular}{@{}L{.29\linewidth}@{\hspace{.02\linewidth}}L{.46\linewidth}@{\hspace{.02\linewidth}}L{.21\linewidth}@{}}
-        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline
-        \blinklaw\bitlaw
-        \currentlaw\ohmlaw\kvllaw\powerlaw
-        \kcllaw\dividerlaw\parallellaw\ledlaw
-        \pulllaw\thresholdlaw
+      \begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{\hspace{.02\linewidth}}l@{}}
+        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline\noalign{\vskip2.75pt}
+        \blinklaw\lawseparator
+        \bitlaw\lawseparator
+        \currentlaw\lawseparator
+        \ohmlaw\lawseparator
+        \kvllaw\lawseparator
+        \powerlaw\lawseparator
+        \kcllaw\lawseparator
+        \dividerlaw\lawseparator
+        \parallellaw\lawseparator
+        \ledlaw\lawseparator
+        \pulllaw\lawseparator
+        \thresholdlaw
       \end{tabular}
     \end{column}
     \begin{column}{.46\textwidth}
       \renewcommand{\arraystretch}{1.02}
-      \begin{tabular}{@{}L{.29\linewidth}@{\hspace{.02\linewidth}}L{.46\linewidth}@{\hspace{.02\linewidth}}L{.21\linewidth}@{}}
-        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline
-        \caplaw\rclaw\chargelaw\dischargelaw
-        \crosslaw\samplelaw\cornerlaw\filterlaw
-        \openlaw\closedlaw\finallaw
+      \begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{\hspace{.02\linewidth}}l@{}}
+        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline\noalign{\vskip2.75pt}
+        \caplaw\lawseparator
+        \rclaw\lawseparator
+        \chargelaw\lawseparator
+        \dischargelaw\lawseparator
+        \crosslaw\lawseparator
+        \samplelaw\lawseparator
+        \cornerlaw\lawseparator
+        \filterlaw\lawseparator
+        \openlaw\lawseparator
+        \closedlaw\lawseparator
+        \finallaw
       \end{tabular}
     \end{column}
   \end{columns}
@@ -56,7 +74,7 @@
         Save & Old value after Build? Press Ctrl+S (Cmd+S on Mac) before rebuilding.\\
         Build & Check Terminal for \code{[SUCCESS]} or Arduino Output for the sketch size. Fix the first error you see.\\
         Connect & No new port? Replug a known data cable and select its port.\\
-        Upload & Port busy? Close Monitor. If stuck at \code{Connecting...}, hold BOOT until writing begins.\\
+        Upload & Port busy? Close Monitor. If stuck at \code{Connecting...}, hold BOOT and release when writing begins.\\
         Monitor & Silent or garbled? Match \qty{115200}{\baud} and press RST.\\
       \end{tabular}
     \end{column}
@@ -70,8 +88,7 @@
         Commit~\&~push & In VS Code Source Control, stage the files with +. Enter a message, click Commit, then Sync Changes. Check that the files appear on your fork.\\
       \end{tabular}\par\vspace{3.4mm}
       \input{figures/breadboard-strips}\par\vspace{3.2mm}
-      For a circuit fault, unplug USB. A beep in continuity mode verifies each
-      connected strip. Check divider order, GPIO34 and shared GND, or check the
+      For a circuit fault, unplug USB. In continuity mode, the red and black probes on two holes of the same strip should give a beep. Check divider order, GPIO34 and shared GND, or check the
       button's pull-up and restore the \qty{20}{\milli\second} window.
     \end{column}
   \end{columns}

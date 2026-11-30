@@ -5,6 +5,8 @@
   {You can't tell from the shore which firmware, or stored program, runs. A status LED blinking a version-specific code would have answered it from the shore.}
   {Give each device an identity check you can repeat after an update.}
   {\waterfigure\par\vspace{3mm}Illustrated water-monitoring system.}
+  {\classwork{Build, upload and identify Blink.}{Terminal workflow and serial bit-time maths.}}
+
 \section[Theory · From laptop to pin]{Theory · How code gets from your laptop onto the pin}
 \subsection{Meet the ESP32 board and its pins}
 \begin{frame}{Meet the ESP32 board and its pins}
@@ -44,9 +46,15 @@
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \blinklaw
-      A period is a group of $N$ lit/dark pairs and one long pause. Frequency counts groups per second and duty fraction gives the share spent lit.\par\medskip
-      \bitlaw
-      Set baud to the number of serial symbols per second, one bit each here. The 8N1 setting sends one start bit, eight data bits, no parity bit and one stop bit, ten bits per character. At \qty{115200}{\baud}, expect about \qty{11520}{\character\per\second}.
+      One period has $N$ lit/dark pairs and a pause. Convert \code{PULSE_MS}
+      and \code{PAUSE_MS} to seconds for $t_{\rm pulse}$ and $t_{\rm pause}$.
+      Frequency counts groups per second; duty fraction is the share spent lit.\par\medskip
+      \begin{block}{\demostar\ Why \qty{115200}{\baud}?}
+        Baud counts serial symbols per second. Each symbol carries one bit here.
+        8N1 uses one start, eight data and one stop bit with no parity bit.
+        That is ten bits per character, or about \qty{11520}{\character\per\second}.
+        The bit-time formula is on \CoursePage{s01-formulas}{the formula sheet}.
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
@@ -90,18 +98,19 @@
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} A successful build checks your tools with USB unplugged.
-    \item \textbf{Do.}
+    \item \textbf{Run \ensuremath{\blacktriangleright}.}
       \begin{enumerate}
         \item In VS Code choose File \mbox{$\to$ Open} Folder.
-        \item Open the starter folder with \code{platformio.ini}.
+        \item In the clone under \code{STO/sessions/session-01/projects/}, open \code{e01-blink}. Explorer shows \code{platformio.ini}.
         \item Click the Build check mark in the status bar.
         \item Connect a data cable. Choose the new port if prompted.
-        \item Click Upload, then the Monitor plug.
+        \item Close any open Monitor before Upload. Click Upload, then reopen the Monitor plug.
+        \item At \qty{115200}{\baud}, press RST to see the start message.
         \item Type in Monitor to send input. Press Ctrl+C or click its trash icon to release the port.
         \item To switch projects, open the next project folder.
       \end{enumerate}
     \item \textbf{Expect.} Build and Upload end with \code{[SUCCESS]}. Monitor uses the speed in \code{platformio.ini}.
-    \item \textbf{If not.} Close a busy monitor. If upload reports boot mode, hold BOOT during \code{Connecting...}.
+    \item \textbf{If not.} Close a busy Monitor. Boot-mode error? Hold BOOT at \code{Connecting...}; release when writing starts.
   \end{itemize}
 \end{enumerate}
 \end{column}
@@ -119,16 +128,16 @@
         \item On Linux, run \code{groups} and check for \code{dialout} or its equivalent.
         \item On Windows/macOS, check the \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}.
       \end{enumerate}
-    \item \textbf{Expect.} The USB port appears. Release BOOT when writing starts.
-    \item \textbf{If not.} Compare port lists. See the \toolguide{fix-a-missing-or-busy-port}{connection guide}.
+    \item \textbf{Expect.} The connected ESP32 adds one port.
+    \item \textbf{If not.} Compare \code{pio device list} before and after connecting. See the \toolguide{fix-a-missing-or-busy-port}{connection guide}.
   \end{itemize}
 \end{enumerate}
 \end{column}
 \end{columns}
 \end{frame}
 
-\subsection{Run the same project from a terminal}
-\begin{frame}[t,label=s01-cli-workflow]{Build, upload and monitor from a terminal}
+\subsection{\demostar\ Run the same project from a terminal}
+\begin{frame}[t,label=s01-cli-workflow]{\demostar\ Build, upload and monitor from a terminal}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}\raggedright
 \begin{enumerate}
@@ -142,7 +151,7 @@
         \item Open the PlatformIO or system terminal.
         \item In the clone, use \code{cd} to enter the \code{e01-blink} folder under \code{STO/sessions/session-01/projects/}.
         \item Confirm the folder contains \code{platformio.ini}.
-        \item Run \code{pio run}.
+        \item \textbf{Run \ensuremath{\blacktriangleright}.} \code{pio run}
       \end{enumerate}
     \item \textbf{Expect.} The terminal ends with \code{[SUCCESS]}.
     \item \textbf{If not.} Check the folder and read the first build error.
@@ -188,8 +197,8 @@
         \item In Arduino IDE choose File \mbox{$\to$ Open}.
         \item In \code{e01-blink}, open \code{arduino/e01_blink/e01_blink.ino}.
         \item Check Tools \mbox{$\to$ Board} for ESP32 Dev Module.
-        \item Click Verify with USB unplugged.
       \end{enumerate}
+    \item \textbf{Run \ensuremath{\blacktriangleright}.} Click Verify with USB unplugged.
     \item \textbf{Expect.} Output shows the compiled sketch size.
     \item \textbf{If not.} Check the first error and the installed board core.
   \end{itemize}
@@ -205,7 +214,7 @@
     \item \textbf{Do.}
       \begin{enumerate}
         \item Connect USB. In Tools \mbox{$\to$ Port} choose the new port.
-        \item Click Upload. Wait for Done uploading.
+        \item Close any open Serial Monitor, then click Upload. Wait for Done uploading.
         \item Open Tools \mbox{$\to$ Serial} Monitor.
         \item Select \qty{115200}{\baud} and press RST.
       \end{enumerate}
@@ -217,68 +226,61 @@
 \end{columns}
 \end{frame}
 
-\subsection{Place parts on the breadboard and measure with the meter}
-\tutorialframe{Place parts on the breadboard and measure with the meter}{
+\subsection{Set up your bench}
+\tutorialframe[\textbf{Run \ensuremath{\blacktriangleright}}\enspace Continuity and resistance with USB out; DC volts with power on.]{Set up your bench}{
+\label{s01-bench}
 \begin{enumerate}
-  \setlength{\itemsep}{6pt}
-  \item \textbf{Place the ESP32 · keep both headers accessible}
+  \item \textbf{Lay out one breadboard · keep every strip free}
   \begin{itemize}
-    \setlength{\itemsep}{2pt}
-    \item \textbf{Why.} Each five-hole strip connects a numbered row on one side of the gap.
-    \item \textbf{Prepare.} Unplug USB. Place the boards side by side.
-    \item \textbf{Do.}
-      \begin{enumerate}
-        \item Seat each header on a different breadboard.
-        \item Use red for the 3V3 rail and black for GND.
-      \end{enumerate}
-    \item \textbf{Expect.} You can reach the A–E and F–J rows and both rails.
-    \item \textbf{If not.} With USB out, use continuity. A beep confirms continuity along a strip or rail.
+    \item \textbf{Prepare.} USB out. Put the ESP32 beside one breadboard on a non-conductive surface clear of metal and loose wires.
+    \item \textbf{Wire (USB out).} A male-to-female (M–F) jumper has a socket for the ESP32 pin and a pin for the breadboard hole.
+    \item \textbf{Do.} \railjumpers\ Use the same rail segment throughout.
+    \item \textbf{Expect.} B10 is column B, row 10. A–E share one strip and F–J share another.
+    \item \textbf{If not.} USB out. Select continuity (beep symbol), red in V/$\Omega$ and black in COM. Touch each probe to a hole on the same strip or rail segment. Expect a beep.
   \end{itemize}
-  \item \textbf{Set the meter · read voltage across a part}
+  \item \textbf{Set your meter · measure voltage}
   \begin{itemize}
-    \setlength{\itemsep}{2pt}
-    \item \textbf{Why.} Voltage is a difference between two points.
-    \item \textbf{Do.}
-      \begin{enumerate}
-        \item Select DC volts (solid line over dashed line).
-        \item Black probe in COM. Red probe in V.
-        \item Power the circuit and touch opposite ends of the part.
-      \end{enumerate}
-    \item \textbf{Expect.} A minus sign means red is at the lower voltage. Swap probes for a positive reading.
-    \item \textbf{If not.} Check the V socket. Current mode (A) across a voltage can short the circuit.
+    \item \textbf{Do.} Select DC volts (solid line over dashed line).
+      Put red in V and black in COM. Power the circuit.
+      For the supply, touch red to the \mbox{$+$ rail} and black to the \mbox{$-$ rail}.
+    \item \textbf{Expect.} About \qty{3.3}{\volt}. A minus sign means red is at the lower voltage.
+    \item \textbf{If not.} Check the sockets and rail leads. Keep probe tips apart. Current mode (A) across a supply can short it.
   \end{itemize}
 \end{enumerate}
 }{
-  \TwoBreadboards\par\vspace{4mm}
-  \textbf{Proposed top view.} The socket strips by the board stay exposed.
-  In the next circuit you only need the USB cable.
+  \benchphoto{bench-setup}{\BenchBreadboard}\par\vspace{4mm}
+  \textbf{Top view.} The pin labels identify the wires. Use the
+  \CoursePage{s01-pins}{board pinout} to find the pins. GPIO23 to B10 is an example.
+  For Blink, unplug USB and remove all jumpers. Reattach the rail leads before wiring the next circuit.\par\medskip
+  To identify a loose resistor, select $\Omega$ with USB out. Touch the red probe to one leg and the black probe to the other. Compare the reading with the kit label.
 }{
-  You can reach both headers.
+  Find group A–E at row 10.
 }{
-  Note the usable rows and rails.
+  Record the rail segment you use.
 }
 
 \section[Electronics · On-board LED]{Electronics · The LED that is already on the board}
-\tutorialframe{The LED that is already on the board}{
+\tutorialframe[\sessionrun]{The LED that is already on the board}{
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Use the on-board LED · start with USB alone}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Why.} The on-board resistor limits the flow of charge through the LED.
+    \item \textbf{Why.} The on-board resistor limits current through the LED.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Connect the USB data cable.
+        \item When all jumpers are off, connect the USB data cable.
         \item Predict what the LED does when GPIO2 goes HIGH.
       \end{enumerate}
     \item \textbf{Expect.} You can trace the path from GPIO2 to GND in the board model.
-    \item \textbf{If not.} If no LED on your board blinks: set \code{LED_PIN = 23}.
+    \item \textbf{If not.} First upload Blink on the next slide. If Monitor confirms GPIO2 and pulses but no LED blinks, use the fallback.
   \end{itemize}
   \item \textbf{Use the fallback · keep the blink visible}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Wire (USB out).} \mbox{GPIO23 $\to$ \qty{330}{\ohm} \mbox{$\to$ LED} \mbox{$\to$ GND}}. Topic 2 explains the resistor. Follow \CourseTarget{s01-external-led}{the external LED drawing}.
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3: \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.\newline \bothbuild
+    \item \textbf{Wire (USB out).} Follow \CoursePage{s01-external-led}{external LED wiring}: GPIO23 M–F to B10, then \qty{330}{\ohm} and LED to the \mbox{$-$ rail}. Topic 2 explains the resistor.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3: \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.
+    \item \textbf{Do.} Close Monitor, save and follow Run. When Blink asks for a pin, keep GPIO23.
     \item \textbf{Expect.} The external LED displays the same pulse group.
   \end{itemize}
 \end{enumerate}
@@ -292,7 +294,7 @@
 
 \section[Code · Prove the firmware version]{Code · Upload a blink code and identify your program}
 \subsection{Build, upload, read the start message and change the version}
-\tutorialframe{Build, upload, read the start message and change the version}{
+\tutorialframe[\sessionrun]{Build, upload, read the start message and change the version}{\label{s01-blink-run}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Run Blink · prove which program is on the board}
@@ -302,20 +304,19 @@
     \item \textbf{Do.}
       \begin{enumerate}
         \item Open \CourseProject{e01-blink}{e01-blink}. Predict whether Build needs USB.
-        \item \bothrun
-        \item In Monitor at \qty{115200}{\baud}, press RST.
+        \item Follow Run. In Monitor at \qty{115200}{\baud}, press RST.
       \end{enumerate}
-    \item \textbf{Expect.} \code{[SUCCESS]} or the sketch size, then version 1 and one pulse per group.
+    \item \textbf{Expect.} After a successful build, look for version 1 and one pulse per group. If the banner is right but LED is dark, use the fallback.
     \item \textbf{If not.} Check the selected folder or board, port and speed.
   \end{itemize}
   \item \textbf{Change the version · make the pattern your own}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 4: \code{VERSION = 1} \mbox{$\to$ \code{3}}.\newline \bothbuild
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 4: \code{VERSION = 1} \mbox{$\to$ \code{3}}.
     \item \textbf{Do.}
       \begin{enumerate}
         \item Predict the number and period of pulses.
-        \item Reopen the monitor and press RST.
+        \item Close Monitor, save and follow Run again. Press RST.
       \end{enumerate}
     \item \textbf{Expect.} Version 3 and three flashes per group.
     \item \textbf{If not.} Check the saved change and the upload result.
@@ -337,19 +338,20 @@
 }
 
 \subsection{Break the serial link on purpose and repair it}
-\tutorialframe{Break the serial link on purpose and repair it}{
+\tutorialframe[\sessionmonitor]{Break the serial link on purpose and repair it}{
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Change the monitor speed · test the serial link}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} Your monitor must sample bits at the sender's rate.
-    \item \textbf{Code.} \code{platformio.ini}, line 6: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
+    \item \textbf{Code.} VS Code: stop Monitor. In \code{platformio.ini}, line 6: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
     \item \textbf{Do.}
       \begin{enumerate}
         \item Predict what changes in the text and LED.
         \item PlatformIO CLI: restart Monitor with \code{--baud 9600}.
-        \item Arduino Serial Monitor: choose \qty{9600}{\baud}. Press RST.
+        \item Arduino Serial Monitor: choose \qty{9600}{\baud}.
+        \item Press RST after changing the monitor speed.
       \end{enumerate}
     \item \textbf{Expect.} The blink rhythm continues. The text may be garbled or~absent.
   \end{itemize}
@@ -358,8 +360,9 @@
     \setlength{\itemsep}{2pt}
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Restore \qty{115200}{\baud} and press RST.
-        \item Use PlatformIO Monitor or Arduino Serial Monitor.
+        \item PlatformIO: close Monitor, restore \qty{115200}{\baud} in the file or CLI flag, then reopen Monitor.
+        \item Arduino: choose \qty{115200}{\baud} in Serial Monitor.
+        \item Press RST after the monitor is open.
       \end{enumerate}
     \item \textbf{Expect.} Version 3 is readable again and the blink rhythm stays the same.
     \item \textbf{If not.} Check the selected port and use a known data cable.
@@ -388,11 +391,11 @@
     \item \textbf{Why.} The build console reports compilation. Serial Monitor shows what the program did.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item PlatformIO in VS Code: save \code{monitor_filters = log2file} under \code{[env:esp32dev]}, then open Monitor.
+        \item VS Code: under \code{[env:esp32dev]} check \code{monitor_filters = log2file}; add it only if absent. Save, then open Monitor.
         \item PlatformIO CLI: add \code{-f default -f log2file} to \code{pio device monitor}.
         \item Arduino Serial Monitor: open and clear it. Copy the output to a text file after the run.
-        \item Or use \code{arduino-cli monitor} with the \toolguide{capture-with-arduino-cli}{capture command}.
-        \item Open the monitor before reset. Keep the banner and two groups in \code{blink-v3.log} for your comparison.
+        \item For output-only runs, use the \toolguide{capture-with-arduino-cli}{Arduino CLI capture command}.
+        \item For Blink, open Monitor before RST. Save the banner and two groups as \code{blink-v3.log}.
       \end{enumerate}
     \item \textbf{Expect.} PlatformIO prints the path under \code{logs/}. Arduino gives you the text you saved.
     \item \textbf{If not.} Check the filter or update the IDE for full~capture.
@@ -420,6 +423,7 @@
 \textbf{A pulse waits here in the program}\excerpt{e01-blink}{18}{18}{8}
 \end{column}
 \end{columns}
+\medskip\sessionmonitor
 \end{frame}
 
 \section[Learned · Identify the program]{Learned · Proving which program runs}
@@ -432,12 +436,12 @@
 {The on-board LED came with its resistor. Now you add your own LED and choose that resistor yourself.}
 
 \section[Assignment · Sign your firmware]{Assignment · Give your program its own signature}
-\assignmentframe{Assignment 1 · Give your program its own signature}{
+\assignmentframe[\sessionrun]{Assignment 1 · Give your program its own signature}{
   \item \textbf{Goal.} Prove that your firmware runs using your own blink code and its serial timestamps.
   \item \textbf{Change.} Open \CourseProject{e01-blink}{e01-blink}. Edit PlatformIO \code{src/main.cpp}
     or Arduino \code{e01_blink.ino}. The starter line numbers match.
     \begin{itemize}
-      \item Line 4: set \code{VERSION} (now 1) to $N = (P \bmod 5) + 2$.
+      \item Line 4: set \code{VERSION} (starter 1) to $N = (P \bmod 5) + 2$.
         Use the remainder after dividing $P$ by 5. This gives 2–6 pulses.
       \item Line 6: replace \code{PAUSE_MS = 1500} with $1000 + 100P$\,ms.
       \item Line 11: change \code{Serial.printf} to print \code{E01 pair <P> version <N>} with your actual numbers.
@@ -445,7 +449,7 @@
   \item \textbf{Predict.} Calculate $T = 2N t_{\mathrm{pulse}} + t_{\mathrm{pause}}$.
     Keep \code{PULSE_MS = 200} on starter line~5.
 }{
-  \item \textbf{Measure.} Save, build and upload the edit. Start serial capture, then press RST. Keep the start message and at least four complete groups.
+  \item \textbf{Measure.} Close Monitor, save and follow Run. Start serial capture, then press RST. Keep the start message and at least four complete groups.
     Subtract the first \code{on} timestamp in each group from the first \code{on} in the next group. This gives at least three periods.
   \item \textbf{Explain.} In two sentences, explain why your pattern proves which program runs more clearly than a steady light.
   \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, raw serial log and predicted vs.\ measured periods.}

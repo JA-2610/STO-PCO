@@ -6,7 +6,8 @@
   \draw (junction) to[short,*-] (2,2)
     to[R,l_=$R_L$,i>^=$I_L$] (2,0);
   \draw (-2,0) -- (2,0);
-  \draw[->] (-3,3.75) -- (-3,0.25) node[midway,left=1mm] {$U_S$};
+  \draw[->] (-3,3.75) -- (-3,0.25) node[midway,left=1mm] {$U_{\rm in}$};
   \draw (0,0) node[circ] {} node[ground] {};
-  \node[above right=2mm] at (junction) {Junction};
+  \node[above right=2mm] at (junction) {Tap};
+  \draw[->] (3.15,1.85) -- (3.15,.15) node[midway,right=1mm] {$U_{\rm out}$};
 \end{circuitikz}

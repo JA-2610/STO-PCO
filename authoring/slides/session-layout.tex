@@ -23,19 +23,26 @@
 \ExplSyntaxOff
 \newcommand{\checkpoint}[1]{\textbf{Checkpoint}\enspace #1}
 \newcommand{\notebook}[1]{\textbf{Notebook}\enspace #1}
-\newcommand{\tutorialframe}[5]{%
-  \begin{frame}[s]{#1}
+% Navigation links and printed page numbers share the same frame label.
+\newcommand{\CoursePage}[2]{\CourseTarget{#1}{#2 (p.~\pageref{#1})}}
+\newcommand{\runline}[4]{%
+  \textbf{Run\,\ensuremath{\blacktriangleright}}\enspace
+  \mbox{\CoursePage{#1}{VS Code}: #2}\enspace
+  \mbox{·\enspace\CoursePage{#3}{Arduino}: #4}}
+\newcommand{\tutorialframe}[6][]{%
+  \begin{frame}[s]{#2}
     \vspace{2mm}
     \begin{columns}[T,onlytextwidth]
-      \begin{column}{.50\textwidth}\raggedright #2\end{column}
-      \begin{column}{.46\textwidth}\raggedright #3\end{column}
+      \begin{column}{.50\textwidth}\raggedright #3\end{column}
+      \begin{column}{.46\textwidth}\raggedright #4\end{column}
     \end{columns}
     \par\vskip0pt plus 1filll
+    \ifstrempty{#1}{}{\noindent #1\par\smallskip}
     \noindent\rule{\linewidth}{.3pt}\par\smallskip
-    \noindent\checkpoint{#4}\hfill\notebook{#5}\par
+    \noindent\checkpoint{#5}\hfill\notebook{#6}\par
     \vspace{3mm}
   \end{frame}}
-\newcommand{\storyframe}[5]{%
+\newcommand{\storyframe}[6]{%
   \begin{frame}{#1}
     \begin{columns}[c,onlytextwidth]
       \begin{column}{.525\textwidth}\raggedright\large
@@ -45,6 +52,7 @@
       \end{column}
       \begin{column}{.44\textwidth}\raggedright #5\end{column}
     \end{columns}
+    #6
   \end{frame}}
 \newcommand{\learnedframe}[4]{%
   \begin{frame}{#1}
@@ -64,22 +72,24 @@
     #3
   \end{block}}
 
-\newcommand{\assignmentframe}[3]{%
-  \begin{frame}[t]{#1}
+\newcommand{\assignmentframe}[4][]{%
+  \begin{frame}[t]{#2}
     \vspace{2mm}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{.51\textwidth}\raggedright
         \begin{enumerate}
           \item \textbf{Plan your trial}
-            \begin{itemize}#2\end{itemize}
+            \begin{itemize}#3\end{itemize}
         \end{enumerate}
       \end{column}
       \begin{column}{.46\textwidth}\raggedright
         \begin{enumerate}
           \setcounter{enumi}{1}
           \item \textbf{Check and submit your evidence}
-            \begin{itemize}#3\end{itemize}
+            \begin{itemize}#4\end{itemize}
         \end{enumerate}
       \end{column}
     \end{columns}
+    \vfill
+    \ifstrempty{#1}{}{\noindent #1\par\medskip}
   \end{frame}}

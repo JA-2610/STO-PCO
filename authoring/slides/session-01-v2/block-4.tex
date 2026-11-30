@@ -23,6 +23,7 @@
       program from checking inputs until the wait ends.
     \end{column}
   \end{columns}
+  \classwork{Wire a pull-up, count bounce and test stable presses.}{RC/Schmitt hardware demo.}
 \end{frame}
 
 \section[Theory · Turn levels into events]{Theory · Why raw inputs are not yet events}
@@ -95,31 +96,35 @@
 \end{frame}
 
 \section[Electronics · Define the level]{Electronics · Give the button a defined level}
-\tutorialframe{Observe a floating button input}{
+\tutorialframe[\sessionrun]{Observe a floating button input}{
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Ghost presses · watch a floating input}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} An input without a reference has no defined voltage.
-    \item \textbf{Prepare.} RC circuit still in? Let it discharge, unplug USB and clear rows 10–25.
+    \item \textbf{Prepare.} RC circuit still in? Wait for the done line.
+      DC volts: red on row 15 A–E, black on \mbox{$-$ rail}. Near \qty{0}{\volt}, unplug USB and clear the parts and signal leads.
     \item \textbf{Wire (USB out).}
       \begin{itemize}
-        \item F–J: button across rows 15 and 20, with legs that connect only when pressed.
-        \item GPIO32 \mbox{$\to$ row} 15. Row 20 \mbox{$\to$ GND} rail \mbox{$\to$ board} GND. Leave $R_P$ out.
+        \item Loose button: continuity mode, red on one leg, black on another. Pick a pair that beeps only while pressed.
+        \item Put those legs on separate F–J strips, shown at rows 15 and 17. If the return leg fits another free row, use that row in place of 17.
+        \item \railjumpers\ M–F: GPIO32 pin to F15. M–M: row 17 F–J to \mbox{$-$ rail}. Leave $R_P$ out.
       \end{itemize}
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Open \CourseProject{e04-level}{e04-level}. \bothrun
+        \item Open \CourseProject{e04-level}{e04-level}. Follow Run.
         \item Predict the released level.
         \item In Monitor, move a finger near the GPIO32 wire.
       \end{enumerate}
-    \item \textbf{Expect.} Readings jump between 0 and 1 or look steady by chance. Either is undefined.
+    \item \textbf{Expect.} Released readings may vary or sit at either value by chance; pressed is 0.
+    \item \textbf{If not.} Check the GPIO32 lead and the selected switch legs.
   \end{itemize}
 \end{enumerate}
 
 }{
-  \ButtonCircuit{2}{0}\par\vspace{3.4mm}
+  \ButtonCircuit{0}{0}\par\vspace{3.4mm}
+  \ButtonBreadboard{0}\par\smallskip
   Without a pull-up, the open switch leaves GPIO32 floating.
 }{
   Observe the input with the switch open.
@@ -127,7 +132,7 @@
   Record the floating reading.
 }
 
-\tutorialframe{Give the button a defined level}{
+\tutorialframe[\sessionrun]{Give the button a defined level}{\label{s01-pullup}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \setcounter{enumi}{1}
@@ -135,24 +140,25 @@
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} The pull-up holds release at \qty{3.3}{\volt}. Pressing pulls it to GND.
-    \item \textbf{Wire (USB out).} \qty{10}{\kilo\ohm}: row 10 \mbox{$\to$ 15}, F–J. Row 10 \mbox{$\to$ 3V3} rail \mbox{$\to$ board} 3V3.
+    \item \textbf{Wire (USB out).} $R_P$ (\qty{10}{\kilo\ohm}): rows 10 to 15 F–J, either way round. M–M: row 10 F–J to \mbox{$+$ rail}.
     \item \textbf{Do.} Reconnect USB. Reopen Monitor. Press and release.
     \item \textbf{Expect.} 1 released · 0 pressed
-    \item \textbf{If not.} USB out. Put continuity probes on the button legs. It beeps only while pressed.
+    \item \textbf{If not.} USB out. Continuity: red on the signal leg, black on the return leg. It beeps only while pressed.
   \end{itemize}
   \item \textbf{Ghost presses · use the internal pull-up}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
     \item \textbf{Why.} The ESP32 has a built-in pull-up (about \qty{45}{\kilo\ohm}) that saves a part.
     \item \textbf{Wire (USB out).} Remove $R_P$. Leave GPIO32 and the switch return in place.
-    \item \textbf{Code.} \code{e04-level/src/main.cpp} or \code{.ino}, line 4:\newline \code{INTERNAL_PULLUP = false} \mbox{$\to$ \code{true}}.\newline \bothbuild
+    \item \textbf{Code.} \code{e04-level/src/main.cpp} or \code{.ino}, line 4:\newline \code{INTERNAL_PULLUP = false} \mbox{$\to$ \code{true}}.
+    \item \textbf{Do.} Close Monitor, save and follow Run.
     \item \textbf{Expect.} Same as step~2: 1 released · 0 pressed.
     \item \textbf{If not.} Check GPIO32 and the saved input setting.
   \end{itemize}
 \end{enumerate}
 }{
   \ButtonCircuit{1}{0}\par\vspace{3.4mm}
-  \ButtonBreadboard{0}
+  \benchphoto{button-pullup}{\ButtonBreadboard{1}}
 }{
   Verify both switch positions with each pull-up.
 }{
@@ -161,19 +167,18 @@
 
 \section[Code · Count reliable presses]{Code · From raw edges to reliable presses}
 \subsection{Count the bounces of one press}
-\tutorialframe{Count the bounces of one press}{
+\tutorialframe[\sessionrun]{Count the bounces of one press}{\label{s01-edges}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Double counts · capture falling edges}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Prepare.} USB out. Restore the external \qty{10}{\kilo\ohm} pull-up.
+    \item \textbf{Wire (USB out).} Restore $R_P$ (\qty{10}{\kilo\ohm}) between rows 10 and 15 F–J. Keep the wire from row 10 F–J to the \mbox{$+$ rail}.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Open \CourseProject{e04-edges}{e04-edges}. \bothrun
-        \item Before arming, enable capture. \bothlogs
-        \item Predict the edges from ten presses at \qty{115200}{\baud}.
-        \item PlatformIO: type \code{a}. Arduino Serial Monitor: choose No line ending, enter \code{a}, and press Enter.
+        \item Open \CourseProject{e04-edges}{e04-edges}. Follow Run.
+        \item Enable capture at \qty{115200}{\baud}. See \sessioncapture.
+        \item Predict the edges from ten presses. Send \code{a} in PlatformIO Monitor. In Arduino Serial Monitor, select No line ending, enter \code{a} and press Enter.
         \item Wait for \mbox{\texttt{\# armed}}. Press and release ten times. Send \code{d} the same way.
       \end{enumerate}
     \item \textbf{Expect.} An interrupt stores each falling-edge timestamp in microseconds.
@@ -194,13 +199,10 @@
   \item \textbf{Double counts · save and compare the dump}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Do.}
-      \begin{enumerate}
-        \item Save the dump as \code{edges.txt} beside your notebook.
-        \item Compare consecutive timestamps for closely spaced edges.
-      \end{enumerate}
+    \item \textbf{Do.} Save the dump as \code{edges.txt} beside your notebook.
+      Compare consecutive timestamps for closely spaced edges.
     \item \textbf{Expect.} The buffer holds 128 rows. Overflow 1 means an edge arrived after it filled.
-    \item \textbf{If not.} Keep the flagged dump or retry with fewer presses.
+    \item \textbf{If not.} Keep the flagged dump. Try fewer presses to diagnose overflow, then repeat ten for the assignment.
   \end{itemize}
 \end{enumerate}
 }{
@@ -210,16 +212,19 @@
 }
 
 \subsection{Accept a stable press – and see what a blocking delay costs}
-\tutorialframe{Establish the 20 ms acceptance baseline}{
+\tutorialframe[\sessionrun]{Establish the 20 ms acceptance baseline}{\label{s01-debounce-setup}
 \begin{enumerate}
   \setlength{\itemsep}{6pt}
   \item \textbf{Double counts · start with the standard window}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Wire (USB out).} Keep the pull-up on F–J. Wire GPIO23 \mbox{$\to$ row} 10, A–E. \qty{330}{\ohm}: row 10 \mbox{$\to$ 15}. LED long leg \mbox{$\to$ 15}, flat side \mbox{$\to$ 20}. Row 20 \mbox{$\to$ GND}.
+    \item \textbf{Wire (USB out).} Keep the pull-up on F–J and both rail feeds.
+      M–F: GPIO23 pin to B10. A–E: \qty{330}{\ohm} across rows 10 and 15,
+      LED long leg at 15 and short flat-side leg at 20.
+      M–M: row 20 A–E to \mbox{$-$ rail}.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Open \CourseProject{e04-debounce}{e04-debounce}. \bothrun
+        \item Open \CourseProject{e04-debounce}{e04-debounce}. Follow Run.
         \item Predict and tally acceptance for ten presses. Hold and release for more than \qty{200}{\milli\second} each.
       \end{enumerate}
     \item \textbf{Expect.} At \qty{20}{\milli\second}, you should see one increment per press and a flashing heartbeat.
@@ -231,7 +236,7 @@
 
 }{
   \ButtonCircuit{1}{1}\par\vspace{3.3mm}
-  \ButtonBreadboard{1}\par\smallskip
+  \benchphoto{button-heartbeat}{\ButtonBreadboard{2}}\par\smallskip
   \code{820,0,1}\quad Example: time in \unit{\milli\second}, LOW, first press.
 }{
   Check one increment per press.
@@ -239,14 +244,14 @@
   Record baseline counts and the heartbeat.
 }
 
-\tutorialframe{Compare acceptance windows and blocking delay}{
+\tutorialframe[\sessionrun]{Compare acceptance windows and blocking delay}{\label{s01-debounce-code}
 \begin{enumerate}
   \setcounter{enumi}{1}
   \item \textbf{Double counts · compare short and long windows}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5:\newline \code{STABLE_MS = 20} \mbox{$\to$ \code{2}}, then \code{200}.\newline \bothbuild
-    \item \textbf{Do.} At each setting tally ten deliberate presses and a separate set of short taps. Note the heartbeat.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5:\newline \code{STABLE_MS = 20} \mbox{$\to$ \code{2}}, then \code{200}.
+    \item \textbf{Do.} At each setting close Monitor, save and follow Run. Tally ten presses with each press and release longer than the window, then try short taps. Note the heartbeat.
     \item \textbf{Expect.} A short window can accept bounces. A long one adds lag or misses taps.
   \end{itemize}
 \end{enumerate}
@@ -263,11 +268,11 @@
   \item \textbf{Misses · test what a blocking delay costs}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5: restore \code{STABLE_MS = 20}. Line 7: \code{BLOCKING_LED = false} \mbox{$\to$ \code{true}}.\newline \bothbuild
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 5: restore \code{STABLE_MS = 20}. Line 7: \code{BLOCKING_LED = false} \mbox{$\to$ \code{true}}.
     \item \textbf{Do.}
       \begin{enumerate}
-        \item Predict the result of taps about \qty{100}{\milli\second} long. Try them during the \qty{500}{\milli\second} LED hold.
-        \item Restore \code{BLOCKING_LED = false}. \bothbuild
+        \item Close Monitor, save and follow Run. Predict the result of taps about \qty{100}{\milli\second} long. Try them during the \qty{500}{\milli\second} LED hold.
+        \item Restore \code{BLOCKING_LED = false}. Close Monitor, save and follow Run.
         \item Repeat the same taps without the delay. Tally attempts and accepted presses in both modes.
       \end{enumerate}
     \item \textbf{Expect.} With the wait, short taps can vanish. The restored loop keeps checking the pin.
@@ -281,11 +286,12 @@
 }
 
 \section[\demostar{} Demo · Filter contact bounce]{\demostar{} Demo · Debounce in hardware with an RC filter and Schmitt input}
-\begin{frame}{Debounce in hardware with an RC filter and Schmitt input}
+\begin{frame}{\demostar\ Debounce in hardware with an RC filter and Schmitt input}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       \input{figures/button-rc-schmitt}\par\vspace{3.2mm}
-      \resizebox{.87\linewidth}{!}{\input{figures/debounce-signals}}
+      \resizebox{.87\linewidth}{!}{\input{figures/debounce-signals}}\par\smallskip
+      At $U_S=\qty{3.3}{\volt}$, the trace $u(t)=U_C$ tends to $U_{C,\rm closed}$ when the switch stays closed.
     \end{column}
     \begin{column}{.47\textwidth}\raggedright
 \begin{enumerate}
@@ -306,7 +312,7 @@
   \item \textbf{Double counts · compare the clean edge}
   \begin{itemize}
     \setlength{\itemsep}{2pt}
-    \item \textbf{Do.} Count closures in the top trace, then falling edges at GPIO33.
+    \item \textbf{Run \ensuremath{\blacktriangleright}.} Count closures in the top trace, then falling edges at GPIO33.
     \item \textbf{Expect.} $S_1=1$ is open. The model switches LOW below \qty{1}{\volt} and HIGH above \qty{2}{\volt}. It holds its state between thresholds. This is hysteresis.
     \item \textbf{If not.} Check which threshold the curve crosses.
   \end{itemize}
@@ -325,30 +331,34 @@
 {In Session 2 the divider becomes a light sensor. You'll read its voltage and exchange data over the digital interfaces I²C, SPI and UART.}
 
 \section[Assignment · Count presses without blocking]{Assignment · Build a counter you can trust}
-\assignmentframe{Assignment 4 · Build a counter you can trust}{
+\assignmentframe[\sessionrun]{Assignment 4 · Build a counter you can trust}{
   \item \textbf{Goal.} Register every press once while your program keeps running.
-  \item \textbf{Change.} USB out to rebuild the GPIO32 external pull-up and GPIO23 LED loop from the tutorial.
+  \item \textbf{Change.} USB out. Rebuild the \CoursePage{s01-pullup}{external pull-up}
+    from the floating-input setup on the preceding page, then add the
+    \CoursePage{s01-debounce-setup}{GPIO23 LED loop}.
     In \CourseProject{e04-debounce}{e04-debounce}, edit PlatformIO \code{src/main.cpp}
     or Arduino \code{e04_debounce.ino}. Use the starter line numbers below.
     Keep \code{STABLE_MS = 20} on line~5.
     \begin{itemize}
       \item Lines 6–7: replace \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
         with \code{ALIVE_MS} set to $1000 + 100P$\,ms.
-      \item Lines 36–38: toggle the LED on each accepted LOW, alongside \code{++pressCount}.
-      \item Lines 41–48: replace the heartbeat with \code{alive <ms>} at that interval.
-        Use \code{millis()} for the timestamp and time the report without \code{delay()}.
+      \item Move the two heartbeat statements that change \code{ledHigh} and call \code{digitalWrite} into the accepted LOW branch (lines 36–38). Keep the count print.
+      \item Replace the rest of lines 41–48 with \code{alive <ms>} at that interval.
+        Reuse \code{ledSince} for the previous report time. See \CoursePage{s01-divider-code}{divider timing}
+        and \CoursePage{s01-debounce-code}{accepted LOW}.
     \end{itemize}
   \item \textbf{Predict.} Ten full presses give ten counts. Write down your expected time between \code{alive} lines.
 }{
-  \item \textbf{Measure.} Run \code{e04-edges} with capture on. Send \code{a},
+  \item \textbf{Measure.} Follow Run with \code{e04-edges} and start capture. Send \code{a},
     wait for the armed message, press and release ten times, then send \code{d}.
-    More falling edges than presses show bounce. Save the dump.
-    Save, build and upload your counter. Start a new log and press RST.
+    More falling edges than presses show bounce. Save the dump and close Monitor.
+    Save your counter and follow Run. Start a new log and press RST.
     Watch the LED as you press and release ten times across several
-    \code{alive} intervals. Hold each state for longer than \qty{20}{\milli\second}.
+    \code{alive} intervals. Hold down for about half a second and release for half a second.
   \item \textbf{Explain.} Make a table of ghost presses, double counts and missed presses. Give your hardware or software fix for each.
   \item \textbf{Upload.} \assignmentfiles{Send your modified \code{main.cpp} or \code{.ino}, both serial logs and the table.}
   \item \textbf{Done when.} The dump shows bounce. The counter log shows
     ten counts for ten presses and \code{alive} keeps its interval
-    while you press. The LED toggles once per accepted press. \code{loop()} contains no \code{delay()}.
+    while you press. The LED toggles once per press, and \code{loop()} has no \code{delay()}.
+    If neither dump shows usable bounce, keep both and \mbox{mark Pending}.
 }

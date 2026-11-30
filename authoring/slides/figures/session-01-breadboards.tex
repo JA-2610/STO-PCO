@@ -1,10 +1,10 @@
-% Top views are wiring guides, not package pinouts. Rows are numbered examples.
+% The board is beside the breadboard. Labels identify pins; use the pinout for their physical positions.
 \newcommand{\breadboardbase}{%
   \draw[rounded corners,fill=black!3] (-.40,-.73) rectangle (9.1,2.38);
   \node[font=\small] at (2.05,2.18) {A–E};
   \node[font=\small] at (5.35,2.18) {F–J};
-  \node[font=\small,red!75!black] at (7.45,2.18) {3V3};
-  \node[font=\small] at (8.55,2.18) {GND};
+  \node[font=\small,red!75!black] at (7.45,2.18) {$+$};
+  \node[font=\small] at (8.55,2.18) {$-$};
   \foreach \y/\n in {0/25,.58/20,1.16/15,1.74/10}{
     \node[left,font=\small] at (.73,\y) {\n};
     \draw[gray!45,line width=.9pt] (.84,\y)--(3.14,\y) (4.21,\y)--(6.51,\y);
@@ -14,92 +14,99 @@
   \draw[red!60!white] (7.45,-.35)--(7.45,1.98);
   \draw[black!65] (8.55,-.35)--(8.55,1.98);
   \draw[gray,densely dotted] (3.67,-.42)--(3.67,1.98);
+  \draw[rounded corners,fill=blue!9] (-2.72,-.73) rectangle (-.85,2.38);
+  \node[font=\small] at (-1.79,2.16) {ESP32};
+  \draw[thick,red!75!black,-stealth] (-.85,1.86) -- (-.60,1.86) |- (7.45,2.61) -- (7.45,1.98);
+  \filldraw[fill=white,draw=gray!65] (7.45,1.95) circle (.065);
+  \node[font=\small,anchor=east] at (-.94,1.86) {3V3};
+  \draw[thick,-stealth] (-.85,-.36) -- (-.60,-.36) |- (8.55,-.97) -- (8.55,0);
+  \node[font=\small,anchor=east] at (-.94,-.36) {GND};
+  \node[font=\small,anchor=east] at (-.94,-.57) {M–F};
 }
 \tikzset{breadboard wire/.style={line width=1.15pt,rounded corners=1.5pt},
   breadboard resistor/.style={draw,fill=yellow!20,rounded corners=1pt,minimum height=4.6mm,inner xsep=1.3pt},
   breadboard label/.style={font=\small,inner sep=0}}
 \newcommand{\breadboardinput}[3]{%
-  \draw[breadboard wire,blue!65!black] (#1,#2)--++(0,-.24)--(-.07,{#2-.24})
-    node[left,breadboard label]{#3};}
+  \draw[breadboard wire,blue!65!black,-stealth] (-.85,{#2-.14}) -| (#1,#2);
+  \node[font=\small,anchor=east] at (-.94,{#2-.14}) {#3};}
 \newcommand{\breadboardled}{%
   \draw[breadboard wire] (3.14,1.74)--(3.14,1.16)
     node[midway,breadboard resistor]{\qty{330}{\ohm}};
-  \draw[breadboard wire] (3.14,1.16)--(3.14,.58);
-  \filldraw[draw=red!75!black,fill=red!30] (3.14,.87) circle (.17);
-  \node[breadboard label,left] at (2.91,.87) {LED};
-  \node[breadboard label,anchor=west] at (3.38,1.15) {anode};
+  \draw[breadboard wire] (2.565,1.16)--(2.565,.58);
+  \filldraw[draw=red!75!black,fill=red!30] (2.565,.87) circle (.17);
+  \node[breadboard label,left] at (2.33,.87) {LED};
+  \node[breadboard label,anchor=west] at (2.87,.71) {anode up};
   \draw[breadboard wire] (3.14,.58)--(3.14,.21)--(8.55,.21)--(8.55,.58);
   \breadboardinput{1.415}{1.74}{GPIO23}}
 \newcommand{\LedBreadboard}[1]{%
-  \begin{tikzpicture}[x=.80cm,y=1.03cm]
+  \begin{tikzpicture}[x=.77cm,y=1.03cm]
     \breadboardbase
     \breadboardled
     \ifnum#1=1
-      \draw[breadboard wire,red!80!black] (1.99,1.74)--(1.99,2.60)
-        node[above,breadboard label]{Red probe};
-      \draw[breadboard wire] (2.565,1.16)--(2.565,.40)--(2.11,.40)--(2.11,-.57)
+      \fill[red!80!black] (1.99,1.74) circle (.075);
+      \draw[red!80!black] (1.99,1.74)--(2.28,1.98)
+        node[right,breadboard label]{Red probe};
+      \fill (1.99,1.16) circle (.075);
+      \draw (1.99,1.16)--(1.32,.97)--(1.32,-.41)
         node[below,breadboard label]{Black probe};
     \fi
   \end{tikzpicture}}
 \newcommand{\DividerBreadboard}{%
-  \begin{tikzpicture}[x=.80cm,y=1cm]
+  \begin{tikzpicture}[x=.77cm,y=1cm]
     \breadboardbase
     \draw[breadboard wire,red!75!black] (1.415,1.74)--(1.415,2.0)--(7.45,2.0)--(7.45,1.74);
     \draw[breadboard wire] (3.14,1.74)--(3.14,1.16)
       node[midway,breadboard resistor]{$R_1$};
-    \draw[breadboard wire] (3.14,1.16)--(3.14,.58)
+    \draw[breadboard wire] (2.565,1.16)--(2.565,.58)
       node[midway,breadboard resistor]{$R_2$};
     \draw[breadboard wire] (3.14,.58)--(3.14,.22)--(8.55,.22)--(8.55,.58);
     \breadboardinput{1.415}{1.16}{GPIO34}
   \end{tikzpicture}}
 \newcommand{\RCBreadboard}{%
-  \begin{tikzpicture}[x=.80cm,y=1cm]
+  \begin{tikzpicture}[x=.77cm,y=1cm]
     \breadboardbase
     \draw[breadboard wire] (3.14,1.74)--(3.14,1.16)
       node[midway,breadboard resistor]{$R$};
-    \draw[breadboard wire] (3.14,1.16)--(3.14,.58);
-    \draw[fill=blue!16,rounded corners=1pt] (2.95,.72) rectangle (3.33,1.01);
-    \node[breadboard label,left] at (2.97,.87) {$C$};
-    \node[breadboard label,anchor=west] at (3.41,.94) {$+$};
-    \node[breadboard label,anchor=west] at (3.37,.70) {stripe};
+    \draw[breadboard wire] (2.565,1.16)--(2.565,.58);
+    \draw[fill=blue!16,rounded corners=1pt] (2.37,.72) rectangle (2.75,1.01);
+    \node[breadboard label,left] at (2.39,.87) {$C$};
+    \node[breadboard label,anchor=west] at (2.83,.94) {$+$};
+    \node[breadboard label,anchor=west] at (2.79,.70) {stripe};
     \draw[breadboard wire] (3.14,.58)--(3.14,.22)--(8.55,.22)--(8.55,.58);
     \breadboardinput{1.415}{1.74}{GPIO18}
     \breadboardinput{1.415}{1.16}{GPIO34}
   \end{tikzpicture}}
 \newcommand{\ButtonBreadboard}[1]{%
-  \begin{tikzpicture}[x=.80cm,y=1cm]
+  \begin{tikzpicture}[x=.77cm,y=1cm]
     \breadboardbase
-    \draw[breadboard wire,red!75!black] (6.51,1.74)--(7.45,1.74);
-    \draw[breadboard wire] (6.51,1.74)--(6.51,1.16)
-      node[midway,breadboard resistor]{$R_P$};
-    \draw[breadboard wire] (5.935,1.16)--(5.935,.58);
-    \draw[fill=black!22,rounded corners=1pt] (5.71,.70) rectangle (6.16,1.03);
-    \node[breadboard label,left] at (5.68,.86) {button};
-    \draw[breadboard wire] (6.51,.58)--(6.51,.38)--(8.55,.38)--(8.55,.58);
-    \draw[breadboard wire,blue!65!black] (4.21,1.16)--(4.21,2.50)
-      node[above,breadboard label]{GPIO32};
-    \ifnum#1=1
-      \breadboardled
+    \node[left,font=\small] at (.73,.84) {17};
+    \draw[gray!45,line width=.9pt] (4.21,.84)--(6.51,.84);
+    \foreach \x in {4.21,4.785,5.36,5.935,6.51}
+      \filldraw[fill=white,draw=gray!65] (\x,.84) circle (.065);
+    \ifnum#1>0
+      \draw[breadboard wire,red!75!black] (6.51,1.74)--(7.45,1.74);
+      \draw[breadboard wire] (6.51,1.74)--(6.51,1.16)
+        node[midway,breadboard resistor]{$R_P$};
     \fi
+    \draw[breadboard wire] (5.935,1.16)--(5.935,.84);
+    \draw[fill=black!22,rounded corners=1pt] (5.71,.91) rectangle (6.16,1.09);
+    \node[breadboard label,left] at (5.69,.97) {button};
+    \draw[breadboard wire] (6.51,.84)--(6.9,.84)--(6.9,.58)--(8.55,.58);
+    \ifnum#1=2
+      \breadboardled
+      % A pale gap at the wire crossing distinguishes the two insulated jumpers.
+      \draw[breadboard wire,violet!80!black,-stealth,
+        preaction={draw=black!3,line width=2.8pt}]
+        (-.85,1.20)--(-.26,1.20)--(-.26,1.96)--(3.67,1.96)--(3.67,1.16)--(4.21,1.16);
+    \else
+      \draw[breadboard wire,blue!65!black,-stealth] (-.85,1.20)--(-.1,1.20)--(-.1,1.34)--(4.21,1.34)--(4.21,1.16);
+    \fi
+    \node[font=\small,anchor=east] at (-.94,1.20) {GPIO32};
   \end{tikzpicture}}
-\newcommand{\TwoBreadboards}{%
-  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-    \foreach \x in {0,4.38}{
-      \draw[rounded corners,fill=black!4] (\x,0) rectangle ++(4.2,3.65);
-      \foreach \dx in {.40,.63,3.61,3.84}{
-        \draw[red!55] (\x+\dx,.30)--++(0,3.0);
-        \draw[black!55] (\x+\dx+.10,.30)--++(0,3.0);}
-      \foreach \y in {.50,.82,1.14,1.46,1.78,2.10,2.42,2.74,3.06}{
-        \foreach \dx in {1.0,1.25,1.5,1.75,2.0,2.2,2.45,2.7,2.95,3.2}
-          \fill[gray] (\x+\dx,\y) circle (.035);}
-    }
-    \draw[fill=blue!14,rounded corners] (3.22,.65) rectangle (5.35,2.92);
-    \node at (4.285,2.42) {ESP32};
-    \draw[fill=black!15] (4,.58) rectangle (4.57,.89);
-    \node at (4.285,1.34) {USB-C};
-    \foreach \y in {1.05,1.32,1.59,1.86,2.13,2.40,2.67}{
-      \fill (3.34,\y) circle (.048);
-      \fill (5.23,\y) circle (.048);}
-    \draw[->] (2.03,3.93) node[above]{reach either header} -- (2.90,2.65);
-    \draw[->] (6.65,3.93) node[above]{reach either header} -- (5.64,2.65);
+\newcommand{\BenchBreadboard}{%
+  \begin{tikzpicture}[x=.77cm,y=1.25cm]
+    \breadboardbase
+    \breadboardinput{1.415}{1.74}{GPIO23}
+    \node[font=\small,above right] at (1.48,1.73) {B10};
+    \node[font=\small,anchor=west,blue!65!black] at (0,-.46) {Example: GPIO23 pin to row 10};
   \end{tikzpicture}}

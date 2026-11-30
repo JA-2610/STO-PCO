@@ -7,7 +7,7 @@
   \draw (s.out 1) -| (-1,4) -- (-2,4);
   \draw (s.out 2) -| (-1,0) node[circ] {};
   \draw (-2,0) to[short,-o] (5,0) node[right=2mm] {GND} node[ground] {};
-  \draw (s.in) -- (1,2) to[R,l=$R$,i>^=$I$] (3,2) coordinate (cap)
+  \draw (s.in) -- (1,2) to[R,l=$R$,i>^=$i$] (3,2) coordinate (cap)
     to[C,l_=$C$] (3,0) node[circ] {};
   \draw (cap) to[short,*-] (5,2)
     to[short,-o] (5,2.5) node[right=2mm] {ADC};
