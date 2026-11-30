@@ -1,5 +1,4 @@
 % V2 topic, law and lab layouts; the vendor theme owns the native blocks.
-\usepackage{twemojis}
 \usepackage{fancyvrb}
 \usepackage{textgreek}
 \usepackage{array}
@@ -13,22 +12,28 @@
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \binoppenalty=10000 \relpenalty=10000
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcommand{\code}[1]{\mbox{\texttt{\detokenize{#1}}}}
-\newcommand{\checkpoint}[1]{\textcolor{fh-ooe-red}{$\checkmark$}\ \textbf{Checkpoint}\quad #1}
-\newcommand{\notebook}[1]{\twemoji{memo}\ \textbf{Notebook}\quad #1}
-\setbeamercolor{tutorial check}{fg=black,bg=black!6}
+% Keep terminal options such as --port as literal ASCII in the PDF text.
+\ExplSyntaxOn
+\NewDocumentCommand{\code}{m}
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#1} }
+    \tl_replace_all:Nnn \l_tmpa_tl {-} {-\kern0pt}
+    \mbox{\ttfamily \tl_use:N \l_tmpa_tl}
+  }
+\ExplSyntaxOff
+\newcommand{\checkpoint}[1]{\textbf{Checkpoint}\enspace #1}
+\newcommand{\notebook}[1]{\textbf{Notebook}\enspace #1}
 \newcommand{\tutorialframe}[5]{%
-  \begin{frame}[t]{#1}
+  \begin{frame}[s]{#1}
     \vspace{2mm}
-    \begin{minipage}[t][9.45cm][t]{\linewidth}
-      \begin{columns}[T,onlytextwidth]
-        \begin{column}{.50\textwidth}\raggedright #2\end{column}
-        \begin{column}{.46\textwidth}\raggedright #3\end{column}
-      \end{columns}
-    \end{minipage}\par
-    \begin{beamercolorbox}[sep=5pt]{tutorial check}
-      \checkpoint{#4}\hfill\notebook{#5}
-    \end{beamercolorbox}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.50\textwidth}\raggedright #2\end{column}
+      \begin{column}{.46\textwidth}\raggedright #3\end{column}
+    \end{columns}
+    \par\vskip0pt plus 1filll
+    \noindent\rule{\linewidth}{.3pt}\par\smallskip
+    \noindent\checkpoint{#4}\hfill\notebook{#5}\par
+    \vspace{3mm}
   \end{frame}}
 \newcommand{\storyframe}[5]{%
   \begin{frame}{#1}

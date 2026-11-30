@@ -81,49 +81,173 @@
 
 \section[Workflow · Set up your tools]{Workflow · Work with VS Code, PlatformIO, breadboard and meter}
 \subsection{Open, build, upload and monitor – and fix connection problems}
-\begin{frame}[t]{Open, build, upload and monitor}
-  \framesubtitle{Fix connection problems where they occur}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.49\textwidth}\raggedright
-      \input{figures/session-01-vscode}\par\vspace{3mm}
-      \textbf{Upload and talk to the board.} Connect a data USB cable. In the status-bar port selector choose the port that appears (\code{COM3} or \code{/dev/ttyUSB0}).
-      Click Upload. Click the plug to open Monitor at the speed in
-      \code{platformio.ini}. Keys typed there send characters to the board.
-      To free the port, press Ctrl+C in Monitor or click its trash~icon.
-    \end{column}
-    \begin{column}{.47\textwidth}\raggedright
-      \textbf{Build before you connect.} In VS Code choose File $\to$ Open Folder
-      and select the folder containing \code{platformio.ini} under
-      \code{STO/sessions/session-01/projects/}. Explorer shows its files.
-      PlatformIO may take a minute on first open. Click the status-bar check
-      mark and look for a green \code{[SUCCESS]}. To switch projects, open the
-      next folder the same way.\par\medskip
-      \begin{tabular}{@{}L{2.55cm}L{7.25cm}@{}}
-        \textbf{If you see} & \textbf{Do this}\\\hline
-        Port busy & Close Monitor before you upload.\\[2pt]
-        Failed to connect & If upload reports boot mode, hold BOOT while
-        \code{Connecting...} appears. Release when writing starts.\\[2pt]
-        No port or access denied & Try a data cable. On Linux check your user
-        is in \code{dialout} (run \code{groups}). On Windows or macOS install the
-        \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}
-        for the CP2102 USB-to-serial chip if the port is missing.
-      \end{tabular}
-    \end{column}
-  \end{columns}
+\begin{frame}[t,label=s01-workflow]{Open, build, upload and monitor in VS Code}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Build and upload · run the supplied project}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} A successful build checks your tools with USB unplugged.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item In VS Code choose File \mbox{$\to$ Open} Folder.
+        \item Open the starter folder with \code{platformio.ini}.
+        \item Click the Build check mark in the status bar.
+        \item Connect a data cable. Choose the new port if prompted.
+        \item Click Upload, then the Monitor plug.
+        \item Type in Monitor to send input. Press Ctrl+C or click its trash icon to release the port.
+        \item To switch projects, open the next project folder.
+      \end{enumerate}
+    \item \textbf{Expect.} Build and Upload end with \code{[SUCCESS]}. Monitor uses the speed in \code{platformio.ini}.
+    \item \textbf{If not.} Close a busy monitor. If upload reports boot mode, hold BOOT during \code{Connecting...}.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}\raggedright
+\input{figures/session-01-vscode}\par\vspace{3mm}
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{1}
+  \item \textbf{Locate the port · recover the connection}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Use a known USB data cable.
+        \item On Linux, run \code{groups} and check for \code{dialout} or its equivalent.
+        \item On Windows/macOS, check the \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}.
+      \end{enumerate}
+    \item \textbf{Expect.} The USB port appears. Release BOOT when writing starts.
+    \item \textbf{If not.} Compare port lists. See the \toolguide{fix-a-missing-or-busy-port}{connection guide}.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Run the same project from a terminal}
+\begin{frame}[t,label=s01-cli-workflow]{Build, upload and monitor from a terminal}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Enter the starter · build with USB unplugged}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} Core reads the settings in the current project folder.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Open the PlatformIO or system terminal.
+        \item In the clone, use \code{cd} to enter the \code{e01-blink} folder under \code{STO/sessions/session-01/projects/}.
+        \item Confirm the folder contains \code{platformio.ini}.
+        \item Run \code{pio run}.
+      \end{enumerate}
+    \item \textbf{Expect.} The terminal ends with \code{[SUCCESS]}.
+    \item \textbf{If not.} Check the folder and read the first build error.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{1}
+  \item \textbf{Connect and listen · select the actual port}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Connect USB. Run \code{pio device list}.
+        \item Replace \code{PORT} below with the new port, such as \code{COM3} or \code{/dev/ttyUSB0}.
+        \item \code{pio run -t upload --upload-port PORT}
+        \item \code{pio device monitor --port PORT}
+        \item Press RST on the board. Use Ctrl+C to exit.
+      \end{enumerate}
+    \item \textbf{Expect.} Upload reports \code{[SUCCESS]}. Monitor shows the start message at the configured speed.
+    \item \textbf{If not.} Check the port. Close other monitors. \toolguide{run-the-equivalent-terminal-commands}{CLI steps}.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Open and verify the Arduino sketch}
+\begin{frame}[t,label=s01-arduino-workflow]{Open, verify and upload the Arduino sketch}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{2}
+  \item \textbf{Open the sketch · verify the same program}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} The Arduino sketch has the same source lines as the PlatformIO project.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item In Arduino IDE choose File \mbox{$\to$ Open}.
+        \item In \code{e01-blink}, open \code{arduino/e01_blink/e01_blink.ino}.
+        \item Check Tools \mbox{$\to$ Board} for ESP32 Dev Module.
+        \item Click Verify with USB unplugged.
+      \end{enumerate}
+    \item \textbf{Expect.} Output shows the compiled sketch size.
+    \item \textbf{If not.} Check the first error and the installed board core.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{3}
+  \item \textbf{Upload and listen · observe the ESP32}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Connect USB. In Tools \mbox{$\to$ Port} choose the new port.
+        \item Click Upload. Wait for Done uploading.
+        \item Open Tools \mbox{$\to$ Serial} Monitor.
+        \item Select \qty{115200}{\baud} and press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} The printed start message names the running version.
+    \item \textbf{If not.} Check the cable, port and speed. Close other monitors. See the \toolguide{use-arduino-ide}{Arduino workflow}.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\end{columns}
 \end{frame}
 
 \subsection{Place parts on the breadboard and measure with the meter}
 \tutorialframe{Place parts on the breadboard and measure with the meter}{
-  \textbf{Leave room to wire.} Unplug USB. Put the ESP32 across two breadboards
-  placed side by side so both headers have holes you can reach. The five holes
-  A–E in one numbered row connect, as do F–J on the other side of the gap.
-  Long edge strips are power rails. Use red for 3V3 and black for GND.
-  \tryagain{With USB unplugged, use continuity mode. A beep finds a connection.
-  Check for splits along each rail.}\par\medskip
-  \textbf{Read voltage across a part.} Set the meter dial to DC volts
-  (V with a solid line over a dashed line), black in COM and red in V. With the circuit powered, touch the probes to opposite ends of the part. A minus sign means red is at the
-  lower voltage. Swap probes for a positive reading. Never put the meter in
-  current (A) mode across a voltage, where it can short the circuit.
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Place the ESP32 · keep both headers accessible}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} Each five-hole strip connects a numbered row on one side of the gap.
+    \item \textbf{Prepare.} Unplug USB. Place the boards side by side.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Seat each header on a different breadboard.
+        \item Use red for the 3V3 rail and black for GND.
+      \end{enumerate}
+    \item \textbf{Expect.} You can reach the A–E and F–J rows and both rails.
+    \item \textbf{If not.} With USB out, use continuity. A beep confirms continuity along a strip or rail.
+  \end{itemize}
+  \item \textbf{Set the meter · read voltage across a part}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} Voltage is a difference between two points.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Select DC volts (solid line over dashed line).
+        \item Black probe in COM. Red probe in V.
+        \item Power the circuit and touch opposite ends of the part.
+      \end{enumerate}
+    \item \textbf{Expect.} A minus sign means red is at the lower voltage. Swap probes for a positive reading.
+    \item \textbf{If not.} Check the V socket. Current mode (A) across a voltage can short the circuit.
+  \end{itemize}
+\end{enumerate}
 }{
   \TwoBreadboards\par\vspace{4mm}
   \textbf{Proposed top view.} The socket strips by the board stay exposed.
@@ -136,15 +260,28 @@
 
 \section[Electronics · On-board LED]{Electronics · The LED that is already on the board}
 \tutorialframe{The LED that is already on the board}{
-  \textbf{Start with the smallest circuit.} Connect only the USB data cable
-  between your laptop and the ESP32. In the manufacturer model, GPIO2 drives
-  the LED through a resistor. The resistor limits current, the flow of
-  electric charge. Predict what the LED does when GPIO2 goes HIGH.\par\medskip
-  \textbf{If no LED on your board blinks:} set \code{LED_PIN = 23} and wire
-  \mbox{GPIO23 – \qty{330}{\ohm} – LED – GND} (Topic 2 explains the resistor).
-  Disconnect USB before wiring and follow
-  \CourseTarget{s01-external-led}{the external LED drawing}. Then build and
-  upload with the new pin.
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Use the on-board LED · start with USB alone}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} The on-board resistor limits the flow of charge through the LED.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Connect the USB data cable.
+        \item Predict what the LED does when GPIO2 goes HIGH.
+      \end{enumerate}
+    \item \textbf{Expect.} You can trace the path from GPIO2 to GND in the board model.
+    \item \textbf{If not.} If no LED on your board blinks: set \code{LED_PIN = 23}.
+  \end{itemize}
+  \item \textbf{Use the fallback · keep the blink visible}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Wire (USB out).} \mbox{GPIO23 $\to$ \qty{330}{\ohm} \mbox{$\to$ LED} \mbox{$\to$ GND}}. Topic 2 explains the resistor. Follow \CourseTarget{s01-external-led}{the external LED drawing}.
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 3: \code{LED_PIN = 2} \mbox{$\to$ \code{23}}.\newline \bothbuild
+    \item \textbf{Expect.} The external LED displays the same pulse group.
+  \end{itemize}
+\end{enumerate}
 }{
   \input{figures/e01-onboard-led}
 }{
@@ -156,22 +293,36 @@
 \section[Code · Prove the firmware version]{Code · Upload a blink code and identify your program}
 \subsection{Build, upload, read the start message and change the version}
 \tutorialframe{Build, upload, read the start message and change the version}{
-  \textbf{Prove the starter builds.} In VS Code choose File $\to$ Open Folder
-  and select \CourseProject{e01-blink}{e01-blink} in your clone. Before you click
-  the Build check mark, predict whether the board needs to be plugged in. Look
-  for a green \code{[SUCCESS]} in Terminal. \tryagain{Open the folder with
-  \code{platformio.ini} and read the first error.}\par\medskip
-  \textbf{Identify the running program.} Connect USB, select its port, click
-  Upload then the Monitor plug. Press RST and read the banner at
-  \qty{115200}{\baud}. Compare one flash per group with a pair of timestamps.
-  \tryagain{Check the port and speed using the previous workflow.}\par\medskip
-  \textbf{Make it yours.} In \code{src/main.cpp} line 4, change \code{VERSION}
-  from 1 to 3. A \code{constexpr} is a named value fixed when you build. Predict
-  the pulse count and period, then save, close Monitor, build and upload. Reopen
-  Monitor and press RST. Check for three flashes and banner version 3.
-  \tryagain{Check the edit was saved and upload succeeded.}
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Run Blink · prove which program is on the board}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} The version agrees when the output pattern and the start message match.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Open \CourseProject{e01-blink}{e01-blink}. Predict whether Build needs USB.
+        \item \bothrun
+        \item In Monitor at \qty{115200}{\baud}, press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} \code{[SUCCESS]} or the sketch size, then version 1 and one pulse per group.
+    \item \textbf{If not.} Check the selected folder or board, port and speed.
+  \end{itemize}
+  \item \textbf{Change the version · make the pattern your own}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Code.} \code{src/main.cpp} or \code{.ino}, line 4: \code{VERSION = 1} \mbox{$\to$ \code{3}}.\newline \bothbuild
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Predict the number and period of pulses.
+        \item Reopen the monitor and press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} Version 3 and three flashes per group.
+    \item \textbf{If not.} Check the saved change and the upload result.
+  \end{itemize}
+\end{enumerate}
 }{
-  \textbf{The version sets the pulse count}\excerpt{e01-blink}{3}{6}{0}
+  \textbf{The version sets the pulse count}\par A \code{constexpr} is fixed at build time.\excerpt{e01-blink}{3}{6}{0}
   \excerpt{e01-blink}{15}{16}{4}
   \textbf{Expected banners and example timestamps}\par
   \code{E01 blink code: version 1 on GPIO2}\par\code{10,on}
@@ -187,30 +338,89 @@
 
 \subsection{Break the serial link on purpose and repair it}
 \tutorialframe{Break the serial link on purpose and repair it}{
-  \textbf{Predict what will fail.} Your monitor must sample each bit at the
-  sender's rate. Predict what happens to text and blinks if only Monitor slows
-  down. Stop Monitor. In Explorer open \code{platformio.ini} and set
-  \code{monitor_speed = 9600} on line 6. Save, open Monitor and press RST.\par\medskip
-  \textbf{Repair the link.} You may see garbled or missing text at the wrong speed
-  while the blink code continues. Stop Monitor, restore
-  \code{monitor_speed = 115200}, save, reopen and press RST. Read the start
-  message again. \tryagain{Check the new port and try a known data cable if you
-  see no port.}
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Change the monitor speed · test the serial link}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} Your monitor must sample bits at the sender's rate.
+    \item \textbf{Code.} \code{platformio.ini}, line 6: \code{monitor_speed = 115200} \mbox{$\to$ \code{9600}}. Save and reopen Monitor.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Predict what changes in the text and LED.
+        \item PlatformIO CLI: restart Monitor with \code{--baud 9600}.
+        \item Arduino Serial Monitor: choose \qty{9600}{\baud}. Press RST.
+      \end{enumerate}
+    \item \textbf{Expect.} The blink rhythm continues. The text may be garbled or~absent.
+  \end{itemize}
+  \item \textbf{Restore the speed · read the version again}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Restore \qty{115200}{\baud} and press RST.
+        \item Use PlatformIO Monitor or Arduino Serial Monitor.
+      \end{enumerate}
+    \item \textbf{Expect.} Version 3 is readable again and the blink rhythm stays the same.
+    \item \textbf{If not.} Check the selected port and use a known data cable.
+  \end{itemize}
+\end{enumerate}
 }{
   \textbf{The program sets its bit rate here}\excerpt{e01-blink}{10}{10}{4}
   \textbf{Expected after restoring the monitor}\par
   \code{E01 blink code: version 3 on GPIO2}\par
-  The GPIO field is GPIO23 if you wired the fallback. Use the readable
-  timestamps to measure the pattern. Subtract ON time from the next OFF
-  time for the lit interval. Measure from OFF to the next ON for each dark
-  interval. After the last pulse the dark interval is about
-  \qty{1700}{\milli\second}. Measure a period between the first ON timestamps
-  of consecutive groups.
+  With the fallback, expect GPIO23 in the banner.
 }{
   Show the restored banner.
 }{
   Record the fault, prediction and recovery.
 }
+
+\subsection{Save serial output and evaluate a run}
+\begin{frame}[t]{Save serial output and evaluate a run}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item \textbf{Capture one run · keep its original serial evidence}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Why.} The build console reports compilation. Serial Monitor shows what the program did.
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item PlatformIO in VS Code: save \code{monitor_filters = log2file} under \code{[env:esp32dev]}, then open Monitor.
+        \item PlatformIO CLI: add \code{-f default -f log2file} to \code{pio device monitor}.
+        \item Arduino Serial Monitor: open and clear it. Copy the output to a text file after the run.
+        \item Or use \code{arduino-cli monitor} with the \toolguide{capture-with-arduino-cli}{capture command}.
+        \item Open the monitor before reset. Keep the banner and two groups in \code{blink-v3.log} for your comparison.
+      \end{enumerate}
+    \item \textbf{Expect.} PlatformIO prints the path under \code{logs/}. Arduino gives you the text you saved.
+    \item \textbf{If not.} Check the filter or update the IDE for full~capture.
+  \end{itemize}
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}\raggedright
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \setcounter{enumi}{1}
+  \item \textbf{Compare the timestamps · check your prediction}
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Do.}
+      \begin{enumerate}
+        \item Match the startup version to the pulse count.
+        \item Subtract each ON time from its OFF time.
+        \item Use OFF to next ON for the dark intervals.
+        \item Use first ON to next group's first ON for the period.
+      \end{enumerate}
+    \item \textbf{Expect.} Expected illustrative lines: \code{10,on} and \code{210,off} give \qty{200}{\milli\second}. The long dark gap is about \qty{1700}{\milli\second}.
+    \item \textbf{If not.} Check that your capture includes two complete groups.
+  \end{itemize}
+\end{enumerate}\par\medskip
+\textbf{A pulse waits here in the program}\excerpt{e01-blink}{18}{18}{8}
+\end{column}
+\end{columns}
+\end{frame}
 
 \section[Learned · Identify the program]{Learned · Proving which program runs}
 \learnedframe{Proving which program runs}{

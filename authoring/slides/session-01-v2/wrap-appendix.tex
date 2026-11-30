@@ -2,11 +2,12 @@
 \section{Formulas at a glance}
 \begin{frame}{Formulas at a glance}
   \let\lawentry\lawrow
-  \begin{columns}[c,onlytextwidth]
+  \renewcommand{\lawline}{\\}
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{.50\textwidth}
       \renewcommand{\arraystretch}{1.02}
-      \begin{tabular}{@{}L{.32\linewidth}@{\hspace{.02\linewidth}}L{.66\linewidth}@{}}
-        \textbf{Law} & \textbf{Relationship and units}\\\hline
+      \begin{tabular}{@{}L{.29\linewidth}@{\hspace{.02\linewidth}}L{.46\linewidth}@{\hspace{.02\linewidth}}L{.21\linewidth}@{}}
+        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline
         \blinklaw\bitlaw
         \currentlaw\ohmlaw\kvllaw\powerlaw
         \kcllaw\dividerlaw\parallellaw\ledlaw
@@ -15,8 +16,8 @@
     \end{column}
     \begin{column}{.46\textwidth}
       \renewcommand{\arraystretch}{1.02}
-      \begin{tabular}{@{}L{.32\linewidth}@{\hspace{.02\linewidth}}L{.66\linewidth}@{}}
-        \textbf{Law} & \textbf{Relationship and units}\\\hline
+      \begin{tabular}{@{}L{.29\linewidth}@{\hspace{.02\linewidth}}L{.46\linewidth}@{\hspace{.02\linewidth}}L{.21\linewidth}@{}}
+        \textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline
         \caplaw\rclaw\chargelaw\dischargelaw
         \crosslaw\samplelaw\cornerlaw\filterlaw
         \openlaw\closedlaw\finallaw
@@ -27,22 +28,21 @@
 \part{Appendix}
 \section{Board pinout}
 \begin{frame}[label=s01-pins]{Board pinout}
-  \centering
-  \includegraphics[width=\linewidth,trim=0 330bp 0 80bp,clip]{\boardresource azdelivery-pinout.png}
-  \par\medskip\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}{Full-size AZ-Delivery pinout}. Use the printed GPIO labels on your USB-C board.
-\end{frame}
-\section{Parts per pair}
-\begin{frame}{Parts per pair}
-  \begin{tabular}{@{}rL{8cm}L{10cm}@{}}
-  \textbf{Qty} & \textbf{Parts and tools} & \textbf{What you use them for}\\\hline
-  1 each & ESP32 Dev Kit C V2 / USB-C, data cable and laptop & Power the board, upload and monitor. Bring an adapter if required.\\[5pt]
-  1 set & Two breadboards or an arrangement that exposes both headers, 20 male-to-male and 10 male-to-female jumpers & Keep headers accessible and connect the circuit nodes.\\[5pt]
-  1 each & Red LED, normally open push-button, \qty{330}{\ohm} and \qty{22}{\kilo\ohm} resistors & Limit LED current, change the divider or RC time and generate button presses.\\[5pt]
-  3 & \qty{10}{\kilo\ohm} resistors & Reuse for the divider, load, capacitor and pull-up.\\[5pt]
-  1 & \qty{100}{\micro\farad} electrolytic, rated at least \qty{6.3}{\volt} & Store charge with the striped negative lead at GND.\\[5pt]
-  1 & Multimeter with two probes & Measure DC voltage or check continuity with USB unplugged.
-  \end{tabular}
-  \par\bigskip Use PlatformIO, Git, Python 3 and an SVG viewer. The instructor supplies the \qty{3.3}{\volt} Schmitt fixture on GPIO33. A shared oscilloscope or logic analyser can display fast transitions.
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright
+      \textbf{Left header · USB toward you}\par\vspace{3mm}
+      \includegraphics[width=\linewidth,trim=25bp 475bp 867bp 140bp,clip]{\boardresource azdelivery-pinout.png}
+      \par\medskip Lab inputs: \textbf{GPIO34, GPIO32}.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \textbf{Right header · USB toward you}\par\vspace{3mm}
+      \includegraphics[width=\linewidth,trim=807bp 475bp 36bp 140bp,clip]{\boardresource azdelivery-pinout.png}
+      \par\medskip Lab outputs: \textbf{GPIO2, GPIO23, GPIO18}.
+    \end{column}
+  \end{columns}
+  \par\medskip
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}{Full-size AZ-Delivery pinout}.
+  Check the labels on your USB-C board. The cropped reference depicts an older connector.
 \end{frame}
 \section{Workflow and troubleshooting at a glance}
 \begin{frame}{Workflow and troubleshooting at a glance}
@@ -51,10 +51,10 @@
       \renewcommand{\arraystretch}{1.25}
       \begin{tabular}{@{}L{2.0cm}L{8.1cm}@{}}
         \textbf{Step} & \textbf{If the step stalls, try this}\\\hline
-        Open folder & No Build icon? Use File $\to$ Open Folder on the folder with \code{platformio.ini}.\\
-        Edit & Missing the setting? Open \code{src/main.cpp} in~Explorer.\\
+        Open project & Open the folder with \code{platformio.ini} for PlatformIO or the matching \code{.ino} in Arduino IDE.\\
+        Edit & Edit \code{src/main.cpp} or the matching sketch.\\
         Save & Old value after Build? Press Ctrl+S (Cmd+S on Mac) before rebuilding.\\
-        Build & No \code{[SUCCESS]}? Fix the first error in Terminal.\\
+        Build & Check Terminal for \code{[SUCCESS]} or Arduino Output for the sketch size. Fix the first error you see.\\
         Connect & No new port? Replug a known data cable and select its port.\\
         Upload & Port busy? Close Monitor. If stuck at \code{Connecting...}, hold BOOT until writing begins.\\
         Monitor & Silent or garbled? Match \qty{115200}{\baud} and press RST.\\
@@ -64,7 +64,7 @@
       \renewcommand{\arraystretch}{1.25}
       \begin{tabular}{@{}L{2.5cm}L{7.55cm}@{}}
         \textbf{Step} & \textbf{If the step stalls, try this}\\\hline
-        Save log & Can't find it? Use the path printed by Monitor.\\
+        Save log & Use the PlatformIO log path or copy the Arduino Serial Monitor output to a text file.\\
         Plot & Empty RC plot? Reset, wait through initial discharge and keep both numbered phases.\\
         Notebook & Missing evidence? Record the settings and mark the trial Pending with a reason.\\
         Commit~\&~push & In VS Code Source Control, stage the files with +. Enter a message, click Commit, then Sync Changes. Check the commit link on your fork.\\
