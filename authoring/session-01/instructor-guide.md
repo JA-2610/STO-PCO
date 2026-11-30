@@ -2,6 +2,8 @@
 
 Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching minutes plus a 15-minute break. Project the [Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf). Teach the four topics together, take the break, then start the exercises. Pairs take the kit home for assignments and bring it back to Session 2.
 
+[Board sources and teaching notes](board-reference.md) record the asset provenance and what to verify on the classroom board.
+
 ## Soft classroom budget
 
 | Time | Minutes | Focus |

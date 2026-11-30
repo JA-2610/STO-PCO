@@ -32,27 +32,13 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 **[Fork and clone guide](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)** — Use GitHub’s instructions if you need help with these steps.
 
-## How to work through a session
-
-**[Session 1](../sessions/session-01/README.md)** — The deck opens with the kit and home checklist. In class we cover Topics 1.1–1.4 together, then take a break. Open Before you start and do Exercises 1.1–1.4 in pairs, keeping one notebook. Take the kit home for Assignments 1.1–1.4 and bring it back to Session 2.
-
-### Sessions using the legacy three-PDF format
-
-1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
-2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the general rules below and the session's submission README.
-3. **For each exercise**, start at its native section page, then read the briefing for the goal, working time and activity sequence. Follow the task slides and use the matching companion section for detailed wiring, running and troubleshooting.
-4. **Run and investigate**, opening the linked project locally. Predict, build/upload, test and save evidence as you work.
-5. **Check completion** with Show / Submit. Demonstrate the behaviour and use the linked session checklist to check your files.
-6. **Submit the session**, reviewing the general rules and session layout. Finish the records, push evidence and submit one commit link.
-
 ## Submission rules
 
-Use the provided course firmware in PlatformIO or Arduino IDE. Rotate
-wiring, programming and explanation roles. Open
-your session's submission guide for its required evidence. Mark a missing run
-Pending and give the reason.
+The v2 deck is the course default. Follow the session's deck and assignment
+checklists for the required evidence. Mark a missed run Pending and give the
+reason.
 
-### Sessions using the v2 deck
+**[Session 1](../sessions/session-01/README.md)** — The deck opens with the kit and home checklist. In class we cover Topics 1.1–1.4 together, then take a break. Open Before you start and do Exercises 1.1–1.4 in pairs, keeping one notebook. Take the kit home for Assignments 1.1–1.4 and bring it back to Session 2.
 
 1. **Guided tutorial.** In class follow Do, Expect and If not. Predict the result,
    run the trial and check what you observe.
@@ -72,7 +58,25 @@ Pending and give the reason.
    lists Assignments 1.1–1.4, file names and the deadline (Thu, 10 Dec 2026,
    23:59 Europe/Vienna).
 
-### One short record per exercise (legacy sessions)
+## Feedback
+
+Feedback is Complete when source, results and explanation agree, Needs correction
+when evidence requires repair, or Pending when a required run or evidence is
+missing. Formal grading weights are specified separately.
+
+## Session 2 (legacy format until migration)
+
+Open the [Session 2 material](../sessions/session-02/README.md) for its lecture,
+exercise deck, companion and submission checklist.
+
+1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
+2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the general rules below and the session's submission README.
+3. **For each exercise**, start at its native section page, then read the briefing for the goal, working time and activity sequence. Follow the task slides and use the matching companion section for detailed wiring, running and troubleshooting.
+4. **Run and investigate**, opening the linked project locally. Predict, build/upload, test and save evidence as you work.
+5. **Check completion** with Show / Submit. Demonstrate the behaviour and use the linked session checklist to check your files.
+6. **Submit the session**, reviewing the general rules and session layout. Finish the records, push evidence and submit one commit link.
+
+### One short record per exercise
 
 Keep each record about one page and include the following fields.
 
@@ -98,14 +102,7 @@ Screenshots can support an IDE fault, display or dashboard observation.
 When a live check is impractical, attach a successful-upload screenshot and mark
 the live check pending instructor review. Retain raw files for measurement work.
 
-### Live check for all sessions
-
-Have the instructor check the wiring and a short demonstration. Be ready to
-show the selected board and port, build/upload the provided firmware, locate the changed setting, predict a small
-requested change and demonstrate its result. Both partners must explain the
-work. Exchange roles between exercises.
-
-### Submission for legacy sessions
+### Submit the session
 
 Commit your result files and records and push to your fork. The provided firmware
 is already available in the course repository and requires no resubmission. Submit
@@ -113,9 +110,3 @@ one GitHub commit link per session through the course submission channel. That
 link identifies the evidence. The notebook or exercise record identifies the course firmware commit
 or release and local settings used for its runs. Record the steps needed
 to reproduce each run. Write the record during practice and interpretation.
-
-### Feedback
-
-Feedback is Complete when source, results and explanation agree, Needs correction
-when evidence requires repair, or Pending when a required run or evidence is
-missing. Formal grading weights are specified separately.
