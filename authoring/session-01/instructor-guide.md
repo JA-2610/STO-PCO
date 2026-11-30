@@ -6,7 +6,7 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 
 | Time | Minutes | Focus |
 | --- | ---: | --- |
-| 13:00–13:10 | 10 | Introductions, the water example, four topic goals and one notebook |
+| 13:00–13:10 | 10 | Introductions, the water example, one notebook and the toolchain setup check |
 | 13:10–13:45 | 35 | Topic 1 · Blink code and serial identity |
 | 13:45–14:35 | 50 | Topic 2 · LED loop, divider load, ADC and report timing |
 | 14:35–14:50 | 15 | Break |
@@ -16,10 +16,10 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 
 | Topic | Opening, problem, theory, idea | Workflow | Electronics and code | Flex, live checks or ★ | Learned |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 · pp. 7–17 | 6 min | 5 min | 12 min | 10 min | 2 min |
-| 2 · pp. 18–27 | 11 min | — | 21 min | 15 min | 3 min |
-| 3 · pp. 28–36 | 8 min | — | 15 min | 10 min | 2 min |
-| 4 · pp. 37–46 | 10 min | — | 19 min | 13 min | 3 min |
+| 1 · pp. 12–25 | 6 min | 5 min | 12 min | 10 min | 2 min |
+| 2 · pp. 26–36 | 11 min | — | 21 min | 15 min | 3 min |
+| 3 · pp. 37–45 | 8 min | — | 15 min | 10 min | 2 min |
+| 4 · pp. 46–57 | 10 min | — | 19 min | 13 min | 3 min |
 
 Use about 70% of each slot for the core path. Protect the final explanation.
 Let fast pairs use the remaining time for a recovery, comparison or live
@@ -29,6 +29,13 @@ to check the notebook, two CSV/SVG pairs and edge dump. Mark missing trials
 or live checks Pending.
 
 ## Run sheet
+
+Before the first build, give students time to follow the
+[toolchain and serial capture guide](../../STO/sessions/session-01/tools.md).
+After installing, have each pair fork, clone and check origin. Have pairs confirm PlatformIO Core with `pio --version` or show ESP32 Dev
+Module in Arduino IDE, then build the starter with USB unplugged. Ask the
+first pair on each route to show where their serial capture is saved.
+
 
 ### Topic 1 · Identify the firmware
 
@@ -74,7 +81,7 @@ or live checks Pending.
    readings from stable windows of 20, 2 and 200 ms.
 3. Restore the 20 ms window, compare BLOCKING_LED true and false, then leave
    false. Ask how the heartbeat and press count show which loop is running.
-   If time allows, teach the single-slide RC/Schmitt demo and return to Learned.
+   If time allows, use the single-slide RC/Schmitt model and return to Learned. If the physical fixture has been rehearsed, compare it with the raw edge run using e04-hardware. Connect the prepared buffer output to GPIO33 and share GND. Use a and d to capture the same ten presses.
 
 ## Prepare each pair's kit
 

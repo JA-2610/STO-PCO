@@ -7,11 +7,10 @@
 
 ## Before Session 1
 
-1. **[PlatformIO for VS Code](https://platformio.org/install/ide?install=vscode)** — Install Visual Studio Code and its PlatformIO IDE extension on the laptop you will bring.
-2. **[Fork and clone instructions](#get-the-material-from-github)** — Fork the course repository on GitHub, then clone your fork to that laptop.
-3. **[Blink starter](../sessions/session-01/projects/e01-blink/)** — In VS Code choose **File → Open Folder** and open `STO/sessions/session-01/projects/e01-blink` from the local clone. Click the PlatformIO **✓ Build** icon in the status bar and look for **[SUCCESS]** in Terminal. The board can stay unplugged.
-4. **Check Python 3.** In VS Code choose **Terminal → New Terminal** and run `python3 --version` (on Windows, `py --version`). You will use it to plot the capacitor response.
-5. **[Session 1 material](../sessions/session-01/README.md)** — Bring the ESP32 board, a data-capable USB-C cable and the laptop with the successful build.
+1. **[Install your toolchain](../sessions/session-01/tools.md#install-and-check-your-toolchain).** Choose VS Code with PlatformIO, PlatformIO in a terminal, or Arduino IDE.
+2. **[Get your working copy](#get-the-material-from-github).** Fork the course repository and clone your own fork. Then [build the supplied Blink program](../sessions/session-01/tools.md#build-and-run-the-same-blink-program) with USB unplugged.
+3. **Check Python 3.** In a terminal run `python3 --version` (on Windows, `py --version`). You will use it to plot the capacitor response.
+4. **[Start Session 1](../sessions/session-01/README.md).** Bring your board, a data-capable USB-C cable and the laptop on which you built Blink.
 
 ## Get the material from GitHub
 

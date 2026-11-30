@@ -1,5 +1,25 @@
 # Session 1 validation
 
+## Revision 1e
+
+The 60-page deck uses native nested LaTeX lists on the setup and tutorial
+pages. Tool installation precedes the fork and clone walkthrough. The
+parts list follows the session introduction. The formula and unit columns
+are separate, and the manufacturer pinout is cropped by header.
+
+The final slide targets, debounce logic checks and format check passed.
+The session log contains no overfull boxes. All 60 pages were inspected
+at 110 dpi. The cold read identified a few sequencing defects that
+were corrected before delivery. Command-line flags extract as ASCII.
+
+All 17 supplied Arduino sketches compiled with Arduino CLI 1.6.0, ESP32
+core 2.0.11 and ESP32 Dev Module. The sketches match their corresponding
+PlatformIO source and packaged copies byte for byte. PlatformIO built
+Blink and captured a synthetic serial run using the documented filter.
+Arduino CLI's serial monitor rejected the virtual port because it lacks
+modem bits. Physical uploads, GUI capture and hardware behavior remain
+bench checks.
+
 ## Revision 1d
 
 Session 1 has 50 pages, with native master, session and topic openings. The
