@@ -7,6 +7,14 @@ conflicts with a later section, this section wins for v2 sessions.
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
   companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
+- Keep each v2 session under `STO/sessions/session-NN/`. Its unchanged README
+  entry links `session-NN.pdf`, `setup.md`, `notebook-template.md`, the starter
+  projects in `exercises/`, the submission guide in `assignments/README.md`
+  and the pinout, plotting script and archive in `resources/`.
+  The source in `authoring/session-NN/` contains `slides/`, `firmware/`,
+  `tests/`, `package-code.py` and `instructor-guide.md`. Keep shared TeX,
+  figures, assets and style in `authoring/slides/`. Session 2 retains its
+  current hierarchy until migration.
 - Begin with the native fh-ooe master title, course introduction and
   session opening. Use short running headings and the full headings in the
   outlines. Use the native part and section pages specified in R12–R15.
@@ -41,7 +49,7 @@ conflicts with a later section, this section wins for v2 sessions.
   Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Submit
   and Done when. Use the pair number P to vary the task. Each pair commits
   and pushes one set of files per topic to one agreed GitHub fork under
-  `STO/assignments/session-NN/p<PP>/assignment-YY/`. Use the fork's default branch.
+  `STO/sessions/session-NN/assignments/p<PP>/assignment-N.y/`. Use the fork's default branch.
   Include a setup photo with the pair number on a paper note and retain
   original serial data as a file. Name the evidence files
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,
@@ -105,7 +113,7 @@ conflicts with a later section, this section wins for v2 sessions.
   absorb fast pairs. Every block starts from its own supplied project, so a late
   pair can join the next block.
 - One project per block where possible, with constants students change.
-  Worked-variant projects are not linked from v2 decks.
+  Distribute the starters used in the deck and guides. Show any changes as tutorial steps.
 - One notebook per session: `results/session-NN/README.md`, created from a
   supplied template with prefilled tables, plus the plots/CSV it lists. Keep this
   ungraded working record in the GitHub fork. Each partner shows the board and
