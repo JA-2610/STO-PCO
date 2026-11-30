@@ -15,7 +15,7 @@
 \input{laws}
 \usepackage{pgfplotstable}
 \input{session-01-source-references}
-\newcommand{\sourceline}[1]{\ifcsname s01-line-#1\endcsname\csname s01-line-#1\endcsname\else\PackageError{session-01}{Unknown source marker #1}{}\fi}
+\newcommand{\sourceline}[1]{\ifcsname s01-line-#1\endcsname\csname s01-line-#1\endcsname\else\PackageError{session-01}{Unknown source reference #1}{}\fi}
 \newcommand{\sourcerange}[1]{\sourceline{#1}–\csname s01-last-#1\endcsname}
 \newcommand{\excerpt}[1]{\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
 \input{figures/workshop-circuits}
@@ -47,6 +47,12 @@
   #3\quad\textbf{Projects.} #2}
 \newcommand{\railjumpers}{%
   M–F: red 3V3 pin to \mbox{$+$ rail}; black GND pin to \mbox{$-$ rail}.}
+\newcommand{\studentgitidentity}{%
+  \textbf{Before your first commit.} In GitHub Settings → Emails, enable
+  Keep my email addresses private. Run both commands in the clone's root
+  terminal with your alias and the no-reply address shown there.\par
+  \code{git config user.name "<coursework alias>"}\par
+  \code{git config user.email "<GitHub no-reply address>"}}
 \newcommand{\sessiondeadline}{\mbox{Thu, 10 Dec 2026, 23:59} (Europe/Vienna)}
 \newcommand{\sessionhandin}[2][README.md]{%
   \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/assignments/#1}{#2}}
@@ -77,8 +83,9 @@
       the circuit. The coder edits, builds and uploads. Swap roles each time.\par\medskip
       \textbf{Notebook.} Copy the
       \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/notebook-template.md}{notebook template}
-      to \code{STO/sessions/session-01/notebook/}\allowbreak\code{p<PP>/README.md} in your clone. Use your pair folder, e.g.\ \code{p03}. Save the notebook and captures to your fork. Collect fresh
-      evidence for your assignments.\par\medskip
+      to \code{STO/sessions/session-01/notebook/README.md}.
+      Git ignores this folder. Keep your notes and captures on your computer.
+      Copy the evidence you need into each assignment folder.\par\medskip
       \textbf{Live check.} Each partner shows the board and port, uploads
       and demonstrates a predicted change. Mark a missed check Pending
       and give the reason.\par\medskip

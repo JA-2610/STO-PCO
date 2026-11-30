@@ -9,13 +9,16 @@
       \textbf{Save your files.} In that fork's local clone, open
       \code{STO/sessions/session-01/assignments/}. Open the numbered
       assignment folder and create \code{p<PP>/} inside it, for example
-      \code{p03/} for pair 3. Use $P$ to choose your settings.\par\medskip
+      \code{p03/} for pair 3. Use $P$ to choose your settings.
+      Copy the required logs, plots, values and text from your local notebook
+      into this folder.\par\medskip
       \textbf{Name each file.}\par
       \code{s<session>-t<topic>-p<PP>-<content>.<ext>}.\par\medskip
       \textbf{Show your setup.} Include a setup photo and the original serial log.
       \setupphotorule
     \end{column}
     \begin{column}{.46\textwidth}\raggedright
+      \studentgitidentity\par\medskip
       \textbf{Commit and push.} Open the clone's root folder in VS Code.
       On the fork's default branch, use Source Control to stage only the assignment
       files, enter a commit message, click Commit, then Sync Changes.
@@ -126,16 +129,19 @@
     With USB out, build that circuit, add the \CoursePage{s01-pullup}{external pull-up} and
     \CoursePage{s01-debounce-setup}{GPIO23 LED loop}.
     In \CourseProject{e04-debounce}{e04-debounce}, edit PlatformIO \code{src/main.cpp}
-    or Arduino \code{e04_debounce.ino}. Use the starter line numbers below.
-    Keep \code{STABLE_MS = 20} on line~\sourceline{debounce-window}.
+    or Arduino \code{e04_debounce.ino}. Edit from the bottom upward
+    to preserve the starter line numbers. Keep \code{STABLE_MS = 20}.
     \begin{itemize}
-      \item Lines~\sourceline{debounce-period}–\sourceline{debounce-blocking}: replace \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
+      \item Lines~\sourcerange{debounce-heartbeat}: save the \code{ledHigh} and
+        \code{digitalWrite} statements first. Replace the heartbeat with
+        \code{alive <ms>} timed by \code{ALIVE_MS} and \code{ledSince}.
+        Reuse \texttt{\%lu} and the timestamp cast from line~\sourceline{debounce-count-print}.
+        See \CoursePage{s01-divider-code}{divider timing}.
+      \item Lines~\sourcerange{debounce-low}: paste the two saved LED statements
+        into the \CoursePage{s01-debounce-code}{accepted LOW branch}. Keep the count print.
+      \item Lines~\sourceline{debounce-period}–\sourceline{debounce-blocking}: replace
+        \code{LED_HALF_MS = 500} and \code{BLOCKING_LED = false}
         with \code{ALIVE_MS} set to $1000 + 100P$\,ms.
-      \item Move the two heartbeat statements that change \code{ledHigh} and call \code{digitalWrite} into the accepted LOW branch (lines~\sourcerange{debounce-low}). Keep the count print.
-      \item Replace the rest of lines~\sourcerange{debounce-heartbeat} with \code{alive <ms>} at that interval.
-        Keep the previous report time in \code{ledSince}. For the print,
-        reuse the \texttt{\%lu} and timestamp cast from line~\sourceline{debounce-count-print}. See
-        \CoursePage{s01-divider-code}{divider timing} and \CoursePage{s01-debounce-code}{accepted LOW}.
     \end{itemize}
   \item \textbf{Predict.} Ten presses give ten counts. Predict the \code{alive} interval.
   \item[] \textbf{Illustrative excerpt for $P=3$.} Count stays unchanged on release.\par

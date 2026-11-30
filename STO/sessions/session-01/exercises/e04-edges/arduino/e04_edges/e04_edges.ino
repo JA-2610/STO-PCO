@@ -1,6 +1,5 @@
 #include <Arduino.h>
 
-// [s01:edges-input]
 constexpr uint8_t INPUT_PIN = 32;
 constexpr size_t CAPACITY = 128;
 volatile uint32_t edgeTimes[CAPACITY];
@@ -10,14 +9,12 @@ portMUX_TYPE captureMux = portMUX_INITIALIZER_UNLOCKED;
 
 void ARDUINO_ISR_ATTR recordEdge() {
     portENTER_CRITICAL_ISR(&captureMux);
-    // [s01:edges-record]
     if (edgeCount < CAPACITY) {
         edgeTimes[edgeCount] = micros();
         ++edgeCount;
     } else {
         overflowed = true;
     }
-    // [s01:edges-record-end]
     portEXIT_CRITICAL_ISR(&captureMux);
 }
 

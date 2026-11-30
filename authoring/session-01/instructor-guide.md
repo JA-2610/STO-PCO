@@ -23,8 +23,11 @@ Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching 
 
 Give pairs the core path first. Fast pairs can try a starred comparison
 or the hardware demo. In the practical block both partners show the board
-and port, upload and demonstrate a predicted change. Check the ungraded
-notebook at `STO/sessions/session-01/notebook/p<PP>/README.md` for readings with units, the RC captures and plots and the edge dump.
+and port, upload and demonstrate a predicted change. Students keep the ungraded
+notebook at `STO/sessions/session-01/notebook/README.md` on their own computer.
+Git ignores this folder. Check readings with units, RC captures and plots, and
+the edge dump locally during class. For marking, use the evidence copied to
+each graded assignment folder.
 Mark missing trials or live checks Pending.
 
 ## Run sheet

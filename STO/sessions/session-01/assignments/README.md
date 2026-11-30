@@ -13,9 +13,9 @@ pair number in the folder and file names identifies your pair.
    [session slides](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf).
    Predict first, compare with what happens and try the suggested check if it differs.
 2. **Notebook.** Copy the [template](../notebook-template.md) to
-   `STO/sessions/session-01/notebook/p<PP>/README.md` in your GitHub fork. Use your own pair folder. Keep your readings, raw serial text and
-   plots there as you work. The notebook is your ungraded record. Its assignment
-   sections give you text to copy into the graded results files.
+   `STO/sessions/session-01/notebook/README.md` on your computer. Git ignores
+   the folder, so the ungraded notebook and tutorial captures stay local.
+   Never force-add it.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates one
    predicted change. Mark a missed check Pending with the reason.
 4. **Graded work.** Repeat the corresponding exercise with the change for P. Submit
@@ -28,7 +28,16 @@ pair number in the folder and file names identifies your pair.
    run `git remote -v`. Both `origin` entries should point to the agreed fork.
    If they point elsewhere, open the correct clone or follow the
    [fork and clone steps](../setup.md#fork-and-clone-your-own-working-copy).
-2. Check the branch name at the bottom left of VS Code. It should match the
+2. Before your first commit, open **Settings → Emails** on GitHub, enable
+   **Keep my email addresses private** and copy your GitHub no-reply address.
+   In the clone’s root terminal, replace the placeholders and run:
+
+   ```sh
+   git config user.name "<coursework alias>"
+   git config user.email "<GitHub no-reply address>"
+   ```
+
+3. Check the branch name at the bottom left of VS Code. It should match the
    default branch shown when you open the fork on GitHub. If it differs, click
    the branch name in VS Code and switch before copying your evidence.
    Open `STO/sessions/session-01/assignments/` in your clone. Inside each
@@ -45,20 +54,23 @@ pair number in the folder and file names identifies your pair.
 
    An example for pair 03 is
    `STO/sessions/session-01/assignments/assignment-1.1/p03/s01-t01-p03-blink.log`.
-3. In VS Code, open **Source Control** and stage the files in that subfolder with
+4. In VS Code, open **Source Control** and stage the files in that subfolder with
    **+**. Enter a message such as `Submit Assignment 1.1`, click **Commit**,
    then **Sync Changes** to push. Repeat for each completed assignment.
    Upload no personal data (GDPR/DSG).
    If a raw `.log` file is missing from Source Control in an older clone,
-   run `git add -f` followed by that file's path from the clone root, then commit.
-4. Open the agreed fork on GitHub and select its default branch. Open the
+   update your working copy to get the current `.gitignore` and check that
+   the log is inside the numbered assignment's pair folder.
+5. Open the agreed fork on GitHub and select its default branch. Open the
    numbered assignment and your pair folder. Check that all required files appear and open.
    If a file is missing, check your branch and **Source Control** for uncommitted
    changes, then commit or push again as needed.
 
 ## Prepare your files
 
-Keep the tutorial captures in your notebook. The slides give starter defaults
+Keep the tutorial captures with your local notebook. Copy the required logs,
+plots, values and text into the matching `assignment-1.y/p<PP>/` folder.
+The slides give starter defaults
 and their original line numbers. If you already changed a setting in class,
 set its new pair value in your current file. For Assignment 1.2, restore a steady
 LED output before measuring, and for Assignment 1.4 restore the 20 ms acceptance

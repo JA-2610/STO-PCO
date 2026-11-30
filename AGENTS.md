@@ -127,18 +127,19 @@ conflicts with a later section, this section wins for v2 sessions.
   guide. The core path takes about 70% of a block; ★ slides are optional and
   absorb fast pairs. Every block starts from its own supplied project, so a late
   pair can join the next block.
-- Derive published starter-code line numbers and excerpts at build time from
-  unique source comment markers. Use the same source in both toolchains.
+- Derive published starter-code line numbers and excerpts from unique source
+  statements at build time. Keep reference metadata out of the student code
+  and use the same source in both toolchains.
 - Keep practical lists near twelve lines per column by rebalancing the layout
   or splitting slides. Preserve the body text size.
 - One project per block where possible, with constants students change.
   Distribute the starters used in the deck and guides. Show any changes as tutorial steps.
-- One notebook per pair and session at
-  `STO/sessions/session-NN/notebook/p<PP>/README.md`, created from a
-  supplied template with prefilled tables, plus the plots/CSV it lists. Keep this
-  ungraded working record in the GitHub fork. Each partner shows the board and
-  port, uploads and demonstrates a predicted change in class. Submit graded
-  v2 assignments in the session-specific assignment directory of the pair's fork.
+- Keep one ungraded notebook per pair and session. Copy the session template to
+  `STO/sessions/session-NN/notebook/README.md` on the students' own computer.
+  Git ignores the notebook directory. Keep the notes, logs and plots local and
+  never force-add the directory. Copy the evidence each graded assignment
+  requires to its own submission folder. Each partner shows the board and port,
+  uploads and demonstrates a predicted change in class.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
 - Session 1 has a hard limit of 84 pages, including its four assignment
   slides. Preserve the existing body size, explanations and schematic scale.
@@ -453,10 +454,11 @@ session structure and teaching budget.
 
 ## Student records and evidence
 
-For v2 sessions, keep the ungraded notebook and evidence in the pair's working
-GitHub fork. The pair pushes one set of graded files per topic under
-`STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/` on its agreed fork's default
-branch. The lecturer uses the course repository's fork list and identifies the
+For v2 sessions, keep the ungraded notebook and tutorial captures on the
+students' own computer. Git ignores the notebook directory. The pair copies
+the required evidence into the graded assignment folders and pushes one set
+per topic under `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/` on
+its agreed fork's default branch. The lecturer uses the course repository's fork list and identifies the
 pair by its number in the folder and file names. Use the session's submission
 guide for requirements and the deadline.
 The live check continues in class for both partners.

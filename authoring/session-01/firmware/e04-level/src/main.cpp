@@ -1,7 +1,6 @@
 #include <Arduino.h>
 
 constexpr uint8_t INPUT_PIN = 32;
-// [s01:level-pullup]
 constexpr bool INTERNAL_PULLUP = false;
 constexpr uint32_t REPORT_MS = 250;
 uint32_t lastReport = 0;

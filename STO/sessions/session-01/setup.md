@@ -103,25 +103,46 @@ and retry. You can now run the same commands inside or outside VS Code.
 4. Work inside the clone. Open its folder with `platformio.ini` for PlatformIO
    or the matching `.ino` in Arduino IDE. Save edits in that working copy.
 
-Once you have your pair number P in class, copy the
-[notebook template](notebook-template.md) in your clone to
-`STO/sessions/session-01/notebook/p<PP>/README.md`. For pair 3, use `STO/sessions/session-01/notebook/p03/README.md`.
-Keep your ungraded readings and plots beside it. Copy raw serial text for the
-notebook as `.txt`; use the assignment checklist when a graded run needs
-another extension.
+### Set your commit identity
 
-In VS Code, stage the notebook files in **Source Control**, click **Commit**,
-then **Sync Changes**. From the clone root, the terminal equivalent for pair 3
-is `git add STO/sessions/session-01/notebook/p03`, `git commit -m "Record Session 1 trials"`,
-then `git push`. Use your own pair folder. For the first push on a new branch,
-use the upstream command Git prints. If Git prompts for a commit identity, use your coursework alias and the
-GitHub-provided no-reply address from **Settings → Emails**. If the push needs authentication,
-sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
-that the notebook and trial files appear. Use the
-[Session 1 submission guide](assignments/README.md) to commit and push graded files under
-`STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
-Take the kit home
-for the assignments and bring it back to Session 2.
+Before your first commit, open **Settings → Emails** on GitHub and enable
+**Keep my email addresses private**. Copy the GitHub no-reply address shown
+there. In the clone’s root terminal, run the two commands with your own
+coursework alias and no-reply address.
+
+```sh
+git config user.name "<coursework alias>"
+git config user.email "<GitHub no-reply address>"
+```
+
+[GitHub’s commit email guide](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
+
+### Keep your notebook local
+
+Create `STO/sessions/session-01/notebook/` in your local clone. Save a copy
+of the [notebook template](notebook-template.md) as
+`STO/sessions/session-01/notebook/README.md`. Keep your ungraded notes, captures
+and plots here on your computer. Git ignores this folder, so it stays local.
+Do not use `git add -f` on anything in it.
+
+For graded work, copy the required logs, plots, values and text into the
+matching `STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` folder.
+Follow the [Session 1 submission guide](assignments/README.md) to commit
+and push the assignment files. Upload no personal data (GDPR/DSG).
+If the push needs authentication, sign in to GitHub from VS Code and retry
+**Sync Changes**.
+Take the kit home for the assignments and bring it back to Session 2.
+
+### Update your fork
+
+On GitHub, open your fork and choose **Sync fork → Update branch**. In the
+clone's root terminal, run `git pull`. If Git stops because it would overwrite
+your unstaged edits to a starter, save a copy of that file elsewhere first.
+Then run `git restore -- <file>` with the starter's path and run `git pull`
+again. The restore touches only that starter. Your graded files in
+`assignments/` and your ignored notebook stay in place.
+
+[GitHub’s fork sync guide](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork).
 
 ## Build and run the same blink program
 
@@ -279,7 +300,7 @@ if the CLI reports an unsupported port option.
   the PlatformIO VS Code or terminal monitor, or use Arduino IDE with
   No line ending. Arduino CLI capture is for output-only trials.
 
-Keep the CSVs, SVGs and `edges.txt` beside `STO/sessions/session-01/notebook/p<PP>/README.md` in your own pair folder. Record the source version, settings, expected and observed results.
+Keep the CSVs, SVGs and `edges.txt` beside `STO/sessions/session-01/notebook/README.md` on your computer. Record the source version, settings, expected and observed results.
 Use the [submission checklist](assignments/README.md) for your graded assignment files.
 
 ### Plot without Python

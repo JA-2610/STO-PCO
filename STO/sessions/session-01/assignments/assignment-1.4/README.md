@@ -6,6 +6,10 @@ Use your own pair number in the folder and file names. The examples use pair 03.
 Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 Upload no personal data (GDPR/DSG).
 
+If you follow the starter line numbers, edit from the bottom upward. Save
+the two LED statements before replacing the heartbeat block. Paste them
+into the accepted LOW branch, then update the timing constants.
+
 ## Files to submit
 
 | Evidence | Format | Example filename |

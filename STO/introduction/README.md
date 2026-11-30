@@ -25,6 +25,12 @@
 5. Enter the cloned directory. `git remote -v` should show `origin` pointing to
    your fork. Start at its root README and follow **STO → Sessions** to your session.
 
+**Update your fork.** On GitHub choose **Sync fork → Update branch**, then
+run `git pull` in your clone. If Git would overwrite an unstaged starter edit,
+save the file elsewhere, run `git restore -- <file>` for that starter and pull
+again. Your graded files and ignored notebook stay in place.
+[Update steps](../sessions/session-01/setup.md#update-your-fork).
+
 Your local clone contains the PDFs, complete projects, board images/pinout,
 circuit sources and plotting script. Edit and build the examples in that clone.
 Keep its folder structure intact. No code generation or LaTeX build is needed
@@ -43,9 +49,9 @@ reason.
 1. **Guided tutorial.** In class follow Do, Expect and If not. Predict the result,
    run the trial and check what you observe.
 2. **Notebook.** Copy the [Session 1 notebook template](../sessions/session-01/notebook-template.md) to
-   `STO/sessions/session-01/notebook/p<PP>/README.md` in your fork. Replace `p<PP>` with your pair
-   folder, for example `p03`. Your ungraded captures, plots and notes give you
-   the raw material for assignments.
+   `STO/sessions/session-01/notebook/README.md` on your computer. Git ignores this
+   folder, so your ungraded notes and captures stay local. Copy the required
+   logs, plots, values and text into each assignment's `assignment-1.y/p<PP>/` folder.
 3. **Live check.** Each partner shows the board and port, uploads and demonstrates
    a predicted change.
 4. **Graded work.** Submit in the fork you agreed on as a pair. Your lecturer

@@ -20,5 +20,5 @@ python3 ../../resources/plot-rc.py "PATH_TO_LOG" rc-10k.svg
 Try it with the [illustrative CSV](rc-example.csv) by using
 `../../resources/rc-example.csv` as the capture path. The script puts
 `rc-10k.svg` in the project folder. Copy your experiment’s CSV and SVG to
-your pair’s notebook folder. Collect your own data for the
+your local notebook folder. Collect your own data for the
 [assignment](../assignments/assignment-1.3/README.md).

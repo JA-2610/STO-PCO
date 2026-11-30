@@ -1,6 +1,13 @@
 # STO sessions
 
-**[Course introduction](../introduction/README.md)** — Start here on your first visit, then choose your session below. The Session 1 deck separates Topics 1.1–1.4, Exercises 1.1–1.4 after the break, and Assignments 1.1–1.4 at home. You verify the on-board blink code, wire an LED and a divider, record capacitor charging and count reliable button presses. You submit [four assignments](session-01/assignments/README.md) in `STO/sessions/session-01/assignments/` in one agreed GitHub fork per pair. Sessions 2–6 retain the legacy three-PDF format until migration.
+**[Course introduction](../introduction/README.md)** — Start here on your first visit, then choose your session below. The Session 1 deck separates Topics 1.1–1.4, Exercises 1.1–1.4 after the break, and Assignments 1.1–1.4 at home. You verify the on-board blink code, wire an LED and a divider, record capacitor charging and count reliable button presses.
+
+Keep your notebook on your computer at `STO/sessions/session-01/notebook/README.md`.
+Git ignores that folder. Copy the required logs, plots, values and text for each
+of the [four assignments](session-01/assignments/README.md) to its
+`assignment-1.y/p<PP>/` folder under `STO/sessions/session-01/assignments/`.
+Submit through one agreed GitHub fork per pair. Sessions 2–6 retain the
+legacy three-PDF format until migration.
 
 | Session | Date | Time | Status | Material |
 | --- | --- | --- | --- | --- |

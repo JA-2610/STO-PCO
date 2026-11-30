@@ -1,8 +1,8 @@
 # Session 1 notebook
 
-Save this file in your fork as `STO/sessions/session-01/notebook/p<PP>/README.md`.
-Replace `p<PP>` with your pair folder, for example `p03`. Save raw notebook
-captures as plain-text `.txt` or `.csv` files beside this README.
+Save this file as `STO/sessions/session-01/notebook/README.md` on your computer.
+Git ignores the folder. Keep your notes and raw captures there. Do not use
+`git add -f` on notebook files.
 
 - Date and pair number P:
 - Course firmware commit or release:
@@ -91,9 +91,9 @@ Fault investigated, recovery and remaining pending work:
 ## Assignment notes
 
 Fill in your own settings, predictions, measurements and explanations. Keep
-units and cite the appropriate log lines. Use these entries to prepare the
-results file for each assignment under `STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` in
-your pair's agreed fork. Upload no personal data (GDPR/DSG). Follow the
+units and cite the appropriate log lines. Copy the required logs, plots, values
+and text into the corresponding folder under
+`STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` for submission. Upload no personal data (GDPR/DSG). Follow the
 [submission checklist](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/assignments/README.md).
 
 ### Assignment 1.1 · Give your program its own signature

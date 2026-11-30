@@ -295,9 +295,10 @@
     \end{column}
     \begin{column}{.42\textwidth}\raggedright
       \resizebox{\linewidth}{!}{\input{figures/contact-bounce}}\par\vspace{3mm}
-      A floating input has no defined voltage. \textbf{Double counts.} Each closure briefly brings the input pin LOW.
-      Follow the contacts in the illustrative trace to count the transitions. A blocking wait stops the
-      program from checking inputs until the wait ends.
+      \textbf{Ghost presses.} A floating input has no defined voltage.\par\smallskip
+      \textbf{Double counts.} Each closure briefly pulls the pin LOW.
+      Count the edges in the trace.\par\smallskip
+      \textbf{Misses.} A blocking wait stops the program from checking inputs until the wait ends.
     \end{column}
   \end{columns}
 \end{frame}
