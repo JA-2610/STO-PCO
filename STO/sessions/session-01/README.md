@@ -5,7 +5,7 @@ On 1 December 2026 you will identify firmware from its on-board LED blink code a
 1. **[Install your toolchain and build Blink](setup.md)** — Use PlatformIO in VS Code. Arduino IDE is the supported alternative. PlatformIO CLI is optional. Install Python and Git, fork and clone the repository, then build with USB unplugged. The guide also covers serial capture.
 2. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — We cover Topics 1.1–1.4 together, then take a break. Open Before you start for bench setup and serial capture. Do Exercises 1.1–1.4 in pairs and take the kit home for Assignments 1.1–1.4. Bring it back to Session 2.
 3. **[Notebook template](notebook-template.md)** — Copy it to `results/session-01/README.md` in your fork and fill in the tables as you work.
-4. **[Submission checklist](assignments/README.md)** — Collect the files for Assignments 1.1–1.4. Commit and push one set per topic under `STO/sessions/session-01/assignments/p<PP>/` in your pair's agreed GitHub fork. Use your assigned pair number. Upload no personal data (GDPR/DSG). All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
+4. **[Submission checklist](assignments/README.md)** — Collect the files for Assignments 1.1–1.4. Commit and push one set per topic under `STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` in your pair's agreed GitHub fork. Use your assigned pair number. Upload no personal data (GDPR/DSG). All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
 
 ## At the bench
 

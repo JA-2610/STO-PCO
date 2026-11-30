@@ -115,7 +115,7 @@ inside the clone, using your own details. If the push needs authentication,
 sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
 that the notebook and trial files appear. Use the
 [Session 1 submission guide](assignments/README.md) to commit and push graded files under
-`STO/sessions/session-01/assignments/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
+`STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` in your pair's agreed fork. Upload no personal data (GDPR/DSG).
 Take the kit home
 for the assignments and bring it back to Session 2.
 

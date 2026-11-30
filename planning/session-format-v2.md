@@ -49,7 +49,7 @@ conflicts with a later section, this section wins for v2 sessions.
   Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Submit
   and Done when. Use the pair number P to vary the task. Each pair commits
   and pushes one set of files per topic to one agreed GitHub fork under
-  `STO/sessions/session-NN/assignments/p<PP>/assignment-N.y/`. Use the fork's default branch.
+  `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Use the fork's default branch.
   Include a setup photo with the pair number on a paper note and retain
   original serial data as a file. Name the evidence files
   `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,

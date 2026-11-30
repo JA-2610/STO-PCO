@@ -63,7 +63,7 @@ Pending and give the reason.
 4. **Graded work.** Submit in the fork you agreed on as a pair. Your lecturer
    finds it through the course repository's list of forks. Your pair number in
    the folder and file names identifies your pair. Commit one set of files per
-   topic under `STO/sessions/session-NN/assignments/p<PP>/assignment-N.y/`. Push to the
+   topic under `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Push to the
    fork's default branch and check the files on GitHub.
    Upload no personal data (GDPR/DSG). Include the raw logs and a setup photo with a paper note showing P. The
    [Session 1 submission guide](../sessions/session-01/assignments/README.md)

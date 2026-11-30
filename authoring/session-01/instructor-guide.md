@@ -141,7 +141,8 @@ pair needs to revise them, and **Pending** if a run or evidence is missing.
 
 1. Open the [course repository's fork list](https://github.com/VOC-FH/STO-PCO/forks).
    On each fork's default branch, open `STO/sessions/session-01/assignments/`.
-2. Identify the pair by P in the `p<PP>/` folder and the evidence file names.
+2. Open each numbered assignment folder and identify the pair by P in its
+   `p<PP>/` subfolder and evidence file names.
    If both partners have forks, count the one with their assignment files under
    `STO/sessions/session-01/assignments/`. The starter README alone carries no evidence.
 3. Review `assignment-1.1/` through `assignment-1.4/` against the **Done when**

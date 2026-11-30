@@ -31,20 +31,20 @@ pair number in the folder and file names identifies your pair.
 2. Check the branch name at the bottom left of VS Code. It should match the
    default branch shown when you open the fork on GitHub. If it differs, click
    the branch name in VS Code and switch before copying your evidence.
-   Open `STO/sessions/session-01/assignments/` in your clone. Create your pair folder `p<PP>/`, such as
-   `p03/` for pair 3, and put each set of graded files in its matching subfolder
-   inside that folder. If your clone predates the session assignment directory,
-   create the path in your clone.
+   Open `STO/sessions/session-01/assignments/` in your clone. Inside each
+   numbered assignment folder, create your pair folder `p<PP>/`, such as
+   `p03/` for pair 3. Save the graded files in that pair folder. If your
+   clone predates the assignment folders, create the matching path.
 
-   | Assignment | Subfolder |
+   | Assignment | Evidence path inside `assignments/` |
    | --- | --- |
-   | 1.1 | `assignment-1.1/` |
-   | 1.2 | `assignment-1.2/` |
-   | 1.3 | `assignment-1.3/` |
-   | 1.4 | `assignment-1.4/` |
+   | 1.1 | `assignment-1.1/p<PP>/` |
+   | 1.2 | `assignment-1.2/p<PP>/` |
+   | 1.3 | `assignment-1.3/p<PP>/` |
+   | 1.4 | `assignment-1.4/p<PP>/` |
 
    An example for pair 03 is
-   `STO/sessions/session-01/assignments/p03/assignment-1.1/s01-t01-p03-blink.log`.
+   `STO/sessions/session-01/assignments/assignment-1.1/p03/s01-t01-p03-blink.log`.
 3. In VS Code, open **Source Control** and stage the files in that subfolder with
    **+**. Enter a message such as `Submit Assignment 1.1`, click **Commit**,
    then **Sync Changes** to push. Repeat for each completed assignment.
@@ -52,7 +52,7 @@ pair number in the folder and file names identifies your pair.
    If a raw `.log` file is missing from Source Control in an older clone,
    run `git add -f` followed by that file's path from the clone root, then commit.
 4. Open the agreed fork on GitHub and select its default branch. Open the
-   matching subfolder and check that all required files appear and open.
+   numbered assignment and your pair folder. Check that all required files appear and open.
    If a file is missing, check your branch and **Source Control** for uncommitted
    changes, then commit or push again as needed.
 
@@ -77,60 +77,14 @@ window before editing the loop.
 - Copy predictions, measurements with units and explanations into a `-results.md`,
   `-results.txt` or `-results.pdf` file in the matching assignment subfolder.
 
-## Assignment 1.1 · Give your program its own signature
+## Assignment checklists
 
-Include the modified source (`.cpp` or `.ino`), the blink log, the setup photo and
-your results. Include the expected period and the measured periods from at least
-three full cycles. Compare the first ON timestamp of each group with the
-first ON timestamp of the next group. Give two sentences explaining what the
-blink pattern proves.
-Check that the log includes `E01 pair <P> version <N>` with your numbers and that
-the measured periods are within ±10 ms of the prediction.
-
-## Assignment 1.2 · Swap the divider and check the energy budget
-
-Include the divider log with the new report interval, the setup photo, and
-two tables with predicted, meter and ADC columns and units. Use one table
-for the tap, and one for the LED loop. In the LED table, mark readings that
-have no ADC measurement. Include measured 3V3, GPIO output, resistor and LED
-voltages, LED current and resistor power. Explain the ADC–meter difference
-and the loop residual. The log intervals should match your `REPORT_MS` and the
-magnitude of the residual should be below 0.1 V or explained.
-
-## Assignment 1.3 · Predict and measure your own time constant
-
-Include the raw CSV or log, your SVG with both charge and discharge,
-the setup photo and your calculation. Include the two times and voltages
-bracketing 63.2% of the measured drive HIGH voltage, your estimated time
-constant and its percentage deviation. Justify `SAMPLE_MS` and `PHASE_MS`,
-mark clipped samples and discuss component tolerance and sample spacing.
-For your crossing, take two consecutive phase 1 samples just below and
-above 0.632 times the measured drive voltage. Use matching voltage units.
-If a sample equals the target, use its timestamp directly.
-The fraction of the sample interval is (target − lower voltage) divided by
-(upper voltage − lower voltage). Add that fraction of the time interval to the
-first timestamp. That crossing time estimates τ. Compute the deviation as
-100 × (measured − predicted) / predicted. Compare it with the ±20% target.
-If the log has no usable crossing, keep it and describe what prevented
-the measurement.
-
-## Assignment 1.4 · Build a counter you can trust
-
-Include the modified source (`.cpp` or `.ino`), the raw edge dump for ten presses,
-the modified counter log for ten presses, the setup photo and a table covering
-ghost presses, double counts and missed presses with the fix for each.
-In the edge dump, keep the falling-edge count, overflow flag and timestamps.
-If the first dump shows no bounce or reports overflow, keep it in your
-notebook and repeat ten presses. If neither of two dumps shows usable bounce evidence, include both and mark
-that evidence Pending. Explain what you observed. Check for bounce
-in the submitted dump and for ten accepted presses and regular
-`alive <ms>` lines in the counter log. Subtract consecutive
-`alive` timestamps to check the interval and record what your LED did.
-For the counter, follow the divider's elapsed-time test. Keep the previous
-report time outside the loop, update it only when a report is due, and print
-the current time. Keep the existing LED state and flip it only on accepted
-LOW. Retain the accepted-state print so the log shows the count. The LED
-must toggle per accepted press and the counter loop must run without `delay()`.
+| Assignment | What to submit |
+| --- | --- |
+| [1.1 · Blink](assignment-1.1/README.md) | Modified source, raw blink log, and your predicted and measured periods with a short explanation |
+| [1.2 · Divider and LED](assignment-1.2/README.md) | Raw divider log and both results tables, with your voltage, current and power calculations and explanations |
+| [1.3 · RC response](assignment-1.3/README.md) | Raw CSV or log, SVG plot, and your time-constant calculation and explanation |
+| [1.4 · Button counter](assignment-1.4/README.md) | Modified source, raw edge dump, counter log, and the table explaining your three fixes |
 
 ## Feedback
 
