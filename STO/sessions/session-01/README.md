@@ -1,13 +1,20 @@
 # Session 1 · Physical circuits and ESP32 behaviour
 
-On 1 December 2026 you will identify firmware from its on-board LED blink code and serial start message, wire an external LED and a divider, record capacitor charging and count reliable button presses. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a data cable and your laptop with one toolchain ready and your fork cloned.
+On 1 December 2026 you will identify firmware from its on-board LED blink code and serial start message, wire an external LED and a divider, record capacitor charging and count reliable button presses. Before class, install your tools, clone your fork and successfully build Blink at home with USB unplugged. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a USB-C data cable and your laptop.
 
-1. **[Install your toolchain and build Blink](tools.md)** — Choose PlatformIO with VS Code, PlatformIO in a terminal, or Arduino IDE. Install your tools, fork and clone the repository, then build with USB unplugged. The guide also covers serial capture.
+1. **[Install your toolchain and build Blink](tools.md)** — Use PlatformIO in VS Code. Arduino IDE is the supported alternative. PlatformIO CLI is optional. Install Python and Git, fork and clone the repository, then build with USB unplugged. The guide also covers serial capture.
 2. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — Start with the opening and toolchain setup pages, then use each topic opening to choose the problem, theory, idea, workflow where included, electronics, code, review or assignment. Find the pair kit after the introduction and the board pinout and workflow fixes in the appendix.
 3. **[Notebook template](submission/notebook-template.md)** — Copy it to `results/session-01/README.md` in your fork and fill in the tables as you work.
 4. **[Submission checklist](submission/README.md)** — Collect the files for four Moodle assignments. Submit once per pair and topic, using your assigned pair number. All four are due Thu, 10 Dec 2026, 23:59 (Europe/Vienna). See the [general submission rules](../../introduction/README.md#submission-rules).
 
 ## At the bench
+
+Put the ESP32 beside one breadboard on a non-conductive surface away from
+metal and loose wires. With USB out, slide the female end of each M–F jumper
+onto the labelled board pin and plug the male end into the named hole.
+For wired circuits use red from 3V3 to the + rail and black from GND to the − rail.
+Use one continuous segment of each rail and keep all numbered rows accessible.
+Build and test the on-board Blink with USB only before adding jumpers.
 
 You upload a program and identify it by its LED blink code and serial start
 message. Next you calculate current and voltage before wiring your own LED

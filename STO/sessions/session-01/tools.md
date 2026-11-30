@@ -1,9 +1,14 @@
 # Set up your tools and capture the first run
 
-You will use the ESP32's blink pattern and start message to prove which
-program runs. Install one toolchain, then fork and clone the course repository before you connect the board. This is the software that
-compiles your program and writes it to the ESP32. The [project index](projects/README.md)
-links a complete PlatformIO project and Arduino sketch for each trial.
+Complete the home checklist before Session 1. Use **PlatformIO in VS Code** as
+your main toolchain. **Arduino IDE** is the supported alternative.
+**★ PlatformIO CLI** is optional. A toolchain compiles your source and writes
+the compiled program to the ESP32.
+
+Install your toolchain, Python 3 and Git. Fork and clone the course repository,
+check origin, then build e01-blink with USB unplugged. The first build can
+download several hundred MB. Leave it time to finish before class.
+The [project index](projects/README.md) links both source layouts.
 
 ## Install and check your toolchain
 
@@ -22,6 +27,21 @@ links a complete PlatformIO project and Arduino sketch for each trial.
    terminal, run `pio --version`. You should see the Core version. If the
    command is missing in a normal VS Code terminal, open the PlatformIO terminal.
    [Official editor setup](https://docs.platformio.org/en/stable/integration/ide/vscode.html).
+
+### Install Python 3 for plotting
+
+Install this for both editor routes. It runs the supplied RC plot script.
+Use PowerShell on Windows, Terminal on macOS or your terminal app on Linux
+for the version checks.
+
+| System | Install | Verify in a new terminal |
+| --- | --- | --- |
+| Windows | Use a [python.org standalone installer](https://www.python.org/downloads/windows/). Select **Add python.exe to PATH** and keep the Python launcher. | `py --version` |
+| macOS | Run the [python.org macOS installer](https://www.python.org/downloads/macos/). | `python3 --version` |
+| Linux | Try the command first. If it is missing, install the `python3` package with your package manager. | `python3 --version` |
+
+You should see Python 3 and its version. If the command is missing, reopen the
+terminal after installation. You can also use a spreadsheet to plot the CSV.
 
 ### Install PlatformIO for a system terminal
 
@@ -83,18 +103,23 @@ and retry. You can now run the same commands inside or outside VS Code.
 4. Work inside the clone. Open its folder with `platformio.ini` for PlatformIO
    or the matching `.ino` in Arduino IDE. Save edits in that working copy.
 
-Use your ungraded notebook to record the course source revision and your
-changes. To save your work to your fork from a terminal in your clone, run
+In your clone, create `results/session-01/`. Copy the
+[notebook template](submission/notebook-template.md) there as `README.md`.
+Use it to record the course source revision and your changes. To save your work to your fork from a terminal in your clone, run
 `git status`, stage `git add results/session-01`, commit with
 `git commit -m "Record Session 1 trials"`, then run `git push`. For your first
 push on a new branch, use the upstream command Git prints. In VS Code you can
-stage, commit and push from Source Control. Use the
+stage, commit and push from Source Control. If Git prompts for an identity,
+set `git config user.name "Your Name"` and `git config user.email "you@example.org"`
+inside the clone, using your own details. If the push needs authentication,
+sign in to GitHub from VS Code and retry **Sync Changes**. Verify on your fork
+that the notebook and trial files appear. Use the
 [Session 1 submission guide](submission/README.md) to submit the graded files
 in Moodle.
 
 ## Build and run the same blink program
 
-Build with USB unplugged so you can check the installation separately.
+At home, stop after one successful build with USB unplugged. At the bench, follow the upload and monitor steps.
 Build or Verify compiles the code. Upload writes the compiled program to the
 board. Monitor shows the text the running program sends back.
 
@@ -112,7 +137,8 @@ board. Monitor shows the text the running program sends back.
    `upload_port = PORT` and `monitor_port = PORT` under `[env:esp32dev]` in
    `platformio.ini`, using the actual port name. Click **→ Upload** and
    look for **[SUCCESS]**, then click
-   the **Monitor** plug. The starter uses **115200 baud**, the speed of
+   the **Monitor** plug. For another upload, close Monitor first and reopen it
+   after Upload. The starter uses **115200 baud**, the speed of
    the serial link, from `platformio.ini`.
 3. In Monitor, press **RST** on the board. Look for
    `E01 blink code: version 1 on GPIO2` and then timestamped `on` and `off`
@@ -164,8 +190,10 @@ change to its project folder before running these commands.
 ### Fix a missing or busy port
 
 Close other monitors before uploading or changing tools. If you see no port,
-try a known data cable. On Linux check `groups` for `dialout` or the equivalent
-group on your distribution. On Windows or macOS use the CP210x driver linked
+compare the device list before and after plugging in and try a known data cable. On Linux check `groups` for `dialout` or the equivalent
+group on your distribution. On distributions that use dialout, add your
+account with `sudo usermod -aG dialout "$USER"`, then sign out and back in.
+On Windows or macOS use the CP210x driver linked
 from the [board reference](resources/board-photo-and-pinout/README.md).
 If the ESP32 upload reports a boot-mode connection error, hold **BOOT** while
 **Connecting...** appears and release when writing starts. If Monitor shows
@@ -241,8 +269,29 @@ if the CLI reports an unsupported port option.
 - **Button edges.** Send `a` and wait for the armed message. Press and release
   ten times, then send `d`. Save the printed count, overflow flag, `edge,t_us`
   header and timestamp rows as `edges.txt`. Compare the count with your
-  physical presses and look for closely spaced edges.
+  physical presses and look for closely spaced edges. Send the commands in
+  the IDE Monitor, where you can control the line ending. For this trial keep
+  input and capture in the IDE. Arduino CLI capture is useful for output-only
+  trials.
 
 Keep the CSVs, SVGs and `edges.txt` in `results/session-01/` beside your
 notebook. Record the source version, settings, expected and observed results.
 Review the [submission checklist](submission/README.md) before you upload your assignment files in Moodle.
+
+### Plot without Python
+
+1. Open the CSV in LibreOffice Calc, Excel or Google Sheets. Choose comma as
+   the separator. You should see three columns `phase`, `t_ms`, `adc_mV`.
+   If all data are in one column, reopen with comma separation.
+2. On a new sheet, make columns **Time (ms)**, **Charge (mV)** and
+   **Discharge (mV)**. Copy all `t_ms` values into the time column. Copy
+   phase 1 `adc_mV` values into Charge at the matching rows and phase 2 values
+   into Discharge at the matching rows. Leave the other cells blank.
+3. Select the three columns and insert an **XY scatter** chart. Set Time as
+   X and add Charge and Discharge as the two Y series. You should see one
+   rising and one falling series. If you see a single line joining the
+   phases, check the chart type and series selections.
+4. For SVG export in Google Sheets, click the chart and choose
+   **More (⋮) → Download as → SVG**. Open the SVG to check that both phases
+   and both axes are labelled. Use the assignment file name for graded work.
+   [Google Sheets chart export](https://support.google.com/docs/answer/1047436).

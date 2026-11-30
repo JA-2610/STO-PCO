@@ -22,6 +22,12 @@ Moodle shows the files as submitted for the group.
 
 ## Prepare your files
 
+Keep the tutorial captures in your notebook. The slides give starter defaults
+and their original line numbers. If you already changed a setting in class,
+set its new pair value in your current file. For Assignment 2, restore a steady
+LED output before measuring, and for Assignment 4 restore the 20 ms acceptance
+window before editing the loop.
+
 - Name each file `s<session>-t<topic>-p<PP>-<content>.<ext>`. Use two digits for the
   session, topic and pair number (for example, pair 3 uses `p03`).
   A Topic 1 example is `s01-t01-p03-blink.log`.
@@ -62,8 +68,11 @@ the setup photo and your calculation. Include the two times and voltages
 bracketing 63.2% of the measured drive HIGH voltage, your estimated time
 constant and its percentage deviation. Justify `SAMPLE_MS` and `PHASE_MS`,
 mark clipped samples and discuss component tolerance and sample spacing.
-For your crossing, interpolate between adjacent charge samples. Estimate the
-time constant as shown in the deck and compute the percentage deviation as
+For your crossing, take two consecutive phase 1 samples just below and
+above 0.632 times the measured drive voltage. Use matching voltage units.
+The fraction of the sample interval is (target − lower voltage) divided by
+(upper voltage − lower voltage). Add that fraction of the time interval to the
+first timestamp. That crossing time estimates τ. Compute the deviation as
 100 × (measured − predicted) / predicted. Compare it with the ±20% target.
 If the log has no usable crossing, keep it and describe what prevented
 the measurement.
@@ -75,12 +84,16 @@ the modified counter log for ten presses, the setup photo and a table covering
 ghost presses, double counts and missed presses with the fix for each.
 In the edge dump, keep the falling-edge count, overflow flag and timestamps.
 If the first dump shows no bounce or reports overflow, keep it in your
-notebook, try another ten presses and explain what you see. Check for bounce
+notebook and repeat ten presses. If neither of two dumps shows usable bounce evidence, upload both and mark
+that evidence Pending. Explain what you observed. Check for bounce
 in the submitted dump and for ten accepted presses and regular
 `alive <ms>` lines in the counter log. Subtract consecutive
 `alive` timestamps to check the interval and record what your LED did.
-The LED must toggle per accepted press
-and the counter loop must run without `delay()`.
+For the counter, follow the divider's elapsed-time test. Keep the previous
+report time outside the loop, update it only when a report is due, and print
+the current time. Keep the existing LED state and flip it only on accepted
+LOW. Retain the accepted-state print so the log shows the count. The LED
+must toggle per accepted press and the counter loop must run without `delay()`.
 
 ## Feedback
 
