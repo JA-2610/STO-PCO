@@ -22,26 +22,18 @@ conflicts with a later section, this section wins for v2 sessions.
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   unchanged fh-ooe Beamer class. It replaces lecture.pdf, exercises.pdf and
   companion.pdf. No A4 companion, no separate exercise deck, no handoff slides.
-- Structure: native session title; at most two framing slides (motivation; today
-  and how we work); one block per teaching unit; two wrap-up slides; a short
-  appendix (pins and parts, troubleshooting). Each block is one native `\part` page
-  followed by Theory (1–3 slides), Tutorial (4–6 slides) and at most one ★
-  Explore/Demo topic (one or two slides). No section or subsection opening pages,
-  no repeated contents slides, no per-project link slides.
-- Theory slides: one idea per slide; conceptual circuits (reference-ground symbols,
-  labelled ESP32 output model); mathematics attached to the actual circuit.
-  Tutorial slides: the board-rectangle practical wiring figures
-  (`figures/workshop-circuits.tex`). The owner assigns figures per slide in the
-  session plan (`planning/session-format-v2.md`); follow that assignment.
-- Tutorial slides use one fixed layout. Title "Tutorial B.S · <action>". Left:
-  at most four numbered actions, including a prediction. Right: the assigned
-  figure, expected serial output or plot. Footer bar: "✓ Checkpoint" (observable
-  success criterion) and "📝" (notebook entry). The first tutorial slide that uses
-  a project carries its CourseLink.
-- Short code excerpts (at most 8 lines: the constants students change, or a pattern
-  being taught) and expected serial output are allowed. Complete sources stay in
-  the GitHub projects. Expected output is derived from the actual firmware;
-  numeric values are marked as calculated/expected, never as measured.
+- Begin with the native session title and at most two framing slides. Each teaching unit is one topic. Keep its native `\part` for navigation and bookmarks and use `\nopartpage`. The problem opens the block directly. Omit section and subsection opening pages.
+- Teach each topic in this order:
+  1. **Problem & story** (one slide). Tell a realistic project story in three or four sentences. Use a native Beamer `alertblock` titled “Problem” for the observable symptom (one or two sentences). End with “In your project:” and its consequence.
+  2. **Theory** (one or two slides). Teach the basic mathematics alongside the assigned conceptual circuit or figure.
+  3. **Idea** (one slide). Compare the solution in two columns headed “In hardware” and “In software”.
+  4. **Electronics** (one or two tutorial slides). Wire and measure the assigned circuit.
+  5. **Code** (two or three tutorial slides). Include steps, prediction, expected output and a commented ESP32 excerpt of at most 12 verbatim firmware lines on every Code slide. Put teaching comments beside literal excerpts when firmware has no comments.
+  6. **What we learned** (one slide). Give three or four “You can now …” bullets, one “In PCO:” line and one “Next:” line. Optional ★ Explore/Demo slides come immediately before this closing slide.
+- Explain every new component, term, setting or symptom at its first use in one or two plain sentences. Give its meaning, consequence and practical handling. Use an action clause or one “Why:” line on tutorials. Remove unexplained extras.
+- Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
+- Set quantities and units with siunitx (`\qty`, `\unit`), unbreakable and in the slide’s sans font in text, math, captions, labels and tables. Keep firmware literals verbatim. Use unbreakable `\code{}` for identifiers and settings. Set text and tables ragged right, disable hyphenation, and keep operators with their expressions. Write paragraphs of two or three sentences. Reword or widen to avoid single-word final lines, never shrink fonts or circuits.
+- Top-align Electronics and Code tutorials with one small top skip. Allocate 0.50 of the text width to the left and 0.46 to the right. Include up to four numbered actions with a prediction. Keep the observable checkpoint and notebook bar at the bottom. Link the supplied project at its first tutorial use; show only the assigned figure. Practical circuits use the established board rectangle and scale 0.8. Label model, expected and observed data distinctly.
 - No minute counts on student slides. A soft time budget lives in the instructor
   guide. The core path takes about 70% of a block; ★ slides are optional and
   absorb fast pairs. Every block starts from its own supplied project, so a late
@@ -52,8 +44,7 @@ conflicts with a later section, this section wins for v2 sessions.
   supplied template with prefilled tables, plus the plots/CSV it lists. One commit
   link per session. The live check is unchanged.
 - Breadboard views are a later improvement.
-- Page budget including part pages and appendix: at most 42 for a 4-unit session,
-  at most 36 for a 3-unit session.
+- Session 1 has a 48-page ceiling and a target of 47, including the pinout, parts and troubleshooting appendix. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
   code change; independent starts; all circuit-drawing rules (European CircuitikZ,
   spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
@@ -69,7 +60,7 @@ conflicts with a later section, this section wins for v2 sessions.
   appendix); per-exercise record.md in "Student records and evidence"; the
   invariant "keep source listings out of all PDFs" (replaced by the excerpt rule
   above); the rule that the complete pinout appears in the teaching introduction
-  (v2: photo in block 1, complete pinout in appendix A1, referenced from block 1).
+  (v2: photo in block 1, complete pinout in appendix A1a, referenced from block 1).
 
 ## Document responsibilities
 

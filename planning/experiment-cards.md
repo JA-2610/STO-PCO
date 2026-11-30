@@ -50,7 +50,7 @@ starter must expose a small relevant parameter or application behaviour to chang
   change R or C, predict the physical effect, and repeat.
 - Investigate: explain the consequence of sampling too slowly using a supplied trace.
 - Keep: two labelled curves and a physical explanation of response time and filtering.
-  No calculus, direct short-circuit discharge, or battery-charge circuit design is required.
+  The charging equation is derived from a first-order differential equation; students use, not solve, it. Discharge through the resistor.
 
 ## E04 - Inputs and responsive timed behaviour
 
