@@ -599,7 +599,7 @@ fh-ooe class/theme unchanged and retain its provenance.
 
 Canonical firmware is in `authoring/session-NN/firmware/*/src/main.cpp` for each authored session.
 `package-code.py` produces ordinary complete Arduino/PlatformIO packages under
-`STO/sessions/session-01/projects/`, the student ZIP. Generated
+`STO/sessions/session-01/projects/` and the student ZIP. Generated
 copies are not separately maintained or formatted. Change the canonical source or
 the explicit worked-change replacements and regenerate. Both formats' program
 bytes must match. `make check-logic` checks debounce through its public pin/serial

@@ -1,10 +1,14 @@
 # Session 1 validation
 
+The [v2 slide assignment](../../planning/session-format-v2.md) identifies the current 41-page publication. Verified 30 November 2026 with `make session-01`, `make slides`, `make check-logic` and `make format-check`. All 41 session pages and all 23 course-guide pages were rendered at 110 dpi and reviewed. The three publication logs contain no overfull boxes. The session archive contains the 17 original projects and the revised index. The seven base projects match the original firmware. Physical validation remains pending.
+
+## Legacy publication history
+
 Checked 29 November 2026 in the canonical checkout
 `/home/voc/Documents/Hagenberg/STO-PCO-planing`, branch `docs/course-plans`.
 The public remote is VOC-FH/STO-PCO, with main as the publication branch.
 No additional checkout was created. Earlier sections retain historical page counts
-and checks. The first section records the current edition.
+and checks. These checks describe the legacy editions.
 
 ## Native heading colours
 

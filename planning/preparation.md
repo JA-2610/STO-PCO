@@ -1,6 +1,6 @@
 # Teaching preparation and open decisions
 
-Session 1 now supplies complete code packages, a workshop deck, and a companion.
+Session 1 supplies complete projects, one teaching deck and a notebook template.
 Later-session starter examples and infrastructure remain to be prepared. Complete the checks below before teaching; do not count
 planned examples or proposed equipment as verified capabilities.
 
@@ -48,23 +48,21 @@ not a priced shopping list or evidence that the equipment is already available.
 
 ## Session 1 implementation status
 
-The workshop and companion include the selected-board photo/pinout, full physical
-circuits, installation steps, and complete code for E01-E04 and their required
-variants. Both source layouts compile through the pinned Arduino toolchain.
+The deck includes the selected-board photo and pinout, physical wiring and links to the seven base projects. Appendix A1 lists the pair kit. The instructor prepares the optional Schmitt demonstration. Both source layouts compile through the pinned Arduino toolchain.
 See [validation](../authoring/session-01/validation.md); no physical upload,
 Arduino IDE GUI test, circuit measurement, or timing rehearsal is claimed.
 
 ## Starter material to prepare
 
 - Every MCU experiment: complete Arduino IDE and PlatformIO (Arduino framework)
-  distributions of the same experiment logic, including required variants. Link to the complete projects from the exercise deck and companion, pin tested
+  distributions of the same experiment logic, including required variants. Link to the complete projects from the applicable session publication, pin tested
   versions, and verify build/upload/run through both routes.
 - E01-E07: separate board-specific examples, wiring diagrams, reference values,
   acquisition tools, supported drivers, and prepared protocol traces.
   In particular, prepare E02 as GPIO-driven LED plus ADC divider acquisition and
   E03 as timestamped RC acquisition with a student-editable sampling interval.
   Verify suitable GPIO load, ADC range, and meter cross-checks on the actual board.
-  For E04, precheck a 3.3 V RC/Schmitt fixture and raw/conditioned event acquisition.
+  For E04, precheck the instructor’s 3.3 V RC/Schmitt fixture and raw/conditioned event acquisition.
   Verify both press and release, switching margins, actual bounce, and response delay.
 - E08-E10: independently runnable networking, SNode.C HTTP, and history/browser
   fixtures; one fixture does not require the previous student implementation.

@@ -235,14 +235,12 @@
     "STO/sessions/session-01/projects/projects.txt": "c01167b65e09ae956b54f8175187961d6fbe416131b901f95c429f08af6c802d"
   },
   "output_sha256": {
-    "STO/introduction/course-overview.pdf": "84f046893d06ff776758f42a49e81fa003c9e52cf8c75ea5fef5677c0420e187",
-    "STO/introduction/workshop-guide.pdf": "f4ba8dbafaf2d3af29f31757ea624531ad75739190e07736271ccc1f621bd3d2",
-    "STO/sessions/session-01/lecture.pdf": "8fd557fcc6026ef23c680891c637cfd0e19d71d86faa3c688a539e23f5db9f8a",
-    "STO/sessions/session-01/exercises.pdf": "3f77664604318f0d4300596fccec8bfa9cec1c610e33e8e8428729782f6227b7",
-    "STO/sessions/session-01/companion.pdf": "d0e82181399a7c183da6bdf0e8d3fa0b1f04c62c763babdbde46a9207605a8d1",
-    "STO/sessions/session-01/resources/session-01-code.zip": "3cfdd473387f88f02e9acfa2ada6f8120b716983a6a111077ab026b9b9ca80e4"
+    "STO/introduction/course-overview.pdf": "cc106248b43648659c5cf81414205ab96be7ea3bb28a149144d0b6521e0368d5",
+    "STO/introduction/workshop-guide.pdf": "58b0073461d1a81b63290ceee85b035ed028e083fbefd8073628d774d7da2dfd",
+    "STO/sessions/session-01/session-01.pdf": "a96679abf4eb6e81f69270e8c88a28f2d2fec8fff9bc105f4b3910c169f464f3",
+    "STO/sessions/session-01/resources/session-01-code.zip": "a301bb99a15ff76b4991abb796b03d198cd5129723ed4cb64090fa4c8ea0fc4f"
   },
-  "document_update": "Added water-monitoring system illustration as PCO scope example between course comparison and two-semester progression. Course overview 19 pages; original slides and all other publications unchanged. Image reused unchanged with provenance.",
+  "document_update": "30 November 2026: Session 1 deck v2 (41 pages), course overview (19) and workshop guide (4). The firmware compilation records above are from the earlier revision; firmware bytes are unchanged.",
   "migration_builds": [
     {
       "project": "e01-blink",

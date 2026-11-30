@@ -27,6 +27,10 @@ to use the material. Downloading only a PDF does not supply the project files.
 
 ## How to work through a session
 
+**[Session 1](../sessions/session-01/README.md)** — Follow one deck through four blocks and record checkpoints in the session notebook. The kit and pinout are in appendix A1.
+
+### Sessions using the legacy three-PDF format
+
 1. **Before the session**, open its README. Check equipment and have the supplied projects ready in your local clone.
 2. **At the start**, read the exercise deck's equipment inventory and documentation rules. Open the general rules below and the session's submission README.
 3. **For each exercise**, start at its native section page, then read the briefing for the goal, working time and activity sequence. Follow the task slides and use the matching companion section for detailed wiring, running and troubleshooting.
@@ -44,7 +48,9 @@ Each session has a submission README with its required results directory and
 exercise evidence.
 For a missing run, record the reason and mark its test Pending.
 
-### One short record per exercise
+**[Session 1 notebook](../sessions/session-01/submission/README.md)** — Use a single session README and keep its evidence files together. The live check below applies to every session.
+
+### One short record per exercise (legacy sessions)
 
 Keep each record about one page and include the following fields.
 
@@ -80,7 +86,7 @@ work. Exchange roles between exercises.
 Commit your result files and records and push to your fork. The provided firmware
 is already available in the course repository and requires no resubmission. Submit
 one GitHub commit link per session through the course submission channel. That
-link identifies the evidence. Each record identifies the course firmware commit
+link identifies the evidence. The notebook or exercise record identifies the course firmware commit
 or release and local settings used for its runs. Record the steps needed
 to reproduce each run. Write the record during practice and interpretation.
 

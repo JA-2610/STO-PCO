@@ -1,114 +1,31 @@
-# Session 1: circuits that students can explain
+# Session 1 · Teaching guide
 
-Teaching date: Tuesday, 1 December 2026. Contact time: 4 x 45 minutes.
-The workshop, companion and complete code packages are implemented and compile.
-Physical upload, measurements, timing and the buffer fixture still require rehearsal.
-See [validation](validation.md) for precisely what has been checked.
+Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching minutes plus a 15-minute break. Project the [Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf). Start each block from the linked base project in the pair’s clone. Swap builder and coder at the boundary so a pair can rejoin with a fresh starter.
 
-## Purpose and tone
+## Soft classroom budget
 
-A small observation opens each topic. Students make a prediction, build or change
-something, and explain the result. Use the stories as familiar situations, not a
-script to perform. Connect results to several possible IoT applications. The future
-PCO project is open; no story selects its stakeholder or architecture.
+| Time | Minutes | Core work and use of the remaining time |
+| --- | ---: | --- |
+| 13:00–13:10 | 10 | Connect the buoy example to a visible firmware change. Start one notebook per pair. |
+| 13:10–13:45 | 35 | B1 · Allow about 25 minutes for build, wiring, upload, timing change and monitor recovery. Use the remainder for setup faults and live checks. |
+| 13:45–14:35 | 50 | B2 · Allow about 35 minutes for the LED loop, divider, ADC and changes to report interval and resistance. Fast pairs explore meter averaging and a loaded divider. |
+| 14:35–14:50 | 15 | Break. |
+| 14:50–15:25 | 35 | B3 · Allow about 25 minutes for wiring, CSV/SVG capture and the two τ readings. Use remaining time for sample spacing, clipping and repeat captures. |
+| 15:25–16:10 | 45 | B4 · Allow about 32 minutes for input bias, edge capture, acceptance windows and blocking. Use remaining time for live checks and the optional two-slide instructor demo. |
+| 16:10–16:15 | 5 | Ask for the four explanations. Check evidence filenames and one session commit link. |
 
-The ESP32 is the heart of every unit. Students modify a program and connect the
-result to the circuit. E02 is GPIO control plus ADC observation; E03 is acquisition
-and sampling in MCU code. Bench measurements independently check those results.
+The core occupies roughly 70% of each block. Keep the ★ tasks optional. Check both partners’ board/port selection, upload and predicted behaviour while circulating. Use the [submission guide](../../STO/sessions/session-01/submission/README.md) to review the notebook, two RC CSV/SVG pairs and edge dump. Record missing trials or live checks as pending.
 
-Use the [workshop deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf) for tasks
-and short theory, and the [companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)
-for independent instructions. Their common authority is
-[workshop-content.tex](../slides/session-01/workshop-content.tex); the Markdown
-experiment entries only point into that material. Project links follow
-each experiment. Project the [session lecture](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)
-for theory and use each timed handoff to start the matching exercise.
+## Prepare each pair's kit
 
-## Student reading route
+- One AZ-Delivery ESP32 Dev Kit C V2 / USB-C with soldered headers, one data-capable cable, a suitable laptop and a hub or adapter if required.
+- One breadboard arrangement that exposes both headers, 20 male–male and 10 male–female jumpers, one red LED and one normally open push-button.
+- One 330 Ω, three 10 kΩ and one 22 kΩ resistor. Reuse the LED and passives between blocks. The third 10 kΩ resistor is for the optional load.
+- One 100 µF electrolytic rated at least 6.3 V and one DC multimeter with probes. Disconnect USB for wiring and discharge through R before rebuilding.
+- PlatformIO with Espressif32 6.4.0 (Arduino framework), Git, a cloned fork, serial capture, Python 3 and an SVG viewer. The Arduino IDE alternative uses Arduino-ESP32 2.0.11, ESP32 Dev Module and 4 MB flash. Monitor at 115200 baud.
 
-Begin with the [global roadmap](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf).
-The session README opens the resources, the exercise overview establishes its
-goal and time, task slides and companion explain the procedure, and Show / Submit
-leads to the evidence checklist. Use the lecture handoffs to open the exercise
-overview at the correct point in each teaching unit.
+## Instructor bench and rehearsal
 
-## Timing
+Reserve the 3.3 V SN74LVC1G17DBV breakout for the optional demonstration. Use a 10 kΩ pull-up, 1 kΩ series discharge resistor, 1 µF filter and 100 nF local bypass. Confirm the breakout mapping (2 A, 4 Y, 5 VCC, 3 GND, 1 NC), supply, common return and output to GPIO33. Bring a scope/probes if available.
 
-| Unit | Explanation | Practical work | Discussion | Worksheet |
-| --- | --- | --- | --- | --- |
-| 1 | 10 min | 25 min | 10 min | [E01: program and observe](01-program-observe-change.md) |
-| 2 | 10 min | 25 min | 10 min | [E02: LED and divider](02-resistors-led-divider.md) |
-| 3 | 12 min | 23 min | 10 min | [E03: capacitor response](03-capacitor-response.md) |
-| 4 | 10 min | 25 min | 10 min | [E04: dependable button](04-pullups-buttons-timing.md) |
-
-Breaks are additional and can be placed between units. Keep the resistor/capacitor
-theory to these short introductions. Two setup slides follow the course orientation;
-preinstall where possible so downloads do not consume the practical time. Calculation and reference slides can remain
-visible during practical work rather than all becoming lecture material.
-
-## Equipment per pair
-
-- Selected ESP32 board, data-capable USB cable, computer and working toolchain.
-- Breadboard, jumpers, red LED, button, 330 ohm resistor, two 10 kilohm resistors,
-  and at least one alternative resistance for the RC comparison.
-- 100 microfarad capacitor with known polarity/rating and an appropriate alternative
-  resistance or capacitance. A 22 kilohm resistor provides a visibly slower response.
-- Button-filter fixture: 10 kilohm pull-up, 1 kilohm switch-branch resistor,
-  1 microfarad capacitor, and a prechecked noninverting SN74LVC1G17DBV breakout/fixture
-  operated from 3.3 V, with 100 nF supply bypass capacitor. Confirm availability,
-  pinout, guaranteed thresholds and press/release margins before class. The material
-  specifies the part; it does not establish that a fixture is available.
-- Multimeter. E03 uses GPIO18 to excite the RC network through its resistor,
-  and GPIO34 to acquire it; no manual switch is needed in the practical circuit.
-- Prepared serial/plot acquisition and timing examples. An oscilloscope or logic
-  analyzer helps with bounce but is not essential if a labelled reference trace is available.
-
-Resistor values and the LED forward voltage are teaching examples, to be checked
-against the available parts. The selected pins are GPIO23 (LED), GPIO18 (RC drive), GPIO34 (ADC), GPIO32
-(raw/software button), and GPIO33 (conditioned button). Use the external LED
-throughout; do not substitute a presumed built-in LED.
-
-## Instructor preparation over the remaining time
-
-1. First day: identify hardware, confirm flashing with the supplied independent
-   examples, wire each circuit, and measure actual expected values. Verify the LED's GPIO
-   current requirement against the actual board. Check ADC settings,
-   usable input range, sampling rate, and the RC capture before promising a full curve.
-2. Second day: rehearse each experiment within its time box. Check the supplied board-specific
-   pin labels and connection diagrams against the actual parts and measured results.
-3. Remaining half-day: rehearse transitions, prepare spare parts, distribute working
-   starting material, and check the room/projector. Keep labelled reference recordings.
-
-Do not substitute a theoretical curve for an unrecorded measurement without saying
-so. A PDF build validates the document, not the physical circuit or acquisition.
-
-## What to prioritize in class
-
-Every pair should complete the flash/observe loop, drive and measure the LED,
-acquire divider/RC data in ESP32 code, change sampling behaviour, and explain a
-defined button input. Each unit's evidence includes an actual student code change.
-The divider and timing examples have prepared starts so that a delayed pair can
-join the next experiment independently. Use the prechecked button-filter fixture
-to fit the 25-minute practical sequence; retain raw/software/hardware comparisons.
-Detailed blocking/interrupt traces and extra component choices support discussion
-or independent study rather than adding another mandatory construction task.
-
-End with four short student explanations: why the LED needs a resistor, where the
-voltage drops go, why a capacitor responds gradually, and why an open button needs
-a defined input level. Preserve the notebooks for the next session on sensor interfaces.
-
-## Checking IDE work and results
-
-Use the [Session 1 submission guide](../../STO/sessions/session-01/submission/README.md).
-While checking wiring, ask each student to show the board and port, build/upload
-the provided firmware and predict and demonstrate a selected behaviour. Rotate
-roles. A full pair check takes about two minutes. Multiply that by the pair count
-to plan your rounds. In a larger class, rotate deeper IDE checks across exercises
-and review records for every exercise. An upload screenshot supports a pending
-live check when a demonstration is impractical.
-
-Review the submitted session commit for the four records and exercise evidence.
-Each record identifies the provided firmware commit/release and changed settings.
-The firmware is already supplied through GitHub. Use Complete, Needs correction
-and Pending as feedback states. Keep recording and review inside existing practice
-and interpretation periods.
+Verify uploads, cable and port selection on the actual laptops. Measure GPIO HIGH, LED forward drop and drive current against the part rating. Establish meter/ADC agreement tolerance, usable ADC range, RC crossing spread, capture cadence and clipping with both resistors. Rehearse the ten-press trials and short taps across all three windows and blocking modes. Check the fixture stock, actual Schmitt thresholds and press/release margins. Time the core path, role changes and live checks with the intended pair count. All bench values and teaching timings remain rehearsal items. The [validation history](validation.md) records software checks.

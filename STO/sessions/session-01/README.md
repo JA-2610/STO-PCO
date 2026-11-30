@@ -1,15 +1,12 @@
 # Session 1 · Physical circuits and ESP32 behaviour
 
-On 1 December 2026 you have four 45-minute units. You will drive an LED, measure a voltage divider, record a capacitor response and turn button transitions into dependable events. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C.
+On 1 December 2026 you will drive an LED, measure a divider, capture an RC response and count button presses. Bring the AZ-Delivery ESP32 Dev Kit C V2 / USB-C, a data cable and your laptop with PlatformIO installed and your fork cloned.
 
-## Read and work in this order
+1. **[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — Follow each block from theory through its tutorials. Find the full kit and pinout in A1 and troubleshooting in A2.
+2. **[Notebook template](submission/notebook-template.md)** — Copy it to `results/session-01/README.md` in your fork and fill in the tables as you work.
+3. **[Submission checklist](submission/README.md)** — Check which files to collect before wiring. Review the [general submission rules](../../introduction/README.md#submission-rules) and the checklist again before submitting one commit link.
 
-1. **[Lecture deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/lecture.pdf)** — Start here. When a slide assigns an exercise, note the working time. Return to the lecture after the live check.
-2. **[Exercise deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/exercises.pdf)** — Before E01, check the opening parts list and evidence instructions. For each assigned exercise, follow its tasks through *Show / Submit*.
-3. **[Exercise companion](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/companion.pdf)** — Open the matching exercise alongside the task slides for wiring instructions, expected observations and troubleshooting.
-4. **[Submission checklist](submission/README.md)** — Before your first run, check which files to save and read the [general submission rules](../../introduction/README.md#submission-rules). Save evidence as you work. After E04, review your four records, push them to your fork and submit one commit link.
+## At the bench
 
-## Files to use during the exercises
-
-- **[Project index](projects/README.md)** — Find the starter and worked comparisons for E01–E04. Predict and try each change before opening its worked version.
-- **[Practical resources](resources/README.md)** — Open the board photograph and pinout, the E03 plotting tool and the optional code archive.
+- **[Projects](projects/README.md)** — Open the starter named in the tutorial. Each block has an independent starting point.
+- **[Practical resources](resources/README.md)** — Find the board references, plotting script and optional project archive.

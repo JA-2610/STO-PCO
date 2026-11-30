@@ -1,56 +1,19 @@
 # Session 1 submission
 
-- **[General submission rules](../../../introduction/README.md#submission-rules)** — Read these before collecting evidence for the checklists below.
-- **[Session guide](../README.md)** — Return here for the supplied projects and PDFs.
+1. **[Notebook template](notebook-template.md)** — Copy this file to `results/session-01/README.md` in your fork. Enter predictions before running each test, then add observations with units. Both partners use the same notebook.
+2. **[Session deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** — Follow the checkpoints and save evidence as you work. Mark a missing observation or live check Pending and give the reason.
+3. **[General submission rules](../../../introduction/README.md#submission-rules)** — Each partner shows the selected board and port, builds/uploads the project and demonstrates a predicted change. An upload screenshot can support a pending live check.
 
-Create this required structure at the root of your own fork.
+## Check your commit
 
 ```text
-results/
-  session-01/
-    e01/
-      record.md
-      serial.txt
-    e02/
-      record.md
-      serial.txt
-    e03/
-      record.md
-      baseline.csv
-      baseline.svg
-      slow-sampling.csv
-      slow-sampling.svg
-      changed-r.csv
-      changed-r.svg
-    e04/
-      record.md
-      raw-edges.txt
-      debounced-events.txt
+results/session-01/
+├── README.md
+├── rc-10k.csv
+├── rc-10k.svg
+├── rc-22k.csv
+├── rc-22k.svg
+└── edges.txt
 ```
 
-Use these filenames for Session 1. Put measurement tables in record.md. Label
-each E04 trial with its circuit, settings and trial count. If a required run could
-not be completed, identify the missing files and reason in record.md. Mark that
-test Pending and provide the actual evidence from completed runs.
-
-## Exercise checklists
-
-### E01
-
-Build/upload log excerpt and startup banner, original/changed timing settings, predicted and observed cycle duration, live LED demonstration.
-
-### E02
-
-Provided project IDs and settings, predicted/measured voltage drops and inferred current, meter/ADC table, serial samples for both reporting intervals.
-
-### E03
-
-Provided acquisition project ID and settings, plus three raw CSV/labelled SVG pairs for baseline, slower sampling and changed R. Explain which change alters the physical response.
-
-For E03 give R, C, sampling interval and units for each CSV/SVG pair. Keep actual raw captures and explain physical response versus point density.
-
-### E04
-
-Provided project IDs and settings, raw-edge and accepted-event captures, counts/settings for raw/hardware/software handling, short-tap test and live demonstration. Mark an unavailable hardware comparison Pending.
-
-Push these records and evidence and submit one session commit link. Identify the provided firmware commit or release and local settings in each record.
+Compare both raw RC files with their labelled plots. Keep actual phase timestamps, units, sample settings and observed clipping. Save the falling-edge count, overflow flag and timestamp rows in the edge dump. Finish the E01–E04 tables, identify the supplied firmware revision and your edits, then push and submit one link to this session commit.

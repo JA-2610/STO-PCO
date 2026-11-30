@@ -6,6 +6,6 @@ The student resources live in STO, the project-course entry in PCO, teaching pla
 
 The canonical local checkout remains `/home/voc/Documents/Hagenberg/STO-PCO-planing`. The source URL is shared by the TeX documents through `authoring/slides/course-repository.tex`. Rebuild and inspect publications before pushing changes, then verify their links against the published branch.
 
-Students enter through the root README, then the STO course README. The course introduction holds the overview and workshop guide. The session index opens the available session folders. Each contains its lecture, exercises, companion, runnable projects, practical resources and submission checklist. Project READMEs link directly to PlatformIO and Arduino files and travel with the code archive.
+Students enter through the root README, then the STO course README. The course introduction holds the overview and workshop guide. The session index opens the available session folders. Each contains its session publications, runnable projects, practical resources and submission checklist. Session 1 uses one PDF and notebook. Project READMEs link directly to PlatformIO and Arduino files and travel with the code archive.
 
 The general evidence rules live in the introduction README. Each session submission README owns its required filenames and checks. Editable TeX, style files and shared schematics live under authoring/slides. Planning owns course-wide experiment cards and the future session schedules.

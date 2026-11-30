@@ -23,7 +23,7 @@ project is achievable within its nine sessions. STO provides additional preparat
 1. **[Special Topic in Interactive Media](STO/README.md)** — Start here this semester. The introduction explains the course and how to prepare your own working copy.
 2. **[Pervasive Computing](PCO/README.md)** — Next semester, bring those foundations together in a team project.
 
-Sessions 1 and 2 are available with lecture slides, exercise slides, companions and runnable projects. Physical rehearsal is pending. Sessions 3–6 are planned. The PCO theme remains open.
+**[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** combines theory and tutorials, with one notebook. Sessions 2–6 retain the three-PDF format until migration. Session 2 and its projects are available. Physical rehearsal is pending. Sessions 3–6 are planned. The PCO theme remains open.
 
 ## Teaching and maintenance
 
