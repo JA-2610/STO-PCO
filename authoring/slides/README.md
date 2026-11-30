@@ -21,10 +21,10 @@ Avoid suspense, invented stakeholders, or a fictional character recurring withou
 
 | Experiment | Opening situation | The question leading into the topic |
 | --- | --- | --- |
-| E01 | A device's small indicator on a desk | How do we know the code we changed is running? |
-| E02 | A resistor beside an external LED | Why that value, and where does the supply voltage go? |
-| E03 | A sensor reading that settles gradually | What can make an electrical response take time? |
-| E04 | A visitor button reports a press nobody made | What voltage does an open switch actually define? |
+| E01 | A buoy keeps sending data after an update | How do we know the code we changed is running? |
+| E02 | A plant monitor loses its LED pin and cannot read a resistive sensor | Why that value, and where does the supply voltage go? |
+| E03 | A greenhouse sensor reacts late and misses brief changes | What can make an electrical response take time? |
+| E04 | A museum button reports phantom, duplicate and missed presses | What voltage does an open switch actually define? |
 | E05 | Two temperature displays disagree slightly | Which part is raw measurement, calibration, or noise? |
 | E06 | A small weather station needs another sensor | How can two wires connect multiple addressed devices? |
 | E07 | A radio module and a position receiver need different connections | Why do their interfaces need different wires and timing? |

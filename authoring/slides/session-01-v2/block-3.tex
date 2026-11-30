@@ -1,56 +1,112 @@
-\part{Capacitor \& RC}
-\section{Separate circuit response from sampling}
-\begin{frame}{A capacitor needs time}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.43\textwidth}
-      Stored charge is $Q=C U_C$. The switch selects supply or return. $R$ limits the charge flowing each second, so $U_C$ changes gradually.\par\medskip
-      $\tau=RC=10\,\mathrm{k}\Omega\times100\,\mu\mathrm F=1$ s.\par\medskip
-      From zero, the calculated charge reaches 63\% at $1\tau$, 95\% at $3\tau$, and 99\% at $5\tau$.\par\medskip
-      Keep the electrolytic's negative lead at GND during both phases.
+\part{Why a reading needs time}
+\section{Problem and story}
+\storyframe{B3.1 · Why a reading needs time}
+  {A greenhouse light sensor got a smoothing capacitor to reduce flicker. Now the dashboard reacts seconds late when clouds pass. Its log takes one reading every \qty{2}{\second} and misses short changes.}
+  {Filtering and sampling both shape what we see. If we confuse them, we tune the wrong thing.}
+  {Choose filter time and sampling interval deliberately for every sensor.}
+\section{Theory}
+\begin{frame}{B3.2 · Theory · The capacitor equation}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.45\textwidth}\centering
+      \input{figures/rc-changeover-switch}\par\medskip\raggedright
+      A capacitor stores charge. Its voltage $u=U_C$ rises as charge flows in. The resistor limits that current. As $C$ fills, the resistor drop shrinks and the rise slows, giving an exponential curve.\par\medskip
+      Electrolytic capacitors are polarised. Connect the striped negative lead to GND. Reversing it can make the capacitor heat up and fail.
     \end{column}
-    \begin{column}{.54\textwidth}\centering\input{figures/rc-changeover-switch}\end{column}
+    \begin{column}{.51\textwidth}\raggedright
+      \caplaw
+      Substitute the capacitor current into the loop voltage balance. The product $RC$ sets the circuit's time constant.
+      \rclaw
+      \chargelaw
+      \dischargelaw
+    \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}{Physical time vs. sample time}
+\begin{frame}{B3.3 · Theory · Reading the curves}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.40\textwidth}
-      After the drive goes HIGH,
-      \[
-        U_C(t)=3.3\,\mathrm V(1-e^{-t/(1\,\mathrm s)}).
-      \]
-      Both panels describe the same capacitor. The code chooses which instants to observe.\par\medskip
-      \textbf{Grey bands: outside usable ADC range.} Below about 0.15 V or above 3.10 V, flag clipping. Check endpoints with the meter.
+    \begin{column}{.53\textwidth}\centering
+      \input{figures/rc-response-curves}\par\medskip\raggedright
+      Calculated reference. Divide time by $\tau$ and capacitor voltage by the supply to compare different RC values.
     \end{column}
-    \begin{column}{.56\textwidth}\centering\input{figures/rc-sampling}\end{column}
+    \begin{column}{.43\textwidth}\raggedright
+      \crosslaw
+      The logarithm reverses the exponential. At one time constant the charging voltage has crossed \qty{63.2}{\percent} of the step.\par\medskip
+      With \qty{10}{\kilo\ohm} and \qty{100}{\micro\farad}, $RC=\qty{1}{\second}$. Read across the charge curve:\par\medskip
+      \begin{tabular}{ll}Elapsed time & Fraction of the final voltage\\\hline
+      $1\tau$ & about \qty{63}{\percent}\\$3\tau$ & about \qty{95}{\percent}\\$5\tau$ & about \qty{99}{\percent}\end{tabular}
+    \end{column}
   \end{columns}
 \end{frame}
-\section{Acquire, plot and compare}
-\tutorialframe{3.1 · Wire RC}{
-  \item Unplug USB. Route GPIO18 through $10\,\mathrm{k}\Omega$ to the capacitor's positive lead.
-  \item Connect the striped negative lead of the $100\,\mu\mathrm F$ capacitor to GND. Take the positive node to GPIO34.
-  \item Predict the node's direction of change when GPIO18 switches HIGH.
-}{\RCCircuit}{Trace GPIO18 to the capacitor through $R$ and GPIO34 directly to its positive lead.}{Enter $R$, $C$, predicted $\tau$ and the drive/ADC pins.}
-\tutorialframe{3.2 · Capture \& plot}{
-  \item Upload \CourseProject{e03-rc}{e03-rc}, open the monitor at 115200 and reset. Predict the order of the two curves.
-  \item Wait through initial discharge. Phase 1 charges, phase 2 discharges, then GPIO18 stays LOW.
-  \item Save the capture as \texttt{rc-10k.csv}. In the notebook folder run the command opposite.
+\section{Idea}
+\begin{frame}{B3.4 · Idea · Choose the filter and the sample interval}
+  \ideacolumns{Choose $\tau=RC$. A longer time constant smooths fast noise but delays real changes. Both panels show the same charging circuit.}
+  {The ADC measures only at discrete instants. Choose a sample interval $T_s$ with at least ten samples per $\tau$ and timestamp each reading. Near \qty{0}{\volt} and \qty{3.3}{\volt} the ADC saturates: flag those samples as clipped.}
+  \medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\centering\input{figures/rc-sampling}\end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \samplelaw
+      The grey bands mark the expected limits of the usable ADC range, below \qty{0.15}{\volt} and above \qty{3.10}{\volt}. Use the meter to check endpoints.
+    \end{column}
+  \end{columns}
+\end{frame}
+\section{Electronics}
+\tutorialframe{B3.5 · Electronics · Wire RC}{
+  \begin{enumerate}
+    \item Unplug USB. Connect GPIO18 through \qty{10}{\kilo\ohm} to the positive lead of the \qty{100}{\micro\farad} capacitor.
+    \item Return the striped lead to GND. Connect the positive node to GPIO34 so the ADC reads across the capacitor.
+    \item Predict the voltage direction when GPIO18 goes HIGH.
+  \end{enumerate}
+  \why{GPIO18 is a switchable source. HIGH charges $C$ through $R$ and LOW discharges it through the same resistor.}
+}{\centering\RCCircuit}
+{Trace one resistor from GPIO18 to the positive node and a direct wire from that node to GPIO34.}
+{Enter drive and ADC pins, component values and predicted time constant.}
+\section{Code}
+\tutorialframe{B3.6 · Code · Capture and plot}{
+  \begin{enumerate}
+    \item Upload \CourseProject{e03-rc}{e03-rc}. Open the \qty{115200}{\baud} monitor, predict the curve order and press RST.
+    \item Save serial output as \code{rc-10k.csv}. This comma-separated file gives phase, time since the step and voltage.
+    \item Copy \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/plot-rc.py}{plot-rc.py} beside the capture and run the command below. Open the resulting SVG plot in a browser.
+  \end{enumerate}
+  \why{The program starts with GPIO18 LOW for \qty{6}{\second} so the capacitor starts nearly empty. Phase 1 charges, phase 2 discharges, then GPIO18 stays LOW.}\par\medskip
+  \code{python3 plot-rc.py rc-10k.csv rc-10k.svg}
 }{
-  \textbf{Expected CSV format}\quad{\scriptsize illustrative rows}\par\smallskip
-  \begin{tabular}{@{}l@{}}\ttfamily phase,t\_ms,adc\_mV\\\ttfamily 1,200,598\\\ttfamily 1,220,652\\\ttfamily 2,200,2702\end{tabular}\par\medskip
-  Copy the supplied \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/plot-rc.py}{plot-rc.py} beside the CSV, then run:\par\smallskip
-  {\small\ttfamily python3 plot-rc.py rc-10k.csv rc-10k.svg}
-}{Open the SVG. Both phases have samples against time since their own step.}{Keep the raw CSV and its SVG. Flag clipped ranges.}
-\tutorialframe{3.3 · Read $\tau$ from your own curve}{
-  \item Predict $0.632\times3.3$ V. On your charge trace find the samples bracketing that level.
-  \item Read their times from the phase-1 step at $t=0$. Estimate the crossing time.
-  \item Compare your estimate with $RC=1$ s. Note sample spacing and part tolerances.
+  \textbf{Change the drive at each phase boundary}\excerpt{e03-rc}{25}{28}{4}
+  \textbf{Sample in phases 1 and 2 using actual elapsed time}\excerpt{e03-rc}{36}{38}{8}
+  \textbf{Expected CSV format · illustrative rows}\par
+  \code{phase,t_ms,adc_mV}\par\code{1,200,598}\par\code{1,220,652}\par\code{2,200,2702}
+}{The SVG shows charge and discharge against time from their respective steps.}
+{Keep the raw CSV and SVG. Mark the ranges affected by clipping.}
+\tutorialframe{B3.7 · Code · Read $\tau$ from your curve}{
+  \begin{enumerate}
+    \item Predict the \qty{63.2}{\percent} crossing for a \qty{3.3}{\volt} step. Find the last phase-1 sample below \qty{2.09}{\volt} and the first one above it.
+    \item Read their timestamps. The crossing-time law gives $t=\tau$ at this level. Compare your crossing estimate with the calculated \qty{1}{\second}.
+  \end{enumerate}
+  \why{Use the crossing-time formula with your two bracketing samples. Sample spacing limits how precisely you can locate the crossing.}
 }{
-  \resizebox{\linewidth}{!}{\begin{minipage}{11.7cm}\input{figures/rc-response-curves}\end{minipage}}\par\smallskip
-  {\small Calculated reference. A charge from zero reaches $U_C/U_S\approx0.63$ at $t/\tau=1$.}
-}{Identify the crossing near 2.09 V in your own data and state its time in seconds.}{Record the bracketing samples, estimate and difference from 1 s.}
-\tutorialframe{3.4 · Change code, then physics}{
-  \item Set \texttt{SAMPLE\_MS = 200}. Predict the point spacing and $\tau$, then upload and inspect a run.
-  \item Disconnect USB after discharge. Replace $R$ with $22\,\mathrm{k}\Omega$. Predict the new $\tau$.
-  \item Restore 20 ms samples, set \texttt{PHASE\_MS = 12000}, upload and capture again.
-  \item Plot \texttt{rc-22k.csv} as \texttt{rc-22k.svg} and read the crossing.
-}{\input{figures/rc-tau-compare}}{Coarser samples leave $RC$ unchanged. The larger resistor predicts a 2.2 s crossing.}{Enter both crossing times and explain which change affects the circuit.}
+  \textbf{The CSV time is relative to the phase start}\excerpt{e03-rc}{37}{38}{8}
+  \textbf{Illustrative samples · charge from zero}\par\medskip
+  \begin{tabular}{lll}Phase & Elapsed time & Capacitor voltage\\\hline
+  1 & \qty{980}{\milli\second} & \qty{2.06}{\volt}\\
+  1 & \qty{1020}{\milli\second} & \qty{2.11}{\volt}\end{tabular}\par\medskip
+  In this example the crossing lies between \qty{0.98}{\second} and \qty{1.02}{\second}.
+}{Locate the crossing in your own capture and state the time in seconds.}
+{Record both bracketing samples, your estimate and its difference from the prediction.}
+\tutorialframe{B3.8 · Code · Change code, then physics}{
+  \begin{enumerate}
+    \item Change \code{SAMPLE_MS} from 20 to 200. Predict the point spacing and crossing time. Upload and inspect a run.
+    \item After discharge, unplug USB. Replace $R$ with \qty{22}{\kilo\ohm} and predict the new $\tau$.
+    \item Restore \qty{20}{\milli\second} sampling and set \code{PHASE_MS} to 12000. Upload, capture \code{rc-22k.csv} and plot it as \code{rc-22k.svg}.
+  \end{enumerate}
+  \why{Allow about $5\tau$ for each phase. Five times \qty{2.2}{\second} is \qty{11}{\second}, so choose a \qty{12}{\second} phase.}
+}{
+  \textbf{Baseline sampling and phase durations in milliseconds}\excerpt{e03-rc}{5}{6}{0}
+  \par\vspace{4mm}\centering\input{figures/rc-tau-compare}
+}{Wider sample spacing leaves $RC$ unchanged. The larger resistor predicts a \qty{2.2}{\second} crossing.}
+{Enter both crossing times and explain which change affected the voltage response.}
+\section{What we learned}
+\learnedframe{B3.9}{
+  \item You can now derive $\tau=RC$ from the loop equation and use it to predict settling time.
+  \item You can now read a time constant from a measured charging curve.
+  \item You can now separate the effect of sampling from the physical response.
+  \item You can now flag clipped samples and check the endpoints with a meter.
+}{Choose a filter and a sampling interval for each sensor.}{Turn a mechanical button press into a dependable event.}

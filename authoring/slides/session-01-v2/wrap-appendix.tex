@@ -1,51 +1,46 @@
 \def\insertpart{Wrap-up}
-\begin{frame}{Explain it in one sentence}
-  \begin{enumerate}\setlength{\itemsep}{9pt}
-    \item How does the series resistor set the LED current?
-    \item Where does the GPIO voltage appear around the closed loop?
-    \item Why does the capacitor voltage rise gradually after the output switches HIGH?
-    \item How does a pull-up define the open level, and how does debounce turn several edges into one accepted press?
-  \end{enumerate}
-  \bigskip Use one of your measurements or timestamps to support an answer.
+\begin{frame}{W1 · Hand in \& next time}
+  Check \code{results/session-01/README.md} against the
+  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{session submission guide}.
+  Keep \code{rc-10k.csv}, \code{rc-10k.svg}, \code{rc-22k.csv}, \code{rc-22k.svg} and \code{edges.txt} alongside the notebook. Mark missing trials and live checks pending.\par\bigskip
+  Each partner shows the board and port, builds and uploads, then demonstrates a predicted change. Commit the notebook and evidence, push to your fork and submit \textbf{one commit link}.\par\bigskip
+  \textbf{Next session:} The divider becomes a light sensor. A fresh starter takes you from voltage to sensor data.
 \end{frame}
-\begin{frame}{Hand in \& next time}
-  \textbf{In your fork}\quad Check \texttt{results/session-01/README.md} against the
-  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/submission/README.md}{session submission guide}.\par\medskip
-  Keep both RC captures and plots (\texttt{rc-10k.csv/.svg}, \texttt{rc-22k.csv/.svg}) and \texttt{edges.txt} beside the notebook.
-  Mark missing runs and live checks pending.\par\medskip
-  Each partner shows board and port, builds/uploads and demonstrates a predicted change.
-  Commit the notebook and evidence, push to your fork and submit \textbf{one commit link}.\par\bigskip
-  \textbf{Next session}\quad The divider becomes a light sensor. Use a fresh starter to follow the reading from voltage to data.
+\begin{frame}{W2 · Formulas at a glance}
+  \let\lawentry\lawrow
+  \centering
+  \begin{tabular}{@{}lll@{}}\textbf{Law} & \textbf{Relationship} & \textbf{Units}\\\hline
+    \blinklaw\bitlaw
+    \currentlaw\ohmlaw\kvllaw\powerlaw\kcllaw\dividerlaw\parallellaw\ledlaw
+    \caplaw\rclaw\chargelaw\dischargelaw\crosslaw\samplelaw
+    \pulllaw\thresholdlaw\openlaw\closedlaw\finallaw
+  \end{tabular}
 \end{frame}
 \def\insertpart{Appendix}
-\begin{frame}[label=s01-pins]{A1 · Pins \& parts}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.57\textwidth}\centering
-      \includegraphics[width=\linewidth,trim=0 330bp 0 80bp,clip]{\boardresource azdelivery-pinout.png}
-      \par\smallskip{\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}{Full-size AZ-Delivery pinout}}
-    \end{column}
-    \begin{column}{.40\textwidth}\small
-      \textbf{Per pair · reuse between blocks}\par\smallskip
-      \begin{tabular}{@{}rp{4.6cm}@{}}
-      1 & ESP32 board, USB-C data cable and laptop (adapter if needed)\\
-      1 set & Breadboard(s), 20 M--M and 10 M--F jumpers\\
-      1 each & Red LED, normally open button, $330\,\Omega$ and $22\,\mathrm{k}\Omega$\\
-      3 & $10\,\mathrm{k}\Omega$ resistors\\
-      1 & $100\,\mu\mathrm F$ electrolytic, $\geq6.3$ V\\
-      1 & Multimeter with two leads\\
-      \end{tabular}\par\smallskip
-      PlatformIO, Git, Python 3 and an SVG viewer.
-    \end{column}
-  \end{columns}
-  \medskip{\small Instructor only: 3.3 V Schmitt fixture (GPIO33). Optional shared oscilloscope or logic analyser.}
+\begin{frame}[label=s01-pins]{A1a · Pinout}
+  \centering
+  \includegraphics[width=\linewidth,trim=0 330bp 0 80bp,clip]{\boardresource azdelivery-pinout.png}
+  \par\medskip\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}{Full-size AZ-Delivery pinout}
+\end{frame}
+\begin{frame}{A1b · Parts per pair}
+  \begin{tabular}{@{}rL{8cm}L{10cm}@{}}
+  \textbf{Qty} & \textbf{Parts and tools} & \textbf{What you use them for}\\\hline
+  1 each & ESP32 Dev Kit C V2 / USB-C, data cable and laptop & Power the board, upload and monitor. Bring an adapter if required.\\[5pt]
+  1 set & Breadboard(s), 20 male-to-male and 10 male-to-female jumpers & Keep headers accessible and connect the circuit nodes.\\[5pt]
+  1 each & Red LED, normally open push-button, \qty{330}{\ohm} and \qty{22}{\kilo\ohm} resistors & Limit LED current, change the divider or RC time and generate button presses.\\[5pt]
+  3 & \qty{10}{\kilo\ohm} resistors & Reuse for the divider, optional load, capacitor and pull-up.\\[5pt]
+  1 & \qty{100}{\micro\farad} electrolytic, rated at least \qty{6.3}{\volt} & Store charge with the striped negative lead at GND.\\[5pt]
+  1 & Multimeter with two probes & Measure DC voltage or check continuity with USB unplugged.
+  \end{tabular}
+  \par\bigskip Use PlatformIO, Git, Python 3 and an SVG viewer. The instructor supplies the \qty{3.3}{\volt} Schmitt fixture on GPIO33. A shared oscilloscope or logic analyser can display fast transitions.
 \end{frame}
 \begin{frame}{A2 · Troubleshooting}
-  \begin{tabular}{@{}lp{10.4cm}@{}}\textbf{Symptom} & \textbf{Check at the bench}\\\hline
-    Silent or garbled monitor & Select the port that appears on connection, try a data cable, set 115200 baud and press RST.\\
-    Divider mismatch & Check resistor order, common GND, GPIO34 and V versus mV. Measure the actual supply.\\
-    Empty RC plot & Reset, wait through initial discharge, then save numeric phase 1 and 2 rows with their commas.\\
-    Unstable or missing presses & Check pull-up and button strips. Restore external $R_P$ for edges/debounce. Arm before pressing. Restore 20 ms and nonblocking LED.\\
+  \begin{tabular}{@{}lL{15cm}@{}}\textbf{Symptom}&\textbf{Check at the bench}\\\hline
+  Silent or garbled monitor & Reconnect to identify the port. Try a data cable, match \qty{115200}{\baud} and press RST.\\[6pt]
+  Divider mismatch & Check resistor order, common GND and GPIO34. Measure the supply and convert volts to millivolts before comparing.\\[6pt]
+  Empty RC plot & Reset and wait through initial discharge. Save the numeric phase 1 and 2 rows with their commas.\\[6pt]
+  Unstable or missing presses & Check pull-up and button strips. Restore external $R_P$ for edge capture, arm before pressing, then restore the \qty{20}{\milli\second} window and nonblocking heartbeat for debounce.
   \end{tabular}
-  \par\medskip\centering\input{figures/breadboard-strips}\par\medskip
-  With USB disconnected, check continuity within a strip, across the centre gap and along both halves of each supply rail.
+  \par\bigskip\centering\input{figures/breadboard-strips}\par\bigskip\raggedright
+  Disconnect USB. Use continuity mode to check each five-hole strip, the centre gap and both halves of each supply rail. A beep identifies a conducting path.
 \end{frame}

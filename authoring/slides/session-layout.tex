@@ -1,22 +1,55 @@
-% Shared v2 tutorial layout. Give full-scale wiring a fixed right-hand column.
+% V2 topic, law and lab layouts; the vendor theme owns the native blocks.
 \usepackage{twemojis}
-\setbeamercolor{tutorial check}{fg=black,bg=black!6}
+\usepackage{fancyvrb}
+\usepackage{textgreek}
+\usepackage{array}
+\geometry{paperwidth=24cm,paperheight=13.5cm}
+\sisetup{mode=text,text-font-command=\textsf,reset-text-family=false,
+  allow-quantity-breaks=false,group-minimum-digits=5}
+% The Greek companion of Latin Modern Sans provides an upright text omega.
+\DeclareSIUnit{\ohm}{\mbox{\usefont{LGR}{lmss}{m}{n}\textohm}}
+\DeclareSIUnit{\baud}{Bd}
+\DeclareSIUnit{\character}{char}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\binoppenalty=10000 \relpenalty=10000
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\mbox{\texttt{\detokenize{#1}}}}
 \newcommand{\checkpoint}[1]{\textcolor{fh-ooe-red}{$\checkmark$}\ \textbf{Checkpoint}\quad #1}
 \newcommand{\notebook}[1]{\twemoji{memo}\ \textbf{Notebook}\quad #1}
 \newcommand{\explore}[1]{\texorpdfstring{$\bigstar$}{Star} #1}
+\setbeamercolor{tutorial check}{fg=black,bg=black!6}
 \newcommand{\tutorialframe}[5]{%
-  \begin{frame}[t]{Tutorial #1}
-    \begin{minipage}[c][6.15cm][c]{\linewidth}
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{0.41\textwidth}
-        \begin{enumerate}\setlength{\itemsep}{4pt}#2\end{enumerate}
-      \end{column}
-      \begin{column}{0.56\textwidth}
-        \centering #3
-      \end{column}
-    \end{columns}
-    \end{minipage}\par\vspace{3mm}
+  \begin{frame}[t]{#1}
+    \vspace{2mm}
+    \begin{minipage}[t][9.45cm][t]{\linewidth}
+      \begin{columns}[T,onlytextwidth]
+        \begin{column}{.50\textwidth}\raggedright #2\end{column}
+        \begin{column}{.46\textwidth}\raggedright #3\end{column}
+      \end{columns}
+    \end{minipage}\par
     \begin{beamercolorbox}[sep=5pt]{tutorial check}
-      \small\checkpoint{#4}\par\smallskip\notebook{#5}
+      \checkpoint{#4}\par\smallskip\notebook{#5}
     \end{beamercolorbox}
   \end{frame}}
+\newcommand{\why}[1]{\par\medskip\textbf{Why:} #1}
+\newcommand{\storyframe}[4]{%
+  \begin{frame}{#1}
+    \large #2\par\bigskip
+    \begin{alertblock}{Problem}#3\end{alertblock}
+    \bigskip\textbf{In your project:} #4
+  \end{frame}}
+\newcommand{\ideacolumns}[2]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\begin{block}{In hardware}#1\end{block}\end{column}
+    \begin{column}{.48\textwidth}\raggedright\begin{block}{In software}#2\end{block}\end{column}
+  \end{columns}}
+\newcommand{\learnedframe}[4]{%
+  \begin{frame}{#1 · What we learned}
+    \large\begin{itemize}\setlength{\itemsep}{5pt}#2\end{itemize}
+    \bigskip\textbf{In PCO:} #3\par\medskip\textbf{Next:} #4
+  \end{frame}}
+% The fourth argument is the compact unit key used on the formula sheet.
+\newcommand{\lawentry}[4]{%
+  \begin{block}{#1}\centering{\large\(\displaystyle #2\)}\par\smallskip
+    #3
+  \end{block}}

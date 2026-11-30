@@ -4,12 +4,12 @@
       \addplot[black,thick,const plot] table[x=t_ms,y=contact]{figures/debounce-model.dat};
     \end{axis}
     \begin{axis}[at={(0,1.55cm)},anchor=south west,scale only axis,width=11cm,height=1cm,
-      xmin=0,xmax=15,ymin=0,ymax=3.5,ytick={0,1,2,3.3},xticklabels=\empty,ylabel={$U_C$ (V)}]
+      xmin=0,xmax=15,ymin=0,ymax=3.5,ytick={0,1,2,3.3},xticklabels=\empty,ylabel={$U_C$ (\unit{\volt})}]
       \addplot[fh-ooe-red,thick] table[x=t_ms,y=u_c]{figures/debounce-model.dat};
       \addplot[blue,dashed,domain=0:15]{1};\addplot[blue,dashed,domain=0:15]{2};
     \end{axis}
     \begin{axis}[at={(0,0)},anchor=south west,scale only axis,width=11cm,height=0.65cm,
-      xmin=0,xmax=15,ymin=-0.1,ymax=1.1,ytick={0,1},xlabel={Time (ms)},ylabel={GPIO33}]
+      xmin=0,xmax=15,ymin=-0.1,ymax=1.1,ytick={0,1},xlabel={Time (\unit{\milli\second})},ylabel={GPIO33}]
       \addplot[blue,thick,const plot] table[x=t_ms,y=schmitt]{figures/debounce-model.dat};
     \end{axis}
   \end{tikzpicture}
