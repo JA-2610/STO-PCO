@@ -107,9 +107,10 @@
 \end{enumerate}
 \medskip
 \textbf{Interpolate between samples.}\par
-For target $u_*$ between $(t_1,u_1)$ and $(t_2,u_2)$, use
+Between the samples, $\Delta t=t_2-t_1$ and $\Delta u=u_2-u_1$.
+For target $u_*$, use
 \[
-  t_* = t_1+(t_2-t_1)(u_*-u_1)/(u_2-u_1).
+  t_* = t_1+\Delta t\,\frac{u_*-u_1}{\Delta u}.
 \]
 At \qty{63.2}{\percent} of $U_S$, $t_*$ estimates $\tau$ for a charge from zero.
 }{

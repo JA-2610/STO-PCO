@@ -14,8 +14,11 @@
     title={Charging near the crossing · example log}]
     \addplot[fh-ooe-red,mark=*,thick] coordinates
       {(\rcfirsttime,\rcfirstvoltage) (\rcsecondtime,\rcsecondvoltage)};
-    \draw[dashed] (axis cs:973,\rctarget) -| (axis cs:\rccrossing,2051);
-    \node[font=\small,fill=white,inner sep=1pt] at (axis cs:991,2058) {$t_*$};
-    \draw[->] (axis cs:993,2058) -- (axis cs:\rccrossing,2058);
+    \draw[densely dotted,gray] (axis cs:973,\rctarget) -| (axis cs:\rccrossing,2051);
+    \draw[dashed] (axis cs:\rcfirsttime,\rcfirstvoltage) --
+      node[midway,above] {$\Delta t$} (axis cs:\rcsecondtime,\rcfirstvoltage) --
+      node[midway,right] {$\Delta u$} (axis cs:\rcsecondtime,\rcsecondvoltage);
+    \node[font=\small,fill=white,inner sep=1pt] at (axis cs:991,2055) {$t_*$};
+    \draw[->] (axis cs:993,2055) -- (axis cs:\rccrossing,2055);
   \end{axis}
 \end{tikzpicture}
