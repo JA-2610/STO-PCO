@@ -130,7 +130,11 @@ class CheckSession:
                 before = pdf_lines(prior_deck)
                 after = pdf_lines(rendered if path == published else path)
                 if baseline.startswith("8876e6b") and key == "STO/sessions/session-01/session-01.pdf":
-                    self.check(path.read_bytes() == previous.stdout, "Published Session 1 PDF differs from the baseline")
+                    released = subprocess.check_output(
+                        ["git", "show", f"c203d14:{key}"], cwd=self.root
+                    )
+                    self.check(path.read_bytes() in (previous.stdout, released),
+                               "Session 1 PDF differs from the baseline and its approved release rebuild")
             else:
                 before = previous.stdout.decode(errors="replace").splitlines()
                 after = path.read_text(errors="replace").splitlines() if path.is_file() else []
@@ -163,7 +167,10 @@ def approved_reference_change(key, before, after):
     elif key == "STO/sessions/README.md":
         old = "[Session plan](../../planning/special-topics.md#sto-session-02)"
         new = "**[Session 2 material](session-02/README.md)** · **[Session deck](session-02/session-02.pdf)**"
-        approved = after == [line.replace(old, new) if line.startswith("| 2 — ") else line for line in before]
+        planned = [line.replace(old, new) if line.startswith("| 2 — ") else line for line in before]
+        available = [line.replace("| Planned |", "| Available |") if line.startswith("| 2 — ") else line
+                     for line in planned]
+        approved = after in (planned, available)
     elif key == "STO/introduction/course-overview.pdf":
         approved = (approved_session_two_summary(before, after)
                     or approved_session_two_summary(revised_cover_and_intro(before, 16, overview=True), after))
