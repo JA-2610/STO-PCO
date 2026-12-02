@@ -154,7 +154,7 @@ Use \code{LOOPBACK = false} on the GPS route and keep
 \end{steps}
 }{
 \stepref{uart-bad}
-\CoursePage{uart-theory}{UART timing and checksum}\par\medskip
+\CoursePage{link-theory}{UART timing and checksum}\par\medskip
 The sender stays at \qty{9600}{\baud}. \code{junk} counts received
 bytes outside complete checksum-valid sentences. \code{fail} counts
 rejected complete candidates; it can stay at zero at the wrong baud.
@@ -176,7 +176,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.
 \end{steps}
 }{
 \stepref{lose-tx}
-\CoursePage{uart-theory}{Start and stop levels}\par\medskip
+\CoursePage{link-theory}{Start and stop levels}\par\medskip
 \begin{steps}{links-options}
   \item Unplug USB.
   \item Reconnect TXD to GPIO26 or GPIO25 to A25.
@@ -210,10 +210,28 @@ rejected complete candidates; it can stay at zero at the wrong baud.
 \end{steps}
 }{Time scale and bit width.}{Record the channel and cursors.}
 
+\subsection{\optionalstep\ Instructor demo · Two selects on one SPI bus}
+\begin{frame}{\optionalstep\ Instructor demo · Two selects on one SPI bus}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{What the instructor shows}\par\medskip
+      Two RC522 readers share SCK, MOSI and MISO. The instructor runs
+      the same register read with the first select, then with the second.
+      Both readers stay connected.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \textbf{What to look for}\par\medskip
+      The selected reader should report its version and read a tag
+      placed at that reader. Follow the separate select paths in the
+      \CoursePage{profile-SPI}{SPI bus diagram}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
 \subsection[Learned · Choose your link]{Learned · Choose and verify a link}
 \learnedframe{Learned · Check clocked and asynchronous links}
   {\item You verified SPI selection before reading a tag.
    \item You distinguished received UART bytes from valid sentences.
-   \item You justified an interface choice from the wiring and protocol.}
+   \item You justified a choice with the \CoursePage{interface-comparison}{interface comparison}.}
   {Represent checksum validity, measurement validity and freshness as separate facts.}
   {Take the kit home for \CoursePage{submit}{the pair assignments}.}

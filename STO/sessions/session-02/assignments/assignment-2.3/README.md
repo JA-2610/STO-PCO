@@ -12,13 +12,13 @@
 
 **Goal.** Keep enough complete sentences to calculate checksum statistics and show the effect of mismatched receive timing.
 
-1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring on p. 51 and loopback on p. 52.
+1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring on p. 56 and loopback on p. 57.
 2. Unplug USB.
 3. Prepare the rails as in [Session 1 bench setup](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf#nameddest=s01-bench).
 4. Fit the antenna to the GT-U7 on the GPS route.
 5. Connect GT-U7 VCC to the 3V3 positive rail with M–F.
 
-   ✗ If not: Use the one-board loopback on p. 52 if the issued GPS cannot send NMEA; skip the remaining GT-U7 connections.
+   ✗ If not: Use the one-board loopback on p. 57 if the issued GPS cannot send NMEA; skip the remaining GT-U7 connections.
 
 6. Connect GT-U7 GND to the negative rail with M–F.
 7. Connect GT-U7 TXD to GPIO26 with F–F.
@@ -72,7 +72,7 @@
 
 1. Unplug USB.
 2. Disconnect the UART fixture.
-3. Wire the RC522 using the Exercise 2.3 circuit on p. 48.
+3. Wire the RC522 using the Exercise 2.3 circuit on p. 53.
 4. Plug in USB.
 5. Open [e07-spi](../../exercises/e07-spi/README.md).
 6. Check `CS_PIN = 5`.

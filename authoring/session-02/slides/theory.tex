@@ -11,6 +11,7 @@
   {A watering or shading decision needs a reading you can interpret and check.}
   {\ADCStory\par\smallskip Illustrative dashboard readings in ADC counts.}
 
+\ADCProfile
 \subsection[Theory · ADC and sensor]{Theory · Resolution, divider, averaging and calibration}
 \begin{frame}[label=adc-theory]{From counts to sensor voltage}
   \begin{columns}[T,onlytextwidth]
@@ -83,13 +84,11 @@
   {The display makes a communication failure look like a light measurement.}
   {You need to tell a sensor that reports zero from a sensor that never answered.}
   {\IICStory\par\smallskip Illustrative dashboard and transaction outcomes.}
+\IICProfile
 \subsection[Theory · Bus and lux]{Theory · Address, open drain and conversion}
 \begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \textbf{Open drain.} Each device can pull a line LOW or release it.
-      The pull-up resistor makes a released line HIGH. SDA carries data and
-      SCL carries the clock.\par\medskip
       \IICEquivalent\par\smallskip
       Model of either line. Each closing switch sinks current to the return.
     \end{column}
@@ -156,50 +155,54 @@
   {The badge reader has competing replies. The GPS link has unreadable frames.}
   {The correct checks depend on how each link selects a device and sets its timing.}
   {\LinkStory\par\smallskip Illustrative failures on two different links.}
-\subsection[Theory · SPI and UART]{Theory · Clocked selection and asynchronous framing}
-\begin{frame}[label=spi-theory]{SPI selects a device with a wire}
+\SPIProfile
+\UARTProfile
+\subsection[Theory · Register reads and framing]{Theory · Register reads, framing and checksum}
+\begin{frame}[label=link-theory]{Read a register and check a serial character}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{.49\textwidth}\raggedright
-      SCK is the controller's clock. MOSI carries data to the selected device,
-      and MISO carries its reply. Full duplex means both directions can
-      transfer bits on the same clock.\par\medskip
-      Active-low chip select (CS) enables one device. Each device has its
-      own CS. An unselected device releases its MISO output.
-      With mode 0, the clock idles LOW and receivers sample rising edges.
+    \begin{column}{.48\textwidth}\raggedright
       \spilaw
       For VersionReg, shifting \code{0x37} gives \code{0x6E}.
-      Setting the read bit gives \code{0xEE}.
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright
+      Setting the read bit gives \code{0xEE}.\par\smallskip
       \SPITiming\par\smallskip
-      Illustrative mode 0 trace. During the next eight clocks the reader
-      supplies the value while the controller sends a dummy byte.
-      \medskip
-
-      \InterfaceTable
+      Illustrative mode 0 trace. SCK idles LOW and receivers sample rising
+      edges. The reader replies in the second byte while the controller
+      sends a dummy byte.
+    \end{column}
+    \begin{column}{.49\textwidth}\raggedright
+      \uartlaw
+      \UARTTiming\par\smallskip
+      Illustrative frame at \qty{9600}{\baud}. One bit takes
+      \qty{104.17}{\micro\second} and 40 characters take \qty{41.67}{\milli\second}.
+      8N1 uses eight data bits, no parity and one stop bit.
+      \nmealaw
+      The GPS can send NMEA while seeking a fix. Check freshness and
+      position validity separately from the checksum.
     \end{column}
   \end{columns}
 \end{frame}
-\begin{frame}[label=uart-theory]{UART frames each byte on an agreed bit rate}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.49\textwidth}\raggedright
-      UART has separate transmit and receive lines. In 8N1 the idle line is
-      HIGH, a LOW start bit precedes eight data bits, there is no parity
-      bit, and one HIGH stop bit ends the byte. Both ends agree on bit rate
-      and framing.
-      \uartlaw
-      At \qty{9600}{\baud}, one bit takes \qty{104.17}{\micro\second}.
-      A 40-character sentence takes \qty{41.67}{\milli\second} on the wire.
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright
-      \UARTTiming\par\smallskip Illustrative frame at \qty{9600}{\baud}.
-      The receiver times its own samples from the falling start edge.
-      \nmealaw
-      The GPS emits NMEA sentences even while it seeks a fix.
-      A matching \code{*hh} checksum checks bytes. Freshness and position
-      validity need their own checks.
-    \end{column}
-  \end{columns}
+\subsection{Compare ADC, I2C, SPI and UART}
+\begin{frame}[label=interface-comparison]{Compare ADC, I2C, SPI and UART}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}>{\bfseries}L{3.55cm}*{4}{L{4.05cm}}@{}}
+     & \CourseTarget{profile-ADC}{\textbf{ADC}} & \CourseTarget{profile-I2C}{\textbf{I2C}}
+     & \CourseTarget{profile-SPI}{\textbf{SPI}} & \CourseTarget{profile-UART}{\textbf{UART}}\\\hline
+    Purpose & Measure voltage & Address devices & Select a peripheral & Stream characters\\
+    Lines & Input + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
+    Clock & Internal, timed samples & Shared SCL & Shared SCK, four modes & Local clocks, start bit\\
+    Topology / selection & Input channel & Shared, 7-bit address usual & Shared, per-target CS & Separate peer link\\
+    Direction & Into ADC & Both ways, in turn & Both ways at once & Both ways at once\\
+    Electrical & Analogue voltage & Open drain + pull-ups & Push-pull, MISO released & Match logic levels\\
+    Typical speed & 50 samples/s here & \qty{100}{\kilobitrate} / \qty{400}{\kilobitrate} limits & \qty{4}{\mega\hertz} here & \qty{9600}{\baud} GPS here\\
+    Distance & Short, noise limited & Local, \qty{400}{\pico\farad} nominal limit & Local, timing limited & Local at logic levels\\
+    Error detection & Range/reference check & ACK/NACK, no checksum & No built-in check & Framing, optional parity\\
+    Typical devices & LDR divider & BH1750 light sensor & RC522 badge reader & GT-U7 GPS\\
+    On the ESP32 & 2 SAR ADCs, 12 bits & 2 controllers & 2 general-purpose hosts & 3 UARTs, UART0 console\\
+    Strengths / limits & Direct sensing. Calibrate. & Few wires, rise time limit & Fast, one CS per target & Simple, agreed rate
+  \end{tabular}
+  \par\smallskip The headings link to the profile diagrams.
 \end{frame}
 \subsection[Exemplary problem]{Exemplary problem · Select the interface and test its failure}
 \begin{frame}[label=exemplary-links]{Choose the link and check the reply}
@@ -207,9 +210,9 @@
     \begin{column}{.48\textwidth}\raggedright\large
       \begin{block}{In hardware}
         Put the BH1750 on \CoursePage{i2c-theory}{addressed I2C}.
-        Give each badge reader its own \CoursePage{spi-theory}{SPI select}.
+        Give each badge reader its own \CoursePage{link-theory}{SPI select}.
         Connect the buoy's GPS transmitter to the
-        \CoursePage{uart-theory}{UART receiver} at \qty{9600}{\baud}, 8N1.
+        \CoursePage{link-theory}{UART receiver} at \qty{9600}{\baud}, 8N1.
       \end{block}
     \end{column}
     \begin{column}{.48\textwidth}\raggedright\large
@@ -218,6 +221,7 @@
         Accept complete checksum-valid GPS sentences. Mark the stream stale
         after \qty{3}{\second} without one.
       \end{block}
+      Revisit the \CoursePage{interface-comparison}{interface comparison}.\par\smallskip
       \textbf{After the break.} Compare a greenhouse voltage with a meter,
       then test how both digital links fail.
     \end{column}

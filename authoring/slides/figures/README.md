@@ -86,3 +86,15 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 - **[rc-threshold-crossing](rc-threshold-crossing.tex)** — Calculated fall toward a final level, with the threshold and crossing time marked.
 - **[rc-crossing-example](rc-crossing-example.tex)** — Charge samples and an interpolated crossing from the shipped example CSV.
 - **[session-01-breadboards](session-01-breadboards.tex)** — Bench and exercise views with row, rail, pin and polarity labels.
+
+## Session 2 interface profiles
+
+| Figure in session-02-theory.tex | Topic | Diagram |
+| --- | --- | --- |
+| ADCSamples | ADC | Analogue input and return with a model waveform and marked sample instants |
+| IICProfileBus | I2C | Shared SDA and SCL, one pair of pull-ups, two BH1750 addresses and the SSD1306 address |
+| SPIProfileBus | SPI | Shared clock and data, three distinct selects, unselected MISO outputs released |
+| UARTProfileLinks | UART | Two point-to-point links with crossed TX/RX and an 8N1 character sketch |
+
+The four profile drawings are instructional models. The comparison headings
+link to them. The diagrams omit physical fixture wiring and numbered pins.

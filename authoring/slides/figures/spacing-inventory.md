@@ -242,3 +242,12 @@ The later GitHub download/navigation edits rebuilt both decks and the companion
 The prior 97-page companion figure audit still applies to those embedded diagrams;
 changed prose and setup pagination were checked separately. Student resource
 links now lead from the session README to the same reviewed board/circuit assets.
+
+## Session 2 profile circuits
+
+| Drawing | Geometry and connections to review |
+| --- | --- |
+| ADCSamples | Common 0.8 scale. Two open signal terminals with the voltage arrow directed from input toward return. Plot dots lie on the illustrative curve. |
+| IICProfileBus | European resistors on 2 cm spans, spaced 2 cm apart and aligned above the SDA and SCL buses. Junction dots mark connected pull-ups or device taps. Crossings without dots leave conductors separate. Addresses and select states stay inside the device boxes with margins. |
+| SPIProfileBus | Common 0.8 scale. Three shared signal lanes and three independent select routes. Dots mark taps and are absent at unrelated crossings. Deselect status sits inside each affected device box. |
+| UARTProfileLinks | Common 0.8 scale. Directed TX-to-RX traces form separate point-to-point links. Unconnected crossings have no dot. Endpoint and peer labels remain inside the relevant device outlines. |

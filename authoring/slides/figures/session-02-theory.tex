@@ -92,11 +92,77 @@
   \node[below] at (1,.15) {\qty{0}{\micro\second}};
   \node[below] at (10,.15) {\qty{938}{\micro\second}};
 \end{tikzpicture}}
-\newcommand{\InterfaceTable}{%
-  \begin{tabular}{@{}lL{3.05cm}L{5.05cm}@{}}
-    \textbf{Link} & \textbf{Selection} & \textbf{What to check}\\\hline
-    Analog & One input & Range and calibration\\
-    I2C & Address & Pull-ups and ACK\\
-    SPI & Separate CS & Clock mode and MISO\\
-    UART & One peer per RX & Rate, framing and checksum
-  \end{tabular}}
+\newcommand{\ADCSamples}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (3.5,2.5) rectangle (7,4.5);
+  \node at (5.25,4) {ESP32 ADC};
+  \node at (5.25,3) {sample to code};
+  \node[left] at (1,3.8) {input};
+  \draw (1,3.8) to[short,o-] (3.5,3.8);
+  \draw (1,2.8) to[short,o-] (3.5,2.8);
+  \node[left] at (1,2.8) {return};
+  \draw[->] (1.35,3.65) -- (1.35,2.95) node[midway,right] {$U$};
+  \draw[->] (1,0) -- (10,0) node[right] {$t$};
+  \draw[->] (1,0) -- (1,2) node[above left] {$U$ (\unit{\volt})};
+  \draw[thick,course-link-blue] plot[smooth] coordinates
+    {(1.1,.42) (2.8,.65) (5.6,1.61) (8.4,.86) (9.6,.59)};
+  \foreach \x/\y in {2.8/.65,5.6/1.61,8.4/.86}{
+    \draw[densely dotted] (\x,0)--(\x,\y);
+    \fill[course-link-blue] (\x,\y) circle [radius=2.2pt];}
+  \node[below] at (5.6,0) {sample instants};
+\end{circuitikz}}
+\newcommand{\IICProfileBus}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (0,2.5) rectangle (2.1,4.5);
+  \node[align=center] at (1.05,3.5) {ESP32\\controller};
+  \draw[thick,course-link-blue] (2.1,4) -- (10.0,4);
+  \draw[thick,black!75] (2.1,3) -- (11.0,3);
+  \node[above right,course-link-blue] at (2.1,4) {SDA};
+  \node[below right] at (2.1,3) {SCL};
+  \draw (4.5,6.5)--(6.5,6.5);
+  \node[above] at (5.5,6.5) {Bus supply};
+  \draw (4.5,6.5) to[R,l=$R_p$] (4.5,4.5) -- (4.5,4) node[circ]{};
+  \draw (6.5,6.5) to[R,l=$R_p$] (6.5,4.5) -- (6.5,3) node[circ]{};
+  \foreach \x/\device/\address/\selectstate in {3.65/BH1750/0x23/{ADDR LOW},7.3/BH1750/0x5C/{ADDR HIGH},10.5/SSD1306 OLED/0x3C/{SA0 LOW}}{
+    \draw[fill=blue!6] (\x-1.55,0) rectangle (\x+1.55,1.6);
+    \node[align=center,font=\normalsize] at (\x,.8) {\device\\\address\\\selectstate};
+    \draw[thick,course-link-blue] (\x-.5,1.6)--(\x-.5,4) node[circ]{};
+    \draw[thick,black!75] (\x+.5,1.6)--(\x+.5,3) node[circ]{};}
+  \node[anchor=west] at (0,-.7) {Start → 7-bit address + R/W → ACK};
+\end{circuitikz}}
+\newcommand{\SPIProfileBus}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (0,-1.7) rectangle (1.9,5.5);
+  \node[align=center] at (.95,4.25) {ESP32};
+  \foreach \y/\signal/\ink in {5/SCK/black!75,4.25/MOSI/course-link-blue,3.5/MISO/red!55!black}{
+    \draw[thick,\ink] (1.9,\y)--(11.45,\y);
+    \node[above right,\ink] at (1.95,\y) {\signal};}
+  \foreach \x/\device/\selectline/\level/\miso in {
+      3.85/RC522/CS1/-.05/{selected},
+      7.25/Display/CS2/-.69/{MISO released\\(high impedance)},
+      10.65/SD card/CS3/-1.33/{MISO released\\(high impedance)}}{
+    \draw[fill=blue!6] (\x-1.5,.75) rectangle (\x+1.5,2.45);
+    \node at (\x,1.97) {\device};
+    \node[align=center,font=\small] at (\x,1.25) {\miso};
+    \draw[thick,black!75] (\x-.8,2.45)--(\x-.8,5) node[circ]{};
+    \draw[thick,course-link-blue] (\x,2.45)--(\x,4.25) node[circ]{};
+    \draw[thick,red!55!black] (\x+.8,2.45)--(\x+.8,3.5) node[circ]{};
+    \draw[thick] (1.9,\level)--(\x,\level)--(\x,.75);
+    \node[left] at (1.9,\level) {\selectline};}
+  \node[anchor=west] at (0,-2.38) {CS LOW → clock bits → CS HIGH};
+\end{circuitikz}}
+\newcommand{\UARTProfileLinks}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (0,0) rectangle (3,5);
+  \node at (1.5,2.5) {ESP32};
+  \foreach \y/\peer in {3.5/1,1.4/2}{
+    \draw[fill=blue!6] (7,\y-1) rectangle (11,\y+1);
+    \node at (9.1,\y) {Peer \peer};
+    \node[left] at (3,\y+.4) {TX};
+    \node[left] at (3,\y-.4) {RX};
+    \node[right] at (7,\y+.4) {TX};
+    \node[right] at (7,\y-.4) {RX};
+    \draw[->,thick,course-link-blue] (3,\y+.4)--(7,\y-.4);
+    \draw[->,thick,black!75] (7,\y+.4)--(3,\y-.4);}
+  \node[anchor=west] at (0,-.7) {Idle → start → 8 data bits → stop};
+\end{circuitikz}}

@@ -182,6 +182,23 @@ The cursor voltages assume a \qty{3.3}{\volt} HIGH. Use 30 and 70 percent
 of the bus supply if it differs.
 }{One rising edge measured.}{Record voltage levels and time.}
 
+\subsection{\optionalstep\ Instructor demo · Two addresses on one I2C bus}
+\begin{frame}{\optionalstep\ Instructor demo · Two addresses on one I2C bus}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{What the instructor shows}\par\medskip
+      Two GY-302 boards share SDA and SCL. One has ADDR LOW and the
+      other has ADDR HIGH. The sensor bus still uses the shared pull-ups.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright
+      \textbf{What to look for}\par\medskip
+      The scan should list \code{ACK 0x23} and \code{ACK 0x5C} on the same
+      bus. Link each reply to its ADDR setting in the
+      \CoursePage{profile-I2C}{I2C bus diagram}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
 \subsection[Learned · Validate the bus]{Learned · Validate the bus and its readings}
 \learnedframe{Learned · Check an addressed sensor}
   {\item You checked the bus supply, pull-ups and address.
