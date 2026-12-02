@@ -3,7 +3,7 @@
 \newcommand{\adclead}{%
   The \CoursePage{exemplary-adc}{greenhouse example} used a divider and two
   reference points. Here you check the tap with a meter and calibrate your index.\par
-  \classwork{Wire, compare and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap, plot or DAC self-test.}}
+  \classwork{Wire, compare and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap, plot, LED dimming or DAC self-test.}}
 \tutorialframe[\hypertarget{exercise:adc}{}\hypertarget{ldr-layout}{}\label{ldr-layout}\adclead]
 {Wire the light divider}{Keep the fixed resistor and capacitor on the ADC side of the removable tap.}{
 \begin{steps}{adc}
@@ -186,6 +186,74 @@ give a plausible voltage.
 \end{steps}
 }{Both runs have time labels.}{Save SVG with the raw logs.}
 
+
+\subsection[\optionalstep\ If time remains · Dim an LED]{\optionalstep\ If time remains · Brighten and darken an LED with the DAC}
+\tutorialframe[\hypertarget{dac-led}{}\label{dac-led}]{\optionalstep\ Brighten and darken an LED with the DAC}{Wire a test load and measure the DAC at code 240 before it draws current.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item Confirm the \CoursePage{ldr-layout}{light divider} is wired.
+    \ifnot{Rebuild the divider with USB out.}
+  \item \steplabel{dac-led-wire}Wire the red LED and \qty{1}{\kilo\ohm} series resistor.
+    \begin{substeps}
+      \item Connect GPIO25 to A25 with M–F.
+      \item Fit the resistor from C25 to C20.
+      \item Put the anode (long leg) in E20.
+      \item Put the cathode (short leg, flat side) in F25.
+      \item Leave the LED return jumper out for the open reading.
+    \end{substeps}
+  \item Set \code{DAC_MODE = DacMode::LED_SWEEP}, line \sourceline{adc-dac-mode}.
+  \item Set \code{DAC_HOLD_CODE = 240}, line \sourceline{adc-dac-hold}.
+  \saveedit
+  \item Plug in USB.
+  \deploy
+    \expect{\code{dac_code,ideal_mV} with code 240 repeated.}
+\end{steps}
+}{
+\stepref{dac-led-wire}
+\centering\DACLEDWiring\par\smallskip\DACLEDBread
+\par\smallskip\raggedright
+The dashed return closes the LED circuit in the next step.
+Use \qty{330}{\ohm} only if your instructor has verified that load.\par\smallskip
+\begin{steps}{adc}
+  \item Set the meter to DC volts.
+  \item Measure $U_{\rm open}$ with red on D25 and black on $-$.
+\end{steps}
+}{Leave the LED return jumper open.}{Record the open voltage.}
+
+\tutorialframe{\optionalstep\ Compare the loaded output and find the glow threshold}{Find the DAC voltage drop and compare the predicted and observed threshold codes.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item Connect H25 to the $-$ rail with M–M.
+  \item Plug in USB.
+  \monitorstep
+    \expect{Code 240 is repeated as before.}
+  \item Measure $U_{\rm load}$ with red on D25 and black on $-$.
+  \item Measure $U_R$ with red on D25 and black on D20.
+  \item Estimate $R_{\rm out}$ using \CoursePage{dac-theory}{the load model}.
+    \ifnot{Record the readings and resolution if the drop is unresolved.}
+  \item Predict the first glow code by rounding up $255\,V_F/U_S$.
+    \expect{For a red LED model of \qty{2.0}{\volt} and \qty{3.30}{\volt} supply, code 155 (first sampled code 160).}
+  \item Set \code{DAC_HOLD_CODE = -1}.
+  \saveedit
+  \deploy
+\end{steps}
+}{
+\begin{steps}{adc}
+  \item Record the first code where you see a glow.
+    \expect{The output steps every \qty{2}{\second}. Keep the room light steady.}
+    \ifnot{Check polarity. Record the sweep range if there is still no visible glow.}
+  \item Unplug USB.
+  \item Remove the LED, its resistor and the GPIO25 and H25 jumpers.
+  \item Restore \code{DAC_MODE = DacMode::OFF}.
+  \item Restore \code{REPORT_MS = 200} if you changed it.
+  \item Restore \code{WINDOW = 1} if you changed it.
+  \saveedit
+  \item Plug in USB.
+  \deploy
+    \expect{The divider CSV returns.}
+\end{steps}
+}{Open and loaded readings use the same code.}{Keep the measurements and threshold.}
+
 \subsection[\optionalstep\ DAC self-test]{\optionalstep\ If time remains · Let the ESP32 test its own ADC}
 \tutorialframe[\hypertarget{dac-wiring}{}\label{dac-wiring}]{\optionalstep\ Let the ESP32 test its own ADC}{Feed the DAC output into the ADC with the light divider disconnected.}{
 \begin{steps}{adc}
@@ -202,7 +270,7 @@ give a plausible voltage.
       \item Put the red probe on C25.
       \item Put the black probe on the $-$ rail.
     \end{substeps}
-  \item Set \code{DAC_SWEEP = true}, line \sourceline{adc-dac-sweep}.
+  \item Set \code{DAC_MODE = DacMode::ADC_SELFTEST}, line \sourceline{adc-dac-mode}.
   \item Set \code{REPORT_MS} at line \sourceline{adc-report} to \code{200} or \code{3000} for the meter route.
   \saveedit
 \end{steps}
@@ -217,7 +285,7 @@ resistor and \qty{100}{\nano\farad} capacitor on the divider side.
 
 \tutorialframe{\optionalstep\ Compare DAC and ADC voltages}{Use the ideal DAC relation to predict what the ADC should report.}{
 \begin{steps}{adc}
-  \item Predict the ideal voltages for codes 0, 128 and 255 using the \CoursePage{adc-theory}{DAC relation}.
+  \item Predict the ideal voltages for codes 0, 128 and 255 using the \CoursePage{dac-theory}{DAC relation}.
   \item Plug in USB.
   \deploy
     \expect{\code{dac_code}, \code{ideal_mV}, \code{adc_mV}, \code{delta_mV} and status.}
@@ -240,7 +308,7 @@ its own error. The meter remains the reference.
   \item Remove the DAC–ADC bridge.
   \item Disconnect the meter probes if you used them.
   \item Reconnect the I15 jumper to GPIO34.
-  \item Set \code{DAC_SWEEP = false}, line \sourceline{adc-dac-sweep}.
+  \item Set \code{DAC_MODE = DacMode::OFF}, line \sourceline{adc-dac-mode}.
   \item Restore \code{REPORT_MS = 200}.
   \item Restore \code{WINDOW = 1} if you changed it in an earlier trial.
   \saveedit

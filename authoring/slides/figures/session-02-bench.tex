@@ -66,6 +66,30 @@
     \node[anchor=west] at (8.56,\y) {\to};
     \draw[\style] (3.9,\y) to[short,o-o] (8.4,\y);}
 \end{circuitikz}}
+\newcommand{\DACLEDWiring}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (0,0) rectangle (2.9,2.55);
+  \node at (1.45,2.22) {ESP32};
+  \node[left] at (2.9,1.52) {DAC: GPIO25};
+  \node[left] at (2.9,.45) {GND};
+  \draw (2.9,1.52) to[short,o-] (3.4,1.52)
+    to[R,l=\qty{1}{\kilo\ohm}] (5.4,1.52)
+    to[leD,l=Red LED] (7.4,1.52) -- (7.9,1.52) -- (7.9,.45)
+    to[short,-o] (7.1,.45);
+  \draw (2.9,.45) to[short,o-] (5.4,.45) to[short,-o] (6.2,.45);
+  \draw[densely dashed] (6.2,.45)--(7.1,.45);
+  \node[below] at (6.65,.45) {Return jumper};
+\end{circuitikz}}
+\newcommand{\DACLEDBread}{%
+\begin{tikzpicture}[x=.72cm,y=.69cm]
+  \breadboardbase
+  \draw[breadboard wire,blue!65!black,-stealth] (-.85,.72)--(-.62,.72)--(-.62,0)--(.84,0);
+  \node[font=\small,anchor=east] at (-.98,.72) {GPIO25};
+  \draw[breadboard wire] (1.99,0)--(1.99,.58) node[midway,breadboard resistor]{\qty{1}{\kilo\ohm}};
+  \draw[breadboard wire,red!65!black] (3.14,.58)--(4.21,0);
+  \node[red!55!black,fill=black!3,inner sep=1.5pt,above right] at (3.76,.42) {Red LED};
+  \draw[breadboard wire,dashed] (5.36,0)--(5.36,-.45)--(8.55,-.45)--(8.55,0);
+\end{tikzpicture}}
 \newcommand{\IICModule}{\ModuleSchematic{GY-302}{4.0}{
 3.5/3V3/VCC/red,2.8/{SCL: GPIO22}/SCL/blue!65!black,2.1/{SDA: GPIO21}/SDA/blue!65!black,1.35/GND/ADDR/black,.6/GND/GND/black}}
 \newcommand{\SPIModule}{\ModuleSchematic{RC522}{4.65}{
