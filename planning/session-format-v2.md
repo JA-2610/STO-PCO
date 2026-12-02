@@ -99,9 +99,11 @@ an Exemplary problem, a concrete worked application that uses the laws,
 gives hardware and software ideas, and closes with a Next topic handover.
 The final topic hands over to exercises after the break.
 
-Keep theory conceptual. Use generic pins, abstract circuit nodes and labelled
-calculated or illustrative data. Keep numbered GPIOs, breadboard views,
-rows, columns, rails, jumpers, probes, starter names, code excerpts, edits,
+Keep theory conceptual. Use abstract circuit nodes and labelled calculated
+or illustrative data. Use generic pins. Session 2 ESP32 circuit drawings show
+the kit’s GPIO mappings beside the signal names at ESP32 connections.
+Keep breadboard views, rows, columns, rails, jumpers, probes, starter names,
+code excerpts, edits,
 run steps, serial examples, exercise footers and in-class/optional logistics
 in the practical parts. Recalculate values, units and thresholds. Distinguish
 the sampling rate needed to avoid aliasing from the sample spacing needed to
@@ -117,8 +119,10 @@ name in the session metadata's interfaces list. Use a slide and bookmark titled
 before its detailed theory. Use two or three sentences and a compact signal
 and frame, transaction or sample sketch in the left column. For a bus, include
 a multi-device figure that explains what is shared and how a device is selected.
-Use theory-level signal names and distinguish specified limits from typical
-values. In profiles and comparisons, capability rows state the capability
+Interface theory and profiles teach what the interface defines. Put
+device-specific command and register formats in the instructor guide or in an
+exercise that clearly labels the device detail. Use theory-level signal names
+and distinguish specified limits from typical values. In profiles and comparisons, capability rows state the capability
 first. The lab value follows as “here: …”.
 
 Use these capability rows in order in the right column:
@@ -270,7 +274,7 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Keep the page budget per session, including 96 pages for Session 1 and 72 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
+Keep the page budget per session, including 96 pages for Session 1 and 70 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
 70% of a teaching block and use optional tasks for faster pairs. Walk through
 the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations

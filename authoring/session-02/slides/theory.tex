@@ -28,7 +28,7 @@
       \ldrlaw
       \centering\LDRTheory
       \par\smallskip $U$ and $U_S$ reference the common return.
-      Light-dependent resistor (LDR) is the upper element.
+      The LDR is the upper resistor. The ADC label uses ESP32 GPIO numbering.
     \end{column}
   \end{columns}
 \end{frame}
@@ -175,41 +175,26 @@
   {\LinkStory\par\smallskip Illustrative failures on two different links.}
 \SPIProfile
 \UARTProfile
-\subsection[Theory · SPI timing]{Theory · SPI timing and register reads}
-\begin{frame}[label=link-theory]{SPI timing · Read the RC522 version}
-  \centering\SPITiming\par\medskip
+\subsection[Theory · SPI and UART timing]{Theory · SPI byte exchange and UART framing}
+\begin{frame}[label=link-theory]{SPI and UART · From signals to bytes}
+  \hypertarget{uart-timing}{}\label{uart-timing}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{.47\textwidth}\raggedright
-      \spilaw
-      VersionReg \code{0x37} shifts to \code{0x6E}.\newline
-      Set the read bit to get \code{0xEE}.
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{SPI · shared clock}\par\smallskip
+      \SPITiming\par\smallskip
+      Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.\par\medskip
+      CS LOW starts the transaction. Each SCK clock shifts one bit out on MOSI
+      and one bit in on MISO at the same time (full duplex). Eight clocks
+      transfer one byte each way. CS HIGH ends the transaction.\par\medskip
+      SPI moves bytes. What they mean – commands, registers, data – is defined by each device's datasheet.
     \end{column}
-    \begin{column}{.50\textwidth}\raggedright
-      \textbf{Illustrative mode 0, \qty{4}{\mega\hertz}.}
-      Upper levels are HIGH and lower levels are LOW.
-      SCK idles LOW. Dashed guides mark the rising edges where both sides sample.\par\smallskip
-      With CS LOW, MOSI sends \code{0xEE} and then \code{0x00}, most significant bit first.
-      On the second byte the controller clocks out zeros while receiving the example
-      reply \code{0x92} on MISO.
-    \end{column}
-  \end{columns}
-\end{frame}
-\subsection[Theory · UART timing]{Theory · UART framing, timing and checksum}
-\begin{frame}[label=uart-timing]{UART timing · Receive the first NMEA character}
-  \centering\UARTTiming\par\medskip
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.48\textwidth}\raggedright
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{UART · one 8N1 frame}\par\smallskip
+      \UARTTiming\par\smallskip
+      At \qty{9600}{\baud}, the start edge sets receiver timing. Dashed guides
+      mark sample centres. The example byte \code{0x24} goes least significant bit first.
       \uartlaw
-      \textbf{Illustrative \qty{9600}{\baud}, 8N1.} TX idles HIGH.
-      The falling start edge sets the receiver's timing.
-      Dashed guides mark ideal sample centres.
-      The frame uses eight data bits, no parity and a HIGH stop bit.
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright
-      \nmealaw
-      The frame carries \texttt{\$} (\code{0x24}). Forty characters take
-      \qty{41.67}{\milli\second} without gaps. The GPS can send a sentence while
-      seeking a fix. Check freshness and position validity separately from the checksum.
+      Forty characters take \qty{41.67}{\milli\second} without gaps.
     \end{column}
   \end{columns}
 \end{frame}

@@ -104,8 +104,8 @@ link to them. The diagrams omit physical fixture wiring and numbered pins.
 
 | Drawing | Slide | Signal and timing model |
 | --- | ---: | --- |
-| IICTransaction | 19 | Aligned SCL and SDA for a two-byte BH1750 read. Shows every bit, START, address ACK, controller ACK and NACK, and STOP. |
-| SPITiming | 26 | Aligned CS, SCK, MOSI and MISO. Shows both bytes at bit level, rising-edge samples and the RC522 register reply. |
-| UARTTiming | 27 | TX for the first NMEA character with start and stop levels, LSB-first data and sample centres. |
+| IICTransaction | 18 | Aligned SCL and SDA for a two-byte BH1750 read. Shows every bit, START, address ACK, controller ACK and NACK, and STOP. |
+| SPITiming | 25 | Aligned CS, SCK, MOSI and MISO with one byte in each direction and rising-edge samples. |
+| UARTTiming | 25 | TX for the first NMEA character with start and stop levels, LSB-first data and sample centres. |
 
 All three traces represent illustrative logic levels on explicit time axes.

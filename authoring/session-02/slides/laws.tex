@@ -40,22 +40,11 @@
   {$\mathrm{raw}$ is the unsigned two-byte result at default sensitivity.
    The same conversion applies to the two modes used here.}
   {counts, \unit{\luxunit}}}
-\newcommand{\uartlaw}{\lawentry{UART bit and sentence time}
+\newcommand{\uartlaw}{\lawentry{UART bit and wire time}
   {t_{\rm bit}=\frac1B,\qquad t_{\rm wire}=10n\,t_{\rm bit}}
   {$B$ is in \unit{\baud}, times in \unit{\second} and $n$ counts characters.
    8N1 transmits ten bits per character without inter-character gaps in this model.}
   {\unit{\second}, \unit{\baud}, \unit{\character}}}
-\newcommand{\spilaw}{\lawentry{RC522 read address byte}
-  {a=\mathtt{0x80}\ \vert\ (r\ll 1)}
-  {$r$ is a six-bit register number and $a$ an eight-bit field.
-   The leading bit marks a read and bit zero stays clear.}
-  {six-bit number, eight-bit field}}
-\newcommand{\nmealaw}{\lawentry{NMEA checksum}
-  {c=b_1\mathbin{\oplus}b_2\mathbin{\oplus}\cdots\mathbin{\oplus}b_m}
-  {$b_i$ are the bytes between the dollar sign and asterisk.
-   Represent the eight-bit result $c$ with two hexadecimal digits.}
-  {bytes}}
-
 \newcommand{\adcrangenote}{%
   Espressif specifies \qtyrange{150}{2450}{\milli\volt} as the effective
   measurement range at \qty{12}{\decibel} attenuation on the ESP32, with

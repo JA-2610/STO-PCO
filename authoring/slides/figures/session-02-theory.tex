@@ -13,6 +13,7 @@
   \draw (0,0) to[battery1] (0,4) -- (3,4) to[photoresistor,l=$R_{\rm LDR}$] (3,2)
       to[R,l=$R_{\rm fix}$] (3,0) -- (0,0);
   \draw (3,2) node[circ,color=black]{} to[short,-o] (5,2);
+  \node[above right] at (5,2) {ADC: 34};
   \draw (3,0) node[circ,color=black]{} to[short,-o] (5,0);
   \node[ground] at (3,0) {};
   \draw[->] (-.7,3.8) -- (-.7,.2) node[midway,left] {$U_S$};
@@ -45,9 +46,9 @@
   \node[above] at (6.25,4) {Shared SDA};
   \draw[->] (-.7,5.75) -- (-.7,.25) node[midway,left] {$U_S$};
   \foreach \x/\device/\contact/\state in {
-      1.65/ESP32/#1/{#2},5.65/BH1750/cosw/{Open}}{
+      1.65/{\shortstack{\textbf{ESP32}\\SDA: 21}}/#1/{#2},5.65/{\textbf{BH1750}}/cosw/{Open}}{
     \draw[fill=blue!6] (\x,.38) rectangle ++(3.55,3.05);
-    \node[font=\bfseries] at (\x+2.5,.78) {\device};
+    \node at (\x+2.5,.80) {\device};
     \draw (\x+.85,4) node[circ,color=black]{} -- (\x+.85,3.3)
       to[\contact] (\x+.85,1.3) -- (\x+.85,0) node[circ,color=black]{};
     \node[draw,fill=white,inner sep=3pt] at (\x+.85,1.24) {Output};
@@ -109,39 +110,36 @@
   \node[anchor=west,font=\ttfamily] at (.3,.47) {?\%!\#??};
 \end{tikzpicture}}
 \newcommand{\SPITiming}{%
-\begin{tikzpicture}[x=1.10cm,y=.55cm]
-  \foreach \boundary in {.75,8.75,16.75}{
+\begin{tikzpicture}[x=.98cm,y=.48cm]
+  \foreach \boundary in {.75,8.75}{
     \draw[densely dotted,black!55] (\boundary,.75)--(\boundary,7.35);}
-  \node at (4.75,7.65) {8 clocks · read address};
-  \node at (12.75,7.65) {8 clocks · register reply};
+  \node at (4.75,7.65) {8 clocks · one byte each way};
   \node[left] at (0,6.6) {CS};
   \node[left] at (0,5.25) {SCK};
   \node[left,course-link-blue] at (0,3.9) {MOSI};
   \node[left,red!55!black] at (0,2.25) {MISO};
-  \draw[thick] (0,6.92)--(.25,6.92)--(.25,6.27)--(17.25,6.27)--(17.25,6.92)--(17.72,6.92);
+  \draw[thick] (0,6.92)--(.25,6.92)--(.25,6.27)--(9.25,6.27)--(9.25,6.92)--(9.62,6.92);
   \draw[thick] (0,4.93)--(.75,4.93);
-  \foreach \slot in {1,...,16}{
+  \foreach \slot in {1,...,8}{
     \draw[thick] ({\slot-.25},4.93)--++(.5,0)--++(0,.65)--++(.5,0)--++(0,-.65);}
-  \draw[thick] (16.75,4.93)--(17.72,4.93);
-  \foreach \x in {1.25,2.25,...,16.25}{
+  \draw[thick] (8.75,4.93)--(9.62,4.93);
+  \foreach \x in {1.25,2.25,...,8.25}{
     \draw[densely dashed,black!65] (\x,4.30)--(\x,4.89);}
-  \TimingBits{course-link-blue}{.75}{3.57}{.65}{3.17}{1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,0}
-  \draw[thick,course-link-blue] (16.75,3.57)--(17.25,3.57);
-  \draw[densely dashed,red!55!black] (.75,2.25)--(8.75,2.25);
-  \node at (4.75,1.52) {First byte ignored};
-  \TimingBits{red!55!black}{8.75}{1.92}{.65}{1.52}{1,0,0,1,0,0,1,0}
-  \draw[thick,red!55!black] (16.75,1.92)--(17.25,1.92);
-  \draw[->] (0,.22)--(17.72,.22) node[right] {$t$};
-  \foreach \x in {.75,16.75}{\draw (\x,.33)--(\x,.11);}
+  \TimingBits{course-link-blue}{.75}{3.57}{.65}{3.17}{1,0,1,0,0,1,1,0}
+  \TimingBits{red!55!black}{.75}{1.92}{.65}{1.52}{0,0,1,1,1,0,0,1}
+  \draw[thick,course-link-blue] (8.75,3.57)--(9.25,3.57);
+  \draw[thick,red!55!black] (8.75,2.57)--(9.25,2.57);
+  \draw[->] (0,.22)--(9.37,.22) node[right] {$t$};
+  \foreach \x in {.75,8.75}{\draw (\x,.34)--(\x,.10);}
   \node[below] at (.75,.22) {\qty{0}{\micro\second}};
-  \node[below] at (8.75,.22) {SCK period \qty{0.25}{\micro\second}};
-  \node[below] at (16.75,.22) {\qty{4}{\micro\second}};
+  \node[below] at (4.75,.22) {SCK period \qty{0.25}{\micro\second}};
+  \node[below] at (8.75,.22) {\qty{2}{\micro\second}};
 \end{tikzpicture}}
 \newcommand{\UARTTiming}{%
-\begin{tikzpicture}[x=1.55cm,y=.71cm]
+\begin{tikzpicture}[x=.79cm,y=.84cm]
   \node at (.42,3.92) {Idle};
   \node at (1.5,3.92) {Start};
-  \node at (6,3.92) {8 data bits · least significant first};
+  \node at (6,3.92) {8 data bits · LSB first};
   \node at (10.5,3.92) {Stop};
   \node at (11.54,3.92) {Idle};
   \foreach \x in {1,2,10,11}{
@@ -163,7 +161,8 @@
 \newcommand{\ADCSamples}{%
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (3.5,2.5) rectangle (7,4.5);
-  \node at (5.25,4) {ESP32 ADC};
+  \node at (5.55,4.15) {ESP32 GPIO};
+  \node[right] at (3.5,3.8) {ADC: 34};
   \node at (5.25,3) {sample to code};
   \node[left] at (1,3.8) {input};
   \draw (1,3.8) to[short,o-] (3.5,3.8);
@@ -181,12 +180,12 @@
 \end{circuitikz}}
 \newcommand{\IICProfileBus}{%
 \begin{circuitikz}[scale=.8,transform shape]
-  \draw[fill=blue!6] (0,2.5) rectangle (2.1,4.5);
-  \node[align=center] at (1.05,3.5) {ESP32\\controller};
-  \draw[thick,course-link-blue] (2.1,4) -- (10.0,4);
-  \draw[thick,black!75] (2.1,3) -- (11.0,3);
-  \node[above right,course-link-blue] at (2.1,4) {SDA};
-  \node[below right] at (2.1,3) {SCL};
+  \draw[fill=blue!6] (0,2.5) rectangle (2.25,5.0);
+  \node at (1.125,4.63) {ESP32 GPIO};
+  \draw[thick,course-link-blue] (2.25,4) -- (10.0,4);
+  \draw[thick,black!75] (2.25,3) -- (11.0,3);
+  \node[left,course-link-blue] at (2.25,4) {SDA: 21};
+  \node[left] at (2.25,3) {SCL: 22};
   \draw (4.5,6.5)--(6.5,6.5);
   \node[above] at (5.5,6.5) {Bus supply};
   \draw (4.5,6.5) to[R,l=$R_p$] (4.5,4.5) -- (4.5,4) node[circ,color=black]{};
@@ -208,15 +207,15 @@
 \newcommand{\SPIProfileBus}{%
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (0,-1) rectangle (1.9,5.25);
-  \node[align=center] at (.95,4) {ESP32};
+  \node[align=center] at (.95,1.95) {ESP32\\GPIO};
   \foreach \y/\signal/\ink/\endx in {
-      4.75/SCK/black!75/9.85,4.0/MOSI/course-link-blue/10.65,3.25/MISO/red!55!black/11.45}{
+      4.75/{SCK: 18}/black!75/9.85,4.0/{MOSI: 23}/course-link-blue/10.65,3.25/{MISO: 19}/red!55!black/11.45}{
     \draw[thick,\ink] (1.9,\y)--(\endx,\y);
-    \node[above right,\ink] at (1.95,\y) {\signal};}
+    \node[left,\ink] at (1.9,\y) {\signal};}
   \foreach \x/\device/\selectline/\level/\miso/\weight in {
-      3.85/{\textbf{RC522}}/CS1/.55/{\textbf{CS1 LOW}\\\textbf{Selected}\\Drives MISO}/very thick,
-      7.25/Display/CS2/-.05/{CS2 HIGH\\ignore SCK/MOSI\\MISO released}/thin,
-      10.65/SD card/CS3/-.65/{CS3 HIGH\\ignore SCK/MOSI\\MISO released}/thin}{
+      3.85/{\textbf{RC522}}/{\textbf{CS1: 5}}/.55/{\textbf{CS1 LOW}\\\textbf{Selected}\\Drives MISO}/very thick,
+      7.25/Display/{CS2: 32}/-.05/{CS2 HIGH\\ignore SCK/MOSI\\MISO released}/thin,
+      10.65/SD card/{CS3: 33}/-.65/{CS3 HIGH\\ignore SCK/MOSI\\MISO released}/thin}{
     \draw[fill=blue!6,\weight] (\x-1.5,.9) rectangle (\x+1.5,2.95);
     \node at (\x,2.54) {\device};
     \node[align=center] at (\x,1.64) {\miso};
@@ -234,16 +233,17 @@
 \end{circuitikz}}
 \newcommand{\UARTProfileLinks}{%
 \begin{circuitikz}[scale=.8,transform shape]
-  \draw[fill=blue!6] (0,0) rectangle (3,5);
-  \node at (1.5,2.5) {ESP32};
-  \foreach \y/\peer in {3.5/1,1.4/2}{
-    \draw[fill=blue!6] (7,\y-1) rectangle (11,\y+1);
-    \node at (9.1,\y) {Peer \peer};
-    \node[left] at (3,\y+.4) {TX};
-    \node[left] at (3,\y-.4) {RX};
-    \node[right] at (7,\y+.4) {TX};
-    \node[right] at (7,\y-.4) {RX};
-    \draw[->,thick,course-link-blue] (3,\y+.4)--(7,\y-.4);
-    \draw[->,thick,black!75] (7,\y+.4)--(3,\y-.4);}
+  \draw[fill=blue!6] (0,0) rectangle (3.4,5);
+  \node at (1.7,4.53) {ESP32 GPIO};
+  \draw[fill=blue!6] (7,2.55) rectangle (11,4.5);
+  \node at (9,3.91) {Receiving peer};
+  \draw[fill=blue!6] (7,0) rectangle (11,1.95);
+  \node at (9,.55) {GPS receiver};
+  \node[left,course-link-blue] at (3.4,3.82) {UART1 TX: 25};
+  \node[right] at (7,3.22) {RX};
+  \draw[->,thick,course-link-blue] (3.4,3.82)--(7,3.22);
+  \node[right] at (7,1.39) {TX};
+  \node[left] at (3.4,.79) {UART2 RX: 26};
+  \draw[->,thick,black!75] (7,1.39)--(3.4,.79);
   \node[anchor=west] at (0,-.7) {Idle → start → 8 data bits → stop};
 \end{circuitikz}}

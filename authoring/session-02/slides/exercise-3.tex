@@ -41,8 +41,9 @@
 \stepref{spi-read}
 \excerpt{spi-cs}
 \medskip
-UID is a tag identifier. The register proves the link reaches the reader.
-The tag record shows the reader completed a radio exchange.
+The starter asks the reader for its version register through the MFRC522 library.
+A reply of \code{0x91} or \code{0x92} proves the SPI link works before you trust a tag.
+The UID identifies the tag.
 }{Version and UID visible.}{Save the course tag output.}
 
 \subsection[\optionalstep\ Wrong CS]{\optionalstep\ If time remains · Send chip select to the wrong pin}
@@ -154,7 +155,7 @@ Use \code{LOOPBACK = false} on the GPS route and keep
 \end{steps}
 }{
 \stepref{uart-bad}
-\CoursePage{uart-timing}{UART timing and checksum}\par\medskip
+\CoursePage{uart-timing}{UART timing}\par\medskip
 The sender stays at \qty{9600}{\baud}. \code{junk} counts received
 bytes outside complete checksum-valid sentences. \code{fail} counts
 rejected complete candidates; it can stay at zero at the wrong baud.
@@ -206,7 +207,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.
   \item Put CH2 on GPIO18 (SCK).
   \item Trigger on the falling edge of CH1.
   \item Count SCK pulses during one VersionReg read.
-    \expect{Eight address clocks and eight reply clocks within active-low CS.}
+    \expect{SCK pulses occur while CS is LOW. Each group of eight clocks transfers one byte each way.}
 \end{steps}
 }{Time scale and bit width.}{Record the channel and cursors.}
 

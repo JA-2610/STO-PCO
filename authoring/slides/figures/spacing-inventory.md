@@ -251,22 +251,22 @@ links now lead from the session README to the same reviewed board/circuit assets
 | IICProfileBus | European resistors on 2 cm spans, spaced 2 cm apart and aligned above the SDA and SCL buses. Black dots mark the two pull-up branches and the four intermediate device taps. The final target connections are two-way bends, and unconnected crossings have no dot. Addresses and select states stay inside the device boxes with margins. |
 | IICEquivalent | Common 0.8 scale and 2 cm component spans. Four black junction dots on SDA and three on the return in each panel. The right-hand return dot includes the ground-symbol stem. Switch contact circles stay open and separate from junction dots. |
 | SPIProfileBus | Common 0.8 scale. Three shared signal lanes and three independent select routes. Six black dots mark the intermediate device taps. The shared lanes end at two-way bends into the final target, and unrelated crossings have no dot. Selection states sit inside each device box. The heavier RC522 border and CS1 route mark the selected target. |
-| UARTProfileLinks | Common 0.8 scale. Directed TX-to-RX traces form separate point-to-point links. Unconnected crossings have no dot. Endpoint and peer labels remain inside the relevant device outlines. |
+| UARTProfileLinks | Common 0.8 scale. Directed TX-to-RX traces form separate point-to-point examples. UART1 TX on GPIO25 and UART2 RX on GPIO26 sit inside the ESP32 outline. |
 
 ### Session 2 junction-dot audit
 
 | Slide | Schematic | Intended black junction dots |
 | --- | --- | ---: |
-| 11 | ADC input model | 0. Input and return are separate terminal-to-device paths. |
-| 12 | LDR divider model | 2. Tap and reference-ground junction. |
-| 17 | I2C multi-device profile | 6. Intermediate device taps and the two pull-up branches. |
-| 18 | Open-drain SDA circuit, two states | 7 per panel. Four SDA branches and three ground branches. |
-| 24 | SPI multi-device profile | 6. Intermediate taps on the three shared signals. |
-| 25 | UART links | 0. The crossings are separate TX/RX paths. |
-| 34 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
-| 38 | Trimmer with voltmeter | 2. Wiper and meter return. |
-| 45, 55, 58 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
-| 59 | UART loopback schematic | 0. One signal line between two terminals. |
+| 10 | ADC input model | 0. Input and return are separate terminal-to-device paths. |
+| 11 | LDR divider model | 2. Tap and reference-ground junction. |
+| 16 | I2C multi-device profile | 6. Intermediate device taps and the two pull-up branches. |
+| 17 | Open-drain SDA circuit, two states | 7 per panel. Four SDA branches and three ground branches. |
+| 23 | SPI multi-device profile | 6. Intermediate taps on the three shared signals. |
+| 24 | UART links | 0. The two TX-to-RX paths are separate point-to-point links. |
+| 32 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
+| 36 | Trimmer with voltmeter | 2. Wiper and meter return. |
+| 43, 53, 56 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
+| 57 | UART loopback schematic | 0. One signal line between two terminals. |
 
 Board layout drawings use breadboard holes and strip marks. They remain distinct
 from schematic junction dots.

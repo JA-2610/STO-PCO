@@ -8,7 +8,7 @@
 \end{tikzpicture}}
 \newcommand{\ADCBoardPins}{%
   \WorkshopBoard{-1}{7.5}{3.25}
-  \foreach \x/\pin in {0/3V3,4/GPIO34,6.5/GND}{
+  \foreach \x/\pin in {0/3V3,4/{ADC: GPIO34},6.5/GND}{
     \node[above=2mm] at (\x,4.5) {\pin};
     \draw (\x,4.5) to[short,o-] (\x,4);}}
 \newcommand{\TrimmerCircuit}{%
@@ -67,12 +67,12 @@
     \draw[\style] (3.9,\y) to[short,o-o] (8.4,\y);}
 \end{circuitikz}}
 \newcommand{\IICModule}{\ModuleSchematic{GY-302}{4.0}{
-3.5/3V3/VCC/red,2.8/GPIO22/SCL/blue!65!black,2.1/GPIO21/SDA/blue!65!black,1.35/GND/ADDR/black,.6/GND/GND/black}}
+3.5/3V3/VCC/red,2.8/{SCL: GPIO22}/SCL/blue!65!black,2.1/{SDA: GPIO21}/SDA/blue!65!black,1.35/GND/ADDR/black,.6/GND/GND/black}}
 \newcommand{\SPIModule}{\ModuleSchematic{RC522}{4.65}{
-4.2/3V3/3.3V/red,3.6/GPIO18/SCK/blue!65!black,3/GPIO19/MISO/blue!65!black,2.4/GPIO23/MOSI/blue!65!black,
-1.8/GPIO5/SDA (CS)/violet,1.2/GPIO27/RST/blue!65!black,.55/GND/GND/black}}
+4.2/3V3/3.3V/red,3.6/{SCK: GPIO18}/SCK/blue!65!black,3/{MISO: GPIO19}/MISO/blue!65!black,2.4/{MOSI: GPIO23}/MOSI/blue!65!black,
+1.8/{CS: GPIO5}/SDA (CS)/violet,1.2/{RST: GPIO27}/RST/blue!65!black,.55/GND/GND/black}}
 \newcommand{\GPSModule}{\ModuleSchematic{GT-U7}{2.85}{
-2.3/3V3/VCC/red,1.5/GPIO26/TXD/blue!65!black,.65/GND/GND/black}}
+2.3/3V3/VCC/red,1.5/{RX: GPIO26}/TXD/blue!65!black,.65/GND/GND/black}}
 \newcommand{\RailBread}{%
 \begin{tikzpicture}[x=.72cm,y=.69cm]
   \breadboardbase
@@ -103,8 +103,8 @@
 \newcommand{\LoopbackCircuit}{%
 \begin{circuitikz}[scale=.8,transform shape]
   \WorkshopBoard{0}{6}{3}
-  \node[above=2mm] at (1.5,4.5) {GPIO25 TX};
-  \node[above=2mm] at (4.5,4.5) {GPIO26 RX};
+  \node[above=2mm] at (1.5,4.5) {TX: GPIO25};
+  \node[above=2mm] at (4.5,4.5) {RX: GPIO26};
   \draw (1.5,4.5) to[short,o-] (1.5,3.4) -- (4.5,3.4)
     to[short,-o] (4.5,4.5);
   \node[below] at (3,3.4) {M–F + M–F via A–E row 25};

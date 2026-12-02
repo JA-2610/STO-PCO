@@ -72,7 +72,7 @@ in and drives MISO. The others ignore the clock and release MISO.
 CS falling starts a transfer and CS rising ends it.
 SPI has no ACK. If no target is selected, MISO is undriven.
 A LOW bias gives \code{0x00} and a HIGH bias gives \code{0xFF}.
-A known-register read reveals the fault.\par}
+Check a known device reply.\par}
 }{
 Purpose & Exchange data with a selected peripheral.\\
 Lines & SCK, MOSI (to target), MISO (from target), one CS per target, and ground reference.\\
@@ -97,7 +97,7 @@ clock to sample the bits. Both peers agree
 on baud rate and framing.
 }{
 \centering\UARTProfileLinks\par\smallskip
-\raggedright Each peer has a separate link. The sketch shows 8N1 framing.
+\raggedright The two arrows show separate one-way links.
 }{
 Purpose & Send and receive a serial character stream.\\
 Lines & TX to peer RX, RX from peer TX, and ground reference. A one-way link needs one signal.\\
@@ -109,7 +109,7 @@ Typical speed & Common rates include \qty{9600}{\baud} to \qty{115200}{\baud}.
   ESP32 hardware up to \qty{5}{\mega\baud}.
   \newline here: \qty{9600}{\baud} GPS, \qty{115200}{\baud} console.\\
 Distance & Short at logic level. Physical layer and rate set the practical reach.\\
-Error detection & Framing and optional parity. NMEA adds a sentence checksum.\\
+Error detection & Framing and optional parity.\\
 Typical devices & GPS modules and console bridges. here: GT-U7 GPS receiver.\\
 On the ESP32 & Three UARTs. here: UART0 serves the USB console.\\
 Strengths / limits & Simple streams. Peers must agree on rate and framing.\\

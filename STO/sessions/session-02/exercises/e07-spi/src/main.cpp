@@ -3,7 +3,7 @@
 #include <SPI.h>
 #include <driver/gpio.h>
 
-constexpr int WIRED_CS = 5;
+constexpr int WIRED_CS = 5; // Shared-bus example: CS1 = 5, CS2 = 32, CS3 = 33.
 constexpr int CS_PIN = 5;
 constexpr int RESET_PIN = 27;
 
