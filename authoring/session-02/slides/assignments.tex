@@ -20,9 +20,9 @@ Upload no personal data (GDPR/DSG).
 \newcommand{\assignmentchecklist}{\studentfile{assignments/assignment-\thesessionassignment/README.md}{evidence checklist}}
 \newcommand{\assignmentfinish}{\item Submit the files from the \assignmentchecklist\ as in \CoursePage{submit}{How to submit}.}
 
-\assignment{adc}{Calibrate your own light index}
-\assignmentpage{Calibrate your own light index}{Explain what changes when
-  you average an LDR reading from \CoursePage{exercise:adc}{Exercise \ref*{exercise:adc}}.}{
+\assignment{adc}{Calibrate your light index and test the DAC}
+\assignmentpage{Calibrate your light index and test the DAC}{Explain what changes when
+  you average an LDR reading and when you load a DAC output in \CoursePage{exercise:adc}{Exercise \ref*{exercise:adc}}.}{
 \begin{steps}{assign-adc}
   \item Calculate \code{WINDOW} as $2^{1+(P\bmod 4)}$.
   \item Calculate \code{REPORT_MS} as $200+20P$ in \unit{\milli\second}.
@@ -41,7 +41,7 @@ Upload no personal data (GDPR/DSG).
   \item Compare measured and predicted spread reduction.
   \item Capture the open tap as in the \assignmentchecklist.
     \expect{\code{INVALID_RANGE} as in \CoursePage{adc-invalid}{the open-tap trial}.}
-  \assignmentfinish
+  \item Continue with \CoursePage{assign-dac}{the required DAC measurements}.
 \end{steps}
 \begin{donewhen}
   \criterion Your settings and two measured reference voltages appear in the results.
@@ -50,6 +50,33 @@ Upload no personal data (GDPR/DSG).
   \criterion An original log shows \code{INVALID_RANGE}.
   \criterion The setup photo and original logs are in the pair folder.
 \end{donewhen}
+}
+
+
+\taskpage[label=assign-dac]{Assignment \thesessionassignment\ · Measure the DAC under load}
+{Use the kit's red LED and \qty{1}{\kilo\ohm} resistor to test the output voltage.}{
+\begin{steps}{assign-adc}
+  \item Calculate your code as $220+4(P\bmod 8)$.
+  \item Open \CourseProject[02]{e05-adc}{\code{src/main.cpp} or \code{e05_adc.ino}} in \sproject{e05-adc}.
+  \item Follow \CoursePage{dac-led}{the LED wiring and meter steps} with your code in place of 240.
+  \item Record the open and loaded voltages and the resistor drop at that code.
+  \item Estimate $R_{\rm out}$ using \CoursePage{dac-theory}{the load model}.
+  \item Predict the first glow code from the forward voltage.
+  \item Record the first visible glow during the sweep.
+  \item Save the original sweep log.
+  \item Explain in one sentence why brightness is not proportional to code.
+  \item Restore the divider mode as in \CoursePage{dac-led}{the LED exercise}.
+  \assignmentfinish
+\end{steps}
+}{
+\begin{donewhen}
+  \criterion Your assigned code and measured supply appear in the results.
+  \criterion Open, loaded and resistor voltages at the same code support a current and $R_{\rm out}$ estimate.
+  \criterion The predicted code and first observed glow are compared with the original DAC sweep log.
+  \criterion One sentence explains the nonlinear dimming.
+\end{donewhen}
+The \assignmentchecklist\ lists all filenames and the procedure if the LED
+does not visibly glow or the meter cannot resolve the voltage sag.
 }
 
 \assignment{i2c}{Can we trust the lux value?}

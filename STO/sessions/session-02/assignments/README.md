@@ -6,7 +6,7 @@ using the Session 2 paths and filenames below.
 
 | Checklist | Pair folder under `STO/sessions/session-02/assignments/` |
 | --- | --- |
-| **[2.1 · Calibrate your own light index](assignment-2.1/README.md)** | `assignment-2.1/p<PP>/` |
+| **[2.1 · Calibrate your light index and test the DAC](assignment-2.1/README.md)** | `assignment-2.1/p<PP>/` |
 | **[2.2 · Can we trust the lux value?](assignment-2.2/README.md)** | `assignment-2.2/p<PP>/` |
 | **[2.3 · Prove that the badge reader answered](assignment-2.3/README.md)** | `assignment-2.3/p<PP>/` |
 | **[2.4 · Verify a serial data stream](assignment-2.4/README.md)** | `assignment-2.4/p<PP>/` |

@@ -1,6 +1,6 @@
-# Assignment 2.1 · Calibrate your own light index
+# Assignment 2.1 · Calibrate your light index and test the DAC
 
-**Goal.** Compare electrical measurements across three conditions and explain what averaging changes.
+**Goal.** Compare light measurements across three conditions and measure how a small load changes the DAC output.
 
 1. Follow the [Exercise 2.1 core route](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=ldr-layout) to wire and calibrate the divider with e05-adc.
 2. Open [e05-adc](../../exercises/e05-adc/) if it is closed.
@@ -40,7 +40,76 @@
 33. Save the original invalid log.
 34. Unplug USB.
 35. Reconnect E15 to F15.
-36. Submit under `STO/sessions/session-02/assignments/assignment-2.1/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
+36. Calculate your DAC code as `220 + 4*(P mod 8)`.
+37. Open the source in [e05-adc](../../exercises/e05-adc/).
+38. Wire the red LED and fixed 1 kΩ resistor with USB still unplugged as shown in the [LED exercise](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=dac-led).
+
+    a. Connect GPIO25 to A25 with M–F.
+    b. Put the 1 kΩ resistor across C25 and C20.
+    c. Put the long LED leg (anode) in E20.
+    d. Put the short leg (cathode, flat side) in F25.
+    e. Leave the jumper from H25 to the negative rail out for the open reading.
+
+    Use the prepared bench from the divider activity. Keep ESP32 GND connected to the negative rail.
+
+39. Set `DAC_MODE = DacMode::LED_SWEEP`.
+40. Set `DAC_HOLD_CODE` to your assigned code.
+41. Save the source.
+42. Plug in USB.
+43. Close any open serial monitor.
+44. Click Build or Verify.
+45. Click Upload.
+46. Open Monitor or Serial Monitor.
+
+    → Expect: the same assigned code repeats every 2 s.
+
+47. Set the meter to DC volts.
+48. Measure `U_open` with red on D25 and black on the negative rail.
+49. Unplug USB.
+50. Connect H25 to the negative rail with M–M.
+51. Plug in USB.
+52. Open Monitor or Serial Monitor.
+
+    → Expect: the assigned code repeats again.
+
+53. Measure `U_load` with red on D25 and black on the negative rail.
+54. Measure `U_R` with red on D25 and black on D20.
+55. Calculate current as `I_load = U_R / 1000 Ω` with `U_R` in volts.
+56. Estimate `R_out = (U_open − U_load) / I_load` in ohms.
+
+    → If the drop or current is below meter resolution, record the readings and resolution and explain why the estimate is unresolved.
+
+57. Predict onset by rounding `255 × V_F / U_S` up to the next integer, with both voltages in volts.
+
+    Use 2.0 V as the illustrative red LED forward voltage unless you have its data sheet. With a 3.30 V supply the model gives code 155, and the first default sweep code at or above it is 160.
+
+58. Set `DAC_HOLD_CODE = -1`.
+59. Save the source.
+60. Close the serial monitor.
+61. Click Build or Verify.
+62. Click Upload.
+63. Open Monitor or Serial Monitor.
+64. Record the first code where the LED glows in steady room light.
+
+    → If no glow is visible after the full sweep, check the LED polarity and resistor. If that still gives no visible glow, record the range you observed and the two voltage readings.
+
+65. Save the original DAC sweep log.
+66. Write one sentence explaining why brightness is not proportional to code.
+67. Unplug USB.
+68. Remove the LED, its resistor and the GPIO25 and H25 jumpers.
+69. Restore `DAC_MODE = DacMode::OFF`.
+70. Restore `WINDOW = 1`.
+71. Restore `REPORT_MS = 200`.
+72. Save the source.
+73. Plug in USB.
+74. Close any open serial monitor.
+75. Click Build or Verify.
+76. Click Upload.
+77. Open Monitor or Serial Monitor.
+
+    → Expect: the light-divider CSV returns.
+
+78. Submit under `STO/sessions/session-02/assignments/assignment-2.1/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Evidence files
 
@@ -61,4 +130,6 @@ Use the [shared photo rule](../README.md#save-and-submit-in-your-fork) for your 
 - [ ] Equal-sized steady samples support a predicted versus observed spread comparison.
 - [ ] One resistance calculation uses measured voltage and explicit units.
 - [ ] The original fault log shows `INVALID_RANGE`.
+- [ ] The DAC measurements at your assigned code include the open and loaded output, the resistor drop, and the resulting current and resistance estimate or a measurement-resolution explanation.
+- [ ] The predicted and observed glow thresholds are compared using the original DAC log, with one sentence explaining nonlinear dimming.
 - [ ] The setup photo and original logs appear in the pair folder.

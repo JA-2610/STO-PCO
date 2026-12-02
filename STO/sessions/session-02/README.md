@@ -3,7 +3,8 @@
 Fri, 11 December 2026
 
 Can you trust this reading? In the greenhouse you compare an analogue light
-index with a digital measurement. Then you trace a museum badge and a buoy's
+index with a digital measurement and use a DAC to set a light level.
+Then you trace a museum badge and a buoy's
 GPS sentence through two different interfaces.
 
 - **[Session deck](session-02.pdf)** Use the numbered slides for theory, bench tasks and the pair assignments.
