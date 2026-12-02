@@ -166,36 +166,32 @@ def check_exercise_paths(context, path, body):
     if not exercise:
         return
     key = exercise[1]
-    core, fallback = [], []
+    core = []
+    optional_started = False
     step_lists = re.compile(r"\\begin\{steps\}\{([^}]+)\}(.*?)\\end\{steps\}", re.S)
-    inline_option = re.compile(r"\\begin\{block\}\{\\optionalstep\b.*?\\end\{block\}", re.S)
     for section in re.split(r"(?=^\\subsection\b)", body, flags=re.M):
-        for option in inline_option.findall(section):
-            for series, _ in step_lists.findall(option):
-                context.check(series == f"{key}-options", f"{path}: inline option uses {series}")
         heading = section.split("\n", 1)[0]
-        if r"\optionalstep" in heading:
-            expected = f"{key}-options"
-        elif heading.startswith(r"\subsection[Fallback"):
-            expected = f"{key}-fallback"
-        else:
-            expected = key
-        for series, steps in step_lists.findall(inline_option.sub("", section)):
-            context.check(series == expected, f"{path}: steps use {series}, expected {expected}")
-            if expected == key:
+        optional = r"\optionalstep" in heading
+        optional_started |= optional
+        for series, steps in step_lists.findall(section):
+            context.check(series == key, f"{path}: steps use {series}, expected the single series {key}")
+            if not optional:
+                context.check(not optional_started, f"{path}: core steps follow optional work")
+                context.check(r"\begin{block}{\optionalstep" not in section,
+                              f"{path}: move inline optional steps after the core")
                 core.append(steps)
-            elif expected == f"{key}-fallback":
-                fallback.append(steps)
 
     steps = "\n".join(core)
+    branch = re.compile(r"\\corefallback\{([^}]+)\}\{[^}]+\}(.*?)\\end\{substeps\}", re.S)
+    fallback = dict(branch.findall(steps))
+    steps = branch.sub(r"\\end{substeps}", steps)
     opened = re.findall(r"\\item\s+Open\s+\\sproject\{([^}]+)\}", steps)
     ends = list(re.finditer(r"\\coreend\{([^}]+)\}", steps))
     context.check(bool(ends) and [marker[1] for marker in ends] == opened,
                   f"{path}: each core starter needs a working observation in opening order")
     variants = context.metadata.get("core_fallback_defaults", {})
-    fallback_steps = "\n".join(fallback)
-    alternate = re.findall(r"\\item\s+Open\s+\\sproject\{([^}]+)\}", fallback_steps)
-    context.check(set(alternate) <= variants.keys(), f"{path}: declare the fallback operating settings")
+    context.check(set(fallback) == (variants.keys() & set(opened)),
+                  f"{path}: document each alternate configuration in the shared wiring step")
     literals = re.compile(r"\\item[^\n]*?(?:Set|Change|Restore)\s+\\code\{(\w+)\s*"
                           r"(?:=\s*([^}\s]+)\}|\}\s+to\s+\\code\{([^}\s]+)\})")
     start = 0
@@ -211,9 +207,9 @@ def check_exercise_paths(context, path, body):
         for name, value in {edit[1]: edit[2] or edit[3] for edit in edits}.items():
             context.check(defaults.get(name) == value,
                           f"{path}: core {end[1]} ends with {name}={value}, expected {defaults.get(name)}")
-        if end[1] in alternate:
+        if end[1] in fallback:
             fallback_values = {name: literal or separate for name, literal, separate
-                               in literals.findall(fallback_steps + "\n" + activity)}
+                               in literals.findall(fallback[end[1]] + "\n" + activity)}
             expected_values = defaults | variants.get(end[1], {})
             for name in fallback_values.keys() | variants.get(end[1], {}).keys():
                 context.check(fallback_values.get(name, defaults.get(name)) == expected_values.get(name),
@@ -307,6 +303,23 @@ def check_theory_pages(context, path):
             for hit in THEORY.finditer(page):
                 context.check(False, f"{path}:{number}: practical theory term {hit[0]!r}")
         check_interface_profiles(context, path, reader.pages[first - 1:following - 1], first, bookmarks)
+    check_exercise_numbers(context, path, reader.pages, bookmarks)
+
+
+def check_exercise_numbers(context, path, pages, bookmarks):
+    exercise_pages = [(title, page) for title, page in bookmarks
+                      if re.match(r"^Exercise \d+\.\d+\b", title)]
+    context.check(bool(exercise_pages), f"{path}: missing exercise bookmarks")
+    end = next((page for title, page in bookmarks if title == "Assignments"), len(pages) + 1)
+    for (title, first), last in zip(exercise_pages, [page for _, page in exercise_pages[1:]] + [end]):
+        next_number = 1
+        for page in range(first, last):
+            numbers = [int(value) for value in re.findall(
+                r"(?m)^[ \t]*(\d+)\.[ \t]+", pages[page - 1].extract_text())]
+            context.check(numbers == list(range(next_number, next_number + len(numbers))),
+                          f"{path}:{page}: {title} expected steps from {next_number}, found {numbers}")
+            next_number += len(numbers)
+
 
 
 def check_interface_profiles(context, path, theory_pages, first, bookmarks):

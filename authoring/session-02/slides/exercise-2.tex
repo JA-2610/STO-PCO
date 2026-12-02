@@ -79,7 +79,7 @@ Use \code{index_pct} for comparison only with the LDR divider connected.
 \subsection[\optionalstep\ Pull-ups]{\optionalstep\ If time remains · Measure module pull-ups}
 \tutorialframe[\hypertarget{iic-pullups}{}\label{iic-pullups}]
 {\optionalstep\ Measure the module pull-ups}{Measure resistance on the isolated GY-302 before reconnecting it.}{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Unplug USB.
   \item Disconnect the GY-302 from the circuit.
   \item Set the meter to resistance (\unit{\ohm}).
@@ -103,7 +103,7 @@ show whether the module has pull-ups.
 
 \subsection[\optionalstep\ Mode and interval]{\optionalstep\ If time remains · Change resolution and report interval}
 \tutorialframe{\optionalstep\ Change resolution and report interval}{Compare H-Res and L-Res with the module held at the same light level.}{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Predict which mode gives coarser lux steps.
   \item \steplabel{iic-mode}Set \code{MODE} to \code{0x23}, line \sourceline{i2c-mode}.
   \item Set \code{REPORT_MS} to \code{200}, line \sourceline{i2c-report}.
@@ -122,7 +122,7 @@ cut the conversion wait.
 
 \subsection[\optionalstep\ Compare both sensors]{\optionalstep\ If time remains · Compare both sensors at three light levels}
 \tutorialframe[\hypertarget{iic-paired}{}\label{iic-paired}]{\optionalstep\ Compare three light levels}{Use two independent measurements to check whether their trends agree.}{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Add the LDR divider on a bench without one.
     \begin{substeps}
       \item Unplug USB.
@@ -150,7 +150,7 @@ supports the comparison. The index represents your fixture.
 
 \subsection[\optionalstep\ Open SDA]{\optionalstep\ If time remains · Test an open SDA connection}
 \tutorialframe{\optionalstep\ Test an open SDA connection}{Recognise what changes when the correctly addressed sensor is unreachable.}{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Predict what the scan sees with SDA open.
   \item Unplug USB.
   \item Remove the GPIO21 end of the jumper to B25.
@@ -160,7 +160,7 @@ supports the comparison. The index represents your fixture.
   \capturestep
 \end{steps}
 }{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Unplug USB.
   \item Reconnect GPIO21 to B25 with the M–F jumper.
   \item Plug in USB.
@@ -172,7 +172,7 @@ supports the comparison. The index represents your fixture.
 
 \subsection[\optionalstep\ Rise time]{\optionalstep\ If time remains · Measure I2C rise time}
 \tutorialframe{\optionalstep\ Measure the I2C rising edge}{Check the 30–70 percent rise time at the shared scope station.}{
-\begin{steps}{i2c-options}
+\begin{steps}{i2c}
   \item Clip scope ground to the $-$ rail.
   \item Put CH1 on SDA at D25.
   \item Select a rising-edge trigger on CH1.

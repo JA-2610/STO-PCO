@@ -187,17 +187,19 @@ tables, figure captions and checklists retain their own formats. Label
 figures and code by generated step number or range, whichever column they
 occupy.
 
-From Session 2, number core actions and ☀ actions separately. Start each
-series at 1. Within an exercise, all ☀ actions resume the same series in
-slide order, including inline optional blocks. Use the exercise key for core,
-`<key>-options` for ☀ and `<key>-fallback` for an alternate fixture's wiring.
-Use generated step references for any of the series.
+Use one continuous sequence in every exercise. Give core actions numbers
+1 through N in page order. Put all ☀ actions after the core and continue
+with N+1. Use the exercise key for every step list, including lists split
+across columns or slides. Put an alternate fixture under its core wiring
+step as a lettered recovery, sharing the top-level numbers with the usual
+route. Use generated step references throughout.
 
 Finish each core starter with a visible working observation. Restore shipped
 operating constants after any fault trial, save and deploy the restored source
 and confirm recovery. A measured calibration may stay in place. A fallback
 fixture keeps the setting required for that route. Declare an alternate
 starter configuration under `core_fallback_defaults` in the session metadata.
+Introduce its lettered actions with `\corefallback{project}{message}`.
 Author literal changes as
 `Set NAME = value` or `Restore NAME = value` using the inline code macro. Mark
 the final working observation for each starter with `\coreend{project}{observation}`

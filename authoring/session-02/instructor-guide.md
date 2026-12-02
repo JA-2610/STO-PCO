@@ -16,13 +16,14 @@ setting edits and saves. A group that completes the core early chooses a ☀ tri
 | --- | ---: | ---: | ---: | ---: |
 | 2.1 · Wire the LDR, check voltage and calibrate at the default window | 24 | 2 | 28 min | 30 min |
 | 2.2 · Read lux, provoke NACK and restore the address | 15–17 + 4 quick edits/saves | 3 | 23–25 min | 25 min |
-| 2.3 · Read the tag, compare UART rates and restore reception | 20 + 4 quick edits/saves | 4 | 30 min | 30 min |
+| 2.3 · Read the tag, compare UART rates and restore reception | 19 + 4 quick edits/saves | 4 | 29 min | 30 min |
 
 Exercise 2.2 starts from e06-i2c and works with the BH1750 alone in room light. An existing
 LDR divider adds its index without another build or wiring action. The
 resistance measurement, three-level comparison and open-SDA test are optional in class.
-Exercise 2.3 can start with either GT-U7 or loopback. The fallback opens
-e07-uart on its wiring slide, so skip the subsequent GPS-only open action.
+Exercise 2.3 leaves the RC522 connected. The wiring step offers either the
+GT-U7 or the lettered one-board loopback instructions. Both routes use the
+same numbered actions and have the same planned duration.
 Keep both projects available locally before class. First-time toolchain
 downloads, port recovery, switching after a failed fixture and the live
 checks are outside these nominal timings.
@@ -77,7 +78,11 @@ using the model points as calibration anchors.
     GND to the negative rail with two M–F leads. Before attaching TXD to
     GPIO26 with F–F, confirm it is a 3.3 V logic signal. Use loopback for
     a carrier that fails those checks. The module datasheet does not
-    establish the input supply rating of every breakout variant.
+    establish the input supply rating of every breakout variant. With both
+    breakouts attached, measure each module’s supply and confirm both share
+    the 3V3 and GND rails. Repeat the wrong-CS trial with GT-U7 attached.
+    Check that GPIO5 stays HIGH during the fault, restore the reader and
+    confirm UART reception after uploading e07-uart again.
 11. Confirm the GT-U7 emits indoor NMEA with no fix. Try bad baud, restored
     baud and open TXD. At wrong baud look for ok to stop rising and junk
     to increase. Record when the UART hardware rejects all bytes.

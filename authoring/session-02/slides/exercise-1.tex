@@ -74,7 +74,7 @@ Counts and millivolts come from successive ADC conversions. The initial
 
 \subsection[\optionalstep\ Compare noise]{\optionalstep\ If time remains · Compare noise and response}
 \tutorialframe{\optionalstep\ Compare one sample with sixteen}{Check whether the same light produces less spread and a slower response.}{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Predict the spread ratio using $\sqrt{16}$.
   \item Record a steady segment at \code{WINDOW = 1}.
   \item \steplabel{adc-window}Set \code{WINDOW = 16}, line \sourceline{adc-window}.
@@ -94,7 +94,7 @@ compares the responses to a step in light.
 
 \subsection[\optionalstep\ Meter reference]{\optionalstep\ If time remains · Use the trimmer as a meter reference}
 \tutorialframe[\hypertarget{trimmer-ref}{}\label{trimmer-ref}][.48]{\optionalstep\ Wire the trimmer reference}{Give the ADC a voltage you can adjust and check.}{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Unplug USB.
   \item Clear the LDR divider from the breadboard.
   \item \steplabel{trimmer}Wire the trimmer as a divider.
@@ -114,7 +114,7 @@ compares the responses to a step in light.
 }{Wiper on GPIO34.}{Sketch the reference.}
 
 \tutorialframe{\optionalstep\ Measure the wiper at three settings}{Compare raw counts and calibrated millivolts against the meter.}{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Plug in USB.
   \item Set the meter to DC volts.
   \item \steplabel{potmeter}Place the meter probes.
@@ -129,7 +129,7 @@ compares the responses to a step in light.
 }{
 \stepref{potmeter}
 \CoursePage{trimmer-ref}{Trimmer wiring and meter model}\par\medskip
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Record counts, mV and meter volts at the first setting.
   \item Turn the trimmer to about \qty{1.1}{\volt}.
   \item Record the three values.
@@ -142,7 +142,7 @@ compares the responses to a step in light.
 
 \subsection[\optionalstep\ Open tap]{\optionalstep\ If time remains · Test the open tap}
 \tutorialframe[\hypertarget{adc-invalid}{}\label{adc-invalid}]{\optionalstep\ Test the open tap}{Check that a disconnected source produces an explicit invalid status.}{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Confirm the \CoursePage{ldr-layout}{LDR divider} is wired.
   \item Predict the ADC-side voltage after the tap is opened.
   \item Unplug USB.
@@ -165,7 +165,7 @@ give a plausible voltage.
 
 \subsection[\optionalstep\ Plot a light step]{\optionalstep\ If time remains · Plot a light step}
 \tutorialframe[\hypertarget{light-step}{}\label{light-step}]{\optionalstep\ Plot a light step}{Compare response with single samples and a rolling average.}{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Confirm the \CoursePage{ldr-layout}{LDR divider} is wired.
   \item Plug in USB.
   \item Set \code{REPORT_MS = 20} for both runs.
@@ -175,7 +175,7 @@ give a plausible voltage.
   \item Capture a light step as in \SessionOnePage{s01-log-workflow}{Session~1 (serial capture)}.
 \end{steps}
 }{
-\begin{steps}{adc-options}
+\begin{steps}{adc}
   \item Set \code{WINDOW = 16}.
   \saveedit
   \deploy

@@ -7,3 +7,5 @@ Use GPIO26 as the receiver. Power the issued GT-U7 from the 3V3 positive rail wi
 - **[Session deck](../../session-02.pdf)** Find the wiring, predictions and step-by-step trials.
 
 End the core at `RX_BAUD = 9600` with `SHOW_POSITION = false` and a fresh `CHECKSUM_OK`. Use `LOOPBACK = false` with the GPS or `true` for the one-board fallback.
+
+Use [the UART wiring slide](../../session-02.pdf) on p. 55 for either source. The RC522 can stay wired during Exercise 2.3.

@@ -16,7 +16,7 @@ criterion alongside the release review.
 - [Automatic] Resolve internal PDF destinations, page links and bookmarks in both rendered and published material.
 - [Automatic] Compile to scratch and reject any overfull boxes.
 - [Automatic] Check the rendered and published page counts against the session metadata.
-- [Automatic] From Session 2, check one continuous ☀ series per exercise and one working core observation per starter. Check that the last literal core settings match the shipped defaults and are saved and deployed before that observation.
+- [Automatic] Check that the rendered numbers in each exercise run from 1 without gaps, duplicates or resets. Use one exercise list key and put all ☀ actions after the core. Check that the last literal core settings match the shipped defaults or documented alternate configuration and are saved and deployed before the working observation.
 - [Automatic] Reject typed source line numbers and reference-marker comments in canonical firmware.
 - [Automatic] Reject literal Topic, Exercise and Assignment numbers in slide source.
 - [Automatic] Reject runtime theme patches in session and shared course sources.

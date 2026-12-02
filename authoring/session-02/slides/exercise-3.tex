@@ -45,103 +45,46 @@ A reply of \code{0x91} or \code{0x92} proves the SPI link works before you trust
 The UID identifies the tag.
 }{Version and UID visible.}{Save the course tag output.}
 
-\subsection[\optionalstep\ Wrong CS]{\optionalstep\ If time remains · Send chip select to the wrong pin}
-\tutorialframe{\optionalstep\ Send chip select to the wrong pin}{Observe what the version read reports when the wired chip select stays HIGH.}{
-\begin{steps}{links-options}
-  \item Predict what the controller reads if the RC522 never drives MISO.
-  \item \steplabel{spi-cs}Set \code{CS_PIN} to \code{32}, line \sourceline{spi-cs}.
-  \saveedit
-  \deploy
-    \expect{\code{VersionReg=0x00} or \code{0xFF}, with no UID.}
-  \item Restore \code{CS_PIN = 5}.
-  \saveedit
-  \deploy
-    \expect{The version returns.}
-  \item Present the course tag again.
-    \expect{\code{UID=} returns.}
-\end{steps}
-}{
-\stepref{spi-cs}
-\excerpt{spi-cs}
-\medskip
-The wired select at GPIO5 stays HIGH. The ESP32 pull-down makes an
-undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.
-}{Correct chip select restored.}{Record both version values.}
-
-\subsection[Core · Connect UART]{Core · Connect the GPS receiver or use the loopback}
-\tutorialframe[][.5]{Connect GT-U7}{Receive the GPS transmit signal on one board.}{
+\subsection[Core · Connect UART]{Core · Connect GT-U7 or use loopback}
+\tutorialframe[\hypertarget{loopback}{}\label{loopback}][.49]{Connect the UART source}{Receive a serial signal while the RC522 stays connected.}{
 \begin{steps}{links}
   \item Unplug USB.
-  \item Disconnect the RC522.
-  \item Fit the antenna to the GT-U7 connector.
-  \item \steplabel{gps-wire}Wire power, ground and the transmit signal.
+  \item Open \sproject{e07-uart}.
+  \item \steplabel{gps-wire}Connect GT-U7 to the same 3V3 and GND rails as the reader.
     \begin{substeps}
+      \item Fit the antenna to the GT-U7 connector.
       \item Connect GT-U7 VCC to the $+$ rail (3V3) with M–F.
       \item Connect GT-U7 GND to the $-$ rail with M–F.
       \item Connect GT-U7 TXD to GPIO26 with F–F.
+        \corefallback{e07-uart}{Use the one-board loopback. Do e–i instead of a–d.}
+      \item Disconnect the GT-U7 if it was wired.
+      \item Connect GPIO25 to A25 with M–F.
+      \item Connect GPIO26 to B25 with M–F.
+      \item Set \code{LOOPBACK = true}, line \sourceline{uart-loop}.
+      \item Save the edited source.
     \end{substeps}
   \item Plug in USB.
 \end{steps}
 }{
 \stepref{gps-wire}
 \centering\GPSModule\par\smallskip
-\RailBread\par\raggedright VCC goes to $+$; GND goes to $-$. Leave RXD unconnected.
-\par TXD is a \qty{3.3}{\volt} logic signal (checked by the instructor).
-}{TXD goes to RX.}{Record GPS as the source.}
-
-\subsection[Fallback · One-board loopback]{Fallback · Keep the UART core runnable on one board}
-\tutorialframe[\hypertarget{loopback}{}\label{loopback}]{Use the fallback loopback}{Use this core route in place of GT-U7 wiring when the GPS is unavailable.}{
-\begin{steps}{links-fallback}
-  \item Unplug USB.
-  \item Disconnect the current module.
-  \item \steplabel{loopwire}Wire the loopback with two M–F jumpers.
-    \begin{substeps}
-      \item Connect GPIO25 to A25.
-      \item Connect GPIO26 to B25.
-    \end{substeps}
-  \item Open \sproject{e07-uart}.
-  \item Set \code{LOOPBACK = true}, line \sourceline{uart-loop}.
-  \saveedit
-  \item Plug in USB.
-\end{steps}
-}{
-\stepref{loopwire}
+\raggedright Leave RXD open. The instructor checks TXD at \qty{3.3}{\volt} logic.\par\smallskip
 \centering\LoopbackCircuit\par\smallskip
 \LoopBread
-}{One TX and one RX.}{Record LOOPBACK as the source.}
+}{Shared power and one UART source.}{Record GPS or LOOPBACK.}
 
 \subsection[Core · Check NMEA]{Core · Compare correct and wrong receive baud}
 \tutorialframe{Read sentences at 9600 Bd}{Predict whether the GPS can send a valid sentence before it has a fix.}{
 \begin{steps}{links}
-  \item Open \sproject{e07-uart} on the GPS route.
   \item \steplabel{uart-read}Close any open serial monitor.\buildstep\uploadstep\monitorstep
     \expect{\code{CHECKSUM_OK}, its type and \code{chars}, with a rising \code{ok} count.}
-    \ifnot{Check TXD, GND and supply, or use \CoursePage{loopback}{loopback}.}
+    \ifnot{Check TXD, GND and supply. Return to \CoursePage{loopback}{UART wiring} for loopback.}
 \end{steps}
+}{
 \stepref{uart-read}
 \excerpt{uart-loop}
-A GPS can send sentences before it has a fix. Use \code{LOOPBACK = false}
-on the GPS route and keep
-\code{SHOW_POSITION = false} for captured evidence.
-}{
-\begin{block}{\optionalstep\ If time remains · Show GPS position locally}
-\pdfbookmark[4]{\optionalstep\ If time remains · Show GPS position locally}{s02-position}
-\begin{steps}{links-options}
-  \item Use a separate local run on the GPS route.
-    \begin{substeps}
-      \item Set \code{RX_BAUD = 9600}, line \sourceline{uart-baud}.
-      \item Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}.
-      \item Save the edited source.
-      \item Close any open serial monitor.
-      \item \CourseBuild
-      \item \CourseUpload
-      \item \CourseMonitor
-        \expect{RMC gives latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
-      \item Restore \code{SHOW_POSITION = false} in the source.
-      \item Save for the next upload.
-    \end{substeps}
-\end{steps}
-\end{block}
+\medskip A GPS can send sentences before it has a fix. Use \code{LOOPBACK = false}
+on the GPS route. Keep \code{SHOW_POSITION = false} for captured evidence.
 }{Valid lines at the right baud.}{Keep source, length and counts.}
 
 \tutorialframe{Try a mismatched receive baud}{Show the difference between arriving bytes and a valid sentence.}{
@@ -166,9 +109,55 @@ rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
 \end{steps}
 }{The working baud is restored.}{Keep counts and the recovery.}
 
+\subsection[\optionalstep\ Wrong CS]{\optionalstep\ If time remains · Send chip select to the wrong pin}
+\tutorialframe{\optionalstep\ Send chip select to the wrong pin}{Observe what the version read reports when the wired chip select stays HIGH.}{
+\begin{steps}{links}
+  \item Predict what the controller reads if the RC522 never drives MISO.
+  \item \steplabel{spi-cs}Set \code{CS_PIN} to \code{32}, line \sourceline{spi-cs}.
+  \saveedit
+  \deploy
+    \expect{\code{VersionReg=0x00} or \code{0xFF}, with no UID.}
+  \item Restore \code{CS_PIN = 5}.
+  \saveedit
+  \deploy
+    \expect{The version returns.}
+  \item Present the course tag again.
+    \expect{\code{UID=} returns.}
+\end{steps}
+}{
+\stepref{spi-cs}
+\excerpt{spi-cs}
+\medskip
+Keep the UART source wired. The RC522 select at GPIO5 stays HIGH. The ESP32 pull-down makes an
+undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.\par\medskip
+\begin{steps}{links}
+  \item Open \sproject{e07-uart} again.
+  \deploy
+    \expect{\code{CHECKSUM_OK} returns at \qty{9600}{\baud}.}
+\end{steps}
+}{Chip select and UART restored.}{Record both version values.}
+
+\subsection[\optionalstep\ GPS position]{\optionalstep\ If time remains · Show GPS position locally}
+\tutorialframe[\hypertarget{s02-position}{}]{\optionalstep\ Show GPS position locally}{Use the GPS route to see what the receiver reports before and after a fix.}{
+\begin{steps}{links}
+  \item Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}.
+  \saveedit
+  \deploy
+    \expect{RMC shows latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
+\end{steps}
+}{
+\begin{steps}{links}
+  \item Restore \code{SHOW_POSITION = false}.
+  \saveedit
+  \deploy
+    \expect{\code{CHECKSUM_OK} returns with the position display off.}
+\end{steps}
+\medskip Keep this position run local. Use the restored setting for evidence.
+}{Position display off again.}{Keep the position run local.}
+
 \subsection[\optionalstep\ Silent link]{\optionalstep\ If time remains · Test a silent link}
 \tutorialframe{\optionalstep\ Test a silent link}{Check the timeout when the ESP32 starts without a transmitter.}{
-\begin{steps}{links-options}
+\begin{steps}{links}
   \item Unplug USB.
   \item \steplabel{lose-tx}Remove the TXD lead from GPIO26 or the A25 jumper on loopback.
   \item Plug in USB.
@@ -179,7 +168,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
 }{
 \stepref{lose-tx}
 \CoursePage{uart-timing}{Start and stop levels}\par\medskip
-\begin{steps}{links-options}
+\begin{steps}{links}
   \item Unplug USB.
   \item Reconnect TXD to GPIO26 or GPIO25 to A25.
   \item Plug in USB.
@@ -190,7 +179,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
 
 \subsection[\optionalstep\ Link timing]{\optionalstep\ If time remains · Check SPI and UART timing}
 \tutorialframe{\optionalstep\ Check SPI and UART timing}{Check the UART bit time and the SPI clock burst at the shared scope station.}{
-\begin{steps}{links-options}
+\begin{steps}{links}
   \item Clip the scope ground to the $-$ rail.
   \item Place CH1 at GPIO26 with the transmitter connected.
   \item Trigger on the falling edge.
@@ -199,8 +188,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
     \expect{About \qty{104}{\micro\second} per bit at \qty{9600}{\baud}.}
 \end{steps}
 }{
-\begin{steps}{links-options}
-  \item Restore the \CoursePage{spi-scope-ref}{RC522 setup} for SPI timing.
+\begin{steps}{links}
   \item Open \sproject{e07-spi}.
   \deploy
   \item Clip scope ground to the $-$ rail.
