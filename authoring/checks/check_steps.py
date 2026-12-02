@@ -1,0 +1,226 @@
+"""Scan authored action structure and flag language for human review."""
+
+from collections import Counter
+import re
+import subprocess
+
+from check_links import markdown, nodes, read_pdf
+
+
+ROLE = r"Why|Prepare|Wire|Code|Do|Expect|If not|Run"
+VERB = (
+    r"add|bring|build|change|check|choose|click|close|commit|compare|connect|copy|"
+    r"create|delete|download|edit|enable|enter|fit|hold|include|install|keep|measure|"
+    r"move|open|plug|press|pull|push|record|release|remove|replace|reset|restore|"
+    r"run|save|select|set|show|start|stop|switch|take|tally|unplug|update|upload|use|verify|wire"
+)
+COMPOUND = re.compile(rf"(?:,?\s+(?:and then|then|and)|[.;])\s+(?:{VERB})\b", re.I)
+CONDITIONAL = re.compile(r"\b(?:if|unless|when)\b", re.I)
+TERMINAL = re.compile(r"^(?:git (?:--version|clone|config|remote|pull|restore|status)|pio |arduino-cli |"
+                      r"py(?:thon3)? |cd |sudo |ls |Get-PnpDevice|Get-ChildItem|dmesg)\b", re.I)
+THEORY = re.compile(
+    r"\b(?:breadboards?|(?:power|[+−]) rails?|jumpers?|(?:red|black) probes?|"
+    r"rows? [A-Z]?\s*\d+|columns? [A-J]\b|GPIO[\s~_-]*\d+|"
+    r"e\d{2}-[\w-]+|USB out|Unplug USB|Checkpoint|Notebook|In class|"
+    r"(?:Open|Close|Click) (?:Serial )?Monitor|platformio\.ini|main\.cpp)\b|"
+    r"\\(?:begin\{steps\}|(?:build|upload|monitor|capture)step\b|deploy\b|"
+    r"excerpt\b|sourceline\b|sourcerange\b|expect\b)",
+    re.I,
+)
+
+
+def text(value):
+    """Plain words from Pandoc inlines, with code treated as one atom."""
+    if isinstance(value, list):
+        return "".join(text(item) for item in value)
+    if not isinstance(value, dict):
+        return ""
+    kind, body = value["t"], value.get("c")
+    if kind == "Str":
+        return body
+    if kind in {"Space", "LineBreak", "SoftBreak"}:
+        return " "
+    if kind == "Code":
+        return "<code>"
+    if kind in {"Link", "Image", "Span"}:
+        return text(body[1])
+    return text(body)
+
+
+def review_action(action, location, findings):
+    if re.match(r"\s*(?:→ Expect|✗ If not|[a-z]\.\s+\*\*)", action, re.I):
+        return
+    if COMPOUND.search(action):
+        findings.append(("compound action", location, action))
+    if CONDITIONAL.search(action):
+        findings.append(("conditional", location, action))
+
+
+def markdown_steps(context, path, findings, counts):
+    location = path.relative_to(context.root).as_posix()
+    blocks = markdown(path)
+    body = path.read_text()
+    context.check(not re.search(r"\bfollow (?:the )?run\b", body, re.I), f"{location}: follow Run")
+    context.check(
+        not re.search(rf"^\s*(?:\d+[.)]|[-*])\s+\*\*(?:{ROLE})\s*[.:]", body, re.I | re.M),
+        f"{location}: role-label step head",
+    )
+    sections = [[]]
+    for block in blocks:
+        if block["t"] == "Header":
+            sections.append([])
+        else:
+            sections[-1].append(block)
+    for section in sections:
+        if not any(block["t"] == "OrderedList" for block in section):
+            continue
+        for block in section:
+            if block["t"] not in {"Para", "Plain"}:
+                continue
+            paragraph = text(block["c"])
+            if paragraph.startswith("Goal.") or all(
+                item["t"] in {"Link", "Space", "SoftBreak", "LineBreak"}
+                for item in block["c"]
+            ):
+                continue
+            findings.append(("prose outside list", location, paragraph))
+    for _, steps in nodes(blocks, "OrderedList"):
+        for step in steps:
+            counts["Markdown steps"] += 1
+            if step and step[0]["t"] in {"Para", "Plain"}:
+                review_action(text(step[0]["c"]), location, findings)
+            check_commands(context, step, location)
+            for block in step:
+                if block["t"] == "BulletList":
+                    for substep in block["c"]:
+                        check_commands(context, substep, location)
+
+
+def check_commands(context, blocks, location):
+    commands = 0
+    for block in blocks:
+        if block["t"] in {"Para", "Plain"} and text(block["c"]).startswith("✗ If not:"):
+            commands = 0
+        if block["t"] == "CodeBlock":
+            commands += 1
+            context.check(
+                commands == 1 and len(block["c"][1].splitlines()) == 1,
+                f"{location}: multiple commands or command lines in one step",
+            )
+
+
+def tex_steps(context, path, findings, counts):
+    location = path.relative_to(context.root).as_posix()
+    body = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text())
+    context.check(not re.search(r"\bfollow (?:the )?run\b", body, re.I), f"{location}: follow Run")
+    context.check(
+        not re.search(r"\\(?:setcounter|addtocounter)\s*\{enum[ivx]+\}", body, re.I),
+        f"{location}: manual list counter",
+    )
+    context.check(
+        not re.search(rf"\\item\s*(?:\[|\s*\\textbf\{{)(?:{ROLE})\s*[.:\]}}]", body, re.I),
+        f"{location}: role-label step head",
+    )
+    event = re.compile(
+        r"\\(?:(begin|end)\{(steps|substeps)\}(?:\{[^}]+\})?|"
+        r"(item)\b(.*?)(?=\\(?:item\b|expect\{|ifnot\{|begin\{substeps\}|end\{(?:steps|substeps)\})|\Z))",
+        re.S,
+    )
+    depth = 0
+    for match in event.finditer(body):
+        if match[1]:
+            if match[1] == "begin":
+                depth += 1
+                context.check(depth <= 2, f"{location}: step nesting exceeds one sublevel")
+            else:
+                depth -= 1
+        elif depth == 1:
+            raw = match[4]
+            line = body.count("\n", 0, match.start()) + 1
+            counts["TeX steps"] += 1
+            for sentence in re.findall(r"^[ \t]*\n[ \t]*\n[ \t]*([A-Z][^\n]*)", raw, re.M):
+                findings.append(("prose after step", f"{location}:{line}", sentence))
+            action = re.split(r"\\(?:par|code\{|begin\{|end\{)|\n\s*\n", raw, maxsplit=1)[0]
+            action = re.sub(r"\\(?:steplabel\{[^}]*\}|demostar\b)\\?", "", action)
+            review_action(" ".join(action.split()), f"{location}:{line}", findings)
+            commands = [s for s in re.findall(r"\\code\{([^{}]+)\}", raw) if TERMINAL.match(s)]
+            context.check(len(commands) <= 1, f"{location}:{line}: multiple commands in one step")
+
+    for match in re.finditer(r"\\end\{steps\}\s*\n\s*([A-Z][^\n]+)", body):
+        line = body.count("\n", 0, match.start()) + 1
+        findings.append(("prose after list", f"{location}:{line}", match[1]))
+
+
+def check_steps(context, md, rendered):
+    findings, counts = [], Counter()
+    source = context.source
+    shared = context.root / "authoring/slides"
+    slides = sorted((source / "slides").rglob("*.tex")) + [
+        shared / filename for filename in (
+            "course-introduction.tex", "iot-foundations-lecture.tex", "iot-foundations-workshop.tex",
+            "session-layout.tex", "course-repository.tex", "course-metadata.tex",
+        )
+    ]
+    text_guides = [context.root / f for f in context.tracked
+                   if (context.root / f).is_relative_to(source) and f.endswith(".md")]
+    for path in slides + text_guides + [p for p in md if p.is_relative_to(context.session)]:
+        location = path.relative_to(context.root).as_posix()
+        body = re.sub(r"(?m)^\s*%.*$", "", path.read_text()) if path.suffix == ".tex" else path.read_text()
+        context.check(
+            not re.search(r"\b(?:lines?|ll\.)[ ~\t]+\d+(?!\w)", body, re.I),
+            f"{location}: typed source line number",
+        )
+        if path.suffix == ".tex":
+            context.check(
+                not re.search(r"\b(?:Topic|Exercise|Assignment)s?[ ~\t]+\d+\.\d+\b", body),
+                f"{location}: literal topic, exercise or assignment number",
+            )
+            context.check(
+                not re.search(r"\\(?:patchcmd|apptocmd|pretocmd|Hy@writebookmark|orig@\w+)\b", body),
+                f"{location}: runtime theme patch",
+            )
+            if path.name != "session-layout.tex":
+                tex_steps(context, path, findings, counts)
+
+    for path in sorted(md):
+        if path.is_relative_to(context.session) or path in {
+            context.root / name for name in ("README.md", "STO/README.md",
+                                              "STO/introduction/README.md", "STO/sessions/README.md")
+        }:
+            markdown_steps(context, path, findings, counts)
+    theory = source / "slides/theory.tex"
+    for number, line in enumerate(theory.read_text().splitlines(), 1):
+        for hit in THEORY.finditer(re.sub(r"(?<!\\)%.*", "", line)):
+            context.check(False, f"{theory}:{number}: practical theory term {hit[0]!r}")
+
+    if rendered.is_file():
+        for path in [rendered, context.session / rendered.name]:
+            if path.is_file():
+                check_theory_pages(context, path)
+
+    report = context.artifacts / "step-review.txt"
+    report.write_text("".join(f"{kind}\t{place}\t{line}\n" for kind, place, line in findings))
+    print(f"Step scan: {dict(counts)}; {len(findings)} wording candidates for manual review: {report}")
+
+
+def check_theory_pages(context, path):
+    reader = read_pdf(path)
+    chapters = {}
+
+    def visit(entries):
+        for entry in entries:
+            if isinstance(entry, list):
+                visit(entry)
+            elif entry.title.strip() in {"Topics in Theory", "Exercises"}:
+                chapters[entry.title.strip()] = (reader.get_destination_page_number(entry) or 0) + 1
+
+    visit(reader.outline)
+    first, following = chapters.get("Topics in Theory"), chapters.get("Exercises")
+    if context.check(first is not None and following is not None and first < following,
+                     f"{path}: missing or unordered theory and exercise bookmarks"):
+        pages = subprocess.check_output(
+            ["pdftotext", "-f", str(first), "-l", str(following - 1), path, "-"], text=True
+        ).split("\f")
+        for number, page in enumerate(pages, first):
+            for hit in THEORY.finditer(page):
+                context.check(False, f"{path}:{number}: practical theory term {hit[0]!r}")

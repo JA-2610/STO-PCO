@@ -13,12 +13,23 @@ check-logic:
 	$(WORKSHOP_BUILD)/check-debounce wrap
 SESSION01_BUILD ?= /tmp/codex/build/STO-PCO-planing/session-01
 LATEX = cd authoring/slides && TEXINPUTS="$$PWD/style//:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(SESSION01_BUILD))"
-.PHONY: slides session-01
+SESSION_BUILD ?= /tmp/codex/build/STO-PCO-planing/session-$(N)
+.PHONY: slides session-01 build-session check-session
 session-01:
-	mkdir -p "$(SESSION01_BUILD)"
-	python3 authoring/session-01/source-references.py "$(SESSION01_BUILD)/session-01-source-references.tex"
-	cd authoring/session-01/slides && TEXINPUTS="$(abspath $(SESSION01_BUILD)):$(abspath authoring/slides):$(abspath authoring/slides/style)//:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(SESSION01_BUILD))" session-01.tex
+	$(MAKE) build-session N=01 SESSION_BUILD="$(SESSION01_BUILD)"
 	cp "$(SESSION01_BUILD)/session-01.pdf" STO/sessions/session-01/session-01.pdf
+
+# Scratch builds share the publication recipe without replacing a published PDF.
+build-session:
+	test -f "authoring/session-$(N)/slides/session-$(N).tex"
+	mkdir -p "$(SESSION_BUILD)"
+	if test -f "authoring/session-$(N)/source-references.py"; then \
+		python3 "authoring/session-$(N)/source-references.py" "$(abspath $(SESSION_BUILD))/session-$(N)-source-references.tex"; \
+	fi
+	cd "authoring/session-$(N)/slides" && TEXINPUTS="$(abspath $(SESSION_BUILD)):$(abspath authoring/slides):$(abspath authoring/slides/style)//:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$(abspath $(SESSION_BUILD))" "session-$(N).tex"
+
+check-session:
+	python3 authoring/checks/check-session.py "$(N)" $(if $(BASELINE),--baseline "$(BASELINE)")
 slides: session-01
 	$(LATEX) iot-foundations-lecture.tex
 	$(LATEX) iot-foundations-workshop.tex

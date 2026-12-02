@@ -1,0 +1,158 @@
+"""Run the v2 release checks without regenerating published course files."""
+
+import argparse
+import difflib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from check_firmware import check_firmware
+from check_links import check_links
+from check_steps import check_steps
+
+
+class CheckSession:
+    def __init__(self, number):
+        self.root = Path(__file__).resolve().parents[2]
+        name = f"session-{number}"
+        self.session = self.root / "STO/sessions" / name
+        self.source = self.root / "authoring" / name
+        self.build = Path("/tmp/codex/build/STO-PCO-planing/phase-0") / name
+        self.artifacts = Path("/tmp/codex/artifacts/STO-PCO-planing/phase-0") / name
+        self.build.mkdir(parents=True, exist_ok=True)
+        self.artifacts.mkdir(parents=True, exist_ok=True)
+        self.tracked = set(subprocess.check_output(
+            ["git", "ls-files", "-z"], cwd=self.root, text=True
+        ).split("\0")) - {""}
+        self.errors = []
+
+    @property
+    def paths(self):
+        return self.session, self.source, self.build, self.metadata
+
+    def tracked_file(self, path):
+        return path.is_file() and path.relative_to(self.root).as_posix() in self.tracked
+
+    def check(self, condition, message):
+        if not condition:
+            self.errors.append(message)
+        return bool(condition)
+
+    def run(self, args, label, cwd=None, env=None):
+        log = self.build / f"{label}.log"
+        try:
+            result = subprocess.run(
+                args, cwd=cwd or self.root, env=env, text=True, errors="replace",
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
+            )
+            log.write_text(result.stdout)
+            self.check(result.returncode == 0, f"{label} exited {result.returncode}; see {log}")
+            print(f"{label}: {'PASS' if result.returncode == 0 else 'FAIL'}", flush=True)
+            return result.stdout
+        except OSError as error:
+            self.check(False, f"{label}: {error}")
+            return ""
+
+    def verify(self, number, baseline):
+        self.metadata = json.loads((self.source / "session.json").read_text())
+        name = self.source.name
+        tex = self.build / "tex"
+        published = self.session / f"{name}.pdf"
+        rendered = tex / published.name
+        self.run(["make", "build-session", f"N={number}", f"SESSION_BUILD={tex}"], "latex")
+        for path in [published, rendered]:
+            if self.check(path.is_file(), f"Missing PDF: {path}"):
+                info = self.run(["pdfinfo", path], f"pdfinfo-{'published' if path == published else 'built'}")
+                pages = re.search(r"^Pages:\s+(\d+)", info, re.M)
+                if self.check(pages is not None, f"Could not read page count: {path}"):
+                    print(f"{path.name}: {pages[1]}/{self.metadata['page_budget']} pages")
+                    self.check(int(pages[1]) <= self.metadata["page_budget"], f"Page budget exceeded: {path}")
+        log = tex / f"{name}.log"
+        if self.check(log.is_file(), f"Missing LaTeX log: {log}"):
+            self.check(not re.search(r"Overfull \\[hv]box", log.read_text(errors="replace")),
+                       f"Overfull box in {log}")
+
+        md = {self.root / p for p in self.tracked if Path(p).name.lower() == "readme.md"}
+        md.update(p for p in [self.session / "setup.md", self.session / "notebook-template.md"]
+                  if self.check(self.tracked_file(p), f"Missing or untracked guide: {p}"))
+        course = self.root / "STO/introduction"
+        pdfs = [published, course / "course-overview.pdf", course / "workshop-guide.pdf"]
+        for path in pdfs:
+            self.check(self.tracked_file(path), f"Missing or untracked PDF: {path}")
+        check_links(self, md, pdfs, rendered)
+        check_steps(self, md, rendered)
+        check_firmware(self)
+        self.check_ignore(number)
+        if baseline:
+            self.compare(baseline, md, published, rendered)
+
+    def check_ignore(self, number):
+        for relative, expected in [
+            ("notebook/README.md", 0), (f"assignments/assignment-{int(number)}.1/p03/s{number}-t01-p03-test.log", 1)
+        ]:
+            path = self.session / relative
+            status = subprocess.run(["git", "check-ignore", "--no-index", "-q", path], cwd=self.root).returncode
+            self.check(status == expected, f"Incorrect gitignore rule for {path}")
+
+    def compare(self, baseline, md, published, rendered):
+        baseline = subprocess.check_output(
+            ["git", "rev-parse", "--verify", f"{baseline}^{{commit}}"], cwd=self.root, text=True
+        ).strip()
+        paths = {p for p in md if p.is_relative_to(self.session)}
+        for path in ["README.md", "STO/README.md", "STO/sessions/README.md", "STO/introduction/README.md"]:
+            paths.add(self.root / path)
+        paths.update((self.source / "firmware").rglob("*.*"))
+        for folder in [self.session, self.source / "firmware"]:
+            paths.update(self.root / p for p in subprocess.check_output(
+                ["git", "ls-tree", "-r", "--name-only", baseline, "--", folder.relative_to(self.root)],
+                cwd=self.root, text=True,
+            ).splitlines() if Path(p).suffix in {".md", ".cpp", ".h", ".ino", ".ini", ".py", ".csv"})
+        diffs = []
+        prior_deck = self.build / "baseline.pdf"
+        paths.update((self.root / "STO/introduction" / name)
+                     for name in ("course-overview.pdf", "workshop-guide.pdf"))
+        for path in sorted(paths | {published}):
+            key = path.relative_to(self.root).as_posix()
+            previous = subprocess.run(
+                ["git", "show", f"{baseline}:{key}"], cwd=self.root, capture_output=True, check=False
+            )
+            if path.suffix == ".pdf" and previous.returncode == 0 and path.is_file():
+                prior_deck.write_bytes(previous.stdout)
+                before = pdf_lines(prior_deck)
+                after = pdf_lines(rendered if path == published else path)
+            else:
+                before = previous.stdout.decode(errors="replace").splitlines()
+                after = path.read_text(errors="replace").splitlines() if path.is_file() else []
+            diffs.extend(difflib.unified_diff(before, after, f"{baseline[:7]}:{key}", key, lineterm=""))
+        artifact = self.artifacts / "content-equivalence.diff"
+        artifact.write_text("".join(f"{line}\n" for line in diffs))
+        self.check(not diffs, f"Content differs from {baseline[:7]}; review {artifact}")
+
+
+def pdf_lines(path):
+    output = subprocess.check_output(["pdftotext", path, "-"], text=True)
+    return [" ".join(line.split()) for line in output.splitlines() if line.strip()]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("session", help="two-digit session number")
+    parser.add_argument("--baseline", help="compare publication text, guides and firmware with this commit")
+    args = parser.parse_args()
+    if not re.fullmatch(r"(?!00)\d{2}", args.session):
+        parser.error("N must be a nonzero two-digit session number")
+    context = CheckSession(args.session)
+    try:
+        context.verify(args.session, args.baseline)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        context.check(False, str(error))
+    print(f"Reports: {context.artifacts}")
+    for error in context.errors:
+        print(f"FAIL: {error}", file=sys.stderr)
+    return bool(context.errors)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
