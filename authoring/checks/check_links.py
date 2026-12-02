@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 from pypdf import PdfReader
 
@@ -48,6 +49,8 @@ def check_links(context, markdown_paths, publications, rendered):
     for pdf_path in [*publications, rendered]:
         if pdf_path.is_file():
             check_pdf(context, pdf_path, paths)
+    if rendered.is_file():
+        check_starter_links(context, rendered)
     (context.artifacts / "public-paths.txt").write_text("".join(f"{p}\n" for p in sorted(paths)))
     print(f"Links: {len(markdown_paths)} Markdown files, {len(publications)} published PDFs, "
           f"{len(paths)} distinct repository paths.")
@@ -139,13 +142,84 @@ def check_pdf(context, path, paths):
                     valid = bool(destination and getattr(destination[0], "idnum", None) in page_ids)
                 context.check(valid, f"{path}:{number}: broken internal PDF link {destination}")
 
-    def outline(entries):
-        for entry in entries:
-            if isinstance(entry, list):
-                outline(entry)
-            else:
-                number = reader.get_destination_page_number(entry)
-                context.check(number is not None and number >= 0,
-                              f"{path}: invalid bookmark {entry.title!r}")
+    for entry in outline_entries(reader.outline):
+        number = reader.get_destination_page_number(entry)
+        context.check(number is not None and number >= 0,
+                      f"{path}: invalid bookmark {entry.title!r}")
 
-    outline(reader.outline)
+
+def outline_entries(entries):
+    for entry in entries:
+        if isinstance(entry, list):
+            yield from outline_entries(entry)
+        else:
+            yield entry
+
+
+def check_starter_links(context, path):
+    """Match printed project names to clickable starter folders in the release build."""
+    reader = read_pdf(path)
+    folders = context.session / "exercises"
+    prefix = f"https://github.com/VOC-FH/STO-PCO/tree/main/{folders.relative_to(context.root).as_posix()}/"
+    names = {}
+    for folder in folders.iterdir():
+        if context.tracked_file(folder / "README.md"):
+            names[folder.name] = folder.name
+            for sketch in folder.glob("**/*.ino"):
+                names[sketch.name] = folder.name
+
+    layout = subprocess.check_output(["pdftotext", "-bbox-layout", path, "-"])
+    pages = ElementTree.fromstring(layout).findall(".//{*}page")
+    projects, targets, coverage = {}, {}, []
+    for number, (page, layout_page) in enumerate(zip(reader.pages, pages, strict=True), 1):
+        links = {}
+        for annotation in page.get("/Annots", []):
+            annotation = annotation.get_object()
+            action = annotation.get("/A", {})
+            uri = str(action.get("/URI", "")).rstrip("/")
+            if uri.startswith(prefix):
+                links.setdefault(uri.removeprefix(prefix), []).append(annotation["/Rect"])
+        targets[number] = links.keys()
+        projects[number] = set()
+        for line in layout_page.findall(".//{*}line"):
+            words = list(line)
+            labels = [word.text.strip("(),.:;") for word in words]
+            projects[number].update(names[label] for label in labels if label in names)
+            if labels and (labels[0].isdigit() or re.fullmatch(r"[a-z]\.", words[0].text)):
+                labels, words = labels[1:], words[1:]
+            if len(labels) >= 2 and labels[0] == "Open" and labels[1] in names:
+                project = names[labels[1]]
+                word = words[1]
+                x = (float(word.attrib["xMin"]) + float(word.attrib["xMax"])) / 2
+                y = float(page.mediabox.height) - (float(word.attrib["yMin"]) + float(word.attrib["yMax"])) / 2
+                context.check(any(left <= x <= right and bottom <= y <= top
+                                  for left, bottom, right, top in links.get(project, [])),
+                              f"{path}:{number}: Open {project} step needs its own starter-folder link")
+                coverage.append((number, "Open step", project))
+
+    bookmarks = [(entry.title.strip(), reader.get_destination_page_number(entry) + 1)
+                 for entry in outline_entries(reader.outline)]
+    assignment_start = next((page for title, page in bookmarks if title == "Assignments"), None)
+    if not context.check(assignment_start is not None, f"{path}: missing Assignments bookmark"):
+        return
+    assignment_end = next((page for title, page in bookmarks
+                           if page > assignment_start and title == "Wrap-up"), len(pages) + 1)
+    exercises = [page for title, page in bookmarks if re.match(r"^Exercise \d+\.\d+\b", title)]
+    for first, last in zip(exercises, exercises[1:] + [assignment_start]):
+        lead = first + 1
+        used = set().union(*(projects[number] for number in range(lead, last)))
+        context.check(bool(used), f"{path}:{lead}: exercise lead needs a named starter project")
+        for project in sorted(used):
+            context.check(project in targets[lead], f"{path}:{lead}: exercise lead lacks a link to {project}")
+            coverage.append((lead, "Exercise lead", project))
+
+    for number in range(assignment_start + 1, assignment_end):
+        for project in sorted(projects[number] | (targets[number] & names.values())):
+            context.check(project in targets[number], f"{path}:{number}: assignment page lacks a link to {project}")
+            coverage.append((number, "Assignment page", project))
+
+    report = context.artifacts / "starter-links.tsv"
+    report.write_text("page\tuse\ttarget\n" + "".join(
+        f"{page}\t{use}\t{prefix}{project}\n" for page, use, project in sorted(coverage)
+    ))
+    print(f"Starter links: {len(coverage)} checks; {report}")

@@ -6,11 +6,11 @@
 2. Wire the GY-302 as on p. 42.
 3. Wire the LDR divider as on p. 32 with USB out.
 4. Measure fresh covered and lit reference voltages as on pp. 33–34 if you changed the LDR divider or have no readings.
-5. Open [e06-i2c](../../exercises/e06-i2c/README.md).
+5. Open [e06-i2c](../../exercises/e06-i2c/).
 6. Choose H-Res for even P or L-Res for odd P.
 7. Set `MODE` to `0x20` for H-Res or `0x23` for L-Res.
 8. Set `REPORT_MS` to `150 + 30P` in milliseconds.
-9. Enter the lit reference mV from your unchanged divider in `LIGHT_MV`.
+9. Enter the lit reference mV from your unchanged [e05-adc](../../exercises/e05-adc/) divider in `LIGHT_MV`.
 10. Enter the covered reference mV from that divider in `DARK_MV`.
 11. Set `ADDRESS = 0x23`.
 12. Save the source.

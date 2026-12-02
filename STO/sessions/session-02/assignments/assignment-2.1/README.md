@@ -3,7 +3,7 @@
 **Goal.** Compare electrical measurements across three conditions and explain what averaging changes.
 
 1. Follow the [Exercise 2.1 core route](../../session-02.pdf) on pp. 32–34 to wire and calibrate the divider with e05-adc.
-2. Open [e05-adc](../../exercises/e05-adc/README.md) if it is closed.
+2. Open [e05-adc](../../exercises/e05-adc/) if it is closed.
 3. Enter your measured supply in `SUPPLY_MV`.
 4. Enter the lit reference in `LIGHT_MV`.
 5. Enter the covered reference in `DARK_MV`.

@@ -14,6 +14,7 @@ criterion alongside the release review.
 - [Automatic] Resolve repository links and heading anchors in tracked READMEs and student guides.
 - [Automatic] Resolve the session PDF and course PDF repository URLs against tracked targets and export the public paths.
 - [Automatic] Resolve internal PDF destinations, page links and bookmarks in both rendered and published material.
+- [Automatic] In each release build, check starter-folder links on every exercise lead and assignment page that uses a starter, and on each named starter in an Open step. Export page and target coverage.
 - [Automatic] Compile to scratch and reject any overfull boxes.
 - [Automatic] Check the rendered and published page counts against the session metadata.
 - [Automatic] Check that the rendered numbers in each exercise run from 1 without gaps, duplicates or resets. Use one exercise list key and put all ☀ actions after the core. Check that the last literal core settings match the shipped defaults or documented alternate configuration and are saved and deployed before the working observation.

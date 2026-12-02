@@ -269,6 +269,11 @@ Examples: [divider theory](../authoring/session-01/slides/theory.tex),
 
 ## Code, packages and links
 
+Link the starter folder with `\CourseProject`
+in every exercise lead and Open starter step. On assignment pages, link each
+starter where students open it, choose its source file or retrieve a value
+from it. Use relative starter-folder links in the assignment checklists.
+
 Build PlatformIO and Arduino IDE starters from the same canonical source.
 Generate edit lines and excerpt ranges from unique source statements at
 build time. Keep typed line numbers and reference marker comments out of the

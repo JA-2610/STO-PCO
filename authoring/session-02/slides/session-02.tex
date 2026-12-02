@@ -23,7 +23,7 @@
 \newcounter{codereference}
 \newcommand{\excerpt}[1]{\refstepcounter{codereference}\renewcommand{\theHFancyVerbLine}{s02.\arabic{codereference}.\arabic{FancyVerbLine}}\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
 \newcommand{\studentfile}[2]{\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/#1}{#2}}
-\newcommand{\sproject}[1]{\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/exercises/#1}{\code{#1}}}
+\newcommand{\sproject}[1]{\CourseProject[02]{#1}{\code{#1}}}
 \newcommand{\buildstep}{\item \CourseBuild}
 \newcommand{\uploadstep}{\item \CourseUpload}
 \newcommand{\monitorstep}{\item \CourseMonitor}

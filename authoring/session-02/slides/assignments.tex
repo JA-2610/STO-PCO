@@ -26,6 +26,8 @@ Upload no personal data (GDPR/DSG).
   \item Calculate \code{WINDOW} as $2^{1+(P\bmod 4)}$.
   \item Calculate \code{REPORT_MS} as $200+20P$ in \unit{\milli\second}.
   \item Predict the spread ratio $1/\sqrt{N}$.
+  \item Open \sproject{e05-adc}.
+  \item Open \CourseProject[02]{e05-adc}{\code{src/main.cpp} or \code{e05_adc.ino}}.
   \item Set the calculated \code{REPORT_MS}.
   \item Set \code{WINDOW = 1}.
   \saveedit
@@ -54,9 +56,11 @@ Upload no personal data (GDPR/DSG).
   \CoursePage{exercise:i2c}{Exercise \ref*{exercise:i2c}} and identify a failed transfer.}{
 \begin{steps}{assign-iic}
   \item Choose H-Res for even $P$ or L-Res for odd $P$.
+  \item Open \sproject{e06-i2c}.
+  \item Open \CourseProject[02]{e06-i2c}{\code{src/main.cpp} or \code{e06_i2c.ino}}.
   \item Set \code{MODE} to \code{0x20} for H-Res or \code{0x23} for L-Res.
   \item Set \code{REPORT_MS} to $150+30P$ in \unit{\milli\second}.
-  \item Enter the covered voltage at \code{DARK_MV}.
+  \item Enter your covered \sproject{e05-adc} reference in \code{DARK_MV}.
   \item Enter the lit voltage at \code{LIGHT_MV}.
   \saveedit
   \deploy
@@ -82,12 +86,15 @@ Upload no personal data (GDPR/DSG).
 \begin{steps}{assign-links}
   \item Choose the wrong receive baud by $P\bmod 4$ from the table.
   \item Compute one bit time at \qty{9600}{\baud}.
+  \item Open \sproject{e07-uart}.
+  \item Open \CourseProject[02]{e07-uart}{\code{src/main.cpp} or \code{e07_uart.ino}}.
   \item Set \code{SHOW_POSITION = false} before evidence runs.
   \saveedit
   \item Capture both baud settings as in the \assignmentchecklist.
   \item Compute wire time for one measured \code{chars} value.
   \item Tally the first $N=20+5P$ complete candidates at the correct baud.
-  \item Log one UID with the SPI starter and course tag.
+  \item Open \sproject{e07-spi}.
+  \item Log one UID with the course tag.
   \item Explain in two sentences why SPI needs CS and I2C uses addressing.
   \assignmentfinish
 \end{steps}

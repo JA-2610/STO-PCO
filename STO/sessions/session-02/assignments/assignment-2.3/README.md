@@ -25,7 +25,7 @@
 
    → Expect: TXD is a 3.3 V logic signal (checked by the instructor).
 
-8. Open [e07-uart](../../exercises/e07-uart/README.md).
+8. Open [e07-uart](../../exercises/e07-uart/).
 9. Set `LOOPBACK = false` for GPS or `LOOPBACK = true` for loopback.
 10. Set `RX_BAUD = 9600`.
 11. Set `SHOW_POSITION = false`.
@@ -74,7 +74,7 @@
 2. Disconnect the UART fixture.
 3. Wire the RC522 using the Exercise 2.3 circuit on p. 53.
 4. Plug in USB.
-5. Open [e07-spi](../../exercises/e07-spi/README.md).
+5. Open [e07-spi](../../exercises/e07-spi/).
 6. Check `CS_PIN = 5`.
 7. Close any open serial monitor.
 8. Click Build or Verify.

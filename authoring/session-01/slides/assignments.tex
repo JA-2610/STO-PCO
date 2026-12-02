@@ -51,7 +51,7 @@
 \assignmentpage{Give your program its own signature}{Prove that your firmware runs using your blink code and timestamps from \CoursePage{exercise:blink}{Exercise \ref*{exercise:blink}}.}{
 \begin{steps}{assignment-blink}
   \item Open \CourseProject{e01-blink}{e01-blink}.
-  \item Open \code{src/main.cpp} or \code{e01_blink.ino}; starter line numbers match.
+  \item Open \CourseProject{e01-blink}{\code{src/main.cpp} or \code{e01_blink.ino}}; starter line numbers match.
   \item Close Monitor.
   \item Set \code{VERSION} (starter 1) at line~\sourceline{blink-version} to $N=(P\bmod 5)+2$.
     \expect{The remainder after dividing $P$ by 5 gives 2–6 pulses after adding 2.}
@@ -101,7 +101,7 @@
 \begin{steps}{assignment-divider}
   \item Open \CourseProject{e02-divider}{e02-divider}.
   \item Replace \code{REPORT_MS = 500} with $200+50P$\,ms at
-    line~\sourceline{divider-interval} of \code{src/main.cpp} or \code{e02_divider.ino}.
+    line~\sourceline{divider-interval} of \CourseProject{e02-divider}{\code{src/main.cpp} or \code{e02_divider.ino}}.
   \item Save.
   \item Plug in USB.
   \buildstep
@@ -119,8 +119,8 @@
 
 \assignmentpage{Swap the divider and check the energy budget (continued)}{Use all three voltage measurements to account for the LED loop.}{
 \begin{steps}{assignment-divider}
-  \item Open \code{e02-led}.
-  \item Check line~\sourceline{led-mode} of \code{src/main.cpp} or \code{e02_led.ino}.
+  \item Open \CourseProject{e02-led}{\code{e02-led}}.
+  \item Check line~\sourceline{led-mode} of \CourseProject{e02-led}{\code{src/main.cpp} or \code{e02_led.ino}}.
     \expect{\code{BLINK_OUTPUT = false}.}
     \ifnot{Restore \code{BLINK_OUTPUT = false}.}
   \item Save.
@@ -180,7 +180,7 @@
   \item Open \CourseProject{e03-rc}{e03-rc}.
   \item Close Monitor.
   \item Change \code{SAMPLE_MS = 20} on line~\sourceline{rc-sample} of
-    \code{src/main.cpp} or \code{e03_rc.ino} to your sample interval.
+    \CourseProject{e03-rc}{\code{src/main.cpp} or \code{e03_rc.ino}} to your sample interval.
   \item Change \code{PHASE_MS = 6000} on line~\sourceline{rc-phase} to your phase duration.
   \item Save.
   \item Plug in USB.
@@ -227,7 +227,7 @@
   \item Add the \CoursePage{s01-pullup}{external pull-up}.
   \item Add the \CoursePage{s01-debounce-setup}{GPIO23 LED loop}.
   \item Open \CourseProject{e04-debounce}{e04-debounce}.
-  \item Open \code{src/main.cpp} or \code{e04_debounce.ino}.
+  \item Open \CourseProject{e04-debounce}{\code{src/main.cpp} or \code{e04_debounce.ino}}.
   \item Keep \code{STABLE_MS = 20}.
 \end{steps}
 }{
@@ -246,7 +246,7 @@
 
 \assignmentpage{Build a counter you can trust (continued)}{Compare raw bounce with the accepted count and independent heartbeat.}{
 \begin{steps}{assignment-button}
-  \item Open \code{e04-edges}.
+  \item Open \CourseProject{e04-edges}{\code{e04-edges}}.
   \item Close Monitor.
   \item Plug in USB.
   \buildstep
@@ -264,7 +264,7 @@
       \end{substeps}}
   \item Save the dump.
   \item Close Monitor.
-  \item Open your saved counter.
+  \item Open your \CourseProject{e04-debounce}{saved counter}.
   \buildstep
   \uploadstep
   \capturestep
