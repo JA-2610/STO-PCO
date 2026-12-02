@@ -64,8 +64,8 @@ The tag record shows the reader completed a radio exchange.
 \stepref{spi-cs}
 \excerpt{spi-cs}
 \medskip
-The wired select stays at GPIO5. The RC522 releases MISO when it is
-unselected. An ESP32 pull-down defines the controller's idle MISO level.
+The wired select at GPIO5 stays HIGH. The ESP32 pull-down makes an
+undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.
 }{Correct chip select restored.}{Record both version values.}
 
 \subsection[Core · Connect UART]{Core · Connect the GPS receiver or use the loopback}
@@ -230,7 +230,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.
 
 \subsection[Learned · Choose your link]{Learned · Choose and verify a link}
 \learnedframe{Learned · Check clocked and asynchronous links}
-  {\item You verified SPI selection before reading a tag.
+  {\item You verified selection before reading a tag and can explain \CoursePage{profile-SPI}{why SPI has no ACK}.
    \item You distinguished received UART bytes from valid sentences.
    \item You justified a choice with the \CoursePage{interface-comparison}{interface comparison}.}
   {Represent checksum validity, measurement validity and freshness as separate facts.}
