@@ -250,7 +250,7 @@ links now lead from the session README to the same reviewed board/circuit assets
 | ADCSamples | Common 0.8 scale. Two open signal terminals with the voltage arrow directed from input toward return. Plot dots lie on the illustrative curve. |
 | IICProfileBus | European resistors on 2 cm spans, spaced 2 cm apart and aligned above the SDA and SCL buses. Black dots mark the two pull-up branches and the four intermediate device taps. The final target connections are two-way bends, and unconnected crossings have no dot. Addresses and select states stay inside the device boxes with margins. |
 | IICEquivalent | Common 0.8 scale and 2 cm component spans. Four black junction dots on SDA and three on the return in each panel. The right-hand return dot includes the ground-symbol stem. Switch contact circles stay open and separate from junction dots. |
-| SPIProfileBus | Common 0.8 scale. Three shared signal lanes and three independent select routes. Six black dots mark the intermediate device taps. The shared lanes end at two-way bends into the final target, and unrelated crossings have no dot. Deselect status sits inside each affected device box. |
+| SPIProfileBus | Common 0.8 scale. Three shared signal lanes and three independent select routes. Six black dots mark the intermediate device taps. The shared lanes end at two-way bends into the final target, and unrelated crossings have no dot. Selection states sit inside each device box. The heavier RC522 border and CS1 route mark the selected target. |
 | UARTProfileLinks | Common 0.8 scale. Directed TX-to-RX traces form separate point-to-point links. Unconnected crossings have no dot. Endpoint and peer labels remain inside the relevant device outlines. |
 
 ### Session 2 junction-dot audit

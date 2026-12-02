@@ -157,11 +157,11 @@
       4.75/SCK/black!75/9.85,4.0/MOSI/course-link-blue/10.65,3.25/MISO/red!55!black/11.45}{
     \draw[thick,\ink] (1.9,\y)--(\endx,\y);
     \node[above right,\ink] at (1.95,\y) {\signal};}
-  \foreach \x/\device/\selectline/\level/\miso in {
-      3.85/RC522/CS1/.55/{CS LOW\\selected\\drives MISO},
-      7.25/Display/CS2/-.05/{CS HIGH\\ignore SCK/MOSI\\MISO released},
-      10.65/SD card/CS3/-.65/{CS HIGH\\ignore SCK/MOSI\\MISO released}}{
-    \draw[fill=blue!6] (\x-1.5,.9) rectangle (\x+1.5,2.95);
+  \foreach \x/\device/\selectline/\level/\miso/\weight in {
+      3.85/{\textbf{RC522}}/CS1/.55/{\textbf{CS1 LOW}\\\textbf{Selected}\\Drives MISO}/very thick,
+      7.25/Display/CS2/-.05/{CS2 HIGH\\ignore SCK/MOSI\\MISO released}/thin,
+      10.65/SD card/CS3/-.65/{CS3 HIGH\\ignore SCK/MOSI\\MISO released}/thin}{
+    \draw[fill=blue!6,\weight] (\x-1.5,.9) rectangle (\x+1.5,2.95);
     \node at (\x,2.54) {\device};
     \node[align=center] at (\x,1.64) {\miso};
     \draw[thick,black!75] (\x-.8,2.95)--(\x-.8,4.75);
@@ -172,7 +172,7 @@
       \node[circ,color=black] at (\x,4.0) {};
       \node[circ,color=black] at (\x+.8,3.25) {};
     \fi
-    \draw[thick] (1.9,\level)--(\x,\level)--(\x,.9);
+    \draw[\weight] (1.9,\level)--(\x,\level)--(\x,.9);
     \node[left] at (1.9,\level) {\selectline};}
   \node[anchor=west] at (0,-1.56) {CS LOW → clock bits → CS HIGH};
 \end{circuitikz}}
