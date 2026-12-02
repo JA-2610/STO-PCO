@@ -135,3 +135,13 @@
   \section{Assignment \thesessionassignment\ · #2}}
 \newcommand{\assignmentpage}[4]{%
   \taskpage{Assignment \thesessionassignment\ · #1}{#2}{#3}{#4}}
+
+% These actions keep their own step numbers in successive decks.
+\newcommand{\CourseBuild}{Click \SessionOnePage{s01-workflow}{Build} or
+  \SessionOnePage{s01-arduino-workflow}{Verify} (Session~1).}
+\newcommand{\CourseUpload}{Click Upload in \SessionOnePage{s01-workflow}{VS Code}
+  or \SessionOnePage{s01-arduino-workflow}{Arduino IDE} (Session~1).}
+\newcommand{\CourseMonitor}{Open \SessionOnePage{s01-workflow}{Monitor} or
+  \SessionOnePage{s01-arduino-workflow}{Serial Monitor} (Session~1).}
+\newcommand{\CourseCapture}{Save the original output as in
+  \SessionOnePage{s01-log-workflow}{Session~1 (serial capture)}.}

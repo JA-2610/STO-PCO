@@ -103,6 +103,14 @@ def check_url(context, uri, origin, public_paths, page=None):
     if fragment and target.suffix.lower() == ".md":
         context.check(context.tracked_file(target) and fragment in anchors(target),
                       f"{location}: missing Markdown anchor in {uri}")
+    other_deck = re.fullmatch(r"STO/sessions/session-(\d+)/session-\1\.pdf", key)
+    number = int(context.session.name.removeprefix("session-"))
+    from_session = origin.is_relative_to(context.session) or origin.name == f"{context.session.name}.pdf"
+    if number >= 2 and from_session and other_deck and int(other_deck[1]) != number:
+        context.check(
+            bool(re.fullmatch(r"nameddest=[A-Za-z][A-Za-z0-9:-]*", fragment)),
+            f"{location}: cross-deck link must use a stable named destination: {uri}",
+        )
     if fragment.startswith("nameddest=") and target.suffix.lower() == ".pdf":
         context.check(fragment.removeprefix("nameddest=") in read_pdf(target).named_destinations,
                       f"{location}: missing PDF named destination in {uri}")

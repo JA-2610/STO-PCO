@@ -20,7 +20,14 @@ The binding [v2 specification](planning/session-format-v2.md) and
 `sto-s01-v2-reference`. Use the reference to understand the student path;
 apply the specification and checklist to each new session.
 
-Applies to Session 1 and to all future session material. Sessions 2–6 are planned.
+Applies to Session 1 and to all future session material. Session decks are
+successive. Session 1 owns the course introduction and the general setup,
+workflows, submission procedure and troubleshooting. Later decks start with
+the title and native session opening, teach what is new, and reference Session 1
+with `\SessionOnePage` and the shared run macros. Use stable named destinations
+from the published PDF and link to Session 1 sections from the later Markdown
+guides. Keep the later pin maps, kit additions, preflight steps and evidence
+paths specific to their sessions.
 
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
   using the unchanged fh-ooe Beamer class.
@@ -31,12 +38,12 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   The source in `authoring/session-NN/` contains `slides/`, `firmware/`,
   `tests/`, `package-code.py` and `instructor-guide.md`. Keep shared TeX,
   figures, assets and style in `authoring/slides/`.
-- Begin with the native fh-ooe master title, course introduction and
-  session opening. Use short running headings and the full headings in the
+- Begin with the native fh-ooe master title and session opening. Include the
+  course introduction in the Session 1 deck only. Use short running headings and the full headings in the
   outlines. Use the native part and section pages specified in R12–R15.
-- Put tool installation and readiness checks before the first build or
-  editor workflow. Explain opening, building, uploading, monitoring and
-  capturing serial evidence in both IDEs. Mark the terminal route optional.
+- Put new tool installation and readiness checks before the first build that
+  needs them. Session 1 explains opening, building, uploading, monitoring and
+  capturing serial evidence in both IDEs, with the terminal route optional.
 - R4. Teach each topic with one Problem story, one or two Theory slides
   and one Exemplary problem. Tell the story in three or four sentences,
   show the symptom in a native Problem alert block and close with the
@@ -74,7 +81,8 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   Repositories and student forks must not contain personal data; student
   material carries the short GDPR/DSG hint wherever evidence is committed.
 - R9. Name build, upload, monitor and capture actions in the steps that
-  use them. Link both IDE workflows with automatic page references.
+  use them. Link both IDE workflows with automatic page references in Session 1
+  and with named Session 1 destinations in successive decks.
 - R10. Mark optional steps and slides with ★. In each exercise lead, give
   one line describing the core class work and the optional activity.
 - R11. Name both endpoints on every wire instruction, including the
@@ -103,8 +111,9 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   that links to its exemplary problem with an automatic page reference,
   states what students will build, identifies starter projects, and gives
   the core/★ line. Follow with Code, optional exploration or demo, and
-  Learned. Use the shared Before you start section for the two IDEs, optional
-  terminal steps, bench setup and serial capture.
+  Learned. In Session 1, use Before you start for both IDEs, optional terminal
+  steps, bench setup and serial capture. In later sessions, show the new
+  layout and pins and link to those procedures.
 - R16. Generate displayed session, topic, exercise and assignment numbers
   in v2 slide sources from LaTeX metadata and labels. Use the existing lecture
   number and the shared `\topic`, `\exercise` and `\assignment` commands.
@@ -116,16 +125,16 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   Native section pages show the part title, short section subtitle,
   shaded peer sections and the current section's subsections. Display
   each section number once.
-- Put all installation routes before the fork-and-clone walkthrough. Show
-  how to check that origin points to the student's own fork before opening
-  the local starter.
+- In Session 1, put installation before the fork-and-clone walkthrough and
+  show how to check origin before opening the local starter. Later sessions
+  tell students to Sync fork and pull, and link Session 1's recovery.
 - Give Problem, Exemplary problem and Learned slides enough visual weight with larger text
   and balanced columns. Show a visual of the symptom on each Problem slide.
 - Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
 - Set quantities and units with siunitx (`\qty`, `\unit`), unbreakable and in the slide’s sans font in text, math, captions, labels and tables. Keep firmware literals verbatim. Use unbreakable `\code{}` for identifiers and settings. Set text and tables ragged right, disable hyphenation, and keep operators with their expressions. Write paragraphs of two or three sentences. Reword or widen to avoid single-word final lines, never shrink fonts or circuits.
 - Top-align Electronics and Code tutorials with one small top skip. Use two columns that fit the assigned figures and student steps. Keep the checkpoint and notebook on one footer line. Link the supplied project at its first tutorial use. Avoid repeating a fact on the same page. Practical circuits use the established board rectangle and scale 0.8. Label model, expected and observed data distinctly.
-- No minute counts on student slides. A soft time budget lives in the instructor
-  guide. The core path takes about 70% of a block; ★ slides are optional and
+- Use clock ranges in the session timetable. Put per-task duration estimates
+  in the instructor guide. The core path takes about 70% of a block; ★ slides are optional and
   absorb fast pairs. Every block starts from its own supplied project, so a late
   pair can join the next block.
 - Derive published starter-code line numbers and excerpts from unique source
@@ -155,7 +164,7 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   claims of untested hardware.
 ### Start a v2 session
 
-Copy the [authoring template](authoring/session-template/README.md) to
+For Session 2 and later, copy the [successive-deck template](authoring/session-template/README.md) to
 `authoring/session-NN/` and its student skeleton to `STO/sessions/session-NN/`.
 Rename the main TeX file, exercises and assignments; set number, title and
 date in the slide metadata and page budget and board in `session.json`.

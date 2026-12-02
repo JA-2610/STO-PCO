@@ -1,6 +1,8 @@
 # v2 session authoring template
 
-This is a non-public scaffold. Bracketed prompts mark material to replace.
+This is the non-public scaffold for Sessions 2 and later. Bracketed prompts
+mark material to replace. Use Session 1 for the course introduction and shared
+procedures. The scaffold's PDF references use the published named destinations.
 Use the [binding format](../../planning/session-format-v2.md) and
 [Definition of Done](../../planning/session-dod.md) for the finished session.
 Keep the student copy out of the authoring tree once it has its own home.
@@ -15,7 +17,7 @@ Keep the student copy out of the authoring tree once it has its own home.
 8. Add an exercise input for each additional topic.
 9. Rename the starter consistently in the firmware and student trees.
 10. Rename `assignment-N.y/` for each corresponding topic.
-11. Add the actual setup steps, figures, expected observations and release links.
+11. Add new dependencies, session-specific setup, figures, expected observations and release links.
 12. Generate line references from unique source statements, following the [reference generator](../session-01/source-references.py).
 13. Add the project-specific behavioural tests.
 14. Generate the IDE starters and ZIP with `python3 authoring/session-NN/package-code.py`.

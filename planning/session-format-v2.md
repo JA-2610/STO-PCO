@@ -16,14 +16,15 @@ authoring/session-NN/. Keep shared TeX, figures, style and assets under
 authoring/slides/. Session metadata gives the page budget and toolchain used by
 the checks. The instructor guide carries timing, kit returns and rehearsal
 findings. Address students directly in full sentences, define terms on first
-use and omit timings in minutes, internal status and authoring notes.
+use. Use clock ranges for the student timetable and keep per-task timing
+estimates, internal status and authoring notes in instructor material.
 Examples: [student entry](../STO/sessions/session-01/README.md),
 [instructor guide](../authoring/session-01/instructor-guide.md).
 
 ## Opening and navigation
 
-Start with the native master title and shared course introduction, then the
-native Session page. Follow with Today & how we work, Parts per pair, Before
+Start with the native master title and native Session page. Session 1 places
+the course introduction between those two pages. Follow with Today & how we work, Parts per pair, Before
 Session N – do this at home, Topics in Theory, Exercises, Assignments,
 Wrap-up and Appendix, in that order. Today and Parts are single slides.
 Use native part pages for home preparation, theory, exercises and assignments.
@@ -42,13 +43,41 @@ Examples: [deck order](../authoring/session-01/slides/session-01.tex),
 [shared layout](../authoring/slides/session-layout.tex),
 [theory headings](../authoring/session-01/slides/theory.tex).
 
+## Successive decks
+
+Session 1 owns the course introduction, general tool and Git setup, IDE and
+terminal workflows, bench preparation, serial capture, submission and general
+troubleshooting. From Session 2 onward, use the title and native session
+opening followed by new session material. Refer students to the Session 1
+working rules in Today, and list the reused kit on one line with only the
+additions itemised. Keep any necessary conceptual recap brief and linked.
+
+Keep subsequent home preparation to Sync fork and pull, any new dependency
+and the first new build. Before you start shows the session's pins, layout and
+links to the shared workflows. The submission slide and guide give the current
+deadline, folder paths, evidence filenames and a reference to the shared
+procedure. The appendix covers faults introduced in that session and points to
+the Session 1 recovery route for general issues.
+
+Cross-deck PDF links use stable named destinations generated from frame or
+section labels, via \SessionOnePage and the shared action macros for build,
+upload, monitor and capture. Check links against the published Session 1 PDF.
+Do not use typed page numbers or generated numeric destination names for
+cross-deck links. If a necessary label is missing, verify that adding it leaves
+Session 1 text and rendering unchanged. Publish the destination with the next
+authorised Session 1 release before relying on it in student material. Later
+student Markdown links to the relevant headings in the Session 1 setup and
+submission guides and keeps only new session instructions.
+
 ## Readiness and kit
 
-Use Today to explain theory, the break, pair work, at-home assignments, roles,
-live checks, local notes and graded evidence. Each partner shows the board
+In Session 1, use Today to explain theory, the break, pair work, at-home
+assignments, roles, live checks, local notes and graded evidence. In successive
+decks, show the topics, timetable, kit handoff and deadline, and link the
+Session 1 working rules. Each partner shows the board
 and port, uploads and demonstrates a predicted change. List one part per row with its
-quantity immediately after the session introduction. On the home checklist
-include installation, Python when used, Git, fork and clone, verification of
+quantity immediately after the session introduction in Session 1. Its home
+checklist includes installation, Python when used, Git, fork and clone, verification of
 origin, a first successful build and what to bring. Give PlatformIO in VS Code
 as the main path, Arduino IDE as the supported alternative and PlatformIO CLI
 as optional. Put installation before opening the starter. Building needs no
@@ -80,8 +109,9 @@ Examples: [stories and theory](../authoring/session-01/slides/theory.tex),
 
 ## Exercises
 
-Teach the common work in Before you start: open, build, select the port, upload,
-monitor, set up the bench and save raw serial output in both supported IDEs.
+Session 1 teaches the common work in Before you start: open, build, select the
+port, upload, monitor, set up the bench and save raw serial output in both
+supported IDEs. Later sessions link to those pages.
 Place the ESP32 beside the breadboard on a non-conductive surface when using
 male-to-female leads. Show the pin map, both ends of each lead, component
 orientation and both meter probes. Each exercise starts independently from its
@@ -108,7 +138,7 @@ sentence. Resume the number series across task slides using the shared steps
 environment. Number each USB state change, edit and save separately. Use one
 level of lettered substeps for wiring, probes, menus or OS variants. Name the
 exact menu, pin, row, file or control. Spell out upload and monitor actions
-and link to their workflows by page. Put one command per step in code
+and link to their workflows by page within a deck or by named destination across decks. Put one command per step in code
 formatting with an attached “→ Expect”. Attach each “✗ If not” recovery to
 the step it repairs. Keep instructional prose inside Goal, steps, their Expect
 or If not lines, and the specified exercise leads and footers. Reference
@@ -130,8 +160,8 @@ STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/. The course fork list
 and pair number locate the work. Use Complete, Needs correction and Pending
 for feedback.
 
-Teach shared How to submit steps once and link each task to them and to its
-checklist. Use a local Git coursework alias and the GitHub no-reply address
+Teach shared How to submit steps in Session 1 and link each task to its
+session's evidence instructions and checklist. Use a local Git coursework alias and the GitHub no-reply address
 with email privacy enabled. Explain Sync fork followed by a local pull in setup
 and link to that route from submission instructions. Keep original serial log
 files. The setup photo shows only the board, breadboard and paper note with P.
@@ -203,7 +233,7 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Keep the page budget per session, including 96 pages for Session 1 and 74 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
+Keep the page budget per session, including 96 pages for Session 1 and 64 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
 70% of a teaching block and use optional tasks for faster pairs. Walk through
 the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations

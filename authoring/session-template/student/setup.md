@@ -1,47 +1,30 @@
-# Prepare your tools
+# Prepare for Session N
 
-**Goal.** Confirm that the starter can build before you connect the board.
-
-1. Install Git.
-2. Install PlatformIO in VS Code or the supported alternative, Arduino IDE.
-3. Install Python if the exercise uses a plot script.
-4. Fork the [course repository](https://github.com/VOC-FH/STO-PCO).
-5. Copy your fork's HTTPS URL.
-6. Clone your fork with this command using your URL.
-
-   ~~~sh
-   git clone <fork HTTPS URL>
-   ~~~
-
-   → Expect: Git creates a local copy.
-
-7. Open a terminal in the clone's root folder.
-8. Check the remote.
-
-   ~~~sh
-   git remote -v
-   ~~~
-
-   → Expect: Both origin URLs point to your fork.
-
-9. Open the [first starter](exercises/starter/README.md) in your IDE.
-10. Click Build in PlatformIO or Verify in Arduino IDE.
-
-    → Expect: The build succeeds without a connected board.
-
-    ✗ If not: Read the first error in the build output.
+Use Session 1 for [tool installation](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#install-and-check-your-toolchain),
+[fork and clone setup](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#fork-and-clone-your-own-working-copy),
+[commit identity](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#set-your-commit-identity) and
+[serial capture](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#save-output-you-can-evaluate).
 
 ## Update your fork
 
-**Goal.** Bring down the current course material before starting a new trial.
+**Goal.** Bring down the current starters before class.
 
-1. Open your fork on GitHub.
-2. Click **Sync fork**.
-3. Open a terminal in the clone's root folder.
-4. Pull the changes.
+1. Choose **Sync fork → Update branch** in your fork on GitHub.
+2. Pull in the terminal at the root of your clone.
 
    ~~~sh
    git pull
    ~~~
 
-   → Expect: Git downloads changes or reports that you are up to date.
+   → Expect: Git updates the clone or reports that it is current.
+
+   ✗ If not: Use the [Session 1 fork recovery steps](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#update-your-fork).
+
+## Build the first starter
+
+**Goal.** Verify that the new project builds before class.
+
+1. Open the [first starter](exercises/starter/README.md).
+2. Click Build in [VS Code](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#use-the-vs-code-buttons) or Verify in [Arduino IDE](https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/setup.md#use-arduino-ide).
+
+   → Expect: The build succeeds without a connected board.

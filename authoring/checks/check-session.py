@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from check_firmware import check_firmware
-from check_links import check_links
+from check_links import check_links, read_pdf
 from check_steps import check_steps
 
 
@@ -87,6 +87,8 @@ class CheckSession:
             self.check(self.tracked_file(path), f"Missing or untracked PDF: {path}")
         check_links(self, md, pdfs, rendered)
         check_steps(self, md, rendered)
+        if int(number) >= 2:
+            check_successive_deck(self, published, rendered)
         check_firmware(self)
         self.check_ignore(number)
         if baseline:
@@ -231,6 +233,74 @@ def approved_fork_split(before, after):
     return any(before[i:i + len(original)] == original
                and after == before[:i] + revised + before[i + len(original):]
                for i in range(len(before)))
+
+
+# Match the shared teaching pages and their earlier Session 2 variants.
+GENERIC_TITLES = {
+    "welcome to iot foundations",
+    "introducing myself",
+    "how sto prepares you for pco",
+    "how sto prepares you for pco – and what you can build there",
+    "six sessions at a glance",
+    "fork and clone your own working copy",
+    "check your tools at home",
+    "install platformio in vs code",
+    "install python 3",
+    "install platformio for a system terminal",
+    "alternative·install arduino ide and add esp32 support",
+    "find the port and fix connection problems",
+    "open and run in platformio for vs code",
+    "open and run in arduino ide",
+    "open, build, upload and monitor in vs code",
+    "open, verify and upload the arduino sketch",
+    "build, upload and monitor from a terminal",
+    "use platformio in a terminal",
+    "set up your bench",
+    "check strips without power",
+    "prepare the bench",
+    "save serial output",
+    "save the original serial output",
+    "board pinout",
+    "board pinout for these exercises",
+    "commit, push and verify your files",
+    "workflow and troubleshooting at a glance",
+    "recover logs and assignment files",
+    "check a breadboard or a loose resistor",
+}
+
+GENERIC_BLOCKS = {
+    "Git identity or clone procedure": r"git\s+(?:config\s+user\.(?:name|email)|clone)\b",
+    "photo and GitHub submission procedure": r"keep my email addresses private|gitHub settings\s*[→>]\s*emails",
+    "serial log copying procedure": r"(?:copy the selection|select the output)\s+with\s+(?:ctrl|cmd)",
+    "generic continuity procedure": r"check the [−+]\s*rail end.to.end",
+}
+TYPED_DECK_PAGE = re.compile(
+    r"\bsession[~\s]+0?\d+(?:['’]s)?[~\s,:(–-]+(?:pp?\.|pages?)\s*~?\d+", re.I
+)
+
+
+def check_successive_deck(context, published, rendered):
+    """Keep general course instructions in Session 1."""
+    for path in (context.source / "slides").rglob("*.tex"):
+        body = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text())
+        context.check(not re.search(r"\\(?:input|include)\s*\{(?:[^}]+/)?course-introduction(?:\.tex)?\}", body),
+                      f"{path}: course introduction belongs in Session 1")
+        context.check(not TYPED_DECK_PAGE.search(body),
+                      f"{path}: use a named destination instead of a typed cross-deck page number")
+
+    for path in (published, rendered):
+        if path.is_file():
+            for n, page in enumerate(read_pdf(path).pages, 1):
+                lines = page.extract_text().splitlines()
+                headings = {" ".join(line.lower().split()).lstrip("☀☼★ ") for line in lines[:4]}
+                repeated = sorted(headings & GENERIC_TITLES)
+                context.check(not repeated, f"{path}:{n}: repeated Session 1 headings {repeated}")
+                content = " ".join(" ".join(lines).split())
+                context.check(not TYPED_DECK_PAGE.search(content),
+                              f"{path}:{n}: typed cross-deck page number")
+                for name, pattern in GENERIC_BLOCKS.items():
+                    context.check(not re.search(pattern, content, re.I),
+                                  f"{path}:{n}: repeated Session 1 block ({name})")
 
 
 def pdf_lines(path):

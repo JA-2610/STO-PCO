@@ -6,6 +6,9 @@ criterion alongside the release review.
 
 ## Automatic
 
+- [Automatic] In Sessions 2 and later, reject the course introduction and repeated generic setup, workflow, capture, submission and troubleshooting pages or blocks.
+- [Automatic] In Sessions 2 and later, require stable named destinations for cross-deck PDF links and reject typed cross-deck page references.
+
 - [Automatic] Resolve repository links and heading anchors in tracked READMEs and student guides.
 - [Automatic] Resolve the session PDF and course PDF repository URLs against tracked targets and export the public paths.
 - [Automatic] Resolve internal PDF destinations, page links and bookmarks in both rendered and published material.
@@ -25,12 +28,13 @@ criterion alongside the release review.
 
 ## Manual review
 
-- [Manual] Verify the course introduction, native structure pages, descriptive navigation and matching topic, exercise and assignment labels in the outline.
+- [Manual] Verify the Session 1 course introduction, native structure pages in each deck, descriptive navigation and matching topic, exercise and assignment labels in the outline.
+- [Manual] In Sessions 2 and later, verify that only new material appears, then follow each shared setup, workflow, submission and recovery reference to the matching Session 1 destination.
 - [Manual] Verify a motivated continuing project story, theory, a concrete hardware/software example and a handover for each topic.
 - [Manual] Recalculate every worked example, formula, unit and limiting case independently.
 - [Manual] Distinguish anti-aliasing and the Nyquist sampling condition from the sample density needed to record a curve.
 - [Manual] Walk the transitions between topics, from theory to the first bench action, between action slides and from exercises to assignments.
-- [Manual] Walk through home setup from a fresh machine, a core exercise and a complete assignment using the published material alone.
+- [Manual] Walk through home setup from a fresh machine, a core exercise and a complete assignment using the published material and the Session 1 sections it links to.
 - [Manual] Check that every core student action is a single imperative step with an identifiable control, input or physical endpoint and an observable result where needed.
 - [Manual] Inspect automatic step-scan candidates, lettered substep purposes, attached expectations and recoveries, continuation numbering and the two-line limit.
 - [Manual] Match figures and excerpts to generated step numbers in either column. Allow a left-column figure when the right column carries an alternative procedure. Check that both IDE action routes are explicit.
