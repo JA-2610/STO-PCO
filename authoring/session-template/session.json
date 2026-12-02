@@ -1,5 +1,5 @@
 {
-  "page_budget": 96,
+  "page_budget": 36,
   "arduino_board": "esp32:esp32:esp32",
   "arduino_core": "2.0.11"
 }
