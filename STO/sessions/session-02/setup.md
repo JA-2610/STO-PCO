@@ -204,7 +204,7 @@
    - a. **PlatformIO.** Click the **Monitor** plug.
    - b. **Arduino IDE.** Open **Tools → Serial Monitor**.
 3. Clear old output with the clear icon on the Arduino route.
-4. Press the board's **EN** button when you need the startup banner or scan.
+4. Press the board’s **RST** button with the capture running for a startup banner or scan.
 5. Run the trial.
 6. Save the captured output using your IDE route.
    - a. **PlatformIO.** Note the `log2file` path displayed in Monitor.
