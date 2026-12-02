@@ -89,3 +89,43 @@ client library, database integration, or firmware/toolchain combination.
 - [Analog Devices AN-1478](https://www.analog.com/en/resources/app-notes/an-1478.html)
   relates SPI reach to propagation and timing. For I2C reach, use the
   electrical and timing limits in UM10204 rather than a universal length.
+
+### Session 2 capability values and bus selection
+
+- The ESP32 datasheet Table 4-3 specifies 200 ksample/s for the RTC
+  controller and 2 Msample/s for the digital controller. The digital
+  driver can transfer conversions through DMA. The Arduino single-read
+  API gives one conversion per call with no fixed call rate. The
+  course sample period is 20 ms, giving 50 sample instants/s.
+  [Espressif datasheet](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=43),
+  [ESP-IDF ADC guide](https://docs.espressif.com/projects/esp-idf/en/v4.4/esp32/api-reference/peripherals/adc.html),
+  [Arduino ADC API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html),
+  [Pinned ADC implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-adc.c),
+  [ADC starter](../authoring/session-02/firmware/e05-adc/src/main.cpp).
+- I2C Standard and Fast mode run at up to 100 and 400 kbit/s.
+  The lab uses a 100 kHz SCL bit clock. Sections 3.1.6 and 3.1.10
+  cover ACK/NACK, the address match and the released SDA line without
+  an acknowledgement.
+  [NXP UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf),
+  [I2C starter](../authoring/session-02/firmware/e06-i2c/src/main.cpp).
+- SPI can run in the tens of MHz subject to device and wiring timing.
+  ESP32 can use up to 80 MHz with dedicated pins and suitable timing.
+  The RC522 is specified up to 10 Mbit/s and its library selects 4 MHz.
+  Chip select gates the peripheral and leaves deselected targets off
+  the reply line.
+  [Espressif SPI Master guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html),
+  [Analog Devices SPI reference](https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html),
+  [NXP MFRC522 datasheet](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf),
+  [MFRC522 1.4.12 clock setting](https://raw.githubusercontent.com/miguelbalboa/rfid/1.4.12/src/MFRC522.h).
+- In the wrong-CS example the SPI starter enables a pull-down on MISO.
+  An undriven line held LOW produces all zero bits. A HIGH bias
+  produces all ones. VersionReg gives a defined value for comparison.
+  [Espressif GPIO pulls](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html),
+  [SPI starter](../authoring/session-02/firmware/e07-spi/src/main.cpp),
+  [NXP MFRC522 VersionReg](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf#page=66).
+- The original ESP32 UART hardware supports up to 5 MBd. Arduino lists
+  9600 and 115200 Bd as common examples. Session 2 uses those rates for
+  GPS and console respectively.
+  [Espressif datasheet §4.8.3](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=37),
+  [Arduino HardwareSerial API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/serial.html#begin),
+  [UART starter](../authoring/session-02/firmware/e07-uart/src/main.cpp).

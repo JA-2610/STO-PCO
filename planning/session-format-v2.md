@@ -117,8 +117,9 @@ name in the session metadata's interfaces list. Use a slide and bookmark titled
 before its detailed theory. Use two or three sentences and a compact signal
 and frame, transaction or sample sketch in the left column. For a bus, include
 a multi-device figure that explains what is shared and how a device is selected.
-Use theory-level signal names and distinguish specified limits from typical or
-course-example settings.
+Use theory-level signal names and distinguish specified limits from typical
+values. In profiles and comparisons, capability rows state the capability
+first. The lab value follows as “here: …”.
 
 Use these capability rows in order in the right column:
 
