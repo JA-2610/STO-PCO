@@ -207,8 +207,8 @@
       7.3/BH1750/0x5C/{ADDR HIGH}/{listening – ignore}/thin,
       10.5/SSD1306 OLED/0x3C/{SA0 LOW}/{listening – ignore}/thin}{
     \draw[fill=blue!6,\weight] (\x-1.55,0) rectangle (\x+1.55,1.9);
-    \node[align=center,font=\normalsize] at (\x,.95) {\device\\\address\\\selectstate\\\reply};
-    \draw[\weight,course-link-blue] (\x-.5,1.9)--(\x-.5,4);
+    \node[align=center,font=\normalsize] at (\x,.95) {\device\\Addr:~\address\\\selectstate\\\reply};
+    \draw[thick,course-link-blue] (\x-.5,1.9)--(\x-.5,4);
     \draw[\weight,black!75] (\x+.5,1.9)--(\x+.5,3);
     \ifdim\x pt<10pt
       \node[circ,color=black] at (\x-.5,4) {};
