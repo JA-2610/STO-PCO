@@ -61,10 +61,20 @@
       \daclaw
       At \qty{3.30}{\volt}, one ideal step is \qty{12.94}{\milli\volt}.\par\medskip
       \dacloadlaw
-      For example, at one fixed code, suppose $U_{\rm open}$ is
-      \qty{3.05}{\volt} and $U_{\rm load}$ is \qty{2.75}{\volt}.
-      A drop of \qty{0.75}{\volt} across \qty{1.00}{\kilo\ohm}
-      gives \qty{0.75}{\milli\ampere}, so $R_{\rm out}$ is about \qty{400}{\ohm}.
+      \textbf{Example.} $R$ is the kit's fixed \qty{1}{\kilo\ohm}
+      resistor between the DAC output and the LED anode.
+      At one code, suppose the output is \qty{3.05}{\volt} with the
+      LED branch disconnected. With it connected, the two ends
+      of $R$ read \qty{2.75}{\volt} at the DAC and \qty{2.00}{\volt}
+      at the LED anode, both relative to ground.
+      \[
+        \begin{aligned}
+          U_R &= \qty{2.75}{\volt}-\qty{2.00}{\volt}=\qty{0.75}{\volt}\\
+          I_{\rm load} &= \qty{0.75}{\volt}/\qty{1}{\kilo\ohm}=\qty{0.75}{\milli\ampere}\\
+          R_{\rm out} &= \frac{\qty{3.05}{\volt}-\qty{2.75}{\volt}}{\qty{0.75}{\milli\ampere}}
+             \approx \qty{400}{\ohm}
+        \end{aligned}
+      \]
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \centering\DACLoadCircuit\par\smallskip

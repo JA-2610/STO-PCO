@@ -207,9 +207,10 @@
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[dashed,rounded corners] (-1,-.38) rectangle (4.5,2.85);
   \node[above] at (1.75,2.85) {DAC output model};
+  \node[above] at (8,2.85) {External LED load};
   \draw (0,0) to[battery1] (0,2) -- (1,2)
       to[R,l=$R_{\rm out}$] (3,2) -- (5,2) node[circ]{}
-      -- (6,2) to[R,l=$R$] (8,2) to[leD,l=$D_1$] (10,2)
+      -- (6,2) to[R,l={$R=\qty{1}{\kilo\ohm}$}] (8,2) to[leD] (10,2)
       -- (10,0) -- (5,0) node[circ]{} -- (0,0);
   \node[ground] at (5,0) {};
   \node[above] at (5,2) {Output};
