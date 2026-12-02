@@ -6,9 +6,10 @@
 
    → Expect: The toolchain can compile your source and write the result to the ESP32.
 
-2. Fork and clone the course repository.
-3. Check that origin points to your fork.
-4. Build [e01-blink](exercises/README.md) once at home.
+2. Fork the course repository.
+3. Clone your fork.
+4. Check that origin points to your fork.
+5. Build [e01-blink](exercises/README.md) once at home.
 
    → Expect: The first build may download several hundred MB and needs no connected board.
 

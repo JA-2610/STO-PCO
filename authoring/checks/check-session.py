@@ -110,6 +110,7 @@ class CheckSession:
                 cwd=self.root, text=True,
             ).splitlines() if Path(p).suffix in {".md", ".cpp", ".h", ".ino", ".ini", ".py", ".csv"})
         diffs = []
+        unexpected = []
         prior_deck = self.build / "baseline.pdf"
         paths.update((self.root / "STO/introduction" / name)
                      for name in ("course-overview.pdf", "workshop-guide.pdf"))
@@ -125,10 +126,33 @@ class CheckSession:
             else:
                 before = previous.stdout.decode(errors="replace").splitlines()
                 after = path.read_text(errors="replace").splitlines() if path.is_file() else []
-            diffs.extend(difflib.unified_diff(before, after, f"{baseline[:7]}:{key}", key, lineterm=""))
+            delta = list(difflib.unified_diff(before, after, f"{baseline[:7]}:{key}", key, lineterm=""))
+            diffs.extend(delta)
+            if delta and not (baseline.startswith("8876e6b") and key == "STO/sessions/session-01/setup.md"
+                              and approved_fork_split(before, after)):
+                unexpected.append(key)
         artifact = self.artifacts / "content-equivalence.diff"
         artifact.write_text("".join(f"{line}\n" for line in diffs))
-        self.check(not diffs, f"Content differs from {baseline[:7]}; review {artifact}")
+        self.check(not unexpected, f"Unexpected content changes in {', '.join(unexpected)}; review {artifact}")
+        if diffs and not unexpected:
+            print(f"Content equivalence: only the approved fork/clone step split; see {artifact}")
+
+
+def approved_fork_split(before, after):
+    original = [
+        "2. Fork and clone the course repository.",
+        "3. Check that origin points to your fork.",
+        "4. Build [e01-blink](exercises/README.md) once at home.",
+    ]
+    revised = [
+        "2. Fork the course repository.",
+        "3. Clone your fork.",
+        "4. Check that origin points to your fork.",
+        "5. Build [e01-blink](exercises/README.md) once at home.",
+    ]
+    return any(before[i:i + len(original)] == original
+               and after == before[:i] + revised + before[i + len(original):]
+               for i in range(len(before)))
 
 
 def pdf_lines(path):

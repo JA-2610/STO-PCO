@@ -15,7 +15,7 @@ criterion alongside the release review.
 - [Automatic] Reject literal Topic, Exercise and Assignment numbers in slide source.
 - [Automatic] Reject runtime theme patches in session and shared course sources.
 - [Automatic] Scan the theory source and rendered theory pages for practical terms, components tied to specific pins, and run steps.
-- [Automatic] Scan the action sources for compound actions, detached prose, linear conditional fixes, manual list counters, role-label heads and “follow Run”. Report ambiguous candidates for manual adjudication.
+- [Automatic] Scan the action sources for compound actions, detached prose, linear conditional fixes, manual list counters, role-label heads and “follow Run”. Allow one sentence immediately below an assignment file table that links to the shared photo rule. Report ambiguous candidates for manual adjudication.
 - [Automatic] Check that the generated PlatformIO and Arduino sources are byte-identical to their canonical firmware.
 - [Automatic] Build each shipped PlatformIO project.
 - [Automatic] Compile each shipped Arduino sketch with ESP32 core 2.0.11.
@@ -33,8 +33,8 @@ criterion alongside the release review.
 - [Manual] Walk through home setup from a fresh machine, a core exercise and a complete assignment using the published material alone.
 - [Manual] Check that every core student action is a single imperative step with an identifiable control, input or physical endpoint and an observable result where needed.
 - [Manual] Inspect automatic step-scan candidates, lettered substep purposes, attached expectations and recoveries, continuation numbering and the two-line limit.
-- [Manual] Match right-column figures and excerpts to generated step numbers and ensure both IDE action routes are explicit.
-- [Manual] Place each figure beside its explanation and replace duplicate figures with page references.
+- [Manual] Match figures and excerpts to generated step numbers in either column. Allow a left-column figure when the right column carries an alternative procedure. Check that both IDE action routes are explicit.
+- [Manual] Place each figure beside its explanation and use page references for repeats by default. Allow intentional reuse across parts for different purposes, such as course motivation and a topic story, or for appendix reference.
 - [Manual] Inspect figures for the circuit, label, plot-origin and spacing rules, including actual wiring, orientation, pins and both probe positions.
 - [Manual] Compare generated references, excerpts and expected output against the starter. Check multi-edit instructions for line-shift safety.
 - [Manual] Inspect slides at 110 dpi and projection size, including code, table headings, reading order and whitespace.

@@ -9,7 +9,7 @@ from check_links import markdown, nodes, read_pdf
 
 ROLE = r"Why|Prepare|Wire|Code|Do|Expect|If not|Run"
 VERB = (
-    r"add|bring|build|change|check|choose|click|close|commit|compare|connect|copy|"
+    r"add|bring|build|change|check|choose|click|clone|close|commit|compare|connect|copy|"
     r"create|delete|download|edit|enable|enter|fit|hold|include|install|keep|measure|"
     r"move|open|plug|press|pull|push|record|release|remove|replace|reset|restore|"
     r"run|save|select|set|show|start|stop|switch|take|tally|unplug|update|upload|use|verify|wire"
@@ -71,10 +71,13 @@ def markdown_steps(context, path, findings, counts):
             sections.append([])
         else:
             sections[-1].append(block)
+    assignment_checklist = path.parent.parent.name == "assignments" and path.parent.name.startswith("assignment-")
+    photo_link_seen = False
     for section in sections:
-        if not any(block["t"] == "OrderedList" for block in section):
+        kinds = {block["t"] for block in section}
+        if "OrderedList" not in kinds and not (assignment_checklist and "Table" in kinds):
             continue
-        for block in section:
+        for index, block in enumerate(section):
             if block["t"] not in {"Para", "Plain"}:
                 continue
             paragraph = text(block["c"])
@@ -83,6 +86,13 @@ def markdown_steps(context, path, findings, counts):
                 for item in block["c"]
             ):
                 continue
+            if assignment_checklist and not photo_link_seen and index and section[index - 1]["t"] == "Table":
+                targets = [link[2][0] for link in nodes(block, "Link")]
+                if (targets == ["../README.md#save-and-submit-in-your-fork"]
+                    and re.fullmatch(r"[^.!?]+\.", paragraph)
+                    and re.search(r"\bphoto\b", paragraph, re.I) and not COMPOUND.search(paragraph)):
+                    photo_link_seen = True
+                    continue
             findings.append(("prose outside list", location, paragraph))
     for _, steps in nodes(blocks, "OrderedList"):
         for step in steps:

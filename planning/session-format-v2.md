@@ -113,7 +113,8 @@ formatting with an attached “→ Expect”. Attach each “✗ If not” recov
 the step it repairs. Keep instructional prose inside Goal, steps, their Expect
 or If not lines, and the specified exercise leads and footers. Reference
 tables, figure captions and checklists retain their own formats. Label
-right-column figures and code by generated step number or range.
+figures and code by generated step number or range, whichever column they
+occupy.
 Examples: [shared step macros](../authoring/slides/session-layout.tex),
 [OS choices](../authoring/session-01/slides/tool-setup.tex),
 [student setup](../STO/sessions/session-01/setup.md).
@@ -136,7 +137,9 @@ and link to that route from submission instructions. Keep original serial log
 files. The setup photo shows only the board, breadboard and paper note with P.
 Exclude people, documents and screens, and strip location data before
 committing. Use “Upload no personal data (GDPR/DSG).” in the shared procedure.
-Repositories and student forks may contain no personal data.
+Repositories and student forks may contain no personal data. Immediately
+below an assignment file table, one sentence may link to the shared photo
+rule without repeating it.
 
 Copy the ungraded template to STO/sessions/session-NN/notebook/README.md on
 the students’ computer. Git ignores the notebook. Keep logs and plots there and
@@ -150,9 +153,13 @@ into assignment folders. Examples:
 
 ## Figures, formulas and projection
 
-Put each figure on the page that explains it. Link back to prior figures in
-place of repeating them. Use a distinct figure when the explanation needs a
-new view, annotation or dataset. Follow the
+Put each figure on the page that explains it. Link back to prior figures by
+default. A figure may intentionally recur in different parts when it serves
+a different purpose, such as course motivation and a topic story, or when
+the appendix repeats it for quick reference. A figure may sit in the left
+column when the right column carries an alternative procedure on the same
+slide. Use a distinct figure when the explanation needs a new view,
+annotation or dataset. Follow the
 [CircuitikZ rules](../AGENTS.md#circuit-spacing-and-review) and
 [equation rules](../AGENTS.md#schematic-equation-and-mcu-interface-agreement)
 for symbols, scale 0.8, spacing, labels, junctions, voltage directions, meter
