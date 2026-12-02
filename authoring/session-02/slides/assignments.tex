@@ -3,7 +3,7 @@
 \taskpage[label=submit]{How to submit}{Submit one evidence set per pair and topic by \sessiondeadline.}{
 \begin{steps}{submit}
   \item Agree on one fork for your pair.
-  \item Update it as in \CoursePage{fork-check}{Sync fork and pull}.
+  \item Update it as in \CoursePage{fork-check}{Update your fork}.
   \item Open \textbf{GitHub Settings → Emails}.
   \item Enable \textbf{Keep my email addresses private}.
   \item Set a local alias.\par
@@ -21,7 +21,8 @@
   \item Copy in the original logs.
   \item Take one photo per topic showing the board, breadboard and paper note with $P$ only.
   \item Strip location data from the photo.
-  \item Commit the required files. Upload no personal data (GDPR/DSG).
+  \item Commit the required files.
+    \expect{Upload no personal data (GDPR/DSG).}
   \item Push the commit to the agreed fork.
   \item Check the files on GitHub.
 \end{steps}
@@ -36,8 +37,9 @@
   \item Calculate \code{WINDOW} as $2^{1+(P\bmod 4)}$.
   \item Calculate \code{REPORT_MS} as $200+20P$ in \unit{\milli\second}.
   \item Predict the spread ratio $1/\sqrt{N}$.
+  \item Set the calculated \code{REPORT_MS}.
   \item Capture the three light conditions with \code{WINDOW = 1}.
-  \item Set the calculated \code{WINDOW} and \code{REPORT_MS} in separate edits.
+  \item Set the calculated \code{WINDOW}.
   \saveedit
   \deploy
   \item Capture the same three conditions.
@@ -62,7 +64,8 @@
   \item Choose H-Res for even $P$ or L-Res for odd $P$.
   \item Set \code{MODE} to \code{0x20} for H-Res or \code{0x23} for L-Res.
   \item Set \code{REPORT_MS} to $150+30P$ in \unit{\milli\second}.
-  \item Enter the LDR reference values in separate edits.
+  \item Enter the covered voltage at \code{DARK_MV}.
+  \item Enter the lit voltage at \code{LIGHT_MV}.
   \saveedit
   \deploy
   \item Record five light levels with both sensors facing the lamp.
@@ -91,7 +94,7 @@
   \item Set \code{SHOW_POSITION = false} before evidence runs.
   \saveedit
   \deploy
-  \item Start a capture for each baud setting as in \CoursePage{capture}{Serial capture}.
+  \item Capture each baud setting as in the \assignmentchecklist.
   \item Tally checksum outcomes for at least $N=20+5P$ complete sentences on the correct link.
   \item Log one UID with the SPI starter and course tag.
   \item Explain in two sentences why SPI needs CS and I2C uses addressing.

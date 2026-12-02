@@ -9,8 +9,10 @@
   \item Unplug USB.
   \item \steplabel{trimmer}Wire the trimmer as a divider.
     \begin{substeps}
-      \item Connect 3V3 to $+$ and GND to $-$ with one M–F jumper per rail.
-      \item Place outer pin 1 in E10, wiper in E15 and outer pin 3 in F15 using M–M extensions where the footprint differs.
+            \item Fit the trimmer with its three pins in separate strips.
+      \item Connect the pin 1 strip to D10 with M–M.
+      \item Connect the wiper strip to D15 with M–M.
+      \item Connect the pin 3 strip to J15 with M–M.
       \item Connect A10 to $+$ with M–M.
       \item Connect G15 to $-$ with M–M.
       \item Connect GPIO34 to B15 with M–F.
@@ -52,7 +54,10 @@
 \tutorialframe[\hypertarget{ldr-layout}{}\label{ldr-layout}]{Replace the trimmer with the light divider}{Keep the fixed resistor and capacitor on the ADC side of the removable tap.}{
 \begin{steps}{adc}
   \item Unplug USB.
-  \item Remove the trimmer and its three leads.
+  \item Remove the trimmer and its row links.
+  \item Remove the GPIO34 jumper from B15.
+  \item Remove the G15 jumper to the $-$ rail.
+  \item Remove the A10 jumper to the $+$ rail.
   \item \steplabel{ldr-wire}Wire the LDR divider.
     \begin{substeps}
       \item Connect A10 to the $+$ rail with M–M.
@@ -129,7 +134,7 @@ count and geometry in both runs. Correlated noise can reduce the benefit.
 \end{steps}
 }{
 \stepref{adc-cal}
-\excerpt{adc-index}
+\excerpt{adc-calibration}
 \medskip The reference voltages must differ. The result can exceed
 \qty{100}{\percent} or fall below \qty{0}{\percent} when a valid voltage
 lies beyond the reference points.
@@ -143,7 +148,7 @@ lies beyond the reference points.
   \item Plug in USB.
   \monitorstep
     \expect{\code{INVALID_RANGE} with missing mean, resistance and index.}
-    \ifnot{Check that the 10 kΩ resistor still connects GPIO34's row to ground.}
+    \ifnot{Check that the \qty{10}{\kilo\ohm} resistor still connects GPIO34's row to ground.}
   \capturestep
   \item Unplug USB.
   \item Reconnect E15 to F15.
@@ -151,7 +156,7 @@ lies beyond the reference points.
 }{
 \stepref{adc-fault}
 \CoursePage{ldr-layout}{LDR divider and tap jumper}\par\medskip
-The 10 kΩ resistor is still on the ADC side. The capacitor drains
+The \qty{10}{\kilo\ohm} resistor is still on the ADC side. The capacitor drains
 through it after the LDR is disconnected. Other circuit faults may still
 give a plausible voltage.
 }{Log shows the invalid flag.}{Keep the fault capture.}
@@ -159,6 +164,7 @@ give a plausible voltage.
 \subsection[Explore · Light step]{Explore · Plot a light step}
 \tutorialframe{\optionalstep\ Plot a light step}{Compare response with single samples and a rolling average.}{
 \begin{steps}{adc}
+  \item Use \code{REPORT_MS = 20} for both runs.
   \item Capture a light step at \code{WINDOW = 1} using \CoursePage{capture}{Serial capture}.
   \item Capture a matching step at \code{WINDOW = 16}.
   \item Open the \studentfile{resources/README.md\#plot-a-light-step}{light-step plotting steps}.

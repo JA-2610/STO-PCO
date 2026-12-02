@@ -12,6 +12,7 @@ references = {
         "adc-report": ("constexpr unsigned REPORT_MS =", 0),
         "adc-supply": ("constexpr float SUPPLY_MV =", 0),
         "adc-dark": ("constexpr float DARK_MV =", 0),
+        "adc-calibration": ("constexpr float DARK_MV =", 2),
         "adc-light": ("constexpr float LIGHT_MV =", 0),
         "adc-read": ("const unsigned raw =", 3),
         "adc-index": ("const float mean = sum", 3),

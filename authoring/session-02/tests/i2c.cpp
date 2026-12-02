@@ -8,6 +8,9 @@ int main() {
     clockMs = 680;
     loop();
     clockMs = 1000;
+    Wire.moduleAddress = 0x5C;
+    loop();
+    clockMs = 1500;
     Wire.connected = false;
     loop();
 }

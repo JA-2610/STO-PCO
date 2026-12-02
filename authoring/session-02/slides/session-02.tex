@@ -3,6 +3,7 @@
 \input{course-metadata}
 \input{course-repository}
 \input{session-layout}
+\usepackage{wasysym}
 \input{session-metadata}
 \input{laws}
 \input{figures/session-02-theory}
@@ -15,12 +16,13 @@
 \def\insertlecturepartnumbername{Session}
 \def\insertlecturehead{Session \SessionNumber}
 \def\fhfootlineright{\insertpagenumber/\insertdocumentendpage\hspace*{2ex}}
-\newcommand{\optionalstep}{\texorpdfstring{\ensuremath{\odot}}{\unichar{9728}}}
+\newcommand{\optionalstep}{\texorpdfstring{\sun}{\unichar{9728}}}
 \newcommand{\SessionIndexNumber}[1]{\ifnum#1=\SessionNumber\relax
   \CourseTarget{session:sto-session-02}{\textbf{#1}}\else #1\fi}
 \newcommand{\sourceline}[1]{\csname s02-line-#1\endcsname}
 \newcommand{\sourcerange}[1]{\sourceline{#1}–\csname s02-last-#1\endcsname}
-\newcommand{\excerpt}[1]{\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
+\newcounter{codereference}
+\newcommand{\excerpt}[1]{\refstepcounter{codereference}\renewcommand{\theHFancyVerbLine}{s02.\arabic{codereference}.\arabic{FancyVerbLine}}\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
 \newcommand{\studentfile}[2]{\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/#1}{#2}}
 \newcommand{\sproject}[1]{\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/exercises/#1}{\code{#1}}}
 \newcommand{\setupref}[2]{\studentfile{setup.md\##1}{#2}}
@@ -46,8 +48,8 @@
 \taskpage{Today \& how we work}{Use evidence to answer “Can we trust this reading?”}{
 \begin{steps}{today}
   \item Complete the \CoursePage{home-checklist}{home checklist}.
-  \item Predict what each example in \CoursePage{theory-start}{theory} should report.
-  \item Open \CoursePage{bench-start}{Before you start} after the break.
+  \item Predict what each example in \CoursePage{adc-theory}{theory} should report.
+  \item Open \CoursePage{bench}{bench setup} after the break.
   \item Copy the \studentfile{notebook-template.md}{notebook template} to \code{STO/sessions/session-02/notebook/README.md}.
   \item Swap builder and coder during each exercise.
     \expect{The builder checks wiring. The coder edits and uploads.}

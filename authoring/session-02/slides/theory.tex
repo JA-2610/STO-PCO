@@ -1,6 +1,6 @@
 \part[Theory]{Topics in Theory}
 \withsectionpage
-hypertarget{theory-start}{}
+
 \topic{adc}{How good is this number? – Turn ADC counts into a trustworthy quantity}
 \subsection[Problem · Disagreeing readings]{Problem · Two greenhouse stations disagree}
 \storyframe{How good is this number?}
@@ -18,8 +18,7 @@ hypertarget{theory-start}{}
       \adclaw
       An ideal \qty{3.3}{\volt} span at 12 bits has 4096 slots and a
       \qty{0.806}{\milli\volt\per\countunit} step. The ESP32 applies a calibrated
-      voltage conversion using factory data when present. The span above
-      describes the ideal model.\par\medskip
+      voltage conversion using factory data when present. The span above describes the ideal model.\par\medskip
       \textbf{Resolution} is the size of one step. The exercise uses
       \qty{200}{\milli\volt} to \qty{2400}{\milli\volt}; the
       \sone{56}{clipping example} shows why we compare with a meter.
@@ -38,7 +37,7 @@ hypertarget{theory-start}{}
       \lightlaw
       \centering\LDRCurve\par
       \raggedright Illustrative log–log model, $\gamma=1$.
-      With \qty{40}{\kilo\ohm} dark and \qty{2.5}{\kilo\ohm} bright,
+      With \qty{25}{\kilo\ohm} dark and \qty{4}{\kilo\ohm} bright,
       the geometric mean is \qty{10}{\kilo\ohm}.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
@@ -55,7 +54,7 @@ hypertarget{theory-start}{}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright\large
       \begin{block}{In hardware}
-        Use \qty{10}{\kilo\ohm} and \qty{100}{\nano\farad} across the tap and return.
+        Use a \qty{10}{\kilo\ohm} lower resistor and a \qty{100}{\nano\farad} capacitor across it.
         At \qty{3.30}{\volt} supply and \qty{1.10}{\volt} at the tap,
         the \CoursePage{adc-theory}{divider law} gives \qty{20.0}{\kilo\ohm}.
         The capacitor helps filter fast voltage variations.
@@ -93,7 +92,7 @@ hypertarget{theory-start}{}
       \IICEquivalent\par\smallskip
       Model of either line. Each closing switch sinks current to the return.
     \end{column}
-    \begin{column}{.48\textwidth}\raggedright
+    \begin{column}{.50\textwidth}\raggedright
       \IICTransaction\par\smallskip
       Illustrative transaction. A START is SDA falling while SCL is HIGH.
       A STOP is SDA rising while SCL is HIGH.\par\medskip

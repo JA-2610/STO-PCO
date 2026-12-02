@@ -17,6 +17,7 @@ checking actual stock, markings and variants.
 | RC522 with course tag or fob | Q | Check inventories 081/082 and verify the tag with the module. |
 | GT-U7 GPS and matching antenna | Q each | Confirm breakout revision, antenna connection, supply and 3.3 V TX level. |
 | M–F jumpers | 12 per pair | Reuse and top up the Session 1 kit. |
+| F–F jumpers | 5 per pair | Connect the two header pins on the SPI and GPS fixtures. |
 | M–M jumpers | 10 per pair | Reuse and top up the Session 1 kit. |
 | Two-channel oscilloscope with passive probes | 1 shared station | Prepare I2C rise time, SPI CS/SCK and UART timing views. |
 

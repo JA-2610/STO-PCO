@@ -24,4 +24,13 @@ int main() {
         }
     }
     assert(checksumOK(captured));
+    showPosition(captured);
+    constexpr char fixed[] = "$GPRMC,000000.00,A,4800.0000,N,01400.0000,E,0.0,0.0,010100,,,A*57\r\n";
+    for (const char ch : fixed) {
+        if (ch != '\0') {
+            captured.ingest(ch);
+        }
+    }
+    assert(checksumOK(captured));
+    showPosition(captured);
 }

@@ -66,3 +66,4 @@ Hardware checks above are rehearsal items.
 - [NXP MFRC522 datasheet](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)
 - [MFRC522 1.4.12](https://github.com/miguelbalboa/rfid/tree/1.4.12)
 - [Goouuu Tech GT-U7 module sheet](https://images-na.ssl-images-amazon.com/images/I/91tuvtrO2jL.pdf)
+- [u-blox 6 protocol specification, NMEA RMC](https://content.u-blox.com/sites/default/files/products/documents/u-blox6_ReceiverDescrProtSpec_%28GPS.G6-SW-10018%29_Public.pdf#page=75)

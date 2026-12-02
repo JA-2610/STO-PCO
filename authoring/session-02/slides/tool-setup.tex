@@ -2,7 +2,7 @@
 \section{Home checklist}
 \taskpage[label=home-checklist]{Check your tools at home}{Build once before class so the first bench run can start with a known toolchain.}{
 \begin{steps}{home}
-  \item Install tools as in \CoursePage{home-install}{Tool installation} if you need them.
+  \item Install tools as in \setupref{install-and-check-your-tools}{Tool installation} if you need them.
   \item Install \CoursePage{home-library}{MFRC522 for Arduino IDE} on the Arduino route.
   \item Fork the course repository if you need a fork.
   \item Clone your own fork if you need a clone.
@@ -15,33 +15,13 @@
   \item Open \sproject{e05-adc} as in your IDE workflow.
   \buildstep
     \expect{The build succeeds with the ESP32 disconnected.}
+  \item Install \sone{11}{Python 3} for the optional plot.
   \item Pack the \CoursePage{kit}{pair kit}.
   \item Pack the USB-C data cable.
   \item Bring the kit to class.
 \end{steps}
 }
 \section{Tools and the reader library}
-\taskpage[label=home-install]{Install or verify your tools}{Get one supported development toolchain, Git and optional plotting tools.}{
-\begin{steps}{install}
-  \item Install \sone{10}{PlatformIO in VS Code} on the main route.
-  \item Install \sone{13}{Arduino IDE and ESP32 support} on the alternative route.
-  \item Select ESP32 core version \code{2.0.11} in Boards Manager on that route.
-  \item Install Git from the \setupref{install-and-check-your-tools}{installation guide}.
-  \item Install \sone{11}{Python 3} for the optional plot script.
-  \item \optionalstep\ Set up \sone{12}{PlatformIO CLI} for terminal builds.
-\end{steps}
-}{
-\begin{steps}{install}
-  \item Open the ant icon in VS Code on the PlatformIO route.
-    \expect{PlatformIO Home opens.}
-  \item Check Git in a terminal.
-    \par\code{git --version}
-    \expect{The Git version appears.}
-  \item Check Python for the optional plot.
-    \par\code{python3 --version}
-    \expect{Python 3 appears. Use \code{py --version} on Windows.}
-\end{steps}
-}
 \taskpage[label=home-library]{Install the Arduino reader library}{Use the same RC522 driver release in both IDEs.}{
 \begin{steps}{library}
   \item Open Arduino IDE's Library Manager with its sidebar icon.

@@ -4,21 +4,27 @@
   The \CoursePage{exemplary-links}{badge and GPS example} gave each link its
   own check. Here you read a course tag and identify corrupt or stale GPS data.\par
   \classwork{Run both starters and test each link.}{\sproject{e07-spi}, \sproject{e07-uart}}{View the wires at the scope station.}}
-\tutorialframe[\hypertarget{exercise:links}{}\linklead][.5]{Wire the badge reader}{Power the RC522 from 3V3 only. Its SDA label is chip select in SPI mode.}{
+\tutorialframe[\hypertarget{exercise:links}{}\hypertarget{spi-scope-ref}{}\label{spi-scope-ref}\linklead][.5]{Wire the badge reader}{Power the RC522 from 3V3 only. Its SDA label is chip select in SPI mode.}{
 \begin{steps}{links}
   \item Unplug USB.
+  \item Clear the sensor leads from the breadboard.
+  \item Confirm the rails as in \CoursePage{bench}{Prepare the bench}.
   \item \steplabel{spi-wire}Connect the reader beside the breadboard.
     \begin{substeps}
-      \item Use M–F leads from RC522 3.3V to $+$ and GND to $-$.
-      \item Use F–F jumpers from SCK to GPIO18, MISO to GPIO19 and MOSI to GPIO23.
-      \item Use F–F jumpers from SDA to GPIO5 and RST to GPIO27.
+      \item Connect RC522 3.3V to $+$ with M–F.
+      \item Connect RC522 GND to $-$ with M–F.
+      \item Connect RC522 SCK to GPIO18 with F–F.
+      \item Connect RC522 MISO to GPIO19 with F–F.
+      \item Connect RC522 MOSI to GPIO23 with F–F.
+      \item Connect RC522 SDA to GPIO5 with F–F.
+      \item Connect RC522 RST to GPIO27 with F–F.
     \end{substeps}
   \item Plug in USB.
 \end{steps}
 }{
 \stepref{spi-wire}
 \centering\SPIModule\par\smallskip
-\ModuleBread{RC522}{3.3V to $+$\\GND to $-$}
+\RailBread{RC522}{RC522 3.3V to $+$}
 }{3V3 and CS checked.}{Note the reader labels.}
 
 \subsection[Code · Read the badge]{Code · Read VersionReg and UID}
@@ -35,7 +41,7 @@
 \end{steps}
 }{
 \stepref{spi-read}
-\excerpt{spi-version}
+\excerpt{spi-cs}
 \medskip
 UID is a tag identifier. The register proves the link reaches the reader.
 The tag record shows the reader completed a radio exchange.
@@ -61,23 +67,8 @@ The wired select stays at GPIO5. The RC522 releases MISO when it is
 unselected. An ESP32 pull-down defines the controller's idle MISO level.
 }{Correct chip select restored.}{Record both version values.}
 
-\tutorialframe{\optionalstep\ Watch CS and SCK}{Confirm that the clock burst occurs inside the select pulse.}{
-\begin{steps}{links}
-  \item Clip scope ground to the $-$ rail.
-  \item Put CH1 on GPIO5 (CS).
-  \item Put CH2 on GPIO18 (SCK).
-  \item Trigger on the falling edge of CH1.
-  \item Count SCK pulses during one VersionReg read.
-    \expect{Eight address clocks and eight reply clocks within active-low CS.}
-\end{steps}
-}{
-\CoursePage{spi-theory}{Mode 0 register timing}\par\medskip
-Tag polling may add other pulses. Capture the periodic version read
-with the tag away from the sensor.
-}{Two traces share one time axis.}{Record what CS goes low for.}
-
 \subsection[Electronics · UART]{Electronics · Connect the GPS receiver or loopback}
-\tutorialframe[ ][.5]{Connect GT-U7}{Receive the GPS transmit signal on one board. Use the rail marked on your issued module.}{
+\tutorialframe[][.5]{Connect GT-U7}{Receive the GPS transmit signal on one board. Use the rail marked on your issued module.}{
 \begin{steps}{links}
   \item Unplug USB.
   \item Disconnect the RC522.
@@ -95,7 +86,7 @@ with the tag away from the sensor.
 }{
 \stepref{gps-wire}
 \centering\GPSModule\par\smallskip
-\ModuleBread{GT-U7\\Antenna fitted}{TXD to GPIO26\\GND to $-$}
+\RailBread{GT-U7}{VCC to the labelled rail}
 \par\smallskip Leave RXD unconnected.
 }{TXD goes to RX.}{Record the rail from the label.}
 
@@ -116,7 +107,7 @@ with the tag away from the sensor.
 }{
 \stepref{loopwire}
 \centering\LoopbackCircuit\par\smallskip
-\ModuleBread{Loopback}{A25: TX\\B25: RX}
+\LoopBread
 }{One TX and one RX.}{Record LOOPBACK as the source.}
 
 \subsection[Code · Check NMEA]{Code · Check sentences, wrong baud and staleness}
@@ -124,6 +115,7 @@ with the tag away from the sensor.
 \begin{steps}{links}
   \item Open \sproject{e07-uart}.
   \item Check \code{LOOPBACK} for your wiring.
+  \item Check \code{SHOW_POSITION = false} before capturing evidence.
   \item \steplabel{uart-read}Predict whether a GPS with no fix can still send a sentence.
   \deploy
     \expect{\code{CHECKSUM_OK}, its type and \code{chars}, with a rising OK count.}
@@ -133,9 +125,12 @@ with the tag away from the sensor.
 }{
 \stepref{uart-read}
 \excerpt{uart-loop}
-\medskip Position can be displayed locally in a separate run. Set
-\code{SHOW_POSITION = true} at line \sourceline{uart-position}, save and
-upload for that run. Use the default \code{false} for assignment captures.
+\medskip \begin{steps}{position}
+  \item \optionalstep\ Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}, for a separate local GPS run.
+  \saveedit
+  \deploy
+    \expect{RMC gives latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
+\end{steps}
 }{Valid lines at the right baud.}{Save source, length and counts.}
 
 \tutorialframe{Try a mismatched receive baud}{Show the difference between arriving bytes and a valid sentence.}{
@@ -159,6 +154,7 @@ sentence boundaries. At the wrong baud it may never see a complete candidate.
 \tutorialframe{Restore baud and test a stale link}{Check that the program marks a silent transmitter after a timeout.}{
 \begin{steps}{links}
   \item Restore \code{RX_BAUD = 9600}.
+  \item Restore \code{SHOW_POSITION = false} for evidence.
   \saveedit
   \deploy
     \expect{\code{CHECKSUM_OK} returns.}
@@ -181,8 +177,8 @@ sentence boundaries. At the wrong baud it may never see a complete candidate.
 \end{steps}
 }{Silent link is flagged.}{Save status and recovery.}
 
-\subsection[Explore · UART timing]{Explore · Measure a UART frame}
-\tutorialframe{\optionalstep\ Measure one UART frame}{Check the bit time on GPS TXD or loopback TX.}{
+\subsection[Explore · Link timing]{Explore · Check SPI and UART timing}
+\tutorialframe{\optionalstep\ Check SPI and UART timing}{Check the UART bit time and the SPI clock burst at the shared scope station.}{
 \begin{steps}{links}
   \item Clip the scope ground to the $-$ rail.
   \item Place CH1 at GPIO26 with the transmitter connected.
@@ -192,9 +188,15 @@ sentence boundaries. At the wrong baud it may never see a complete candidate.
     \expect{About \qty{104}{\micro\second} per bit at \qty{9600}{\baud}.}
 \end{steps}
 }{
-\CoursePage{uart-theory}{Example UART frame}\par\medskip
-An edge spacing can span several equal bits. Use the shortest verified
-cell spacing or divide a known multi-bit span.
+\begin{steps}{links}
+  \item Restore the \CoursePage{spi-scope-ref}{RC522 setup} for SPI timing.
+  \item Clip scope ground to the $-$ rail.
+  \item Put CH1 on GPIO5 (CS).
+  \item Put CH2 on GPIO18 (SCK).
+  \item Trigger on the falling edge of CH1.
+  \item Count SCK pulses during one VersionReg read.
+    \expect{Eight address clocks and eight reply clocks within active-low CS.}
+\end{steps}
 }{Time scale and bit width.}{Record the channel and cursors.}
 
 \subsection[Learned · Choose your link]{Learned · Choose and verify a link}

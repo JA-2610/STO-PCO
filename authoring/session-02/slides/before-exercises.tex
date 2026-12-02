@@ -1,20 +1,8 @@
 \section{Before you start}
 \subsection[Open and run]{Open, build, upload and monitor}
-\taskpage[label=bench-start]{Start each block from its own project}{Use the same firmware in either IDE and keep your notes local.}{
-\begin{steps}{bench-start}
-  \item Open the \studentfile{exercises/README.md}{starter index}.
-  \item Choose your block's starter.
-  \item Copy the \studentfile{notebook-template.md}{notebook template} to \code{STO/sessions/session-02/notebook/README.md}.
-\end{steps}
-}{
-\begin{steps}{bench-start}
-  \item Pull current files as in \CoursePage{fork-check}{Update your fork} if needed.
-  \item Use \CoursePage{pio-workflow}{VS Code}, \CoursePage{arduino-workflow}{Arduino IDE} or \CoursePage{cli-workflow}{optional CLI}.
-  \item Save captures inside the ignored notebook folder.
-\end{steps}
-}
 \taskpage[label=pio-workflow]{Open and run in PlatformIO for VS Code}{Build without the board first, then connect it for upload.}{
 \begin{steps}{pio}
+  \item Open the \studentfile{exercises/README.md}{starter index}.
   \item Choose \textbf{File → Open Folder}.
   \item Select the starter folder containing \code{platformio.ini}.
   \item Open \code{src/main.cpp}.
@@ -86,12 +74,14 @@
   \item Check the $-$ rail end-to-end with the continuity meter.
     \ifnot{Use one continuous rail segment for each supply.}
   \item Find the pins in the \CoursePage{pinout}{board pinout}.
+  \item Connect ESP32 3V3 to the $+$ rail with M–F.
+  \item Connect ESP32 GND to the $-$ rail with M–F.
 \end{steps}
 }{
 \stepref{bench-layout}
 \SessionBench\par
 \smallskip
-\begin{tabular}{@{}lL{7.5cm}@{}}
+\begin{tabular}{@{}lL{5.6cm}@{}}
   \textbf{Signal} & \textbf{ESP32 pin}\\\hline
   ADC tap & GPIO34\\
   SDA / SCL & GPIO21 / GPIO22\\

@@ -4,6 +4,7 @@
 struct MockWire {
     bool connected = true;
     unsigned address = 0;
+    unsigned moduleAddress = 0x23;
     unsigned byteIndex = 0;
 
     void begin(int, int, int) {
@@ -16,7 +17,7 @@ struct MockWire {
     void write(unsigned) {
     }
     int endTransmission() {
-        return connected && address == 0x23 ? 0 : 2;
+        return connected && address == moduleAddress ? 0 : 2;
     }
     int requestFrom(uint8_t, uint8_t count) {
         byteIndex = 0;

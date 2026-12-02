@@ -7,28 +7,31 @@
 \tutorialframe[\hypertarget{exercise:i2c}{}\iiclead][.50]{Connect GY-302}{Hold ADDR low so the sensor answers at \code{0x23}.}{
 \begin{steps}{iic}
   \item Unplug USB.
-  \item Set up the LDR as in \CoursePage{ldr-layout}{the divider layout}.
+  \item Set up the rails as in \CoursePage{bench}{Prepare the bench}.
+  \item Wire the LDR as in \CoursePage{ldr-layout}{the divider layout}.
   \item \steplabel{gy-wire}Wire the GY-302 beside the breadboard.
     \begin{substeps}
       \item Connect GY-302 VCC to $+$ with M–F.
       \item Connect GY-302 GND to $-$ with M–F.
       \item Connect GY-302 ADDR to $-$ with M–F.
-      \item Connect SDA to A25 and SCL to F25 with one M–F lead each.
-      \item Connect GPIO21 to B25 and GPIO22 to G25 with one M–F lead each.
+      \item Connect GY-302 SDA to A25 with M–F.
+      \item Connect GY-302 SCL to F25 with M–F.
+      \item Connect GPIO21 to B25 with M–F.
+      \item Connect GPIO22 to G25 with M–F.
     \end{substeps}
 \end{steps}
 }{
 \stepref{gy-wire}
 \centering\IICModule\par\smallskip
-\ModuleBread{GY-302\\ADDR to $-$}{A25 / B25: SDA\\F25 / G25: SCL}
+\IICBread
 }{ADDR is on GND.}{Mark the two signal rows.}
 
 \tutorialframe{Check pull-ups and idle voltage}{Verify that the released lines reach the logic supply.}{
 \begin{steps}{iic}
   \item Check the issued GY-302 label for built-in pull-ups.
     \ifnot{Use the following two positions only on a module without pull-ups.}
-  \item Fit \qty{4.7}{\kilo\ohm} from C25 to the $+$ rail if absent.
-  \item Fit \qty{4.7}{\kilo\ohm} from H25 to the $+$ rail if absent.
+  \item For a module without pull-ups, fit \qty{4.7}{\kilo\ohm} from C25 to $+$.
+  \item For that module, fit \qty{4.7}{\kilo\ohm} from H25 to $+$.
   \item Plug in USB.
   \item Set the meter to DC voltage.
   \item Measure released SDA.
@@ -95,7 +98,7 @@ cut the conversion wait.
 \begin{steps}{iic}
   \item Put both sensors side by side facing the same lamp.
   \item Predict the direction each reading takes when the lamp moves closer.
-  \item Record settled \code{lux} and \code{index_pct} at the first distance.
+  \item \steplabel{iic-three}Record settled \code{lux} and \code{index_pct} at the first distance.
   \item Move the lamp closer.
   \item Record the second pair of values.
   \item Move the lamp closer again.
@@ -104,6 +107,7 @@ cut the conversion wait.
     \ifnot{Check the LDR tap voltage and align the sensors under the lamp.}
 \end{steps}
 }{
+\stepref{iic-three}
 \excerpt{i2c-dark}
 \medskip These are illustrative calibration values. Use your own covered
 and lit mV for the assignment. Record both units. Agreement in direction
