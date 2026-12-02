@@ -263,10 +263,10 @@ links now lead from the session README to the same reviewed board/circuit assets
 | 18 | Open-drain SDA circuit, two states | 7 per panel. Four SDA branches and three ground branches. |
 | 24 | SPI multi-device profile | 6. Intermediate taps on the three shared signals. |
 | 25 | UART links | 0. The crossings are separate TX/RX paths. |
-| 33 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
-| 37 | Trimmer with voltmeter | 2. Wiper and meter return. |
-| 44, 54, 57 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
-| 58 | UART loopback schematic | 0. One signal line between two terminals. |
+| 34 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
+| 38 | Trimmer with voltmeter | 2. Wiper and meter return. |
+| 45, 55, 58 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
+| 59 | UART loopback schematic | 0. One signal line between two terminals. |
 
 Board layout drawings use breadboard holes and strip marks. They remain distinct
 from schematic junction dots.

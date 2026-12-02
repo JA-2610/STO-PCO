@@ -154,7 +154,7 @@ Use \code{LOOPBACK = false} on the GPS route and keep
 \end{steps}
 }{
 \stepref{uart-bad}
-\CoursePage{link-theory}{UART timing and checksum}\par\medskip
+\CoursePage{uart-timing}{UART timing and checksum}\par\medskip
 The sender stays at \qty{9600}{\baud}. \code{junk} counts received
 bytes outside complete checksum-valid sentences. \code{fail} counts
 rejected complete candidates; it can stay at zero at the wrong baud.
@@ -176,7 +176,7 @@ rejected complete candidates; it can stay at zero at the wrong baud.
 \end{steps}
 }{
 \stepref{lose-tx}
-\CoursePage{link-theory}{Start and stop levels}\par\medskip
+\CoursePage{uart-timing}{Start and stop levels}\par\medskip
 \begin{steps}{links-options}
   \item Unplug USB.
   \item Reconnect TXD to GPIO26 or GPIO25 to A25.

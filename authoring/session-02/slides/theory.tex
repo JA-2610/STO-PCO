@@ -111,13 +111,14 @@
 \subsection[Theory · Address and lux]{Theory · Address, acknowledgement and conversion}
 \begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
   \centering\IICTransaction\par\medskip
-  \raggedright\textbf{Illustrative transaction.}
-  A START is SDA falling while SCL is HIGH.
-  A STOP is SDA rising while SCL is HIGH.\par\medskip
-  The seven-bit address and a read/write bit come first.
-  On the ninth clock the receiver pulls SDA LOW for ACK.
-  Released SDA is NACK. The controller ends a read with NACK after the last byte.
-  See how a device releases the line in the \CoursePage{i2c-open-drain}{SDA model}.
+  \raggedright\textbf{Illustrative BH1750 read at \qty{100}{\kilo\hertz}.}
+  The greenhouse controller asks the light sensor for its result.
+  The receiver reads SDA while SCL is HIGH. START and STOP are the falling and rising SDA edges during SCL HIGH.
+  Upper levels are HIGH (1), lower levels are LOW (0).\par\medskip
+  The BH1750 at \code{0x23} acknowledges by pulling SDA LOW on the ninth clock.
+  It sends \code{0x02} and \code{0x58}, giving 600 counts or \qty{500}{\luxunit}.
+  The controller ACKs the first data byte and leaves SDA HIGH for NACK after the second.
+  It then sends STOP. See the \CoursePage{i2c-open-drain}{SDA model}.
 \end{frame}
 \begin{frame}[label=i2c-limits]{Rise time, current and conversion time}
   \begin{columns}[T,onlytextwidth]
@@ -174,27 +175,41 @@
   {\LinkStory\par\smallskip Illustrative failures on two different links.}
 \SPIProfile
 \UARTProfile
-\subsection[Theory · Register reads and framing]{Theory · Register reads, framing and checksum}
-\begin{frame}[label=link-theory]{Read a register and check a serial character}
+\subsection[Theory · SPI timing]{Theory · SPI timing and register reads}
+\begin{frame}[label=link-theory]{SPI timing · Read the RC522 version}
+  \centering\SPITiming\par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\textwidth}\raggedright
+      \spilaw
+      VersionReg \code{0x37} shifts to \code{0x6E}.\newline
+      Set the read bit to get \code{0xEE}.
+    \end{column}
+    \begin{column}{.50\textwidth}\raggedright
+      \textbf{Illustrative mode 0, \qty{4}{\mega\hertz}.}
+      Upper levels are HIGH and lower levels are LOW.
+      SCK idles LOW. Dashed guides mark the rising edges where both sides sample.\par\smallskip
+      With CS LOW, MOSI sends \code{0xEE} and then \code{0x00}, most significant bit first.
+      On the second byte the controller clocks out zeros while receiving the example
+      reply \code{0x92} on MISO.
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Theory · UART timing]{Theory · UART framing, timing and checksum}
+\begin{frame}[label=uart-timing]{UART timing · Receive the first NMEA character}
+  \centering\UARTTiming\par\medskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright
-      \spilaw
-      For VersionReg, shifting \code{0x37} gives \code{0x6E}.
-      Setting the read bit gives \code{0xEE}.\par\smallskip
-      \SPITiming\par\smallskip
-      Illustrative mode 0 trace. SCK idles LOW and receivers sample rising
-      edges. The reader replies in the second byte while the controller
-      sends a dummy byte.
-    \end{column}
-    \begin{column}{.49\textwidth}\raggedright
       \uartlaw
-      \UARTTiming\par\smallskip
-      Illustrative frame at \qty{9600}{\baud}. One bit takes
-      \qty{104.17}{\micro\second} and 40 characters take \qty{41.67}{\milli\second}.
-      8N1 uses eight data bits, no parity and one stop bit.
+      \textbf{Illustrative \qty{9600}{\baud}, 8N1.} TX idles HIGH.
+      The falling start edge sets the receiver's timing.
+      Dashed guides mark ideal sample centres.
+      The frame uses eight data bits, no parity and a HIGH stop bit.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
       \nmealaw
-      The GPS can send NMEA while seeking a fix. Check freshness and
-      position validity separately from the checksum.
+      The frame carries \texttt{\$} (\code{0x24}). Forty characters take
+      \qty{41.67}{\milli\second} without gaps. The GPS can send a sentence while
+      seeking a fix. Check freshness and position validity separately from the checksum.
     \end{column}
   \end{columns}
 \end{frame}
@@ -244,7 +259,7 @@
         Put the BH1750 on \CoursePage{i2c-theory}{addressed I2C}.
         Give each badge reader its own \CoursePage{link-theory}{SPI select}.
         Connect the buoy's GPS transmitter to the
-        \CoursePage{link-theory}{UART receiver} at \qty{9600}{\baud}, 8N1.
+        \CoursePage{uart-timing}{UART receiver} at \qty{9600}{\baud}, 8N1.
       \end{block}
     \end{column}
     \begin{column}{.48\textwidth}\raggedright\large

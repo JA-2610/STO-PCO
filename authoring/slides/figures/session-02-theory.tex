@@ -57,14 +57,46 @@
   \node[ground] at (10.5,0) {};
   \node[circ,color=black] at (10.5,0) {};
 \end{circuitikz}}
+\newcommand{\TimingBits}[6]{%
+  % Colour, first bit boundary, LOW level, level difference, value label row, bits.
+  \foreach \bit [count=\index from 0,remember=\bit as \previous (initially 0)] in {#6}{
+    \ifnum\index>0\relax
+      \draw[thick,#1] ({#2+\index},{#3+#4*\previous}) -- ({#2+\index},{#3+#4*\bit});
+    \fi
+    \draw[thick,#1] ({#2+\index},{#3+#4*\bit}) -- ++(1,0);
+    \node at ({#2+\index+.5},#5) {\bit};}}
 \newcommand{\IICTransaction}{%
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \foreach \x/\w/\txt in {0/1/Start,1/2.5/Address,3.5/1/R/W,4.5/1/ACK,5.5/1.8/Data,7.3/1/Stop}{
-    \draw[fill=blue!8] (\x,0) rectangle ++(\w,.85)
-       node[midway] {\txt};}
-  \node[above,align=center] at (2.25,1.02) {7 bits};
-  \node[above,align=center] at (5,1.02) {9th clock};
-  \node[below,align=center] at (6.4,-.14) {8 bits + ACK/NACK};
+\begin{tikzpicture}[x=.65cm,y=.74cm]
+  \foreach \boundary in {1,10,19,28}{
+    \draw[densely dotted,black!55] (\boundary,.52)--(\boundary,4.0);}
+  \foreach \x/\title in {
+      5.5/{Controller sends address \code{0x23} + read},
+      14.5/{BH1750 sends high byte \code{0x02}},
+      23.5/{BH1750 sends low byte \code{0x58}}}{
+    \node at (\x,4.3) {\title};}
+  \node[left] at (0,3.25) {SCL};
+  \node[left,course-link-blue] at (0,1.66) {SDA};
+  \draw[thick] (0,3.55)--(.76,3.55)--(.76,2.95)--(1,2.95);
+  \foreach \slot in {1,...,27}{
+    \draw[thick] (\slot,2.95)--++(.25,0)--++(0,.60)--++(.5,0)--++(0,-.60)--++(.25,0);}
+  \draw[thick] (28,2.95)--(28.34,2.95)--(28.34,3.55)--(29.35,3.55);
+  \draw[thick,course-link-blue] (0,1.96)--(.36,1.96)--(.36,1.36)--(1,1.36);
+  \TimingBits{course-link-blue}{1}{1.36}{.60}{1.00}{
+    0,1,0,0,0,1,1,1,0,
+    0,0,0,0,0,0,1,0,0,
+    0,1,0,1,1,0,0,0,1}
+  \draw[thick,course-link-blue]
+    (28,1.96)--(28.14,1.96)--(28.14,1.36)--(28.78,1.36)--(28.78,1.96)--(29.35,1.96);
+  \foreach \x/\labeltext in {.36/START,8.5/{R/W},28.78/STOP}{
+    \node at (\x,.60) {\labeltext};}
+  \foreach \x/\reply in {9.25/ACK,18.25/ACK,27.25/NACK}{
+    \draw[densely dashed,black!65] (\x,2.11)--(\x,2.92);
+    \node[fill=white,inner sep=1pt] at (\x,2.48) {\reply};}
+  \draw[->] (0,.12)--(29.35,.12) node[right] {$t$};
+  \foreach \x in {1,28}{\draw (\x,.20)--(\x,.04);}
+  \node[below] at (1,.12) {\qty{0}{\micro\second}};
+  \node[below] at (14.5,.12) {SCL period \qty{10}{\micro\second}};
+  \node[below] at (28,.12) {\qty{270}{\micro\second}};
 \end{tikzpicture}}
 \newcommand{\LinkStory}{%
 \begin{tikzpicture}
@@ -77,32 +109,56 @@
   \node[anchor=west,font=\ttfamily] at (.3,.47) {?\%!\#??};
 \end{tikzpicture}}
 \newcommand{\SPITiming}{%
-\begin{tikzpicture}[x=.84cm,y=.73cm]
-  \node[left] at (0,3.25) {CS};
-  \node[left] at (0,2.1) {SCK};
-  \node[left] at (0,1.08) {MOSI};
-  \draw[thick] (0,3.6)--(.45,3.6)--(.45,3)--(9.2,3)--(9.2,3.6)--(9.65,3.6);
-  \draw[thick] (0,1.9)--(.62,1.9);
-  \foreach \x in {.62,1.16,1.70,2.24,2.78,3.32,3.86,4.4,4.94,5.48,6.02,6.56,7.1,7.64,8.18,8.72}{
-    \draw[thick] (\x,1.9) -- ++(0,.52)-- ++(.26,0)-- ++(0,-.52)-- ++(.28,0);}
-  \draw[fill=blue!8] (.55,.75) rectangle (4.81,1.38) node[midway]{\code{0xEE}};
-  \draw[fill=blue!8] (4.85,.75) rectangle (9.1,1.38) node[midway]{dummy byte};
-  \draw[->] (0,.25)--(9.4,.25) node[right] {$t$};
-  \node[below] at (2.7,.24) {8 clocks};
-  \node[below] at (7,.24) {8 clocks};
+\begin{tikzpicture}[x=1.10cm,y=.55cm]
+  \foreach \boundary in {.75,8.75,16.75}{
+    \draw[densely dotted,black!55] (\boundary,.75)--(\boundary,7.35);}
+  \node at (4.75,7.65) {8 clocks · read address};
+  \node at (12.75,7.65) {8 clocks · register reply};
+  \node[left] at (0,6.6) {CS};
+  \node[left] at (0,5.25) {SCK};
+  \node[left,course-link-blue] at (0,3.9) {MOSI};
+  \node[left,red!55!black] at (0,2.25) {MISO};
+  \draw[thick] (0,6.92)--(.25,6.92)--(.25,6.27)--(17.25,6.27)--(17.25,6.92)--(17.72,6.92);
+  \draw[thick] (0,4.93)--(.75,4.93);
+  \foreach \slot in {1,...,16}{
+    \draw[thick] ({\slot-.25},4.93)--++(.5,0)--++(0,.65)--++(.5,0)--++(0,-.65);}
+  \draw[thick] (16.75,4.93)--(17.72,4.93);
+  \foreach \x in {1.25,2.25,...,16.25}{
+    \draw[densely dashed,black!65] (\x,4.30)--(\x,4.89);}
+  \TimingBits{course-link-blue}{.75}{3.57}{.65}{3.17}{1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,0}
+  \draw[thick,course-link-blue] (16.75,3.57)--(17.25,3.57);
+  \draw[densely dashed,red!55!black] (.75,2.25)--(8.75,2.25);
+  \node at (4.75,1.52) {First byte ignored};
+  \TimingBits{red!55!black}{8.75}{1.92}{.65}{1.52}{1,0,0,1,0,0,1,0}
+  \draw[thick,red!55!black] (16.75,1.92)--(17.25,1.92);
+  \draw[->] (0,.22)--(17.72,.22) node[right] {$t$};
+  \foreach \x in {.75,16.75}{\draw (\x,.33)--(\x,.11);}
+  \node[below] at (.75,.22) {\qty{0}{\micro\second}};
+  \node[below] at (8.75,.22) {SCK period \qty{0.25}{\micro\second}};
+  \node[below] at (16.75,.22) {\qty{4}{\micro\second}};
 \end{tikzpicture}}
 \newcommand{\UARTTiming}{%
-\begin{tikzpicture}[x=.77cm,y=.82cm]
-  \node[left] at (0,1.35) {TX};
-  \draw[thick,course-link-blue] (0,1.8)--(1,1.8)--(1,.9)--(2,.9)--(2,1.8)--(3,1.8)
-     --(3,.9)--(4,.9)--(4,1.8)--(5,1.8)--(5,.9)--(10,.9)--(10,1.8)--(11.45,1.8);
-  \foreach \x in {1,...,11}{\draw[densely dotted] (\x,.78)--(\x,2);}
-  \node[below] at (1.5,.78) {Start};
-  \node[below] at (6,.78) {8 data bits, least significant first};
-  \node[below] at (10.5,.78) {Stop};
-  \draw[->] (0,.15)--(11.4,.15) node[right] {$t$};
-  \node[below] at (1,.15) {\qty{0}{\micro\second}};
-  \node[below] at (10,.15) {\qty{938}{\micro\second}};
+\begin{tikzpicture}[x=1.55cm,y=.71cm]
+  \node at (.42,3.92) {Idle};
+  \node at (1.5,3.92) {Start};
+  \node at (6,3.92) {8 data bits · least significant first};
+  \node at (10.5,3.92) {Stop};
+  \node at (11.54,3.92) {Idle};
+  \foreach \x in {1,2,10,11}{
+    \draw[densely dotted,black!55] (\x,1.02)--(\x,4.0);}
+  \foreach \index in {0,...,7}{
+    \node at ({2.5+\index},3.45) {D\index};}
+  \foreach \x in {1.5,2.5,...,10.5}{
+    \draw[densely dashed,black!65] (\x,1.64)--(\x,3.04);}
+  \node[left,course-link-blue] at (0,2.30) {TX};
+  \draw[thick,course-link-blue] (0,2.63)--(1,2.63)--(1,1.98);
+  \TimingBits{course-link-blue}{1}{1.98}{.65}{1.21}{0,0,0,1,0,0,1,0,0,1}
+  \draw[thick,course-link-blue] (11,2.63)--(12.1,2.63);
+  \draw[->] (0,.34)--(12.1,.34) node[right] {$t$};
+  \foreach \x in {1,11}{\draw (\x,.42)--(\x,.26);}
+  \node[below] at (1,.34) {\qty{0}{\micro\second}};
+  \node[below] at (6,.34) {One bit \qty{104.17}{\micro\second}};
+  \node[below] at (11,.34) {\qty{1.042}{\milli\second}};
 \end{tikzpicture}}
 \newcommand{\ADCSamples}{%
 \begin{circuitikz}[scale=.8,transform shape]

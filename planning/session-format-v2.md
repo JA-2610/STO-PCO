@@ -270,7 +270,7 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Keep the page budget per session, including 96 pages for Session 1 and 71 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
+Keep the page budget per session, including 96 pages for Session 1 and 72 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
 70% of a teaching block and use optional tasks for faster pairs. Walk through
 the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations

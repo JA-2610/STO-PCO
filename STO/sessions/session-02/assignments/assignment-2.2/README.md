@@ -2,10 +2,10 @@
 
 **Goal.** Compare two readings at five light levels and show that a missing reply is distinct from a measurement.
 
-1. Check the GY-302 pull-up resistance with USB out as on [p. 43 of Exercise 2.2](../../session-02.pdf).
-2. Wire the GY-302 as on p. 44.
-3. Wire the LDR divider as on p. 33 with USB out.
-4. Measure fresh covered and lit reference voltages as on pp. 34–35 if you changed the LDR divider or have no readings.
+1. Check the GY-302 pull-up resistance with USB out as on [p. 44 of Exercise 2.2](../../session-02.pdf).
+2. Wire the GY-302 as on p. 45.
+3. Wire the LDR divider as on p. 34 with USB out.
+4. Measure fresh covered and lit reference voltages as on pp. 35–36 if you changed the LDR divider or have no readings.
 5. Open [e06-i2c](../../exercises/e06-i2c/README.md).
 6. Choose H-Res for even P or L-Res for odd P.
 7. Set `MODE` to `0x20` for H-Res or `0x23` for L-Res.
