@@ -1,6 +1,7 @@
 #include "../firmware/e07-uart/src/main.cpp"
 
 #include <cassert>
+#include <string>
 
 int main() {
     Sentence captured;
@@ -33,4 +34,27 @@ int main() {
     }
     assert(checksumOK(captured));
     showPosition(captured);
+
+    setup();
+    Serial2.input = TEST_SENTENCE;
+    clockMs = 1000;
+    loop();
+
+    Serial2.input = "$abc";
+    clockMs = 2000;
+    loop();
+
+    std::string invalid = std::string("?") + TEST_SENTENCE;
+    invalid[9] = '9';
+    Serial2.input = invalid;
+    clockMs = 3000;
+    loop();
+
+    const std::string overlong = "$" + std::string(83, 'x') + "\n?";
+    Serial2.input = overlong;
+    while (Serial2.available()) {
+        loop();
+    }
+    clockMs = 4000;
+    loop();
 }

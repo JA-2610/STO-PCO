@@ -64,8 +64,7 @@ void loop() {
             const bool wrongAddress = (result == 2 || result == 3) && probe(other) == 0;
             report(now, wrongAddress ? "NACK" : "BUS_ERROR");
         }
-    }
-    if (waiting && now - started >= WAIT_MS) {
+    } else if (waiting && now - started >= WAIT_MS) {
         waiting = false;
         if (Wire.requestFrom(ADDRESS, uint8_t(2)) == 2) {
             const int high = Wire.read();

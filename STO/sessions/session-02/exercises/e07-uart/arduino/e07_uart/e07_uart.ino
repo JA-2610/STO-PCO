@@ -82,6 +82,7 @@ Sentence sentence;
 unsigned good = 0;
 unsigned bad = 0;
 unsigned bytes = 0;
+unsigned acceptedBytes = 0;
 uint32_t lastGood = 0;
 uint32_t lastStatus = 0;
 uint32_t lastSend = 0;
@@ -109,6 +110,7 @@ void loop() {
         if (sentence.ingest(ch)) {
             if (checksumOK(sentence)) {
                 ++good;
+                acceptedBytes += sentence.size;
                 lastGood = now;
                 bool typeOK = true;
                 for (unsigned i = 1; i < 6; ++i) {
@@ -127,7 +129,13 @@ void loop() {
     }
     if (now - lastStatus >= 1000) {
         lastStatus = now;
-        Serial.printf(
-            "status=%s bytes=%u ok=%u fail=%u\n", now - lastGood >= STALE_MS ? "STALE" : (good ? "RECENT" : "WAITING"), bytes, good, bad);
+        const unsigned pendingBytes = sentence.collecting ? sentence.size : 0;
+        const unsigned junk = bytes - acceptedBytes - pendingBytes;
+        Serial.printf("status=%s bytes=%u ok=%u fail=%u junk=%u\n",
+                      now - lastGood >= STALE_MS ? "STALE" : (good ? "RECENT" : "WAITING"),
+                      bytes,
+                      good,
+                      bad,
+                      junk);
     }
 }

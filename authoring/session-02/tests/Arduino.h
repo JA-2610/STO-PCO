@@ -2,6 +2,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <string_view>
 
 using std::fmax;
 using std::printf;
@@ -24,6 +25,8 @@ inline void analogSetPinAttenuation(int, int) {
 }
 
 struct MockSerial {
+    std::string_view input;
+
     void begin(unsigned, int = 0, int = 0, int = 0) {
     }
     void println(const char* line) {
@@ -37,10 +40,12 @@ struct MockSerial {
         std::printf(text, args...);
     }
     int available() {
-        return 0;
+        return input.size();
     }
     int read() {
-        return 0;
+        const unsigned char ch = input.front();
+        input.remove_prefix(1);
+        return ch;
     }
 };
 
