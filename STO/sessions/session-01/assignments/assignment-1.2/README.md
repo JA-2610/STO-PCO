@@ -1,10 +1,10 @@
 # Assignment 1.2 · Swap the divider and check the energy budget
 
-**Goal.** Provide the evidence for the process in the assignment title.
+**Goal.** Calculate values first, then compare them with your meter and ESP32 as in Exercise 1.2.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.2/p<PP>/` in your pair’s fork.
 2. Use your own pair number in the folder and file names; the examples use pair 03.
-3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork); upload no personal data (GDPR/DSG).
+3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Files to submit
 
@@ -14,8 +14,7 @@
 | Divider and LED results tables, with your explanations | `.md`, `.txt` or `.pdf` | `s01-t02-p03-results.md` |
 | Setup photo | `.jpg` or `.png` | `s01-t02-p03-setup.jpg` |
 
-1. Take a setup photo showing only the board, breadboard and paper note with P; keep people, documents and screens out of frame.
-2. Remove location data before committing (most phones: share without location).
+Take the setup photo as in the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## What to include in your results
 
@@ -29,10 +28,13 @@
 6. Mark values measured only with the meter or calculated from it.
 7. Explain the ADC–meter difference and the loop residual in matching voltage units.
 
+   ✗ If not: If the ADC and meter differ greatly:
+   - a. Check the side of row 15.
+   - b. Check the shared minus rail.
+
 ## Done when
 
 - [ ] Both tables are complete.
 - [ ] Both tables give units.
 - [ ] Consecutive log timestamps match your `REPORT_MS`.
 - [ ] The magnitude of the loop residual is below 0.1 V or you explain the difference.
-  If the ADC and meter differ greatly, check the side of row 15 and the shared minus rail.

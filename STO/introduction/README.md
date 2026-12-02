@@ -80,9 +80,7 @@
 15. Edit the examples in the clone without moving their files.
 16. Build the examples in that clone.
 
-The clone contains PDFs, projects, board images and pinout, circuit sources
-and the plot script. Student projects already have their code and PDF builds
-are unnecessary. A PDF download alone contains no projects.
+    → Expect: The clone includes PDFs, complete projects, board images and pinout, circuit sources and the plot script, with no PDF build required.
 
 [GitHub’s fork guide](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
 
@@ -99,23 +97,23 @@ are unnecessary. A PDF download alone contains no projects.
 
    → Expect: Git updates your clone or confirms it is current.
 
-   ✗ If not: Save the edited starter elsewhere if the pull would overwrite it.
+   ✗ If not: If Git would overwrite a starter edit:
+   - a. Save the edited starter elsewhere.
+   - b. Restore only that starter, substituting its path.
 
-3. Restore only that starter if needed, substituting its path.
+     ~~~sh
+     git restore -- <file>
+     ~~~
 
-   ~~~sh
-   git restore -- <file>
-   ~~~
+     → Expect: Your graded files and ignored notebook stay in place.
 
-   → Expect: Your graded files and ignored notebook stay in place.
+   - c. Pull again.
 
-4. Pull again after restoring the starter.
+     ~~~sh
+     git pull
+     ~~~
 
-   ~~~sh
-   git pull
-   ~~~
-
-   → Expect: Git updates the clone.
+     → Expect: Git updates the clone.
 
 [Detailed update steps](../sessions/session-01/setup.md#update-your-fork)
 
@@ -123,17 +121,13 @@ are unnecessary. A PDF download alone contains no projects.
 
 **Goal.** Use the tutorial to prepare your own reproducible evidence for each assignment.
 
-The [Session 1 deck](../sessions/session-01/README.md) opens with the kit and
-home checklist. Topics 1.1–1.4 are taught together before the break. The
-[Session 1 submission guide](../sessions/session-01/assignments/README.md)
-lists the required evidence, filenames and deadline for Assignments 1.1–1.4
-(Thu, 10 Dec 2026, 23:59 Europe/Vienna).
+1. Find the kit and home checklist at the start of the [Session 1 material](../sessions/session-01/README.md).
+2. Open Before you start after Topics 1.1–1.4 and the break.
+3. Follow the numbered steps for Exercises 1.1–1.4 in pairs.
+4. Predict each result before you run the trial.
+5. Check what happens against Expect.
 
-1. Open Before you start after the break.
-2. Follow the numbered steps for Exercises 1.1–1.4 in pairs.
-3. Predict each result before you run the trial.
-4. Check what happens against Expect.
-5. Use If not when the result differs.
+   ✗ If not: Use the recovery check.
 6. Copy the [notebook template](../sessions/session-01/notebook-template.md) to `STO/sessions/session-01/notebook/README.md`.
 7. Keep one notebook with your ungraded notes and captures on your computer; Git ignores the folder.
 8. Show the board and port as each partner.
@@ -148,15 +142,19 @@ lists the required evidence, filenames and deadline for Assignments 1.1–1.4
 14. Remove location data before committing (most phones: share without location).
 15. Copy required evidence, including logs, plots, values and text, to `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/` (in Session 1, each `assignment-1.y/p<PP>/`).
 16. Commit one set of files per topic in your pair’s agreed fork; upload no personal data (GDPR/DSG).
-17. Push to the fork’s default branch.
+17. Push Assignments 1.1–1.4 to the fork’s default branch by Thu, 10 Dec 2026, 23:59 Europe/Vienna, as detailed in the [Session 1 submission guide](../sessions/session-01/assignments/README.md).
 18. Check the files on GitHub.
-19. Bring the kit back to Session 2.
 
-Your lecturer finds your agreed fork through the course repository’s list
-of forks and identifies your pair by its number in the folder and filenames.
+    → Expect: Your lecturer finds the agreed fork in the course repository’s fork list and identifies your pair by its number in the folder and filenames.
+
+19. Bring the kit back to Session 2.
 
 ## Feedback
 
-Feedback is Complete when source, results and explanation agree, Needs correction
-when evidence requires repair, or Pending when a required run or evidence is
-missing. Formal grading weights are specified separately.
+| Feedback | Meaning |
+| --- | --- |
+| Complete | Source, results and explanation agree. |
+| Needs correction | Evidence requires repair. |
+| Pending | A required run or evidence is missing. |
+
+**Grading weights:** Specified separately

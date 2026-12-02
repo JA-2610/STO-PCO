@@ -11,11 +11,12 @@ Use the ESP32 to connect a circuit, change firmware and measure what happens. Ea
 5. Clone your fork.
 6. Open the [session index](sessions/README.md) for Session 1 or the plans for Sessions 2–6.
 
-The Session 1 README follows Parts per pair, home setup, Topics in Theory,
-Exercises and Assignments in the same order as the deck.
+   → Expect: The Session 1 README follows Parts per pair, home setup, Topics in Theory, Exercises and Assignments in the same order as the deck.
 
 ## Opening the course PDFs
 
-Course PDF links use **jsDelivr**, a public content delivery network that serves copies of the PDFs stored in this GitHub repository. This bypasses GitHub’s slide preview so you can scroll through the whole deck in your browser’s PDF viewer or download it for offline reading.
+**Goal.** Read the whole deck in your PDF viewer or download it for offline use.
 
-The `@main` in each link means it follows the course repository’s main branch. The link stays the same when slides are revised, but jsDelivr may serve a cached copy for several hours after an update.
+1. Open the course PDF link.
+
+   → Expect: **jsDelivr** serves the repository’s PDF directly, bypassing GitHub’s slide preview; the same `@main` link follows the main branch and may serve a cached copy for several hours after an update.

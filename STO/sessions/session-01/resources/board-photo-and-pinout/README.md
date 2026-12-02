@@ -5,7 +5,9 @@
 
 1. Locate the USB-C connector, BOOT and RST buttons and headers with the [USB-C board photograph](azdelivery-board-photo.jpg).
 2. Locate 3V3, GND and the GPIO named in your exercise with the [pinout](azdelivery-pinout.png).
-3. Compare the pin labels with your board; the illustration shows an older connector.
+3. Compare the pin labels with your board.
+
+   → Expect: The illustration shows the pin labels with an older connector.
 
 ## Check the serial driver
 
@@ -16,5 +18,5 @@
 
    → Expect: A new serial port appears when you connect the board.
 
-The photo and pinout are from AZ-Delivery. The pinout is figure 2.9.1 in the
-[Dev Kit V2 manual](https://cdn.shopify.com/s/files/1/1509/1638/files/NEW-BA_DevKitV2_1.pdf?v=1732719514).
+**Attribution:** AZ-Delivery photo and pinout, figure 2.9.1 of the
+[Dev Kit V2 manual](https://cdn.shopify.com/s/files/1/1509/1638/files/NEW-BA_DevKitV2_1.pdf?v=1732719514)

@@ -1,10 +1,10 @@
 # Assignment 1.4 · Build a counter you can trust
 
-**Goal.** Provide the evidence for the process in the assignment title.
+**Goal.** Register every press once while your program keeps running, building on Exercise 1.4.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.4/p<PP>/` in your pair’s fork.
 2. Use your own pair number in the folder and file names; the examples use pair 03.
-3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork); upload no personal data (GDPR/DSG).
+3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Edit from the bottom upward
 
@@ -25,8 +25,7 @@
 | Table of problems and fixes | `.md`, `.txt` or `.pdf` | `s01-t04-p03-results.md` |
 | Setup photo | `.jpg` or `.png` | `s01-t04-p03-setup.jpg` |
 
-1. Take a setup photo showing only the board, breadboard and paper note with P; keep people, documents and screens out of frame.
-2. Remove location data before committing (most phones: share without location).
+Take the setup photo as in the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## What to include in your results
 
@@ -34,7 +33,10 @@
 
 1. Keep the falling-edge count, overflow flag and timestamps in the dump.
 
-   ✗ If not: If the first run shows no bounce or overflows, keep it in your notebook before repeating ten presses.
+   ✗ If not: For no bounce or overflow in the first run:
+   - a. Keep the dump in your notebook.
+   - b. Repeat ten presses.
+   - c. If neither dump shows usable bounce, include both, mark that evidence Pending and explain what you observed.
 
 2. Cover ghost presses, double counts and missed presses in your table.
 3. Name the hardware or software fix for each.
@@ -49,8 +51,7 @@
 
 ## Done when
 
-- [ ] The edge dump shows bounce. If neither of two dumps shows usable bounce,
-  include both, mark that evidence Pending and explain what you observed.
+- [ ] The edge dump shows bounce.
 - [ ] The counter log shows ten counts for ten presses.
 - [ ] The `alive` lines keep
   the interval you calculated for your pair while you press the button.

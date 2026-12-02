@@ -3,12 +3,13 @@
 **Goal.** Run each circuit from the corresponding starter and compare the result with your prediction.
 
 1. Choose the starter named on your exercise slide.
+
+   → Expect: The same seven starters are available in your clone and the code ZIP.
+
 2. Predict its behaviour.
 3. Run it with the steps below.
 4. Compare the result with your prediction.
 5. Keep the result in your pair’s notebook.
-
-The same seven starters are available in your clone and the code ZIP.
 
 ## Choose a starter
 
@@ -28,9 +29,10 @@ The same seven starters are available in your clone and the code ZIP.
 
 **Goal.** Use the project's preconfigured build settings.
 
-The project selects `esp32dev`, Espressif32 6.4.0 and the Arduino framework.
-
 1. Open the starter folder containing `platformio.ini`.
+
+   → Expect: The project selects `esp32dev`, Espressif32 6.4.0 and the Arduino framework.
+
 2. Click **Build** without needing a connected board.
 
    → Expect: `[SUCCESS]` in Terminal.
@@ -61,6 +63,4 @@ The project selects `esp32dev`, Espressif32 6.4.0 and the Arduino framework.
 10. Click **Upload**.
 11. Open **Serial Monitor** at 115200 baud.
 
-    → Expect: The same output as the PlatformIO starter.
-
-Both formats use identical code.
+    → Expect: The same output as the PlatformIO starter because both formats use identical code.

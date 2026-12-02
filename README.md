@@ -22,10 +22,13 @@ project is achievable within its nine sessions. STO provides additional preparat
 
 1. Open [Special Topic in Interactive Media](STO/README.md) for this semester.
 2. Follow the [Session 1 entry point](STO/sessions/session-01/README.md) for setup, the notebook and assignments.
+
+   → Expect: Session 1 material is available and Sessions 2–6 are planned.
+
 3. Open the [Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf) for theory and exercises.
 4. Open [Pervasive Computing](PCO/README.md) next semester for the team project.
 
-Sessions 2–6 are planned. The PCO theme remains open.
+   → Expect: The PCO theme remains open.
 
 ## Teaching and maintenance
 

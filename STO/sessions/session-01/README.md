@@ -36,23 +36,23 @@ charging and count reliable button presses.
 
    → Expect: Git updates your clone or reports it is current.
 
-   ✗ If not: Save your edited starter elsewhere if the pull would overwrite it.
+   ✗ If not: If Git would overwrite a starter edit:
+   - a. Save the edited starter elsewhere.
+   - b. Restore only that starter, substituting its path.
 
-3. Restore that starter if necessary, substituting its path.
+     ~~~sh
+     git restore -- <file>
+     ~~~
 
-   ~~~sh
-   git restore -- <file>
-   ~~~
+     → Expect: Your graded files and ignored notebook stay in place.
 
-   → Expect: Your graded files and ignored notebook stay in place.
+   - c. Pull again.
 
-4. Pull again if you restored a starter.
+     ~~~sh
+     git pull
+     ~~~
 
-   ~~~sh
-   git pull
-   ~~~
-
-   → Expect: Git updates the clone.
+     → Expect: Git updates the clone.
 
 [Detailed update steps](setup.md#update-your-fork)
 
@@ -82,7 +82,7 @@ time and what makes one button press count once.
 11. Upload as each partner.
 12. Demonstrate a predicted change as each partner.
 
-The optional Schmitt demo uses an instructor fixture.
+13. Watch the instructor fixture in the optional Schmitt demo.
 
 ## Assignments
 

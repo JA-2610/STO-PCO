@@ -4,14 +4,12 @@
 
 1. Open the [course introduction](../introduction/README.md) on your first visit.
 2. Choose your session from the table.
+
+   → Expect: In Session 1 you verify an on-board blink code, wire an LED and divider, record capacitor charging and count reliable button presses; the deck covers Topics 1.1–1.4 together, Exercises 1.1–1.4 after the break and Assignments 1.1–1.4 at home.
+
 3. Keep your notebook on your computer at `STO/sessions/session-01/notebook/README.md`; Git ignores that folder.
 4. Copy the required logs, plots, values and text for each of the [four assignments](session-01/assignments/README.md) to its `assignment-1.y/p<PP>/` folder under `STO/sessions/session-01/assignments/`.
 5. Submit through one agreed GitHub fork per pair.
-
-In Session 1 you verify an on-board blink code, wire an LED and divider,
-record capacitor charging and count reliable button presses. The deck covers
-Topics 1.1–1.4 together, Exercises 1.1–1.4 after the break and Assignments
-1.1–1.4 at home.
 
 | Session | Date | Time | Status | Material |
 | --- | --- | --- | --- | --- |

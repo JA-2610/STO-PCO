@@ -28,7 +28,8 @@
 | VERSION = 3 | | | | |
 | Monitor at 9600 baud, then restored to 115200 | | | | |
 
-The long dark interval includes the final short OFF interval and the group pause.
+**Goal.** Distinguish the final short OFF interval and group pause that make up the long dark interval.
+
 1. Use consecutive timestamps to compare the intervals.
 2. Record the board, port, Build and Upload results and the GPIO you used.
 3. Record why and how you wired the GPIO23 fallback if you used it.
@@ -46,7 +47,10 @@ The long dark interval includes the final short OFF interval and the group pause
 | 10 kΩ / 10 kΩ | 100 | | | | | | | |
 | 10 kΩ / 22 kΩ | 100 | | | | | | | |
 
-Which change affected timing? Which affected voltage?
+**Goal.** Separate the effects of timing and hardware changes.
+
+1. Record which change affected timing.
+2. Record which change affected voltage.
 
 ## Exercise 1.3 · Record and read a charging curve
 

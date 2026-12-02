@@ -2,15 +2,15 @@
 
 **Goal.** Arrive with a working ESP32 build and learn how to save its output.
 
-PlatformIO in VS Code is the main toolchain. Arduino IDE is the supported
-alternative. ★ PlatformIO CLI is optional. A toolchain compiles your source and
-writes it to the ESP32. Building needs no connected board. The first build can
-download several hundred MB.
+1. Complete tool installation before Session 1 with PlatformIO in VS Code as the main toolchain, Arduino IDE as the supported alternative, and ★ PlatformIO CLI as optional.
 
-1. Complete the tool installation below before Session 1.
+   → Expect: The toolchain can compile your source and write the result to the ESP32.
+
 2. Fork and clone the course repository.
 3. Check that origin points to your fork.
 4. Build [e01-blink](exercises/README.md) once at home.
+
+   → Expect: The first build may download several hundred MB and needs no connected board.
 
 ## Install and check your toolchain
 
@@ -92,21 +92,23 @@ download several hundred MB.
 
      ✗ If not: Install the `python3` package with your package manager.
 
-   ✗ If not: Reopen the terminal after installation.
-
-A spreadsheet can also plot the CSV.
+   ✗ If not: Reopen the terminal after installation or use the [spreadsheet method](#plot-without-python) to plot the CSV.
 
 ### Install PlatformIO for a system terminal
 
-**Goal.** Run PlatformIO Core outside VS Code when you choose the optional CLI.
+**Goal.** Run PlatformIO Core outside VS Code with the optional CLI.
+
+#### Install Core without VS Code
+
+**Goal.** Add Core on a computer that does not already have it through VS Code.
 
 1. Install Python 3 first.
-2. Save the official [get-platformio.py installer](https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py) if you do not already have Core from VS Code.
-3. Enter the directory containing the download with `cd` if you need to run the installer.
+2. Save the official [get-platformio.py installer](https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py).
+3. Enter the directory containing the download with `cd`.
 
    → Expect: Your shell is in the directory containing the installer.
 
-4. Run the installer if needed.
+4. Run the installer for your OS.
    - a. **Windows.** Run:
 
      ~~~powershell
@@ -131,9 +133,13 @@ A spreadsheet can also plot the CSV.
 
      → Expect: Installation completes.
 
-5. Follow [Install Shell Commands](https://docs.platformio.org/en/stable/core/installation/shell-commands.html) for your OS.
-6. Open a new terminal.
-7. Check Core.
+#### Set up your shell
+
+**Goal.** Make the Core already installed by VS Code or the installer available in a system terminal.
+
+1. Follow [Install Shell Commands](https://docs.platformio.org/en/stable/core/installation/shell-commands.html) for your OS.
+2. Open a new terminal.
+3. Check Core.
 
    ~~~sh
    pio --version
@@ -147,7 +153,7 @@ A spreadsheet can also plot the CSV.
 
 ### Install Arduino IDE and ESP32 support
 
-**Goal.** Set up Arduino IDE as the supported alternative.
+**Goal.** Set up the supported Arduino IDE alternative with the ESP32 board core that supplies its compiler and libraries.
 
 1. Download [Arduino IDE 2](https://www.arduino.cc/en/software/), version **2.3.11 or later** for full-output copy.
 2. Install Arduino IDE for your OS.
@@ -180,7 +186,6 @@ A spreadsheet can also plot the CSV.
 12. Check **Tools → Flash Size → 4MB (32Mb)**.
 13. Check **Tools → Upload Speed → 115200**.
 
-The board core supplies the ESP32 compiler and libraries.
 [Arduino IDE 2.3.11 release notes](https://github.com/arduino/arduino-ide/releases/tag/2.3.11) · [Espressif setup guide](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
 
 ## Fork and clone your own working copy
@@ -303,32 +308,33 @@ The board core supplies the ESP32 compiler and libraries.
 
    → Expect: Git updates your clone or reports it is already up to date.
 
-   ✗ If not: Save a copy of your edited starter elsewhere if Git would overwrite unstaged edits.
+   ✗ If not: If Git would overwrite unstaged edits:
+   - a. Save a copy of the edited starter elsewhere.
+   - b. Restore only that starter, substituting its path.
 
-4. Restore only that starter if the pull stopped, using its path.
+     ~~~sh
+     git restore -- <file>
+     ~~~
 
-   ~~~sh
-   git restore -- <file>
-   ~~~
+     → Expect: Only the named starter is restored; `assignments/` and your ignored notebook are unaffected.
 
-   → Expect: Only the named starter is restored; `assignments/` and your ignored notebook are unaffected.
+   - c. Retry the pull.
 
-5. Retry the pull if you restored a starter.
+     ~~~sh
+     git pull
+     ~~~
 
-   ~~~sh
-   git pull
-   ~~~
-
-   → Expect: Git updates your clone.
+     → Expect: Git updates your clone.
 
 [GitHub’s fork sync guide](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork)
 
 ## Build and run the same blink program
 
-At home, stop after one successful build. You can build without connecting the
-board. After Topics 1.1–1.4 and the break, the upload and monitor steps belong
-to Before you start, followed by Exercise 1.1. Build or Verify compiles the code,
-Upload writes the compiled program to the board, and Monitor shows its text.
+**Goal.** Use Build or Verify to compile, Upload to write to the board and Monitor to read its output.
+
+1. Stop after one successful build at home; building needs no connected board.
+2. Follow the upload and monitor steps in Before you start, after Topics 1.1–1.4 and the break.
+3. Start Exercise 1.1 after Before you start.
 
 ### Use the VS Code buttons
 
@@ -346,36 +352,41 @@ Upload writes the compiled program to the board, and Monitor shows its text.
    ✗ If not: Check that the open folder itself contains `platformio.ini`.
 
 4. Plug in USB using a data cable.
-5. Choose the new port if prompted.
+5. Check the selected port.
 
-   → Expect: PlatformIO can detect the port when only your ESP32 is connected.
+   → Expect: PlatformIO detects the port when only your ESP32 is connected.
 
-6. Compare the device list before and after connecting if you have multiple devices.
+   ✗ If not:
+   - a. Select the ESP32's port in the prompt.
+   - b. For multiple devices, compare the device list before and after connecting.
 
-   ~~~sh
-   pio device list
-   ~~~
+     ~~~sh
+     pio device list
+     ~~~
 
-   → Expect: A new port for your ESP32 when it is connected.
+     → Expect: A new port for your ESP32 when it is connected.
 
-7. Set `upload_port = PORT` under `[env:esp32dev]` in `platformio.ini` if needed, using the actual port name.
-8. Set `monitor_port = PORT` in the same section if needed, using the actual port name.
-9. Close Monitor with **Ctrl+C** or its terminal trash icon if open.
-10. Click **→ Upload**.
+   - c. Set `upload_port = PORT` under `[env:esp32dev]` in `platformio.ini`, using the actual port name.
+   - d. Set `monitor_port = PORT` in the same section, using the actual port name.
 
-    → Expect: Terminal reports **[SUCCESS]**.
+6. Leave Monitor closed for the upload; close it with **Ctrl+C** or its terminal trash icon.
+7. Click **→ Upload**.
 
-11. Click the **Monitor** plug.
+   → Expect: Terminal reports **[SUCCESS]**.
 
-    → Expect: **115200 baud**, the serial link speed from `platformio.ini`.
+   ✗ If not: Use the [connection fixes](#fix-a-missing-or-busy-port).
 
-12. Press **RST** on the board.
+8. Click the **Monitor** plug.
 
-    → Expect: `E01 blink code: version 1 on GPIO2` and timestamped `on` and `off` rows.
+   → Expect: **115200 baud**, the serial link speed from `platformio.ini`.
 
-13. Keep the banner as your Exercise 1.1 baseline.
-14. Close Monitor before another upload.
-15. Open the next project folder when you switch projects.
+9. Press **RST** on the board.
+
+   → Expect: `E01 blink code: version 1 on GPIO2` and timestamped `on` and `off` rows.
+
+10. Keep the banner as your Exercise 1.1 baseline.
+11. Close Monitor before another upload.
+12. Open the next project folder when you switch projects.
 
 ### Run the equivalent terminal commands
 
@@ -477,12 +488,15 @@ Upload writes the compiled program to the board, and Monitor shows its text.
 
 **Goal.** Identify the correct port and leave it free for the uploader.
 
-1. Close other monitors before uploading or changing tools.
-2. Compare the device list before and after plugging in a known data cable if no port appears.
-3. Check OS-specific port access if it is still missing.
-   - a. **Windows.** Use the CP210x driver linked in the [board reference](resources/board-photo-and-pinout/README.md).
-   - b. **macOS.** Use the CP210x driver linked in the [board reference](resources/board-photo-and-pinout/README.md).
-   - c. **Linux.** Check your groups:
+1. Check the port list after connecting the ESP32.
+
+   → Expect: A new port for your ESP32.
+
+   ✗ If not:
+   - a. Compare the device list before and after plugging in a known USB data cable.
+   - b. **Windows.** Use the CP210x driver linked in the [board reference](resources/board-photo-and-pinout/README.md).
+   - c. **macOS.** Use the CP210x driver linked in the [board reference](resources/board-photo-and-pinout/README.md).
+   - d. **Linux.** Check your groups:
 
      ~~~sh
      groups
@@ -490,34 +504,50 @@ Upload writes the compiled program to the board, and Monitor shows its text.
 
      → Expect: `dialout` or the equivalent group on your distribution.
 
-4. Add your account if `dialout` is missing on a distribution that uses this group.
+   - e. **Linux.** Add your account when `dialout` is missing on a distribution that uses this group.
 
-   ~~~sh
-   sudo usermod -aG dialout "$USER"
-   ~~~
+     ~~~sh
+     sudo usermod -aG dialout "$USER"
+     ~~~
 
-   → Expect: The command returns without an error.
+     → Expect: The command returns without an error.
 
-5. Sign out after changing your groups.
-6. Sign back in.
-7. Hold **BOOT** while **Connecting...** appears if the upload reports a boot-mode connection error.
-8. Release **BOOT** when writing starts.
-9. Check the selected port if Monitor is silent or garbled.
-10. Select **115200 baud**.
-11. Press **RST**.
+   - f. **Linux.** Sign out after changing your groups.
+   - g. **Linux.** Sign back in.
 
-    → Expect: Readable text in Monitor.
+2. Keep the port free by closing other monitors before uploading or changing tools.
+3. Click **Upload**.
+
+   → Expect: **[SUCCESS]** in PlatformIO or **Done uploading** in Arduino IDE.
+
+   ✗ If not:
+   - a. For a busy port, close Monitor before retrying.
+   - b. For a boot-mode error, hold **BOOT** while **Connecting...** appears.
+   - c. Release **BOOT** when writing starts.
+
+4. Select **115200 baud** in Monitor.
+5. Press **RST**.
+
+   → Expect: Readable text in Monitor.
+
+   ✗ If not:
+   - a. Check the selected port.
+   - b. Select **115200 baud**.
+   - c. Press **RST**.
 
 ## Save output you can evaluate
 
-The build console reports compilation and upload, while Serial Monitor shows
-text from the running program. A console error or success line can document setup.
+**Goal.** Save a compile or upload result from the build console, or output from the running program in Serial Monitor.
 
 ### Capture a PlatformIO log
 
 **Goal.** Save the original serial output to a file.
 
-1. Put `monitor_filters = log2file` under `[env:esp32dev]` in `platformio.ini` if absent; RC and edges already set it.
+1. Check the logging filter under `[env:esp32dev]` in `platformio.ini`.
+
+   → Expect: `monitor_filters = log2file`, already set in RC and edges.
+
+   ✗ If not: Add that setting.
 2. Save.
 3. Open the Monitor plug before resetting or arming the program; the [terminal route](#run-the-equivalent-terminal-commands) supplies the logging filter explicitly.
 

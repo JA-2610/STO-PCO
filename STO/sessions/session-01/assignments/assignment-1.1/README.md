@@ -1,10 +1,10 @@
 # Assignment 1.1 · Give your program its own signature
 
-**Goal.** Provide the evidence for the process in the assignment title.
+**Goal.** Prove that your firmware runs using your blink code and timestamps from Exercise 1.1.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.1/p<PP>/` in your pair’s fork.
 2. Use your own pair number in the folder and file names; the examples use pair 03.
-3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork); upload no personal data (GDPR/DSG).
+3. Follow the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Files to submit
 
@@ -15,8 +15,7 @@
 | Predicted and measured periods, with your explanation | `.md`, `.txt` or `.pdf` | `s01-t01-p03-results.md` |
 | Setup photo | `.jpg` or `.png` | `s01-t01-p03-setup.jpg` |
 
-1. Take a setup photo showing only the board, breadboard and paper note with P; keep people, documents and screens out of frame.
-2. Remove location data before committing (most phones: share without location).
+Take the setup photo as in the [shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## What to include in your results
 
