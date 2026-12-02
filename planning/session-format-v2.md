@@ -1,138 +1,195 @@
-# Session deck format v2 (owner decision, 30 November 2026)
+# Session deck format v2
 
-Applies to Session 1 and to all future session material. Sessions 2–6 are planned.
+The published Session 1 at 8876e6b, tagged locally as sto-s01-v2-reference,
+is the reference for Sessions 2–6. This specification is binding. Apply
+[the Definition of Done](session-dod.md) before publishing.
 
-- One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
-  using the unchanged fh-ooe Beamer class.
-- Keep each v2 session under `STO/sessions/session-NN/`. Its unchanged README
-  entry links `session-NN.pdf`, `setup.md`, `notebook-template.md`, the starter
-  projects in `exercises/`, the submission guide in `assignments/README.md`
-  and the pinout, plotting script and archive in `resources/`.
-  The source in `authoring/session-NN/` contains `slides/`, `firmware/`,
-  `tests/`, `package-code.py` and `instructor-guide.md`. Keep shared TeX,
-  figures, assets and style in `authoring/slides/`.
-- Begin with the native fh-ooe master title, course introduction and
-  session opening. Use short running headings and the full headings in the
-  outlines. Use the native part and section pages specified in R12–R15.
-- Put tool installation and readiness checks before the first build or
-  editor workflow. Explain opening, building, uploading, monitoring and
-  capturing serial evidence in both IDEs. Mark the terminal route optional.
-- R4. Teach each topic with one Problem story, one or two Theory slides
-  and one Exemplary problem. Tell the story in three or four sentences,
-  show the symptom in a native Problem alert block and close with the
-  consequence under “In your project”.
-  After the break, pairs complete Electronics and Code tutorials and
-  optional ★ exploration or demo. On each Code slide include a prediction,
-  expected results and at most 12 verbatim lines of ESP32 code. Place
-  teaching comments beside the excerpt when the source has no comments.
-  Close each exercise with three or four Learned outcomes, a PCO connection
-  and the next exercise or an assignment handoff. Do the assignments at home.
-- Address the student as “you” in full sentences and short paragraphs. Explain
-  new terms on first use. State the reason for the task, the exact menu or
-  control, file and line, pin or row, and what the expected result means. Use short
-  transitions that connect each result to the next task.
-- R7. Wherever students act, use one flat numbered list, one action per
-  step, in slides and Markdown. Start with a task title and one Goal sentence.
-  Resume the same step series across slides of a task with the shared
-  `steps` environment. Allow at most one lettered sublevel for wiring,
-  probes, menus or OS variants. Number USB changes, file edits and saves
-  separately. Cap steps at two lines on slides or one sentence in Markdown.
-  Show one command per step in a code block or inline slide code. Attach
-  Expect and If not on separate lines under the step they verify. Link illustrations to
-  generated step numbers. Keep the exercise Checkpoint and Notebook footers.
-- R8. In the Assignments part, use a How to submit slide and one numbered list
-  per **Assignment N.y · <what you prove>**. Link to the corresponding exercise.
-  Use R7 for the actions and a separate Done when checklist with one criterion
-  per box. Link to the shared submission steps and the task’s checklist. Use
-  the pair number P to vary the task. Each pair commits
-  and pushes one set of files per topic to one agreed GitHub fork under
-  `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Use the fork's default branch.
-  Include a setup photo with the pair number on a paper note and retain
-  original serial data as a file. Name the evidence files
-  `s<session>-t<topic>-p<PP>-<content>.<ext>`. Feedback states are Complete,
-  Needs correction and Pending.
-  Repositories and student forks must not contain personal data; student
-  material carries the short GDPR/DSG hint wherever evidence is committed.
-- R9. Name build, upload, monitor and capture actions in the steps that
-  use them. Link both IDE workflows with automatic page references.
-- R10. Mark optional steps and slides with ★. In each exercise lead, give
-  one line describing the core class work and the optional activity.
-- R11. Name both endpoints on every wire instruction, including the
-  breadboard row and side or rail. Name the jumper type for connections
-  to the board and state part orientation when it affects the circuit.
-  For meter readings, name the positions of the red and black probes.
-- R12. List Parts per pair under the session as a single-slide part. In
-  Session 1, precede it with the single-slide part Today & how we work.
-  Follow with the native parts Before Session N – do this at home, Topics
-  in Theory, Exercises, and Assignments, then Wrap-up and Appendix. Each
-  of those four part pages lists its sections.
-- R13. Number the matched Topic, Exercise and Assignment N.y by session and
-  topic. A theory topic has a problem story, laws, and an exemplary problem
-  that names the concrete solution in hardware and software, with values and
-  a link to the theory. Each exemplary problem ends with the next topic or
-  the transition to the exercises. Native section pages for each topic,
-  Before you start, and each exercise list their subsections. Use no
-  assignment section pages.
-- R14. Keep Topics in Theory conceptual. Omit breadboard views, rows,
-  columns, power rails, jumpers, numbered GPIO pins apart from relevant
-  board anatomy, project names, code excerpts, file edits, run lines, lab
-  footers, serial examples, probe instructions and core/★ class-work lines.
-  Conceptual circuits, laws, calculated figures and named software concepts
-  belong here.
-- R15. On the first Electronics slide of each exercise, give a short lead
-  that links to its exemplary problem with an automatic page reference,
-  states what students will build, identifies starter projects, and gives
-  the core/★ line. Follow with Code, optional exploration or demo, and
-  Learned. Use the shared Before you start section for the two IDEs, optional
-  terminal steps, bench setup and serial capture.
-- R16. Generate displayed session, topic, exercise and assignment numbers
-  in v2 slide sources from LaTeX metadata and labels. Use the existing lecture
-  number and the shared `\topic`, `\exercise` and `\assignment` commands.
-  Use stable topic keys. The exercise and assignment take their number from
-  the matching topic label. Use `\ref`, `\pageref` or `\CoursePage` for
-  cross-references. Keep numbers out of authored headings and link text.
-- R17. Use the native fh-ooe structure page switches and templates.
-  Course sources must not patch fh-ooe or Beamer internals at runtime.
-  Native section pages show the part title, short section subtitle,
-  shaded peer sections and the current section's subsections. Display
-  each section number once.
-- Put all installation routes before the fork-and-clone walkthrough. Show
-  how to check that origin points to the student's own fork before opening
-  the local starter.
-- Give Problem, Exemplary problem and Learned slides enough visual weight with larger text
-  and balanced columns. Show a visual of the symptom on each Problem slide.
-- Put each law in a native Beamer block bearing its name. Centre the formula one size larger than the surrounding text, followed by a one-line legend of symbols and units. Algebra, differential and integral notation and vector algebra are appropriate. Limit derivations to three lines. Repeat every law compactly with units on “Formulas at a glance” immediately before the appendix.
-- Set quantities and units with siunitx (`\qty`, `\unit`), unbreakable and in the slide’s sans font in text, math, captions, labels and tables. Keep firmware literals verbatim. Use unbreakable `\code{}` for identifiers and settings. Set text and tables ragged right, disable hyphenation, and keep operators with their expressions. Write paragraphs of two or three sentences. Reword or widen to avoid single-word final lines, never shrink fonts or circuits.
-- Top-align Electronics and Code tutorials with one small top skip. Use two columns that fit the assigned figures and student steps. Keep the checkpoint and notebook on one footer line. Link the supplied project at its first tutorial use. Avoid repeating a fact on the same page. Practical circuits use the established board rectangle and scale 0.8. Label model, expected and observed data distinctly.
-- No minute counts on student slides. A soft time budget lives in the instructor
-  guide. The core path takes about 70% of a block; ★ slides are optional and
-  absorb fast pairs. Every block starts from its own supplied project, so a late
-  pair can join the next block.
-- Derive published starter-code line numbers and excerpts from unique source
-  statements at build time. Keep reference metadata out of the student code
-  and use the same source in both toolchains.
-- Keep practical lists near twelve lines per column by rebalancing the layout
-  or splitting slides. Preserve the body text size.
-- One project per block where possible, with constants students change.
-  Distribute the starters used in the deck and guides. Show any changes as tutorial steps.
-- Keep one ungraded notebook per pair and session. Copy the session template to
-  `STO/sessions/session-NN/notebook/README.md` on the students' own computer.
-  Git ignores the notebook directory. Keep the notes, logs and plots local and
-  never force-add the directory. Copy the evidence each graded assignment
-  requires to its own submission folder. Each partner shows the board and port,
-  uploads and demonstrates a predicted change in class.
-- Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 96 pages, including the assignment
-  pages. Preserve the existing body size, explanations and schematic scale.
-  Keep the quantity-only parts list immediately after the session introduction.
-  Pairs take the Session 1 kit home for the assignments and bring it back to Session 2. The three-unit ceiling remains 36.
-- Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
-  code change; independent starts; all circuit-drawing rules (European CircuitikZ,
-  spacing baseline, voltage arrows, junction dots, GND returns, upright meters,
-  board/pinout rules, labelled model sources); the debounce distinction; unchanged
-  fh-ooe vendor files; CourseLink/CourseTarget styling; description-list
-  alignment; GitHub fork distribution; jsDelivr links; build and QA paths; no
-  claims of untested hardware.
+## Publication and source layout
+
+Publish one 16:9 PDF and one README entry in STO/sessions/session-NN/. Keep
+that README URL stable for Moodle. Put setup.md, notebook-template.md,
+exercises/, assignments/ and resources/ beside it. Keep slides, canonical
+firmware, packaging, tests, session metadata and instructor material under
+authoring/session-NN/. Keep shared TeX, figures, style and assets under
+authoring/slides/. Session metadata gives the page budget and toolchain used by
+the checks. The instructor guide carries timing, kit returns and rehearsal
+findings. Address students directly in full sentences, define terms on first
+use and omit timings in minutes, internal status and authoring notes.
+Examples: [student entry](../STO/sessions/session-01/README.md),
+[instructor guide](../authoring/session-01/instructor-guide.md).
+
+## Opening and navigation
+
+Start with the native master title and shared course introduction, then the
+native Session page. Follow with Today & how we work, Parts per pair, Before
+Session N – do this at home, Topics in Theory, Exercises, Assignments,
+Wrap-up and Appendix, in that order. Today and Parts are single slides.
+Use native part pages for home preparation, theory, exercises and assignments.
+Use native section pages for each theory topic, Before you start, and each
+exercise. Assignment and appendix sections use the ordinary frame layout.
+Use the theme without runtime patches. Structure pages show their children and
+display each number once.
+
+Generate Topic, Exercise and Assignment N.y via the shared \topic, \exercise
+and \assignment macros. Use a stable topic key; the exercise and assignment
+reuse its number even when reordered. Use descriptive short and long headings.
+Generate displayed cross-references with \ref, \pageref or \CoursePage. File
+paths, example filenames and student Markdown use the numbers students see.
+Examples: [deck order](../authoring/session-01/slides/session-01.tex),
+[shared layout](../authoring/slides/session-layout.tex),
+[theory headings](../authoring/session-01/slides/theory.tex).
+
+## Readiness and kit
+
+Use Today to explain theory, the break, pair work, at-home assignments, roles,
+live checks, local notes and graded evidence. List one part per row with its
+quantity immediately after the session introduction. On the home checklist
+include installation, Python when used, Git, fork and clone, verification of
+origin, a first successful build and what to bring. Give PlatformIO in VS Code
+as the main path, Arduino IDE as the supported alternative and PlatformIO CLI
+as optional. Put installation before opening the starter. Building needs no
+connected board. Examples: [parts](../authoring/session-01/slides/parts.tex),
+[home setup](../authoring/session-01/slides/tool-setup.tex),
+[student setup](../STO/sessions/session-01/setup.md).
+
+## Topics in Theory
+
+Open with a continuing real project story, the symptom in a native Problem
+alert block beside a visual, and the practical consequence. Each named law
+block gives the formula, a symbols and units line, and one sentence
+interpreting the relationship. Limit derivations to three lines. Follow with
+an Exemplary problem, a concrete worked application that uses the laws,
+gives hardware and software ideas, and closes with a Next topic handover.
+The final topic hands over to exercises after the break.
+
+Keep theory conceptual. Use generic pins, abstract circuit nodes and labelled
+calculated or illustrative data. Keep numbered GPIOs, breadboard views,
+rows, columns, rails, jumpers, probes, starter names, code excerpts, edits,
+run steps, serial examples, exercise footers and in-class/optional logistics
+in the practical parts. Recalculate values, units and thresholds. Distinguish
+the sampling rate needed to avoid aliasing from the sample spacing needed to
+record a curve's shape. Explain when an analogue filter is necessary.
+Examples: [stories and theory](../authoring/session-01/slides/theory.tex),
+[law blocks](../authoring/session-01/slides/laws.tex).
+
+## Exercises
+
+Teach the common work in Before you start: open, build, select the port, upload,
+monitor, set up the bench and save raw serial output in both supported IDEs.
+Place the ESP32 beside the breadboard on a non-conductive surface when using
+male-to-female leads. Show the pin map, both ends of each lead, component
+orientation and both meter probes. Each exercise starts independently from its
+own supplied project. Its first slide links to the Exemplary problem by page,
+states what students will do, and gives In class, Projects and the optional path.
+
+Follow with Electronics, Code, optional ☀ exploration or demo, and Learned.
+On Code slides ask for a prediction and show the expected observation. Use at
+most 12 verbatim code lines per excerpt. Learned closes with outcomes, In PCO
+and Next. Keep Checkpoint and Notebook footers.
+Examples: [common workflow](../authoring/session-01/slides/before-exercises.tex),
+[LED and divider](../authoring/session-01/slides/exercise-2.tex),
+[button and demo](../authoring/session-01/slides/exercise-4.tex).
+
+## Student action format
+
+Use one task title, one Goal sentence and one flat numbered list wherever
+students act, on slides and in Markdown. Start each step with an imperative
+verb and give it one action. Limit it to two slide lines or one Markdown
+sentence. Resume the number series across task slides using the shared steps
+environment. Number each USB state change, edit and save separately. Use one
+level of lettered substeps for wiring, probes, menus or OS variants. Name the
+exact menu, pin, row, file or control. Spell out upload and monitor actions
+and link to their workflows by page. Put one command per step in code
+formatting with an attached “→ Expect”. Attach each “✗ If not” recovery to
+the step it repairs. Keep instructional prose inside Goal, steps, their Expect
+or If not lines, and the specified exercise leads and footers. Reference
+tables, figure captions and checklists retain their own formats. Label
+right-column figures and code by generated step number or range.
+Examples: [shared step macros](../authoring/slides/session-layout.tex),
+[OS choices](../authoring/session-01/slides/tool-setup.tex),
+[student setup](../STO/sessions/session-01/setup.md).
+
+## Assignments and local records
+
+Match the topic number, name what the pair proves and link back to its exercise
+by page. Vary at least one setting or task choice by pair number P. Number
+the actions and list Done when criteria one per checkbox. Name files
+s<session>-t<topic>-p<PP>-<content>.<ext>. Use one agreed fork and one evidence
+set per pair per topic, on the default branch under
+STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/. The course fork list
+and pair number locate the work. Use Complete, Needs correction and Pending
+for feedback.
+
+Teach shared How to submit steps once and link each task to them and to its
+checklist. Use a local Git coursework alias and the GitHub no-reply address
+with email privacy enabled. Explain Sync fork followed by a local pull in setup
+and link to that route from submission instructions. Keep original serial log
+files. The setup photo shows only the board, breadboard and paper note with P.
+Exclude people, documents and screens, and strip location data before
+committing. Use “Upload no personal data (GDPR/DSG).” in the shared procedure.
+Repositories and student forks may contain no personal data.
+
+Copy the ungraded template to STO/sessions/session-NN/notebook/README.md on
+the students’ computer. Git ignores the notebook. Copy only required evidence
+into assignment folders. Examples:
+[deck assignments](../authoring/session-01/slides/assignments.tex),
+[fork setup](../authoring/session-01/slides/tool-setup.tex),
+[submission guide](../STO/sessions/session-01/assignments/README.md),
+[assignment checklist](../STO/sessions/session-01/assignments/assignment-1.3/README.md),
+[notebook template](../STO/sessions/session-01/notebook-template.md).
+
+## Figures, formulas and projection
+
+Put each figure on the page that explains it. Link back to prior figures in
+place of repeating them. Use a distinct figure when the explanation needs a
+new view, annotation or dataset. Follow the
+[CircuitikZ rules](../AGENTS.md#circuit-spacing-and-review) and
+[equation rules](../AGENTS.md#schematic-equation-and-mcu-interface-agreement)
+for symbols, scale 0.8, spacing, labels, junctions, voltage directions, meter
+orientation, return paths and board representation. Match practical
+schematics, breadboard drawings, instructions and equations to the same
+circuit. Label plots “calculated” or “example log” according to their data.
+Show observed hardware data as such only after measuring it. Preserve readable
+body text and circuit scale, and split crowded slides. Use siunitx and
+unbreakable quantity and code tokens. Keep operators with their expressions
+and avoid hyphenation and orphaned words. Close with a formula sheet retaining
+units and an appendix with readable pin labels and reference tables.
+Examples: [divider theory](../authoring/session-01/slides/theory.tex),
+[RC plots](../authoring/session-01/slides/exercise-3.tex),
+[formulas and appendix](../authoring/session-01/slides/wrap-appendix.tex).
+
+## Code, packages and links
+
+Build PlatformIO and Arduino IDE starters from the same canonical source.
+Generate edit lines and excerpt ranges from unique source statements at
+build time. Keep typed line numbers and reference marker comments out of the
+source. For several changes, quote statements or work from the bottom upward
+so earlier edits cannot invalidate later line references. Compare the shown
+line numbers, excerpts and expected output against the shipped starter. Ship
+exactly the exercises used by the guides. Mirror the repository layout in the
+ZIP with exercises/ and resources/ inside the session directory, so plot
+commands take the same relative paths from a clone or a ZIP.
+Examples: [source references](../authoring/session-01/source-references.py),
+[packager](../authoring/session-01/package-code.py),
+[portable plot route](../STO/sessions/session-01/resources/README.md).
+
+Use relative links in Markdown and shared CourseLink/CourseTarget styling
+in TeX. Use GitHub blob/main for files, tree/main for directories and jsDelivr
+@main for direct delivery. Check public paths against tracked files. Give
+internal references stable labels and generate page numbers.
+Examples: [link helpers](../authoring/slides/course-repository.tex),
+[exercise links](../authoring/session-01/slides/exercise-3.tex).
+
+## Delivery review
+
+Run the Definition of Done, check handovers and read at projection size.
+Walk through the core paths in order from a new student's perspective.
+Rehearse with the actual hardware and distinguish calculated expectations
+from rehearsal results. Preserve actions, criteria and settings in a
+format-only revision. Examples:
+[teaching plan and rehearsal checks](../authoring/session-01/instructor-guide.md),
+[worked assignment criteria](../STO/sessions/session-01/assignments/README.md).
+
 ### Session 2 orientation
 
 Use commit `b8db29635e135dc2fc55afad356d1f4e6e985548` to orient new
