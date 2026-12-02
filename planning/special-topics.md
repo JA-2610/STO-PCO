@@ -48,15 +48,16 @@ unexpected but physically plausible circuit response.
 ## Session 2 - Sensor interfaces and trustworthy measurements
 
 Running question: Can we trust this reading? Follow the greenhouse through
-ADC calibration and a comparison with a digital lux sensor. Use the museum
+ADC calibration and DAC control of a dimmable light. Compare the ADC reading
+with a digital lux sensor. Use the museum
 badge reader for SPI and the buoy's GT-U7 for UART. The
 [parts list](parts-session-02.md) gives the per-pair kit and delivery fallback.
 
 | Time, Fri 11 Dec 2026 | Work | Evidence |
 | --- | --- | --- |
-| 09:40–10:25 | Recap and Topics 2.1–2.4 | Separate measurement quality from link quality. |
+| 09:40–10:25 | Recap and Topics 2.1–2.4 | Compare ADC measurement and DAC control, then separate reading quality from link quality. |
 | 10:25–10:30 | Break | |
-| 10:30–11:00 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. |
+| 10:30–11:00 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. Optional DAC dimming and ADC self-test. |
 | 11:00–11:25 | Exercise 2.2, E06 | Address scan, two light levels, wrong-address NACK and recovery. Optional pull-up resistance measurement. |
 | 11:25–11:40 | Exercise 2.3, E07a | RC522 VersionReg and course tag UID. |
 | 11:40–11:55 | Exercise 2.4, E07b | GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
@@ -70,6 +71,7 @@ minutes of course closeout within the final slot. Use the one-board UART loopbac
 if the GPS fixture fails. The RC522 starter pins MFRC522 1.4.12. Use one shared
 oscilloscope station for optional signal checks. Assignments 2.1–2.4 are due
 Fri 18 Dec 2026, 23:59 (Europe/Vienna) and use only the take-home kit.
+Assignment 2.1 includes a DAC load measurement with the extra fixed 1 kΩ resistor.
 
 <a id="sto-session-03"></a>
 

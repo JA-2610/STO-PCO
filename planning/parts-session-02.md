@@ -11,6 +11,7 @@ checking actual stock, markings and variants.
 | 5516 LDR | Q | Inventory 044 lists five. Order matching devices for the shortfall. |
 | 10 kΩ breadboard trimmer | Q | Check assortment 179. |
 | 10 kΩ resistor, 1% | Q | Check assortments 173/174. |
+| Fixed 1 kΩ resistor | Q | Add one to each take-home kit for LED loading. Reuse the Session 1 red LED. |
 | 100 nF ceramic capacitor | Q | Check assortments 177/178. Connect from the ADC node to ground. |
 | GY-302/BH1750 | Q | Inventory 031 lists ten. Check ADDR, headers and the pull-up supply rail. Verify the resistance-check route on the issued module. |
 | 4.7 kΩ resistor | 2 per board without pull-ups | Count spares from the resistor assortments. |

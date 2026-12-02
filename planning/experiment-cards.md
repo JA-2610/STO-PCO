@@ -63,7 +63,7 @@ starter must expose a small relevant parameter or application behaviour to chang
   timing design must accommodate multiple activities.
 - Keep: input/output trace and an explanation of bounce handling and responsiveness.
 
-## E05 - From ADC counts to a useful quantity
+## E05 - Convert voltage and code with ADC and DAC
 
 - Start: 10 kΩ trimmer, 5516 LDR or 5506/5528 fallback, 10 kΩ 1% resistor,
   100 nF, meter and independent GPIO34 acquisition starter.
@@ -72,6 +72,10 @@ starter must expose a small relevant parameter or application behaviour to chang
 - Vary: compare WINDOW 1 and 16 at the same sample spacing.
 - Investigate: open the tap jumper while leaving the fixed resistor on the ADC
   side to pull the input low. Retain the invalid status. Plot a light step optionally.
+- Optional in class: sweep a red LED through a fixed 1 kΩ resistor and test
+  the ADC with its own DAC stimulus. Reuse the Session 1 LED.
+- At home: record the LED threshold, measure open and loaded voltage at the
+  assigned code and estimate output resistance from the series-resistor drop.
 
 ## E06 - Find and read an I2C sensor
 

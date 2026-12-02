@@ -116,7 +116,9 @@ Examples: [stories and theory](../authoring/session-01/slides/theory.tex),
 Give every newly introduced interface or protocol a theory profile. Declare its
 name in the session metadata's interfaces list. Use a slide and bookmark titled
 “Meet [interface] – [descriptive subtitle]”. Place all profiles for a topic
-before its detailed theory. Use two or three sentences and a compact signal
+before its detailed theory. Treat paired interfaces such as ADC and DAC at
+comparable depth, with a profile and worked relation for each. Use two or
+three sentences and a compact signal
 and frame, transaction or sample sketch in the left column. For a bus, include
 a multi-device figure that explains what is shared and how a device is selected.
 Interface theory and profiles teach what the interface defines. Put
