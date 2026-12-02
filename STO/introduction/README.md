@@ -12,9 +12,10 @@
 **Goal.** Build Blink successfully on the laptop you will bring to class.
 
 1. Install [PlatformIO in VS Code](../sessions/session-01/setup.md#install-and-check-your-toolchain); Arduino IDE is the alternative and PlatformIO CLI is optional.
-2. Create and clone [your fork](#get-the-material-from-github).
-3. [Build the supplied Blink program](../sessions/session-01/setup.md#build-and-run-the-same-blink-program); building needs no connected board.
-4. Check Python 3 for plotting the capacitor response.
+2. Create [your fork](#get-the-material-from-github).
+3. Clone your fork.
+4. [Build the supplied Blink program](../sessions/session-01/setup.md#build-and-run-the-same-blink-program); building needs no connected board.
+5. Check Python 3 for plotting the capacitor response.
    - a. **Windows.** Run:
 
      ~~~powershell

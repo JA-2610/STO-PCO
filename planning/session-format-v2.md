@@ -203,8 +203,7 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Keep the page budget per session, including 96 pages for Session 1 and the
-existing 36-page ceiling for three-unit sessions. Plan the core path at about
+Keep the page budget per session, including 96 pages for Session 1 and 74 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
 70% of a teaching block and use optional tasks for faster pairs. Walk through
 the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations
@@ -227,7 +226,7 @@ material in the current session format and keep the old structure in history.
 | Session | Units | Teaching blocks |
 | --- | ---: | --- |
 | S1 | 4 | Toolchain & first program · LED & divider · RC response · button input & non-blocking timing |
-| S2 | 3 | ADC/calibration/noise · I2C light sensor · SPI (RC522) and UART (one-board loopback) |
+| S2 | 3 | ADC/calibration/noise · I2C light sensor · SPI (RC522) and UART (GT-U7 with one-board loopback fallback) |
 | S3 | 3 | IP/UDP/TCP from the ESP32 · SNode.C HTTP route + ESP32 POST · SSE live view/history/staleness |
 | S4 | 3 | MQTT publish/subscribe · command vs. reported state/retained/Last Will · TLS/credentials/ACL |
 | S5 | 3 | LoRa point-to-point · TTN uplink/decoder/downlink · MCP read tools (E20) |

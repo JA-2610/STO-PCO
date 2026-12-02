@@ -14,7 +14,7 @@
 | Session | Date | Time | Status | Material |
 | --- | --- | --- | --- | --- |
 | 1 — Physical circuits and ESP32 behaviour | Tue, 1 Dec 2026 | 13:00–16:15 | Available | **[Session 1 material](session-01/README.md)** · **[Session deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** |
-| 2 — Sensor interfaces and trustworthy measurements | Fri, 11 Dec 2026 | 09:40–12:05 | Planned | [Session plan](../../planning/special-topics.md#sto-session-02) |
+| 2 — Sensor interfaces and trustworthy measurements | Fri, 11 Dec 2026 | 09:40–12:05 | Planned | **[Session 2 material](session-02/README.md)** · **[Session deck](session-02/session-02.pdf)** |
 | 3 — Networks, services, and data presentation | Tue, 15 Dec 2026 | 13:00–15:25 | Planned | [Session plan](../../planning/special-topics.md#sto-session-03) |
 | 4 — Messaging, observed state, and trusted connections | Thu, 14 Jan 2027 | 09:40–12:05 | Planned | [Session plan](../../planning/special-topics.md#sto-session-04) |
 | 5 — Radio, LoRaWAN, and application integration | Tue, 19 Jan 2027 | 13:00–15:25 | Planned | [Session plan](../../planning/special-topics.md#sto-session-05) |

@@ -71,21 +71,18 @@
   \medskip
 Choose an interface and distinguish valid measurements from communication faults.
   \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-02}{Session 2 plan}
-  \quad Teaching material planned.
+    \quad \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/README.md}{Start Session 2}
 \end{frame}
 \begin{frame}[label=detail-session-02]{From a sensor connection to a credible reading}
   Two displays can disagree even when both devices communicate successfully.
   \begin{itemize}
     \item Convert ADC counts into voltage and physical units. Compare a reference,
       calibration and averaging without confusing resolution with accuracy.
-    \item Inspect I2C addressing, SDA/SCL pull-ups and register access. Diagnose
-      a missing device separately from a plausible but incorrect measurement.
-    \item Contrast SPI clocking and chip select with UART baud rate and framing
-      through prepared exchanges on the ESP32.
+    \item Read BH1750 illuminance over I2C. Compare its trend with the LDR index and distinguish a missed reply from a valid zero.
+    \item Read a course badge over SPI. Verify checksum and freshness on the buoy's GT-U7 UART link, with a one-board loopback available.
   \end{itemize}
   \medskip
-  The planned exercises develop a justified interface choice, a reference comparison and
-  evidence locating an intentional communication fault.
+  Use the kit at home to compare sensor readings and document how each link fails.
 \end{frame}
 
 

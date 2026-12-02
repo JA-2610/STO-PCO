@@ -26,6 +26,15 @@ def check_firmware(context):
     core_ready = bool(re.search(rf"^{re.escape(core)}\s+{re.escape(version)}\s", installed, re.M))
     context.check(core_ready, f"Arduino CLI requires installed core {core}@{version}")
 
+    libraries = metadata.get("arduino_libraries", [])
+    if libraries:
+        installed_libraries = context.run(["arduino-cli", "lib", "list"], "arduino-libraries")
+        for library in libraries:
+            name, version = library.rsplit("@", 1)
+            context.check(bool(re.search(rf"^{re.escape(name)}\s+{re.escape(version)}\s",
+                                         installed_libraries, re.M)),
+                          f"Arduino CLI requires installed library {library}")
+
     for ini in projects:
         project = ini.parent
         name = project.name

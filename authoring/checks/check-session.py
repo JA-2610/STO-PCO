@@ -3,6 +3,7 @@
 import argparse
 import difflib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -19,8 +20,11 @@ class CheckSession:
         name = f"session-{number}"
         self.session = self.root / "STO/sessions" / name
         self.source = self.root / "authoring" / name
-        self.build = Path("/tmp/codex/build/STO-PCO-planing/phase-0") / name
-        self.artifacts = Path("/tmp/codex/artifacts/STO-PCO-planing/phase-0") / name
+        task = os.environ.get("SESSION_CHECK_TASK", "phase-0")
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", task):
+            raise ValueError(f"Invalid SESSION_CHECK_TASK: {task}")
+        self.build = Path("/tmp/codex/build/STO-PCO-planing") / task / name
+        self.artifacts = Path("/tmp/codex/artifacts/STO-PCO-planing") / task / name
         self.build.mkdir(parents=True, exist_ok=True)
         self.artifacts.mkdir(parents=True, exist_ok=True)
         self.tracked = set(subprocess.check_output(
@@ -128,14 +132,67 @@ class CheckSession:
                 after = path.read_text(errors="replace").splitlines() if path.is_file() else []
             delta = list(difflib.unified_diff(before, after, f"{baseline[:7]}:{key}", key, lineterm=""))
             diffs.extend(delta)
-            if delta and not (baseline.startswith("8876e6b") and key == "STO/sessions/session-01/setup.md"
-                              and approved_fork_split(before, after)):
+            approved = baseline.startswith("8876e6b") and approved_reference_change(key, before, after)
+            if delta and not approved:
                 unexpected.append(key)
         artifact = self.artifacts / "content-equivalence.diff"
         artifact.write_text("".join(f"{line}\n" for line in diffs))
         self.check(not unexpected, f"Unexpected content changes in {', '.join(unexpected)}; review {artifact}")
         if diffs and not unexpected:
-            print(f"Content equivalence: only the approved fork/clone step split; see {artifact}")
+            print(f"Content equivalence: only the approved fork/clone and Session 2 entry changes; see {artifact}")
+
+
+def approved_reference_change(key, before, after):
+    """Keep the Session 1 baseline strict while reviewing approved course deltas."""
+    if key == "STO/sessions/session-01/setup.md":
+        approved = approved_fork_split(before, after)
+    elif key == "STO/introduction/README.md":
+        expected = []
+        for line in before:
+            if line == "2. Create and clone [your fork](#get-the-material-from-github).":
+                expected.extend(["2. Create [your fork](#get-the-material-from-github).", "3. Clone your fork."])
+            elif line.startswith("3. [Build the supplied Blink program]") or line.startswith("4. Check Python 3 for plotting"):
+                expected.append(f"{int(line[0]) + 1}{line[1:]}")
+            else:
+                expected.append(line)
+        approved = after == expected
+    elif key == "STO/sessions/README.md":
+        old = "[Session plan](../../planning/special-topics.md#sto-session-02)"
+        new = "**[Session 2 material](session-02/README.md)** · **[Session deck](session-02/session-02.pdf)**"
+        approved = after == [line.replace(old, new) if line.startswith("| 2 — ") else line for line in before]
+    elif key == "STO/introduction/course-overview.pdf":
+        approved = approved_session_two_summary(before, after)
+    else:
+        approved = False
+    return approved
+
+
+def approved_session_two_summary(before, after):
+    headings = ("Session 2 – Sensor interfaces", "From a sensor connection to a credible reading",
+                "Session 3 – Networks and dashboards")
+    if all(heading in before and heading in after for heading in headings):
+        old_start, old_detail, old_end = (before.index(heading) for heading in headings)
+        new_start, new_detail, new_end = (after.index(heading) for heading in headings)
+        summary = [line.replace("Teaching material planned.", "Start Session 2")
+                   for line in before[old_start:old_detail]]
+        old_text = before[old_detail:old_end]
+        new_text = after[new_detail:new_end]
+        allowed = (
+            ("Inspect I2C addressing,", "Read BH1750 illuminance over I2C."),
+            ("Contrast SPI clocking", "Read a course badge over SPI."),
+            ("The planned exercises", "Use the kit at home"),
+        )
+        expected = [
+            new_line if any(old_line.startswith(old_prefix) and new_line.startswith(new_prefix)
+                            for old_prefix, new_prefix in allowed) else old_line
+            for old_line, new_line in zip(old_text, new_text)
+        ]
+        approved = (before[:old_start] == after[:new_start] and before[old_end:] == after[new_end:]
+                    and summary == after[new_start:new_detail] and old_end - old_detail == new_end - new_detail
+                    and expected == new_text)
+    else:
+        approved = False
+    return approved
 
 
 def approved_fork_split(before, after):
