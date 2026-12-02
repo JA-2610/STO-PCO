@@ -2,7 +2,6 @@
 
 Each planned card specifies an independent starting point.
 Session timings are authoritative in [the STO schedule](special-topics.md).
-Sessions 1 and 2 have published projects and teaching materials. Sessions 3–6 remain planned.
 See [session 1](../STO/sessions/session-01/README.md) for the GitHub download route and actual files.
 
 The [first-session guide](../authoring/session-01/instructor-guide.md) and detailed E01-E04
@@ -66,34 +65,33 @@ starter must expose a small relevant parameter or application behaviour to chang
 
 ## E05 - From ADC counts to a useful quantity
 
-- Start: potentiometer and inventoried 5516 LDR divider; GPIO34 acquisition starter.
-- Do: compare raw counts and converted voltage with a meter at several input
-  levels; calculate LDR resistance using measured supply/R1 and calibrate a relative light index using two measured reference points.
-- Vary: compare individual samples with a small average while changing the input.
-- Investigate: a prepared out-of-range or disconnected-input example; mark invalid
-  readings instead of presenting them as valid physical measurements.
-- Keep: reference comparison, units, calibration assumptions, and a noise/response observation.
+- Start: 10 kΩ trimmer, 5516 LDR or 5506/5528 fallback, 10 kΩ 1% resistor,
+  100 nF, meter and independent GPIO34 acquisition starter.
+- Do: compare counts and calibrated millivolts with the meter at three positions.
+  Compute divider resistance using measured supply. Set covered and lamp references.
+- Vary: compare WINDOW 1 and 16 at the same sample spacing.
+- Investigate: open the tap jumper while leaving the fixed resistor on the ADC
+  side to pull the input low. Retain the invalid status. Plot a light step optionally.
 
 ## E06 - Find and read an I2C sensor
 
-- Start: inventoried GY-302/BH1750, wiring diagram, bus scanner, and command/read starter.
-- Do: inspect voltage levels and pull-ups; scan the bus, find the address, and read
-  a measurement; change the supplied sampling configuration.
-- Investigate: wrong address or a disconnected signal wire; use scan/read evidence
-  to distinguish a bus problem from an unexpected but valid sensor value.
-- Keep: wiring, discovered address, converted observation, and fault diagnosis.
+- Start: GY-302/BH1750 at SDA21/SCL22, ADDR low, and the independent dual-reading
+  starter. Add two 4.7 kΩ pull-ups only if the module lacks its own.
+- Do: check idle levels, scan, read lux, change resolution and report interval,
+  and compare lux with the LDR index at three light levels.
+- Investigate: request 0x5C with ADDR low and distinguish NACK from valid darkness.
+  Open SDA and diagnose bus loss. Use the shared scope optionally to check rise time.
 
 ## E07 - Compare SPI and UART
 
-- Start: two ready-to-run fixtures: an inventoried RC522 SPI module and an inventoried ESP32 UART sender.
-  A GNSS module is suitable if it provides data indoors; a prepared UART sender is sufficient.
-- Do SPI: identify clock, data directions, and chip select; read an identifier or
-  exchange a known message with a supplied driver; change the requested register
-  or application payload in code and inspect the result and chip-select behaviour.
-- Do UART: receive a known record, identify baud/framing, and intentionally select
-  an incorrect baud rate before restoring it. Use a supplied parser.
-- Keep: successful exchanges, pin comparison, and a short explanation of when to
-  choose clocked SPI, addressed I2C, or asynchronous UART. No new drivers are written.
+- Start: 3.3 V RC522 with course tag or fob, and GT-U7 GPS with antenna, on the
+  same ESP32. Use the two independent starters. The SPI starter pins MFRC522 1.4.12.
+- Do SPI: read VersionReg and UID. Change CS in firmware to test loss of selection.
+- Do UART: inspect NMEA checksum outcomes at 9600 Bd, 8N1. Change receive baud,
+  restore it and test staleness with TXD disconnected. Use the selectable
+  GPIO25-to-GPIO26 loopback if the GPS fixture fails.
+- Keep: original console logs, sentence timing and link choice. The shared scope
+  is optional for SPI and UART. All graded work uses the take-home kit.
 
 ## E08 - Trace a local network exchange
 
