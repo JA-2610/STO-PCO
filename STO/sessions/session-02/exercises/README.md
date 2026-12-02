@@ -1,0 +1,10 @@
+# Session 2 · Exercise starters
+
+Each project is complete for either IDE. The PlatformIO and Arduino sources
+have the same contents and line numbers. Use the
+[session deck](../session-02.pdf) for wiring and the numbered trials.
+
+- **[e05-adc](e05-adc/README.md)** Compare voltage to a meter and calibrate an LDR index.
+- **[e06-i2c](e06-i2c/README.md)** Read a BH1750 and compare it with the LDR.
+- **[e07-spi](e07-spi/README.md)** Verify RC522 selection and read a course badge.
+- **[e07-uart](e07-uart/README.md)** Check GPS sentences or use the one-board loopback.
