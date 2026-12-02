@@ -7,7 +7,9 @@ is the reference for Sessions 2–6. This specification is binding. Apply
 ## Publication and source layout
 
 Publish one 16:9 PDF and one README entry in STO/sessions/session-NN/. Keep
-that README URL stable for Moodle. Put setup.md, notebook-template.md,
+that README URL stable for Moodle. Link the deck, setup, local notebook
+template, starters, assignment guide, pinout and ZIP from that entry.
+Put setup.md, notebook-template.md,
 exercises/, assignments/ and resources/ beside it. Keep slides, canonical
 firmware, packaging, tests, session metadata and instructor material under
 authoring/session-NN/. Keep shared TeX, figures, style and assets under
@@ -28,7 +30,8 @@ Use native part pages for home preparation, theory, exercises and assignments.
 Use native section pages for each theory topic, Before you start, and each
 exercise. Assignment and appendix sections use the ordinary frame layout.
 Use the theme without runtime patches. Structure pages show their children and
-display each number once.
+display each number once. Native section pages show the part title, short
+section subtitle, shaded peers and the current section's subsections.
 
 Generate Topic, Exercise and Assignment N.y via the shared \topic, \exercise
 and \assignment macros. Use a stable topic key; the exercise and assignment
@@ -42,7 +45,8 @@ Examples: [deck order](../authoring/session-01/slides/session-01.tex),
 ## Readiness and kit
 
 Use Today to explain theory, the break, pair work, at-home assignments, roles,
-live checks, local notes and graded evidence. List one part per row with its
+live checks, local notes and graded evidence. Each partner shows the board
+and port, uploads and demonstrates a predicted change. List one part per row with its
 quantity immediately after the session introduction. On the home checklist
 include installation, Python when used, Git, fork and clone, verification of
 origin, a first successful build and what to bring. Give PlatformIO in VS Code
@@ -55,9 +59,11 @@ connected board. Examples: [parts](../authoring/session-01/slides/parts.tex),
 ## Topics in Theory
 
 Open with a continuing real project story, the symptom in a native Problem
-alert block beside a visual, and the practical consequence. Each named law
+alert block beside a visual, and the consequence under In your project.
+Use three or four story sentences and one or two Theory slides. Each named law
 block gives the formula, a symbols and units line, and one sentence
-interpreting the relationship. Limit derivations to three lines. Follow with
+interpreting the relationship. Centre the formula in the native block one
+size above the body text. Limit derivations to three lines. Follow with
 an Exemplary problem, a concrete worked application that uses the laws,
 gives hardware and software ideas, and closes with a Next topic handover.
 The final topic hands over to exercises after the break.
@@ -79,13 +85,16 @@ monitor, set up the bench and save raw serial output in both supported IDEs.
 Place the ESP32 beside the breadboard on a non-conductive surface when using
 male-to-female leads. Show the pin map, both ends of each lead, component
 orientation and both meter probes. Each exercise starts independently from its
-own supplied project. Its first slide links to the Exemplary problem by page,
+own supplied project. Prefer one ESP32-centred project per exercise with a
+purposeful code change. Link it at first use. Its first slide links to the
+Exemplary problem by page,
 states what students will do, and gives In class, Projects and the optional path.
 
 Follow with Electronics, Code, optional ☀ exploration or demo, and Learned.
 On Code slides ask for a prediction and show the expected observation. Use at
-most 12 verbatim code lines per excerpt. Learned closes with outcomes, In PCO
-and Next. Keep Checkpoint and Notebook footers.
+most 12 verbatim code lines per excerpt and put explanatory comments outside
+it. Learned closes with three or four outcomes, In PCO and Next. Keep
+Checkpoint and Notebook footers on one line.
 Examples: [common workflow](../authoring/session-01/slides/before-exercises.tex),
 [LED and divider](../authoring/session-01/slides/exercise-2.tex),
 [button and demo](../authoring/session-01/slides/exercise-4.tex).
@@ -130,7 +139,8 @@ committing. Use “Upload no personal data (GDPR/DSG).” in the shared procedur
 Repositories and student forks may contain no personal data.
 
 Copy the ungraded template to STO/sessions/session-NN/notebook/README.md on
-the students’ computer. Git ignores the notebook. Copy only required evidence
+the students’ computer. Git ignores the notebook. Keep logs and plots there and
+never force-add that directory. Copy only required evidence
 into assignment folders. Examples:
 [deck assignments](../authoring/session-01/slides/assignments.tex),
 [fork setup](../authoring/session-01/slides/tool-setup.tex),
@@ -148,10 +158,13 @@ new view, annotation or dataset. Follow the
 for symbols, scale 0.8, spacing, labels, junctions, voltage directions, meter
 orientation, return paths and board representation. Match practical
 schematics, breadboard drawings, instructions and equations to the same
-circuit. Label plots “calculated” or “example log” according to their data.
+circuit. Pair each practical schematic with a matching breadboard view, using
+the agreed MCU rectangle in the schematic. Label plots “calculated” or “example log” according to their data.
 Show observed hardware data as such only after measuring it. Preserve readable
-body text and circuit scale, and split crowded slides. Use siunitx and
-unbreakable quantity and code tokens. Keep operators with their expressions
+body text and circuit scale, and split crowded slides. Top-align practical
+columns and aim for about twelve list lines per column. Balance the columns
+of Problem, Exemplary problem and Learned. Use siunitx with sans-serif units,
+unbreakable quantity and code tokens, and ragged-right text and tables. Keep operators with their expressions
 and avoid hyphenation and orphaned words. Close with a formula sheet retaining
 units and an appendix with readable pin labels and reference tables.
 Examples: [divider theory](../authoring/session-01/slides/theory.tex),
@@ -183,7 +196,10 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Walk through the core paths in order from a new student's perspective.
+Keep the page budget per session, including 96 pages for Session 1 and the
+existing 36-page ceiling for three-unit sessions. Plan the core path at about
+70% of a teaching block and use optional tasks for faster pairs. Walk through
+the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations
 from rehearsal results. Preserve actions, criteria and settings in a
 format-only revision. Examples:
