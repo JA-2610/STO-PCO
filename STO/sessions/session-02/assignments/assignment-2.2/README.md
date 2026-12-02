@@ -2,10 +2,10 @@
 
 **Goal.** Compare two readings at five light levels and show that a missing reply is distinct from a measurement.
 
-1. Check the GY-302 pull-up resistance with USB out as on [p. 47 of Exercise 2.2](../../session-02.pdf).
-2. Wire the GY-302 as on p. 48.
-3. Wire the LDR divider as on p. 37 with USB out.
-4. Measure fresh covered and lit reference voltages as on pp. 38–39 if you changed the LDR divider or have no readings.
+1. Check the GY-302 pull-up resistance with USB out as on [p. 38 of Exercise 2.2](../../session-02.pdf).
+2. Wire the GY-302 as on p. 39.
+3. Wire the LDR divider as on p. 28 with USB out.
+4. Measure fresh covered and lit reference voltages as on pp. 29–30 if you changed the LDR divider or have no readings.
 5. Open [e06-i2c](../../exercises/e06-i2c/README.md).
 6. Choose H-Res for even P or L-Res for odd P.
 7. Set `MODE` to `0x20` for H-Res or `0x23` for L-Res.
@@ -15,13 +15,13 @@
 11. Set `ADDRESS = 0x23`.
 12. Save the source.
 13. Close any open serial monitor.
-14. Click Build in [VS Code](../../setup.md#build-and-upload-with-platformio-in-vs-code) or Verify in [Arduino IDE](../../setup.md#build-and-upload-with-arduino-ide).
+14. Click Build in [VS Code](../../../session-01/setup.md#use-the-vs-code-buttons) or Verify in [Arduino IDE](../../../session-01/setup.md#use-arduino-ide).
 15. Plug in USB if it is disconnected.
 16. Click Upload in your IDE.
 17. Open Monitor or Serial Monitor.
 18. Reset with RST to capture the scan.
 19. Record five steady light levels with both sensors facing the same lamp.
-20. Save the [original comparison log](../../setup.md#save-original-serial-output).
+20. Save the [original comparison log](../../../session-01/setup.md#save-output-you-can-evaluate).
 21. Copy five paired `lux` and `index_pct` values into a spreadsheet.
 22. Insert a scatter plot with lux on x and index on y.
 23. Label the axes **BH1750 illuminance (lx)** and **LDR index (%)**.

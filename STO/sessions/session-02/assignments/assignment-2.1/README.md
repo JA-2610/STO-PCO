@@ -2,7 +2,7 @@
 
 **Goal.** Compare electrical measurements across three conditions and explain what averaging changes.
 
-1. Follow the [Exercise 2.1 core route](../../session-02.pdf) on pp. 37–39 to wire and calibrate the divider with e05-adc.
+1. Follow the [Exercise 2.1 core route](../../session-02.pdf) on pp. 28–30 to wire and calibrate the divider with e05-adc.
 2. Open [e05-adc](../../exercises/e05-adc/README.md) if it is closed.
 3. Enter your measured supply in `SUPPLY_MV`.
 4. Enter the lit reference in `LIGHT_MV`.
@@ -14,11 +14,11 @@
 10. Set the calculated `REPORT_MS`.
 11. Save the source.
 12. Close any open serial monitor.
-13. Click Build in [VS Code](../../setup.md#build-and-upload-with-platformio-in-vs-code) or Verify in [Arduino IDE](../../setup.md#build-and-upload-with-arduino-ide).
+13. Click Build in [VS Code](../../../session-01/setup.md#use-the-vs-code-buttons) or Verify in [Arduino IDE](../../../session-01/setup.md#use-arduino-ide).
 14. Click Upload in your IDE.
 15. Open Monitor or Serial Monitor.
 16. Record a steady segment at each of three light conditions.
-17. Save the [original baseline log](../../setup.md#save-original-serial-output).
+17. Save the [original baseline log](../../../session-01/setup.md#save-output-you-can-evaluate).
 18. Set `WINDOW` to your calculated value.
 19. Save the source.
 20. Close any open serial monitor.

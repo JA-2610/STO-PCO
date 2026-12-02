@@ -9,7 +9,7 @@
 
 **Goal.** Compare voltage over time for one sample and a 16-sample window.
 
-1. Capture both light steps as in the [serial workflow](../setup.md#save-original-serial-output).
+1. Capture both light steps as in the [serial workflow](../../session-01/setup.md#save-output-you-can-evaluate).
 2. Name the local captures `window-1.csv` and `window-16.csv`.
 3. Open a terminal in the `e05-adc` project folder.
 4. Run the plot command for your OS.

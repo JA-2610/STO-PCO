@@ -12,13 +12,13 @@
 
 **Goal.** Keep enough complete sentences to calculate checksum statistics and show the effect of mismatched receive timing.
 
-1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring on p. 60 and loopback on p. 61.
+1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring on p. 51 and loopback on p. 52.
 2. Unplug USB.
-3. Prepare the 3V3 and GND rails as on p. 34.
+3. Prepare the rails as in [Session 1 bench setup](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf#nameddest=s01-bench).
 4. Fit the antenna to the GT-U7 on the GPS route.
 5. Connect GT-U7 VCC to the 3V3 positive rail with M–F.
 
-   ✗ If not: Use the one-board loopback on p. 61 if the issued GPS cannot send NMEA; skip the remaining GT-U7 connections.
+   ✗ If not: Use the one-board loopback on p. 52 if the issued GPS cannot send NMEA; skip the remaining GT-U7 connections.
 
 6. Connect GT-U7 GND to the negative rail with M–F.
 7. Connect GT-U7 TXD to GPIO26 with F–F.
@@ -31,7 +31,7 @@
 11. Set `SHOW_POSITION = false`.
 12. Save the source.
 13. Plug in USB.
-14. Click Build in [VS Code](../../setup.md#build-and-upload-with-platformio-in-vs-code) or Verify in [Arduino IDE](../../setup.md#build-and-upload-with-arduino-ide).
+14. Click Build in [VS Code](../../../session-01/setup.md#use-the-vs-code-buttons) or Verify in [Arduino IDE](../../../session-01/setup.md#use-arduino-ide).
 15. Click Upload in your IDE.
 16. Open Monitor or Serial Monitor.
 17. Press RST to start the capture with the source and baud banner.
@@ -40,7 +40,7 @@
 
     → Expect: Count both `CHECKSUM_OK` and `CHECKSUM_FAIL` outcomes as complete sentences.
 
-20. Save the [original correct-baud log](../../setup.md#save-original-serial-output).
+20. Save the [original correct-baud log](../../../session-01/setup.md#save-output-you-can-evaluate).
 21. Take the `chars` count from one checksum-valid sentence.
 
     → Expect: `chars` includes the dollar sign, checksum and both line endings (CR and LF).
@@ -72,17 +72,18 @@
 
 1. Unplug USB.
 2. Disconnect the UART fixture.
-3. Wire the RC522 using the Exercise 2.3 circuit.
+3. Wire the RC522 using the Exercise 2.3 circuit on p. 48.
 4. Plug in USB.
 5. Open [e07-spi](../../exercises/e07-spi/README.md).
 6. Check `CS_PIN = 5`.
-7. Click Build or Verify.
-8. Click Upload.
-9. Open Monitor or Serial Monitor.
-10. Present the course tag or fob.
-11. Save the original log with VersionReg and UID.
-12. Explain in two sentences why SPI needs CS and I2C selects by address.
-13. Submit under `STO/sessions/session-02/assignments/assignment-2.3/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
+7. Close any open serial monitor.
+8. Click Build or Verify.
+9. Click Upload.
+10. Open Monitor or Serial Monitor.
+11. Present the course tag or fob.
+12. Save the original log with VersionReg and UID.
+13. Explain in two sentences why SPI needs CS and I2C selects by address.
+14. Submit under `STO/sessions/session-02/assignments/assignment-2.3/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Evidence files
 
