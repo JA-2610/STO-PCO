@@ -12,46 +12,59 @@
 
 **Goal.** Keep enough complete sentences to calculate checksum statistics and show the effect of mismatched receive timing.
 
-1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring.
-2. Wire the GT-U7 as shown.
+1. Open [Exercise 2.3](../../session-02.pdf) for the GT-U7 wiring on p. 60 and loopback on p. 61.
+2. Unplug USB.
+3. Prepare the 3V3 and GND rails as on p. 34.
+4. Fit the antenna to the GT-U7 on the GPS route.
+5. Connect GT-U7 VCC to the 3V3 positive rail with M–F.
 
-   ✗ If not: Use the one-board loopback slide if the issued GPS cannot send NMEA.
+   ✗ If not: Use the one-board loopback on p. 61 if the issued GPS cannot send NMEA; skip the remaining GT-U7 connections.
 
-3. Open [e07-uart](../../exercises/e07-uart/README.md).
-4. Set `LOOPBACK` for your chosen route.
-5. Set `RX_BAUD = 9600`.
-6. Set `SHOW_POSITION = false`.
-7. Save the source.
-8. Click [Build or Verify](../../setup.md#build-and-upload-with-platformio-in-vs-code).
-9. Click [Upload](../../setup.md#build-and-upload-with-arduino-ide).
-10. Open Monitor or Serial Monitor.
-11. Press EN to start the capture with the source and baud banner.
-12. Calculate `N = 20 + 5P`.
-13. Record at least N complete sentence outcomes.
+6. Connect GT-U7 GND to the negative rail with M–F.
+7. Connect GT-U7 TXD to GPIO26 with F–F.
+
+   → Expect: TXD is a 3.3 V logic signal (checked by the instructor).
+
+8. Open [e07-uart](../../exercises/e07-uart/README.md).
+9. Set `LOOPBACK = false` for GPS or `LOOPBACK = true` for loopback.
+10. Set `RX_BAUD = 9600`.
+11. Set `SHOW_POSITION = false`.
+12. Save the source.
+13. Plug in USB.
+14. Click Build in [VS Code](../../setup.md#build-and-upload-with-platformio-in-vs-code) or Verify in [Arduino IDE](../../setup.md#build-and-upload-with-arduino-ide).
+15. Click Upload in your IDE.
+16. Open Monitor or Serial Monitor.
+17. Press RST to start the capture with the source and baud banner.
+18. Calculate `N = 20 + 5P`.
+19. Record at least N complete sentence outcomes.
 
     → Expect: Count both `CHECKSUM_OK` and `CHECKSUM_FAIL` outcomes as complete sentences.
 
-14. Save the [original correct-baud log](../../setup.md#save-original-serial-output).
-15. Take the `chars` count from one checksum-valid sentence.
+20. Save the [original correct-baud log](../../setup.md#save-original-serial-output).
+21. Take the `chars` count from one checksum-valid sentence.
 
     → Expect: `chars` includes the dollar sign, checksum and both line endings (CR and LF).
 
-16. Calculate the bit time at 9600 Bd.
-17. Calculate the sentence's wire time as `chars × 10 × bit time`.
-18. Tally OK and FAIL among the first N complete sentences.
-19. Calculate the fraction of these N sentences with matching checksums.
-20. Set `RX_BAUD` to the wrong rate from the table.
-21. Save the source.
-22. Click Build or Verify.
-23. Click Upload.
-24. Open Monitor or Serial Monitor.
-25. Press EN with capture running.
-26. Record at least ten seconds of status lines.
+22. Calculate the bit time at 9600 Bd.
+23. Calculate the sentence's wire time as `chars × 10 × bit time`.
+24. Tally OK and FAIL among the first N complete sentences.
+25. Calculate the fraction of these N sentences with matching checksums.
+26. Set `RX_BAUD` to the wrong rate from the table.
+27. Save the source.
+28. Close any open serial monitor.
+29. Click Build or Verify.
+30. Click Upload.
+31. Open Monitor or Serial Monitor.
+32. Press RST with capture running.
+33. Record at least ten seconds of status lines.
 
-    → Expect: Byte traffic can appear even when there are no complete valid sentences; a malformed complete candidate can increment `fail`.
+    → Expect: `ok` stops rising, `junk` rises. The `fail` count can stay at zero.
 
-27. Save the original wrong-baud log.
-28. Record the source, baud, byte count and checksum outcomes in your results.
+    ✗ If not: Check `bytes` for traffic. The receiver can discard malformed UART frames before the parser.
+
+34. Save the original wrong-baud log.
+35. Check both UART captures for `position=OFF` and absence of coordinates.
+36. Record the source, baud and the changes in `ok`, `fail` and `junk` in your results.
 
 ## Verify the SPI reader
 
@@ -76,7 +89,7 @@
 | Name | Contents |
 | --- | --- |
 | `s02-t03-p<PP>-uart-good.log` | 9600 Bd, source, sentence lengths and checksum outcomes |
-| `s02-t03-p<PP>-uart-wrong.log` | Assigned wrong rate with byte and checksum statistics |
+| `s02-t03-p<PP>-uart-wrong.log` | Assigned wrong rate with `ok`, `fail` and `junk` statistics |
 | `s02-t03-p<PP>-spi.log` | VersionReg and course tag UID |
 | `s02-t03-p<PP>-results.md` | Both rates, source, bit time, sentence time, checksum tally and two-sentence explanation |
 | `s02-t03-p<PP>-setup.jpg` or `.png` | Setup and pair number |
@@ -88,7 +101,8 @@ Use the [shared photo rule](../README.md#save-and-submit-in-your-fork) for your 
 - [ ] Both original UART logs show their receive rate and source.
 - [ ] Your calculation uses an observed sentence length including CR and LF.
 - [ ] The good log supports the checksum tally over N complete sentences.
-- [ ] The wrong-rate log shows bytes, failures or missing valid frames.
+- [ ] The wrong-rate log shows `ok` stops rising and `junk` rises, or documents that the receiver reports no bytes.
 - [ ] The SPI log contains VersionReg and a course tag UID.
 - [ ] Two sentences explain SPI selection and I2C addressing.
 - [ ] The setup photo and original logs appear in the pair folder.
+- [ ] Both UART evidence logs show `position=OFF` and contain no coordinates.

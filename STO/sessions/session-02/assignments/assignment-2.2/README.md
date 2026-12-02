@@ -2,36 +2,44 @@
 
 **Goal.** Compare two readings at five light levels and show that a missing reply is distinct from a measurement.
 
-1. Wire the sensors as in [Exercise 2.2](../../session-02.pdf).
-2. Choose H-Res for even P or L-Res for odd P.
-3. Set `MODE` to `0x20` for H-Res or `0x23` for L-Res.
-4. Set `REPORT_MS` to `150 + 30P` in milliseconds.
-5. Enter the lit reference mV in `LIGHT_MV`.
-6. Enter the covered reference mV in `DARK_MV`.
-7. Set `ADDRESS = 0x23`.
-8. Save the source.
-9. Click [Build or Verify](../../setup.md#build-and-upload-with-platformio-in-vs-code).
-10. Click [Upload](../../setup.md#build-and-upload-with-arduino-ide).
-11. Open Monitor or Serial Monitor.
-12. Reset with EN to capture the scan.
-13. Record five steady light levels with both sensors facing the same lamp.
-14. Save the [original comparison log](../../setup.md#save-original-serial-output).
-15. Copy five paired `lux` and `index_pct` values into a spreadsheet.
-16. Insert a scatter plot with lux on x and index on y.
-17. Label the axes **BH1750 illuminance (lx)** and **LDR index (%)**.
-18. Save the plot.
-19. Write what the plotted points say about agreement.
-20. Set `ADDRESS = 0x5C` while ADDR remains grounded.
-21. Save the source.
-22. Click Build or Verify.
-23. Click Upload.
-24. Open Monitor or Serial Monitor.
+1. Check the GY-302 pull-up resistance with USB out as on [p. 47 of Exercise 2.2](../../session-02.pdf).
+2. Wire the GY-302 as on p. 48.
+3. Wire the LDR divider as on p. 37 with USB out.
+4. Measure fresh covered and lit reference voltages as on pp. 38–39 if you changed the LDR divider or have no readings.
+5. Open [e06-i2c](../../exercises/e06-i2c/README.md).
+6. Choose H-Res for even P or L-Res for odd P.
+7. Set `MODE` to `0x20` for H-Res or `0x23` for L-Res.
+8. Set `REPORT_MS` to `150 + 30P` in milliseconds.
+9. Enter the lit reference mV from your unchanged divider in `LIGHT_MV`.
+10. Enter the covered reference mV from that divider in `DARK_MV`.
+11. Set `ADDRESS = 0x23`.
+12. Save the source.
+13. Close any open serial monitor.
+14. Click Build in [VS Code](../../setup.md#build-and-upload-with-platformio-in-vs-code) or Verify in [Arduino IDE](../../setup.md#build-and-upload-with-arduino-ide).
+15. Plug in USB if it is disconnected.
+16. Click Upload in your IDE.
+17. Open Monitor or Serial Monitor.
+18. Reset with RST to capture the scan.
+19. Record five steady light levels with both sensors facing the same lamp.
+20. Save the [original comparison log](../../setup.md#save-original-serial-output).
+21. Copy five paired `lux` and `index_pct` values into a spreadsheet.
+22. Insert a scatter plot with lux on x and index on y.
+23. Label the axes **BH1750 illuminance (lx)** and **LDR index (%)**.
+24. Save the plot.
+25. Write what the plotted points say about agreement.
+26. Set `ADDRESS = 0x5C` while ADDR remains grounded.
+27. Save the source.
+28. Close any open serial monitor.
+29. Click Build or Verify.
+30. Click Upload.
+31. Open Monitor or Serial Monitor.
+32. Press RST with capture running.
 
     → Expect: The scan still lists `0x23` and the rows say `NACK` with no lux value.
 
-25. Save the original NACK log.
-26. Explain what the scan and request prove.
-27. Submit under `STO/sessions/session-02/assignments/assignment-2.2/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
+33. Save the original NACK log.
+34. Explain what the scan and request prove.
+35. Submit under `STO/sessions/session-02/assignments/assignment-2.2/p<PP>/` using [the shared submission steps](../README.md#save-and-submit-in-your-fork).
 
 ## Evidence files
 

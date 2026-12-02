@@ -42,15 +42,15 @@
   \saveedit
   \deploy
   \item Capture the three baseline light conditions.
-  \item Set the calculated \code{WINDOW}.
-  \saveedit
-  \deploy
-  \item Capture the same three conditions.
-  \item Compare measured and predicted spread reduction.
-  \item Capture the invalid flag as in \CoursePage{adc-invalid}{Test the open tap}.
-  \assignmentfinish
 \end{steps}
 }{
+\begin{steps}{assign-adc}
+  \item Capture the same conditions with the calculated window as in the \assignmentchecklist.
+  \item Compare measured and predicted spread reduction.
+  \item Capture the open tap as in the \assignmentchecklist.
+    \expect{\code{INVALID_RANGE} as in \CoursePage{adc-invalid}{the open-tap trial}.}
+  \assignmentfinish
+\end{steps}
 \begin{donewhen}
   \criterion Your settings and two measured reference voltages appear in the results.
   \criterion Three conditions show both windows at the same report setting.
@@ -93,12 +93,11 @@
 \begin{steps}{assign-links}
   \item Choose the wrong receive baud by $P\bmod 4$ from the table.
   \item Compute one bit time at \qty{9600}{\baud}.
-  \item Compute wire time for one measured \code{chars} value.
   \item Set \code{SHOW_POSITION = false} before evidence runs.
   \saveedit
-  \deploy
-  \item Capture each baud setting as in the \assignmentchecklist.
-  \item Tally checksum outcomes for at least $N=20+5P$ complete sentences on the correct link.
+  \item Capture both baud settings as in the \assignmentchecklist.
+  \item Compute wire time for one measured \code{chars} value.
+  \item Tally the first $N=20+5P$ complete candidates at the correct baud.
   \item Log one UID with the SPI starter and course tag.
   \item Explain in two sentences why SPI needs CS and I2C uses addressing.
   \assignmentfinish
@@ -111,7 +110,7 @@ Wrong receive baud & 4800 & 19200 & 38400 & 57600
 \begin{donewhen}
   \criterion Raw logs show both rates and the source (GPS or loopback).
   \criterion The good log supports the checksum tally over $N$ complete sentences.
-  \criterion The wrong-rate log shows bytes, failure counts or absent valid frames.
+  \criterion At the wrong rate, \code{ok} stops rising and \code{junk} rises, or the log shows no received bytes.
   \criterion The calculation uses an observed length including CR and LF.
   \criterion The SPI log has VersionReg and UID, with the two-sentence explanation.
   \criterion The setup photo and all original logs are in the pair folder.
