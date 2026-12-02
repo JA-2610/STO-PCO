@@ -57,6 +57,7 @@
 \prop_new:N \g_course_step_series_prop
 \NewDocumentEnvironment{steps}{m}
   {
+    \setbeamertemplate{enumerate~item}{\insertenumlabel.}
     \begin{enumerate}
     \prop_get:NnNT \g_course_step_series_prop {#1} \l_tmpb_tl
       { \int_set:cn {c@enumi} {\l_tmpb_tl} }
@@ -68,8 +69,9 @@
   }
 \ExplSyntaxOff
 \NewDocumentEnvironment{substeps}{}{%
+  \setbeamertemplate{enumerate mini template}{\insertenumlabel}%
   \begin{enumerate}[a.]\setlength{\itemsep}{1pt}}{\end{enumerate}}
-\newcommand{\goal}[1]{\noindent\textbf{Goal.} #1\par\smallskip}
+\newcommand{\goal}[1]{\noindent\textbf{Goal.} #1\par\vspace{1pt}}
 \newcommand{\expect}[1]{\par\noindent\(\to\) \textbf{Expect:} #1\par}
 \newcommand{\ifnot}[1]{\par\noindent\(\times\) \textbf{If not:} #1\par}
 \newcommand{\steplabel}[1]{\label{step:#1}}
@@ -85,17 +87,19 @@
       \begin{column}{.48\textwidth}\raggedright #5\end{column}
     \end{columns}
   \end{frame}}
-\NewDocumentCommand{\tutorialframe}{O{} m m +m +m +m +m}{%
-  \begin{frame}[t]{#2}
-    \ifstrempty{#1}{}{\noindent #1\par\smallskip}
-    \goal{#3}
+\NewDocumentCommand{\tutorialframe}{O{} O{.46} m m +m +m +m +m}{%
+  \begin{frame}[t]{#3}
+    \goal{#4}
     \begin{columns}[T,onlytextwidth]
-      \begin{column}{.51\textwidth}\raggedright #4\end{column}
-      \begin{column}{.46\textwidth}\raggedright #5\end{column}
+      \begin{column}{\dimexpr.97\textwidth-#2\textwidth\relax}\raggedright
+        \ifstrempty{#1}{}{\noindent #1\par\smallskip}
+        #5
+      \end{column}
+      \begin{column}{#2\textwidth}\raggedright #6\end{column}
     \end{columns}
     \par\vskip0pt plus 1filll
-    \noindent\rule{\linewidth}{.3pt}\par\smallskip
-    \noindent\checkpoint{#6}\hfill\notebook{#7}\par
+    \noindent\rule{\linewidth}{.3pt}\par\vspace{2pt}
+    \noindent\checkpoint{#7}\hfill\notebook{#8}\par
   \end{frame}}
 \newcommand{\storyframe}[5]{%
   \begin{frame}{#1}

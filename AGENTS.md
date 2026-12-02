@@ -43,21 +43,23 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   Close each exercise with three or four Learned outcomes, a PCO connection
   and the next exercise or an assignment handoff. Do the assignments at home.
 - Address the student as “you” in full sentences and short paragraphs. Explain
-  new terms on first use. In two or three steps per tutorial slide, give the
-  reason before the action, the exact menu, control, file and line, pin or row,
-  the expected result and its meaning, and an “If not:” recovery. Use short
+  new terms on first use. State the reason for the task, the exact menu or
+  control, file and line, pin or row, and what the expected result means. Use short
   transitions that connect each result to the next task.
 - R7. Wherever students act, use one flat numbered list, one action per
   step, in slides and Markdown. Start with a task title and one Goal sentence.
   Resume the same step series across slides of a task with the shared
   `steps` environment. Allow at most one lettered sublevel for wiring,
   probes, menus or OS variants. Number USB changes, file edits and saves
-  separately. Show one command per step in a code block or inline slide code.
-  Attach Expect and If not to the step they verify. Link illustrations to
+  separately. Cap steps at two lines on slides or one sentence in Markdown.
+  Show one command per step in a code block or inline slide code. Attach
+  Expect and If not on separate lines under the step they verify. Link illustrations to
   generated step numbers. Keep the exercise Checkpoint and Notebook footers.
 - R8. In the Assignments part, use a How to submit slide and one numbered list
   per **Assignment N.y · <what you prove>**. Link to the corresponding exercise.
-  Use R7 for the actions and a separate Done when checklist. Use the pair number P to vary the task. Each pair commits
+  Use R7 for the actions and a separate Done when checklist with one criterion
+  per box. Link to the shared submission steps and the task’s checklist. Use
+  the pair number P to vary the task. Each pair commits
   and pushes one set of files per topic to one agreed GitHub fork under
   `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Use the fork's default branch.
   Include a setup photo with the pair number on a paper note and retain
@@ -135,8 +137,8 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   requires to its own submission folder. Each partner shows the board and port,
   uploads and demonstrates a predicted change in class.
 - Pair the practical electronics schematic with its breadboard view where students place parts. Use consistent drawings and preserve circuit scale 0.8.
-- Session 1 has a hard limit of 84 pages, including its four assignment
-  slides. Preserve the existing body size, explanations and schematic scale.
+- Session 1 has a hard limit of 96 pages, including the assignment
+  pages. Preserve the existing body size, explanations and schematic scale.
   Keep the quantity-only parts list immediately after the session introduction.
   Pairs take the Session 1 kit home for the assignments and bring it back to Session 2. The three-unit ceiling remains 36.
 - Still binding for v2: unit budgets; ESP32-centred experiments with a purposeful
