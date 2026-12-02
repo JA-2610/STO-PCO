@@ -41,7 +41,7 @@
     \node[anchor=east,font=\small,fill=black!3] at (3.03,1.16) {wiper};
     \node[anchor=west,font=\small,fill=black!3] at (4.28,1.16) {pin 3};
     \draw[thick,red!65!black] (.84,1.74)--(.84,1.99)--(7.45,1.99)--(7.45,1.74);
-    \draw[thick] (6.51,1.16)--(6.51,.85)--(8.55,.85)--(8.55,1.16);
+    \draw[thick] (4.785,1.16)--(4.785,.85)--(8.55,.85)--(8.55,1.16);
     \breadboardinput{1.415}{1.16}{GPIO34}
   \else
     \draw[thick,red!65!black] (.84,1.74)--(.84,1.99)--(7.45,1.99)--(7.45,1.74);
@@ -72,20 +72,18 @@
 4.2/3V3/3.3V/red,3.6/GPIO18/SCK/blue!65!black,3/GPIO19/MISO/blue!65!black,2.4/GPIO23/MOSI/blue!65!black,
 1.8/GPIO5/SDA (CS)/violet,1.2/GPIO27/RST/blue!65!black,.55/GND/GND/black}}
 \newcommand{\GPSModule}{\ModuleSchematic{GT-U7}{2.85}{
-2.3/Confirmed rail/VCC/red,1.5/GPIO26/TXD/blue!65!black,.65/GND/GND/black}}
-\newcommand{\RailBread}[2]{%
+2.3/3V3/VCC/red,1.5/GPIO26/TXD/blue!65!black,.65/GND/GND/black}}
+\newcommand{\RailBread}{%
 \begin{tikzpicture}[x=.72cm,y=.69cm]
   \breadboardbase
-  \node[anchor=west,font=\small,fill=black!3] at (1.16,1.73) {Module beside the board};
-  \node[anchor=west,font=\small,fill=black!3] at (1.16,1.16) {#2};
-  \node[anchor=west,font=\small,fill=black!3] at (1.16,.58) {#1 GND to $-$};
+  \fill[red!75!black] (7.45,.58) circle (.09);
+  \fill[black] (8.55,.58) circle (.09);
 \end{tikzpicture}}
 \newcommand{\IICBread}{%
 \begin{tikzpicture}[x=.72cm,y=.62cm]
   \breadboardbase
-  \node[font=\small,anchor=west] at (.03,-1.47) {GY-302: VCC to $+$, GND and ADDR to $-$};
-  \draw[thick,blue!65!black] (.84,0)--(.84,-.48) node[above right,font=\small] {SDA};
-  \draw[thick,violet] (4.21,0)--(4.21,-.48) node[above right,font=\small] {SCL};
+  \draw[thick,blue!65!black] (.84,0)--(.84,-.48);
+  \draw[thick,violet] (4.21,0)--(4.21,-.48);
   \draw[thick,blue!65!black] (-.85,1.46) -| (1.415,0);
   \node[font=\small,anchor=east] at (-.94,1.46) {GPIO21};
   \draw[thick,violet] (-.85,.88) -| (4.785,0);

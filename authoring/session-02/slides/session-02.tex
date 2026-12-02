@@ -30,15 +30,16 @@
 \newcommand{\buildstep}{\item Click \CoursePage{pio-workflow}{Build} or \CoursePage{arduino-workflow}{Verify}.}
 \newcommand{\uploadstep}{\item Click Upload in \CoursePage{pio-workflow}{VS Code} or \CoursePage{arduino-workflow}{Arduino IDE}.}
 \newcommand{\monitorstep}{\item Open \CoursePage{pio-workflow}{Monitor} or \CoursePage{arduino-workflow}{Serial Monitor}.}
-\newcommand{\deploy}{\buildstep\uploadstep\monitorstep}
+\newcommand{\deploy}{\item Close any open serial monitor.\buildstep\uploadstep\monitorstep}
 \newcommand{\saveedit}{\item Save the edited source.}
 \newcommand{\capturestep}{\item Save the original output as in \CoursePage{capture}{Serial capture}.}
-\newcommand{\classwork}[3]{\textbf{In class.} #1 \quad \textbf{Projects.} #2\par \optionalstep\ #3}
+\newcommand{\classwork}[3]{\textbf{Core path.} #1 \quad \textbf{Projects.} #2\par \optionalstep\ \textbf{If time remains.} #3}
 \ctikzset{bipoles/length=1.4cm,label distance=1mm}
 \pgfplotsset{compat=1.18}
 \withlecturepage\nopartpage\nosectionpage
 
-\begin{document}[with titlepage]
+\begin{document}[without titlepage]
+\CourseTitlePage
 \input{course-introduction}
 \setcounter{lecture}{\numexpr\SessionNumber-1\relax}
 \lecture[Session \SessionNumber\space – \SessionTitle]{\SessionTitle}{sto-session-02}
@@ -51,6 +52,7 @@
   \item Predict what each example in \CoursePage{adc-theory}{theory} should report.
   \item Open \CoursePage{bench}{bench setup} after the break.
   \item Copy the \studentfile{notebook-template.md}{notebook template} to \code{STO/sessions/session-02/notebook/README.md}.
+  \item Follow each exercise’s core path before choosing an optional trial.
   \item Swap builder and coder during each exercise.
     \expect{The builder checks wiring. The coder edits and uploads.}
   \item Keep ungraded notes in the ignored notebook folder.
@@ -75,12 +77,12 @@
       A \sone{24}{voltage divider} maps a resistance ratio to a voltage.
       The \sone{56}{ADC and meter comparison} showed how calibrated millivolts
       and raw ADC counts describe separate conversions.\par\medskip
-      \sone{56}{Clipping} hides differences beyond the usable range.
+      \sone{27}{Clipping} hides differences beyond the usable range.
       A higher count resolution cannot recover those differences.
     \end{column}
     \begin{column}{.47\textwidth}\raggedright\large
       \textbf{Signals have timing and defaults}\par\medskip
-      \sone{27}{Sampling and aliasing} showed why a filter limits
+      \sone{30}{Sampling and aliasing} showed why a filter limits
       frequencies above half the sample rate. Showing a curve’s shape
       also takes several samples across its fastest changes. Averaging
       after sampling can reduce random spread.\par\medskip
