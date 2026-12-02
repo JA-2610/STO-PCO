@@ -89,23 +89,23 @@
   \draw[thick,violet] (-.85,.88) -| (4.785,0);
   \node[font=\small,anchor=east] at (-.94,.88) {GPIO22};
 \end{tikzpicture}}
-\newcommand{\LoopBread}{%
+\newcommand{\BenchBridgeBread}[2]{%
 \begin{tikzpicture}[x=.72cm,y=.69cm]
   \draw[rounded corners,fill=black!3] (.6,.1) rectangle (8.4,1.5);
   \draw[gray!45,line width=.9pt] (1.1,.55)--(5.1,.55);
   \foreach \x/\pin in {1.1/A25,2.1/B25,3.1/C25,4.1/D25,5.1/E25}{
     \filldraw[fill=white,draw=gray!65] (\x,.55) circle (.10);
     \node[font=\small,above] at (\x,.64) {\pin};}
-  \draw[thick,blue!65!black] (1.1,.55) -- (1.1,-.28) node[below,font=\small] {GPIO25};
-  \draw[thick,violet] (2.1,.55) -- (2.1,-.28) node[below right,font=\small] {GPIO26};
+  \draw[thick,blue!65!black] (1.1,.55) -- (1.1,-.28) node[below,font=\small] {#1};
+  \draw[thick,violet] (2.1,.55) -- (2.1,-.28) node[below right,font=\small] {#2};
   \node[font=\small] at (6.6,.57) {A–E strip};
 \end{tikzpicture}}
-\newcommand{\LoopbackCircuit}{%
+\newcommand{\BoardPinBridge}[3]{%
 \begin{circuitikz}[scale=.8,transform shape]
   \WorkshopBoard{0}{6}{3}
-  \node[above=2mm] at (1.5,4.5) {TX: GPIO25};
-  \node[above=2mm] at (4.5,4.5) {RX: GPIO26};
+  \node[above=2mm] at (1.5,4.5) {#1};
+  \node[above=2mm] at (4.5,4.5) {#2};
   \draw (1.5,4.5) to[short,o-] (1.5,3.4) -- (4.5,3.4)
     to[short,-o] (4.5,4.5);
-  \node[below] at (3,3.4) {M–F + M–F via A–E row 25};
+  \node[below] at (3,3.4) {#3};
 \end{circuitikz}}

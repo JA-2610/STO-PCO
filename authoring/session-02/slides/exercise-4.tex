@@ -27,8 +27,8 @@
 \stepref{gps-wire}
 \centering\GPSModule\par\smallskip
 \raggedright Leave RXD open. The instructor checks TXD at \qty{3.3}{\volt} logic.\par\smallskip
-\centering\LoopbackCircuit\par\smallskip
-\LoopBread
+\centering\BoardPinBridge{TX: GPIO25}{RX: GPIO26}{M–F + M–F via A–E row 25}\par\smallskip
+\BenchBridgeBread{GPIO25}{GPIO26}
 }{Shared power and one UART source.}{Record GPS or LOOPBACK.}
 
 \subsection[Core · Check NMEA]{Core · Compare correct and wrong receive baud}

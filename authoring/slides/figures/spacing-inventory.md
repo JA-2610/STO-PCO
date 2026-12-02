@@ -265,8 +265,9 @@ links now lead from the session README to the same reviewed board/circuit assets
 | 28 | Full-duplex UART and send-only GPS | 0. The full-duplex signal crossing is unconnected. Both grounds are terminal-to-terminal paths. |
 | 36 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
 | 40 | Trimmer with voltmeter | 2. Wiper and meter return. |
-| 46, 57, 63 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
-| 63 | UART loopback schematic | 0. One signal line between two terminals. |
+| 44 | DAC to ADC bridge | 0. A single F–F signal lead joins two named ESP32 terminals. The optional meter uses a breadboard strip with holes at A25, B25 and C25. |
+| 49, 60, 66 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
+| 66 | UART loopback schematic | 0. One signal line between two terminals. |
 
 Board layout drawings use breadboard holes and strip marks. They remain distinct
 from schematic junction dots.

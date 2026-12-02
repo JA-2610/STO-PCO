@@ -3,7 +3,7 @@
 \newcommand{\adclead}{%
   The \CoursePage{exemplary-adc}{greenhouse example} used a divider and two
   reference points. Here you check the tap with a meter and calibrate your index.\par
-  \classwork{Wire, compare and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap or plot.}}
+  \classwork{Wire, compare and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap, plot or DAC self-test.}}
 \tutorialframe[\hypertarget{exercise:adc}{}\hypertarget{ldr-layout}{}\label{ldr-layout}\adclead]
 {Wire the light divider}{Keep the fixed resistor and capacitor on the ADC side of the removable tap.}{
 \begin{steps}{adc}
@@ -185,6 +185,75 @@ give a plausible voltage.
     \expect{The SVG shows voltage against time for both captures.}
 \end{steps}
 }{Both runs have time labels.}{Save SVG with the raw logs.}
+
+\subsection[\optionalstep\ DAC self-test]{\optionalstep\ If time remains · Let the ESP32 test its own ADC}
+\tutorialframe[\hypertarget{dac-wiring}{}\label{dac-wiring}]{\optionalstep\ Let the ESP32 test its own ADC}{Feed the DAC output into the ADC with the light divider disconnected.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item Confirm the \CoursePage{ldr-layout}{LDR divider} is wired.
+    \ifnot{Rebuild the divider with USB out.}
+  \item Disconnect the I15 jumper from GPIO34.
+  \item \steplabel{adc-dac-wire}Connect GPIO25 to GPIO34 with one F–F jumper.
+    \par\smallskip\textbf{Meter route.} Use these connections instead of the F–F jumper.
+    \begin{substeps}
+      \item Connect GPIO25 to A25 with M–F.
+      \item Connect GPIO34 to B25 with M–F.
+      \item Set the meter to DC volts.
+      \item Put the red probe on C25.
+      \item Put the black probe on the $-$ rail.
+    \end{substeps}
+  \item Set \code{DAC_SWEEP = true}, line \sourceline{adc-dac-sweep}.
+  \item Set \code{REPORT_MS} at line \sourceline{adc-report} to \code{200} or \code{3000} for the meter route.
+  \saveedit
+\end{steps}
+}{
+\stepref{adc-dac-wire}
+\centering\BoardPinBridge{DAC: GPIO25}{ADC: GPIO34}{F–F jumper}\par\medskip
+\textbf{Meter route · shared point at C25}\par\smallskip
+\BenchBridgeBread{GPIO25}{GPIO34}\par\medskip
+\raggedright The disconnected I15 jumper leaves the \qty{10}{\kilo\ohm}
+resistor and \qty{100}{\nano\farad} capacitor on the divider side.
+}{Only the DAC drives the ADC.}{Record the route.}
+
+\tutorialframe{\optionalstep\ Compare DAC and ADC voltages}{Use the ideal DAC relation to predict what the ADC should report.}{
+\begin{steps}{adc}
+  \item Predict the ideal voltages for codes 0, 128 and 255 using the \CoursePage{adc-theory}{DAC relation}.
+  \item Plug in USB.
+  \deploy
+    \expect{\code{dac_code}, \code{ideal_mV}, \code{adc_mV}, \code{delta_mV} and status.}
+  \item Compare ADC mV with ideal mV for the three codes.
+    \expect{Closer agreement in the middle and larger deviations near the ends. ADC readings outside \qtyrange{200}{2400}{\milli\volt} show \code{INVALID_RANGE}.}
+  \item On the meter route, record the settled reading at code 128.
+\end{steps}
+}{
+The DAC writes one code per report and waits \qty{20}{\milli\second} before the ADC reads.
+The output holds until the next report. The code climbs by 16 to 240,
+then reaches 255 and wraps to 0.\par\medskip
+\code{delta_mV} is ADC mV minus ideal mV. The starter uses \code{SUPPLY_MV}
+for the ideal supply. The DAC itself has 8-bit resolution and introduces
+its own error. The meter remains the reference.
+}{One code per report.}{Keep the three predictions and comparisons.}
+
+\tutorialframe{\optionalstep\ Restore the light divider}{Return to the normal light-reading output after the DAC self-test.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item Remove the DAC–ADC bridge.
+  \item Disconnect the meter probes if you used them.
+  \item Reconnect the I15 jumper to GPIO34.
+  \item Set \code{DAC_SWEEP = false}, line \sourceline{adc-dac-sweep}.
+  \item Restore \code{REPORT_MS = 200}.
+  \item Restore \code{WINDOW = 1} if you changed it in an earlier trial.
+  \saveedit
+\end{steps}
+}{
+\begin{steps}{adc}
+  \item Plug in USB.
+  \deploy
+    \expect{The normal divider CSV returns with \code{OK} at a valid tap voltage.}
+    \ifnot{Move the lamp to bring the tap into range.}
+\end{steps}
+\medskip Keep your measured supply and calibration points for the divider.
+}{Divider mode restored.}{Record the return to \code{OK}.}
 
 \subsection[Learned · Measurement quality]{Learned · Check measurement quality}
 \learnedframe{Learned · Interpret an ADC reading}
