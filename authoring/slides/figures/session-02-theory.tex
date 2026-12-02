@@ -75,8 +75,9 @@
       14.5/{BH1750 sends high byte \code{0x02}},
       23.5/{BH1750 sends low byte \code{0x58}}}{
     \node at (\x,4.3) {\title};}
-  \node[left] at (0,3.25) {SCL};
-  \node[left,course-link-blue] at (0,1.66) {SDA};
+  \node[anchor=west] at (0,4.9) {ESP32 GPIO};
+  \node[left] at (0,3.25) {SCL: 22};
+  \node[left,course-link-blue] at (0,1.66) {SDA: 21};
   \draw[thick] (0,3.55)--(.76,3.55)--(.76,2.95)--(1,2.95);
   \foreach \slot in {1,...,27}{
     \draw[thick] (\slot,2.95)--++(.25,0)--++(0,.60)--++(.5,0)--++(0,-.60)--++(.25,0);}
@@ -103,6 +104,7 @@
 \begin{tikzpicture}
   \draw[rounded corners,fill=blue!6] (0,0) rectangle (8.5,2.7);
   \node[anchor=west,font=\bfseries] at (.3,2.25) {Museum badge reader};
+  \node[anchor=east,red!65!black] at (8.2,2.25) {ESP32 MISO: 19};
   \node[anchor=west] at (.3,1.35) {Badge reader drives MISO HIGH};
   \node[anchor=west] at (.3,.55) {Second device drives MISO LOW};
   \draw[thick,red!65!black,->] (6.6,1.35)--(7.5,1.0);
@@ -122,11 +124,12 @@
 \begin{tikzpicture}[x=.98cm,y=.48cm]
   \foreach \boundary in {.75,8.75}{
     \draw[densely dotted,black!55] (\boundary,.75)--(\boundary,7.35);}
+  \node[anchor=west] at (0,7.65) {ESP32 GPIO};
   \node at (4.75,7.65) {8 clocks · one byte each way};
-  \node[left] at (0,6.6) {CS};
-  \node[left] at (0,5.25) {SCK};
-  \node[left,course-link-blue] at (0,3.9) {MOSI};
-  \node[left,red!55!black] at (0,2.25) {MISO};
+  \node[left] at (0,6.6) {CS: 5};
+  \node[left] at (0,5.25) {SCK: 18};
+  \node[left,course-link-blue] at (0,3.9) {MOSI: 23};
+  \node[left,red!55!black] at (0,2.25) {MISO: 19};
   \draw[thick] (0,6.92)--(.25,6.92)--(.25,6.27)--(9.25,6.27)--(9.25,6.92)--(9.62,6.92);
   \draw[thick] (0,4.93)--(.75,4.93);
   \foreach \slot in {1,...,8}{
@@ -157,7 +160,7 @@
     \node at ({2.5+\index},3.45) {D\index};}
   \foreach \x in {1.5,2.5,...,10.5}{
     \draw[densely dashed,black!65] (\x,1.64)--(\x,3.04);}
-  \node[left,course-link-blue] at (0,2.30) {TX};
+  \node[left,course-link-blue] at (0,2.30) {\shortstack[r]{ESP32 GPIO\\RX: 26}};
   \draw[thick,course-link-blue] (0,2.63)--(1,2.63)--(1,1.98);
   \TimingBits{course-link-blue}{1}{1.98}{.65}{1.21}{0,0,0,1,0,0,1,0,0,1}
   \draw[thick,course-link-blue] (11,2.63)--(12.1,2.63);
@@ -244,10 +247,10 @@
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (0,0) rectangle (2.65,2.8);
   \draw[fill=blue!6] (7.2,0) rectangle (10.5,2.8);
-  \node at (1.325,2.40) {ESP32};
+  \node at (1.325,2.40) {ESP32 GPIO};
   \node at (8.85,2.40) {Peer};
-  \node[left,course-link-blue] at (2.65,1.67) {TX};
-  \node[left] at (2.65,1.03) {RX};
+  \node[left,course-link-blue] at (2.65,1.67) {TX: 25};
+  \node[left] at (2.65,1.03) {RX: 26};
   \node[right] at (7.2,1.67) {TX};
   \node[right,course-link-blue] at (7.2,1.03) {RX};
   \node[left] at (2.65,.36) {GND};
@@ -260,14 +263,14 @@
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (0,0) rectangle (2.65,2.8);
   \draw[fill=blue!6] (7.2,0) rectangle (10.5,2.8);
-  \node at (1.325,2.40) {ESP32};
+  \node at (1.325,2.40) {ESP32 GPIO};
   \node at (8.85,2.40) {GPS receiver};
-  \node[left] at (2.65,1.67) {TX unused};
-  \node[left,course-link-blue] at (2.65,1.03) {RX};
+  \node[left] at (2.65,1.67) {TX: 25};
+  \node[left,course-link-blue] at (2.65,1.03) {RX: 26};
   \node[right,course-link-blue] at (7.2,1.03) {TX};
   \node[left] at (2.65,.36) {GND};
   \node[right] at (7.2,.36) {GND};
-  \draw (2.65,1.67) to[short,-o] (3.15,1.67);
+  \draw (2.65,1.67) to[short,-o] (3.15,1.67) node[right] {unused};
   \draw[<-,thick,course-link-blue] (2.65,1.03)--(7.2,1.03);
   \draw (2.65,.36)--(7.2,.36);
 \end{circuitikz}}
