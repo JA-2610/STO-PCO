@@ -32,18 +32,17 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   reason before the action, the exact menu, control, file and line, pin or row,
   the expected result and its meaning, and an “If not:” recovery. Use short
   transitions that connect each result to the next task.
-- R7. Write Workflow, Electronics, Code, Demo and setup with ordinary
-  nested LaTeX `enumerate` and `itemize` lists. Give each numbered step
-  a short task and purpose. In Topic 4 begin it with the problem tag.
-  Use only the needed inline labels in order: Why, Prepare, Wire,
-  Code, Do, Expect, If not. Mark wiring “USB out” and give the exact pins
-  and rows. Give the file, line and old and new settings for code edits.
-  Refer to Workflow for the two toolchains and keep serial examples verbatim.
-  Use consistent list spacing and split a list that would crowd a page.
-- R8. In the Assignments part, use a How to submit slide and one slide
+- R7. Wherever students act, use one flat numbered list, one action per
+  step, in slides and Markdown. Start with a task title and one Goal sentence.
+  Resume the same step series across slides of a task with the shared
+  `steps` environment. Allow at most one lettered sublevel for wiring,
+  probes, menus or OS variants. Number USB changes, file edits and saves
+  separately. Show one command per step in a code block or inline slide code.
+  Attach Expect and If not to the step they verify. Link illustrations to
+  generated step numbers. Keep the exercise Checkpoint and Notebook footers.
+- R8. In the Assignments part, use a How to submit slide and one numbered list
   per **Assignment N.y · <what you prove>**. Link to the corresponding exercise.
-  Keep the R7 nested list with Goal, Change, Predict, Measure, Explain, Submit
-  and Done when. Use the pair number P to vary the task. Each pair commits
+  Use R7 for the actions and a separate Done when checklist. Use the pair number P to vary the task. Each pair commits
   and pushes one set of files per topic to one agreed GitHub fork under
   `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/`. Use the fork's default branch.
   Include a setup photo with the pair number on a paper note and retain
@@ -52,10 +51,8 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   Needs correction and Pending.
   Repositories and student forks must not contain personal data; student
   material carries the short GDPR/DSG hint wherever evidence is committed.
-- R9. Use a shared, compact Run line for both supported toolchains on
-  tutorial and assignment slides. Link the named workflows with automatic
-  page references. Match the actions to the step, including build-only
-  and monitor-only steps.
+- R9. Name build, upload, monitor and capture actions in the steps that
+  use them. Link both IDE workflows with automatic page references.
 - R10. Mark optional steps and slides with ★. In each exercise lead, give
   one line describing the core class work and the optional activity.
 - R11. Name both endpoints on every wire instruction, including the
