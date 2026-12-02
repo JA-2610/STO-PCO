@@ -37,7 +37,6 @@
 \begin{tikzpicture}[x=.72cm,y=.83cm]
   \breadboardbase
   \ifnum#1=0
-    \node[anchor=west,font=\small] at (3.85,1.98) {Trimmer connections};
     \node[anchor=east,font=\small,fill=black!3] at (3.03,1.74) {pin 1};
     \node[anchor=east,font=\small,fill=black!3] at (3.03,1.16) {wiper};
     \node[anchor=west,font=\small,fill=black!3] at (4.28,1.16) {pin 3};
@@ -84,13 +83,13 @@
 \newcommand{\IICBread}{%
 \begin{tikzpicture}[x=.72cm,y=.62cm]
   \breadboardbase
-  \node[font=\small,anchor=west] at (.03,-1.85) {GY-302: VCC to $+$, GND and ADDR to $-$};
-  \draw[thick,blue!65!black] (.84,0)--(.84,-.47) node[below,font=\small] {SDA};
-  \draw[thick,violet] (4.21,0)--(4.21,-.47) node[below,font=\small] {SCL};
-  \draw[thick,blue!65!black] (-.85,1.14) -| (1.415,0);
-  \node[font=\small,anchor=east] at (-.94,1.14) {GPIO21};
-  \draw[thick,violet] (-.85,.57) -| (4.785,0);
-  \node[font=\small,anchor=east] at (-.94,.57) {GPIO22};
+  \node[font=\small,anchor=west] at (.03,-1.47) {GY-302: VCC to $+$, GND and ADDR to $-$};
+  \draw[thick,blue!65!black] (.84,0)--(.84,-.48) node[above right,font=\small] {SDA};
+  \draw[thick,violet] (4.21,0)--(4.21,-.48) node[above right,font=\small] {SCL};
+  \draw[thick,blue!65!black] (-.85,1.46) -| (1.415,0);
+  \node[font=\small,anchor=east] at (-.94,1.46) {GPIO21};
+  \draw[thick,violet] (-.85,.88) -| (4.785,0);
+  \node[font=\small,anchor=east] at (-.94,.88) {GPIO22};
 \end{tikzpicture}}
 \newcommand{\LoopBread}{%
 \begin{tikzpicture}[x=.72cm,y=.69cm]
