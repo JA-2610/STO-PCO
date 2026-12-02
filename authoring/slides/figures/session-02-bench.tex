@@ -1,0 +1,93 @@
+\input{figures/workshop-circuits}
+\input{figures/session-01-breadboards}
+
+\newcommand{\SessionBench}{%
+\begin{tikzpicture}[x=.72cm,y=.69cm]
+  \breadboardbase
+  \node[font=\small] at (3.67,-.48) {Gap};
+\end{tikzpicture}}
+\newcommand{\ADCBoardPins}{%
+  \WorkshopBoard{-1}{7.5}{3.25}
+  \foreach \x/\pin in {0/3V3,4/GPIO34,6.5/GND}{
+    \node[above=2mm] at (\x,4.5) {\pin};
+    \draw (\x,4.5) to[short,o-] (\x,4);}}
+\newcommand{\TrimmerCircuit}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \ADCBoardPins
+  \draw (0,4)--(0,3.8)--(2,3.8)
+     to[pR,n=trim,l_=\qty{10}{\kilo\ohm}] (2,1.8) -- (2,0)--(6.5,0)--(6.5,4);
+  \draw (trim.wiper) -- (4,2.8) node[circ]{} -- (4,4);
+  \draw (4,2.8)--(5,2.8) to[rmeter,t=V] (5,.8) -- (5,0) node[circ]{};
+  \node[above right] at (5,2.45) {red $+$};
+  \node[below right] at (5,1.05) {black $-$};
+\end{circuitikz}}
+\newcommand{\LDRBenchCircuit}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \ADCBoardPins
+  \draw (0,4) to[photoresistor,l_=$R_{\rm LDR}$] (0,2)
+     -- (.5,2) to[short,-o] (1,2);
+  \draw (1,2) -- (2.5,2);
+  \draw (2.5,2) to[short,o-] (3,2) -- (4,2) node[circ]{} -- (4,4);
+  \node[above] at (1.75,2) {Tap jumper};
+  \draw (4,2) to[R,l_=\qty{10}{\kilo\ohm}] (4,0) -- (6.5,0) -- (6.5,4);
+  \draw (4,2) -- (6,2) to[C,l=\qty{100}{\nano\farad}] (6,0)
+    node[circ]{};
+\end{circuitikz}}
+\newcommand{\ADCBread}[1]{%
+\begin{tikzpicture}[x=.72cm,y=.83cm]
+  \breadboardbase
+  \ifnum#1=0
+    \draw[fill=blue!15] (2.8,.93) rectangle (4.38,1.99);
+    \node[align=center] at (3.59,1.48) {Trimmer};
+    \draw[thick] (3.14,1.74)--(2.42,1.74) (3.14,1.16)--(2.42,1.16)
+       (4.21,1.16)--(4.78,1.16);
+    \draw[thick,red!65!black] (.84,1.74)--(.84,1.99)--(7.45,1.99)--(7.45,1.74);
+    \draw[thick] (4.78,1.16)--(4.78,.82)--(8.55,.82)--(8.55,1.16);
+    \breadboardinput{1.415}{1.16}{GPIO34}
+  \else
+    \draw[thick,red!65!black] (.84,1.74)--(.84,1.99)--(7.45,1.99)--(7.45,1.74);
+    \draw[thick] (2.565,1.74)--(2.565,1.16) node[midway,breadboard resistor]{LDR};
+    \draw[thick,violet] (3.14,1.16)--(4.21,1.16);
+    \draw[thick] (4.785,1.16)--(4.785,.58) node[midway,breadboard resistor]{\qty{10}{\kilo\ohm}};
+    \draw[thick] (6.51,1.16)--(6.51,.58) node[midway,breadboard resistor]{\qty{100}{\nano\farad}};
+    \draw[thick] (5.36,.58)--(5.36,.22)--(8.55,.22)--(8.55,.58);
+    \draw[thick,blue!65!black,-stealth] (-.85,.99)--(-.26,.99)--(-.26,.43)--(5.935,.43)--(5.935,1.16);
+    \node[font=\small,anchor=east] at (-.98,.99) {GPIO34};
+  \fi
+\end{tikzpicture}}
+% Each connection row names the two actual headers. No crossing encodes a junction.
+\newcommand{\ModuleSchematic}[3]{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw (0,0) rectangle (3.9,{#2+.65});
+  \draw (8.4,0) rectangle (11.4,{#2+.65});
+  \node[align=center] at (1.95,{#2+.24}) {ESP32 Dev Kit C V2 / USB-C};
+  \node at (9.9,{#2+.24}) {#1};
+  \foreach \y/\from/\to/\style in {#3}{
+    \node[anchor=east] at (3.74,\y) {\from};
+    \node[anchor=west] at (8.56,\y) {\to};
+    \draw[\style] (3.9,\y) to[short,o-o] (8.4,\y);}
+\end{circuitikz}}
+\newcommand{\IICModule}{\ModuleSchematic{GY-302}{3.5}{
+3/3V3/VCC/red,2.3/GPIO22/SCL/blue!65!black,1.6/GPIO21/SDA/blue!65!black,.5/GND/GND/black}}
+\newcommand{\SPIModule}{\ModuleSchematic{RC522}{4.65}{
+4.2/3V3/3.3V/red,3.6/GPIO18/SCK/blue!65!black,3/GPIO19/MISO/blue!65!black,2.4/GPIO23/MOSI/blue!65!black,
+1.8/GPIO5/SDA (CS)/violet,1.2/GPIO27/RST/blue!65!black,.55/GND/GND/black}}
+\newcommand{\GPSModule}{\ModuleSchematic{GT-U7}{2.85}{
+2.3/Confirmed rail/VCC/red,1.5/GPIO26/TXD/blue!65!black,.65/GND/GND/black}}
+\newcommand{\ModuleBread}[2]{%
+\begin{tikzpicture}[x=.72cm,y=.65cm]
+  \breadboardbase
+  \draw[rounded corners,thick,fill=blue!8] (4.1,.42) rectangle (6.49,1.94);
+  \node[align=center] at (5.3,1.36) {#1};
+  \node[align=center,font=\small] at (5.3,.77) {Beside breadboard};
+  \node[align=center,font=\small] at (2.06,1.46) {#2};
+\end{tikzpicture}}
+\newcommand{\LoopbackCircuit}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \WorkshopBoard{0}{6}{3}
+  \node[above=2mm] at (1.5,4.5) {GPIO25 TX};
+  \node[above=2mm] at (4.5,4.5) {GPIO26 RX};
+  \draw (1.5,4.5) to[short,o-] (1.5,3.4) -- (4.5,3.4)
+    to[short,-o] (4.5,4.5);
+  \node[below] at (3,3.4) {M–F + M–F via A–E row 25};
+\end{circuitikz}}

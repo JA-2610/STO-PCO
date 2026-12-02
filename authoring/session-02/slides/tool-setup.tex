@@ -1,0 +1,83 @@
+\part[Before Session \SessionNumber]{Before Session \SessionNumber\space – do this at home}
+\section{Home checklist}
+\taskpage[label=home-checklist]{Check your tools at home}{Build once before class so the first bench run can start with a known toolchain.}{
+\begin{steps}{home}
+  \item Install tools as in \CoursePage{home-install}{Tool installation} if you need them.
+  \item Install \CoursePage{home-library}{MFRC522 for Arduino IDE} on the Arduino route.
+  \item Fork the course repository if you need a fork.
+  \item Clone your own fork if you need a clone.
+  \item Check origin as in \CoursePage{fork-check}{Update your fork}.
+  \item Sync the fork.
+  \item Pull the changes into your clone.
+\end{steps}
+}{
+\begin{steps}{home}
+  \item Open \sproject{e05-adc} as in your IDE workflow.
+  \buildstep
+    \expect{The build succeeds with the ESP32 disconnected.}
+  \item Pack the \CoursePage{kit}{pair kit}.
+  \item Pack the USB-C data cable.
+  \item Bring the kit to class.
+\end{steps}
+}
+\section{Tools and the reader library}
+\taskpage[label=home-install]{Install or verify your tools}{Get one supported development toolchain, Git and optional plotting tools.}{
+\begin{steps}{install}
+  \item Install \sone{10}{PlatformIO in VS Code} on the main route.
+  \item Install \sone{13}{Arduino IDE and ESP32 support} on the alternative route.
+  \item Select ESP32 core version \code{2.0.11} in Boards Manager on that route.
+  \item Install Git from the \setupref{install-and-check-your-tools}{installation guide}.
+  \item Install \sone{11}{Python 3} for the optional plot script.
+  \item \optionalstep\ Set up \sone{12}{PlatformIO CLI} for terminal builds.
+\end{steps}
+}{
+\begin{steps}{install}
+  \item Open the ant icon in VS Code on the PlatformIO route.
+    \expect{PlatformIO Home opens.}
+  \item Check Git in a terminal.
+    \par\code{git --version}
+    \expect{The Git version appears.}
+  \item Check Python for the optional plot.
+    \par\code{python3 --version}
+    \expect{Python 3 appears. Use \code{py --version} on Windows.}
+\end{steps}
+}
+\taskpage[label=home-library]{Install the Arduino reader library}{Use the same RC522 driver release in both IDEs.}{
+\begin{steps}{library}
+  \item Open Arduino IDE's Library Manager with its sidebar icon.
+  \item Search for \code{MFRC522}.
+  \item Choose \textbf{MFRC522} by GithubCommunity.
+  \item Select version \code{1.4.12}.
+  \item Click \textbf{Install}.
+    \expect{Library Manager shows \code{1.4.12} as installed.}
+\end{steps}
+}{
+\begin{steps}{library}
+  \item Check \code{lib_deps} in the PlatformIO starter \sproject{e07-spi}.
+    \expect{The first build resolves \code{miguelbalboa/MFRC522@1.4.12}.}
+\end{steps}
+}
+\section{Fork and clone}
+\taskpage[label=fork-check]{Update your fork}{Bring the current starters into your own checkout.}{
+\begin{steps}{sync}
+  \item Open your fork on GitHub.
+    \ifnot{Use the \setupref{fork-and-clone-your-own-working-copy}{fork and clone instructions}.}
+  \item Check the clone's origin from its root terminal.
+    \par\code{git remote -v}
+    \expect{Both origin URLs point to your own fork.}
+  \item Choose \textbf{Sync fork → Update branch}.
+    \expect{GitHub updates your fork or says it is current.}
+  \item Pull in the clone's root terminal.
+    \par\code{git pull}
+    \expect{Git updates your clone or says it is current.}
+\end{steps}
+}{
+\begin{steps}{sync}
+  \item Check the folder \code{STO/sessions/session-02/exercises/}.
+    \expect{It contains four starters.}
+    \ifnot{For local changes blocking the pull, use the
+       \setupref{update-your-fork}{save, restore and retry instructions}.}
+  \item Open \sproject{e05-adc}.
+  \buildstep
+\end{steps}
+}

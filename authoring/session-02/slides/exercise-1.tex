@@ -1,0 +1,182 @@
+\exercise{adc}{Compare, average and calibrate a light reading}
+\subsection[Electronics · Trimmer and LDR]{Electronics · Meter reference and LDR divider}
+\newcommand{\adclead}{%
+  The \CoursePage{exemplary-adc}{greenhouse example} used a divider and two
+  reference points. Here you compare a trimmer with a meter before building the LDR divider.\par
+  \classwork{Compare, average and flag an input.}{\sproject{e05-adc}}{Plot a light step.}}
+\tutorialframe[\hypertarget{trimmer-ref}{}\label{trimmer-ref}\adclead][.48]{Wire the trimmer reference}{Give the ADC a voltage you can adjust and check.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item \steplabel{trimmer}Wire the trimmer as a divider.
+    \begin{substeps}
+      \item Connect 3V3 to $+$ and GND to $-$ with one M–F jumper per rail.
+      \item Place outer pin 1 in E10, wiper in E15 and outer pin 3 in F15 using M–M extensions where the footprint differs.
+      \item Connect A10 to $+$ with M–M.
+      \item Connect G15 to $-$ with M–M.
+      \item Connect GPIO34 to B15 with M–F.
+    \end{substeps}
+\end{steps}
+}{
+\stepref{trimmer}
+\centering\TrimmerCircuit\par\smallskip\ADCBread{0}
+}{Wiper on GPIO34.}{Sketch the reference.}
+
+\tutorialframe{Measure the wiper at three settings}{Compare raw counts and calibrated millivolts against the meter.}{
+\begin{steps}{adc}
+  \item Plug in USB.
+  \item Set the meter to DC volts.
+  \item \steplabel{potmeter}Place the meter probes.
+    \begin{substeps}
+      \item Put red on C15, A–E row 15.
+      \item Put black on the $-$ rail.
+    \end{substeps}
+  \item Turn the trimmer to about \qty{0.4}{\volt} on the meter.
+  \item Open \sproject{e05-adc}.
+  \deploy
+    \expect{The header starts \code{ms,counts,mV,mean_mV}.}
+\end{steps}
+}{
+\stepref{potmeter}
+\CoursePage{trimmer-ref}{Trimmer wiring and meter model}\par\medskip
+\begin{steps}{adc}
+  \item Record the three readings at the first setting.
+  \item Turn the trimmer to about \qty{1.1}{\volt}.
+  \item Record the three readings.
+  \item Turn the trimmer to about \qty{2.1}{\volt}.
+  \item Record the three readings.
+  \item Compare millivolts with the meter.
+    \expect{Counts rise with voltage. Scale meter volts by 1000 for mV.}
+\end{steps}
+}{Three distinct comparisons.}{Record counts, mV and meter V.}
+
+\tutorialframe[\hypertarget{ldr-layout}{}\label{ldr-layout}]{Replace the trimmer with the light divider}{Keep the fixed resistor and capacitor on the ADC side of the removable tap.}{
+\begin{steps}{adc}
+  \item Unplug USB.
+  \item Remove the trimmer and its three leads.
+  \item \steplabel{ldr-wire}Wire the LDR divider.
+    \begin{substeps}
+      \item Connect A10 to the $+$ rail with M–M.
+      \item Place the LDR across D10 and D15.
+      \item Bridge E15 to F15 with an M–M jumper.
+      \item Place the resistor across G15 and G20.
+      \item Place the ceramic capacitor across J15 and J20.
+      \item Connect H20 to the $-$ rail with M–M.
+      \item Connect GPIO34 to I15 with M–F.
+    \end{substeps}
+  \item Plug in USB.
+\end{steps}
+}{
+\stepref{ldr-wire}
+\centering\LDRBenchCircuit\par\smallskip\ADCBread{1}
+}{Tap bridge crosses the gap.}{Draw the tap and both sides.}
+
+\subsection[Code · Average and calibrate]{Code · Average, calibrate and test the invalid flag}
+\tutorialframe{Measure supply and predict the averaging effect}{Use the actual supply in the resistance calculation.}{
+\begin{steps}{adc}
+  \item Measure the supply as DC voltage.
+    \begin{substeps}
+      \item Put red on the $+$ rail.
+      \item Put black on the $-$ rail.
+    \end{substeps}
+  \item \steplabel{adc-supply}Enter the measured supply in mV at \code{SUPPLY_MV}, line \sourceline{adc-supply}.
+  \saveedit
+  \item \steplabel{adc-first}Predict how the mean changes across a light step with \code{WINDOW = 1}.
+  \deploy
+  \item Record a steady segment at fixed light.
+    \expect{\code{OK} with tap voltage in range.}
+    \ifnot{Move the lamp or reduce coverage until the voltage is in range.}
+\end{steps}
+}{
+\steprange{adc-supply}{adc-first}
+\excerpt{adc-window}
+The counts and mV come from successive ADC conversions. Resistance and
+index use the rolling mean. The \CoursePage{adc-theory}{divider law} shows
+how to check one reported resistance by hand.
+}{Supply recorded in mV.}{Keep the first raw capture.}
+
+\tutorialframe{Compare one sample with sixteen}{Check whether the same light produces less spread and a slower response.}{
+\begin{steps}{adc}
+  \item Predict the spread ratio using $\sqrt{16}$.
+  \item \steplabel{adc-window}Change \code{WINDOW} to \code{16}, line \sourceline{adc-window}.
+  \saveedit
+  \deploy
+  \item Record the same steady light level.
+    \expect{After \code{FILLING}, \code{mean_mV} tends to vary less than the single sample.}
+  \item Expose the LDR to the lamp in one step.
+    \expect{The rolling mean takes several sample intervals to settle.}
+\end{steps}
+}{
+\stepref{adc-window}
+\excerpt{adc-read}
+\medskip At \qty{20}{\milli\second} between samples, 16 samples span
+\qty{300}{\milli\second}. Measure steady spread using the same sample
+count and geometry in both runs. Correlated noise can reduce the benefit.
+}{Two runs at the same light.}{Keep sample count and spread.}
+
+\tutorialframe{Set your covered and illuminated reference points}{Make a relative index whose endpoints come from your fixture.}{
+\begin{steps}{adc}
+  \item Cover the LDR.
+  \item Record the settled mean mV as the covered point.
+    \ifnot{Let in enough light to keep the measure above \qty{200}{\milli\volt}.}
+  \item Illuminate the LDR with the lamp.
+  \item Record the settled mean mV as the lit point.
+    \ifnot{Move the lamp farther away if the reading exceeds \qty{2400}{\milli\volt}.}
+  \item \steplabel{adc-cal}Set \code{LIGHT_MV} at line \sourceline{adc-light}.
+  \item Set \code{DARK_MV} at line \sourceline{adc-dark}.
+  \saveedit
+  \item Predict the index between the endpoints.
+  \deploy
+\end{steps}
+}{
+\stepref{adc-cal}
+\excerpt{adc-index}
+\medskip The reference voltages must differ. The result can exceed
+\qty{100}{\percent} or fall below \qty{0}{\percent} when a valid voltage
+lies beyond the reference points.
+}{Index follows light.}{Save both references.}
+
+\tutorialframe{Test the open tap}{Check that a disconnected source produces an explicit invalid status.}{
+\begin{steps}{adc}
+  \item Predict the ADC-side voltage after the tap is opened.
+  \item Unplug USB.
+  \item \steplabel{adc-fault}Remove the E15–F15 jumper.
+  \item Plug in USB.
+  \monitorstep
+    \expect{\code{INVALID_RANGE} with missing mean, resistance and index.}
+    \ifnot{Check that the 10 kΩ resistor still connects GPIO34's row to ground.}
+  \capturestep
+  \item Unplug USB.
+  \item Reconnect E15 to F15.
+\end{steps}
+}{
+\stepref{adc-fault}
+\CoursePage{ldr-layout}{LDR divider and tap jumper}\par\medskip
+The 10 kΩ resistor is still on the ADC side. The capacitor drains
+through it after the LDR is disconnected. Other circuit faults may still
+give a plausible voltage.
+}{Log shows the invalid flag.}{Keep the fault capture.}
+
+\subsection[Explore · Light step]{Explore · Plot a light step}
+\tutorialframe{\optionalstep\ Plot a light step}{Compare response with single samples and a rolling average.}{
+\begin{steps}{adc}
+  \item Capture a light step at \code{WINDOW = 1} using \CoursePage{capture}{Serial capture}.
+  \item Capture a matching step at \code{WINDOW = 16}.
+  \item Open the \studentfile{resources/README.md\#plot-a-light-step}{light-step plotting steps}.
+  \item Plot the two runs with the command for your OS.
+    \expect{The SVG shows voltage against time for both captures.}
+\end{steps}
+}{
+\studentfile{resources/light-example.csv}{Illustrative CSV input}\par\medskip
+The average can hide a short change. Timing measured from independent
+runs depends on how closely you align the lamp changes.
+}{Both runs have time labels.}{Save SVG with the raw logs.}
+
+\subsection[Learned · Measurement quality]{Learned · Check measurement quality}
+\learnedframe{Learned · Interpret an ADC reading}
+  {\item You checked raw counts and calibrated voltage against a meter.
+   \item You calculated an LDR resistance and a two-point index.
+   \item You compared spread with response time.
+   \item You identified a voltage that the fixture could flag.}
+  {Keep the unit, calibration, range and validity with every measurement.}
+  {Compare that index with an addressed light sensor in
+   \CoursePage{exercise:i2c}{Exercise \ref*{exercise:i2c}}.}

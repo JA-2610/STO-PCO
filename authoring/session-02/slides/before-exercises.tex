@@ -1,0 +1,124 @@
+\section{Before you start}
+\subsection[Open and run]{Open, build, upload and monitor}
+\taskpage[label=bench-start]{Start each block from its own project}{Use the same firmware in either IDE and keep your notes local.}{
+\begin{steps}{bench-start}
+  \item Open the \studentfile{exercises/README.md}{starter index}.
+  \item Choose your block's starter.
+  \item Copy the \studentfile{notebook-template.md}{notebook template} to \code{STO/sessions/session-02/notebook/README.md}.
+\end{steps}
+}{
+\begin{steps}{bench-start}
+  \item Pull current files as in \CoursePage{fork-check}{Update your fork} if needed.
+  \item Use \CoursePage{pio-workflow}{VS Code}, \CoursePage{arduino-workflow}{Arduino IDE} or \CoursePage{cli-workflow}{optional CLI}.
+  \item Save captures inside the ignored notebook folder.
+\end{steps}
+}
+\taskpage[label=pio-workflow]{Open and run in PlatformIO for VS Code}{Build without the board first, then connect it for upload.}{
+\begin{steps}{pio}
+  \item Choose \textbf{File → Open Folder}.
+  \item Select the starter folder containing \code{platformio.ini}.
+  \item Open \code{src/main.cpp}.
+  \item Click \textbf{Build} (check mark) in the status bar.
+    \expect{\code{[SUCCESS]} in the PlatformIO terminal.}
+  \item Plug in the USB data cable.
+  \item Open \textbf{PlatformIO → Devices}.
+    \expect{A new ESP32 serial port appears.}
+\end{steps}
+}{
+\begin{steps}{pio}
+  \item Set \code{upload_port} to that port in \code{platformio.ini} if auto-detection is ambiguous.
+  \item Set \code{monitor_port} to the same port if needed.
+  \item Save \code{platformio.ini} after any edit.
+  \item Close any open serial monitor before upload.
+  \item Click \textbf{Upload} (right arrow).
+    \expect{\code{[SUCCESS]}.}
+    \ifnot{Use \CoursePage{trouble}{Troubleshooting}.}
+  \item Click \textbf{Monitor} (plug).
+    \expect{Readable output at \qty{115200}{\baud}.}
+\end{steps}
+}
+\taskpage[label=arduino-workflow]{Open and run in Arduino IDE}{Use the starter's identically numbered sketch.}{
+\begin{steps}{arduino}
+  \item Choose \textbf{File → Open}.
+  \item Open the \code{.ino} named by the starter README.
+  \item Choose \textbf{Tools → Board → esp32 → ESP32 Dev Module}.
+  \item Click \textbf{Verify} (check mark).
+    \expect{The Output pane shows the sketch size.}
+  \item Plug in the USB data cable.
+\end{steps}
+}{
+\begin{steps}{arduino}
+  \item Select the ESP32 under \textbf{Tools → Port}.
+    \ifnot{Use \CoursePage{trouble}{Troubleshooting}.}
+  \item Click \textbf{Upload} (right arrow).
+    \expect{Done uploading.}
+  \item Open \textbf{Tools → Serial Monitor}.
+  \item Select \qty{115200}{\baud} in the monitor.
+    \expect{The lines are readable.}
+\end{steps}
+}
+\taskpage[label=cli-workflow]{\optionalstep\ Use PlatformIO in a terminal}{Use the same project with the optional terminal route.}{
+\begin{steps}{cli}
+  \item Open a terminal in the folder with \code{platformio.ini}.
+  \item Build with \code{pio run}.
+    \expect{\code{[SUCCESS]}.}
+  \item Plug in the USB data cable.
+  \item Inspect the board port with \code{pio device list}.
+    \expect{The board's USB serial port appears.}
+\end{steps}
+}{
+\begin{steps}{cli}
+  \item Upload with \code{pio run -t upload}.
+    \expect{\code{[SUCCESS]}.}
+  \item Open the monitor with \code{pio device monitor}.
+    \expect{Output appears at the configured speed.}
+  \item Stop Monitor with Ctrl+C before the next upload.
+\end{steps}
+}
+\subsection[Bench and pins]{Prepare one breadboard and check the pins}
+\taskpage[label=bench]{Prepare the bench}{Know which holes share a connection before wiring.}{
+\begin{steps}{bench}
+  \item Unplug USB.
+  \item Place the ESP32 on a non-conductive surface beside the breadboard.
+  \item \steplabel{bench-layout}Identify the A–E and F–J strips.
+    \expect{The centre gap separates strips of the same row number.}
+  \item Check the $+$ rail end-to-end with the continuity meter.
+  \item Check the $-$ rail end-to-end with the continuity meter.
+    \ifnot{Use one continuous rail segment for each supply.}
+  \item Find the pins in the \CoursePage{pinout}{board pinout}.
+\end{steps}
+}{
+\stepref{bench-layout}
+\SessionBench\par
+\smallskip
+\begin{tabular}{@{}lL{7.5cm}@{}}
+  \textbf{Signal} & \textbf{ESP32 pin}\\\hline
+  ADC tap & GPIO34\\
+  SDA / SCL & GPIO21 / GPIO22\\
+  SCK / MISO / MOSI & GPIO18 / GPIO19 / GPIO23\\
+  CS / RST & GPIO5 / GPIO27\\
+  UART RX / loopback TX & GPIO26 / GPIO25
+\end{tabular}
+}
+\subsection[Capture serial output]{Save original monitor output}
+\taskpage[label=capture]{Save the original serial output}{Keep the header, timestamps and status lines with each trial.}{
+\begin{steps}{capture}
+  \item Open Monitor with the PlatformIO plug icon.
+    \expect{\code{log2file} prints its output path under \code{logs/}.}
+  \item Start the trial or press EN to capture the startup banner.
+  \item Stop Monitor with Ctrl+C.
+  \item Open the log at the path shown by Monitor.
+  \item Copy it into your local notebook folder.
+\end{steps}
+}{
+\begin{steps}{capture}
+  \item Open Arduino \textbf{Tools → Serial Monitor}.
+  \item Clear the monitor with its clear-output icon.
+  \item Start the trial or press EN to capture the startup banner.
+  \item Select the output with Ctrl+A or Cmd+A.
+  \item Copy the selection with Ctrl+C or Cmd+C.
+  \item Paste the selection into a plain-text editor.
+  \item Save under your local notebook folder.
+    \ifnot{Use the \setupref{save-original-serial-output}{capture guide} if the monitor copies only visible text.}
+\end{steps}
+}
