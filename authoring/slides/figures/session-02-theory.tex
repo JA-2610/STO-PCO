@@ -21,10 +21,10 @@
 \newcommand{\LDRCurve}{%
 \begin{tikzpicture}
   \begin{loglogaxis}[width=8.5cm,height=4.2cm,xlabel={Illuminance (\unit{\luxunit})},
-    ylabel={Resistance (\unit{\kilo\ohm})},xtick={10,100,1000},ytick={1,10,100},
-    log ticks with fixed point,grid=major,xmin=10,xmax=1000,ymin=.5,ymax=100]
-    \addplot[course-link-blue,very thick,domain=10:1000,samples=35] {800/x};
-    \addplot[only marks,mark=*,course-link-blue] coordinates {(32,25) (200,4)};
+    ylabel={Resistance (\unit{\kilo\ohm})},xtick={1,10,100,1000},ytick={1,10,100},
+    log ticks with fixed point,grid=major,xmin=1,xmax=1000,ymin=.5,ymax=100]
+    \addplot[course-link-blue,very thick,domain=1:1000,samples=60] {8*sqrt(10/x)};
+    \addplot[only marks,mark=*,course-link-blue] coordinates {(2.5,16) (40,4)};
   \end{loglogaxis}
 \end{tikzpicture}}
 \newcommand{\IICStory}{%

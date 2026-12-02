@@ -55,3 +55,9 @@
   {$b_i$ are the bytes between the dollar sign and asterisk.
    Represent the eight-bit result $c$ with two hexadecimal digits.}
   {bytes}}
+
+\newcommand{\adcrangenote}{%
+  Espressif specifies \qtyrange{150}{2450}{\milli\volt} as the effective
+  measurement range at \qty{12}{\decibel} attenuation on the ESP32, with
+  reduced accuracy above it before saturation near \qty{3.1}{\volt}, so this
+  course uses \qtyrange{200}{2400}{\milli\volt}.}

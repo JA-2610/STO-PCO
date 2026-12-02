@@ -19,9 +19,8 @@
       An ideal \qty{3.3}{\volt} span at 12 bits has 4096 slots and a
       \qty{0.806}{\milli\volt\per\countunit} step. The ESP32 applies a calibrated
       voltage conversion using factory data when present. The span above describes the ideal model.\par\medskip
-      \textbf{Resolution} is the size of one step. The exercise uses
-      \qty{200}{\milli\volt} to \qty{2400}{\milli\volt}; the
-      \sone{56}{clipping example} shows why we compare with a meter.
+      \textbf{Resolution} is the size of one step. \adcrangenote\par\medskip
+      \sone{27}{Clipping in the greenhouse example} shows why we check the range.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \ldrlaw
@@ -36,9 +35,10 @@
     \begin{column}{.49\textwidth}\raggedright
       \lightlaw
       \centering\LDRCurve\par
-      \raggedright Illustrative log–log model, $\gamma=1$.
-      With \qty{25}{\kilo\ohm} dark and \qty{4}{\kilo\ohm} bright,
-      the geometric mean is \qty{10}{\kilo\ohm}.
+      \raggedright Illustrative 5516 model, $\gamma=0.5$.
+      Partial cover at \qty{2.5}{\luxunit} gives \qty{16}{\kilo\ohm}, and dim
+      room light at \qty{40}{\luxunit} gives \qty{4}{\kilo\ohm}.
+      The geometric mean is \qty{8}{\kilo\ohm}.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \spreadlaw
@@ -64,7 +64,7 @@
       \begin{block}{In software}
         Average 16 independent samples to predict a fourfold drop in spread.
         With \qty{20}{\milli\second} between samples, the oldest and newest
-        are \qty{300}{\milli\second} apart. Covered \qty{300}{\milli\volt}
+        are \qty{300}{\milli\second} apart. In this fixture, covered \qty{300}{\milli\volt}
         and lit \qty{2000}{\milli\volt} make \qty{1100}{\milli\volt}
         a \qty{47.1}{\percent} index. Flag voltage outside the usable range.
       \end{block}
