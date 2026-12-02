@@ -51,7 +51,7 @@ client library, database integration, or firmware/toolchain combination.
   curves with elementary mathematics and a deliberately short theoretical recap.
 
 
-## Session 2 sensor references
+## Session 2 interface and sensor references
 
 - [Espressif ESP32 ADC guide](https://docs.espressif.com/projects/esp-idf/en/v4.4/esp32/api-reference/peripherals/adc.html)
   supports the effective ADC range used for the lab policy. The
@@ -59,3 +59,33 @@ client library, database integration, or firmware/toolchain combination.
   gives the broader input range near full scale.
 - [Session 2 instructor references](../authoring/session-02/instructor-guide.md#primary-references)
   list the sensor, bus and GPS source documents alongside the bench checks.
+
+- [Original ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.pdf)
+  §§4.8–4.9 lists controllers, UART rate and ADC characteristics. The
+  [ESP32 Technical Reference Manual](https://documentation.espressif.com/esp32_technical_reference_manual_en.pdf)
+  chapters 19–21 describe UART framing, external-memory SPI, general-purpose SPI and I2C.
+- [NXP UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+  §3 and Table 11 define I2C electrical behavior, addressing, ACK/NACK and
+  Standard/Fast limits. The [ESP-IDF I2C guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html)
+  states the original ESP32 controller count and SCL limit.
+- [ESP-IDF SPI Master guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html)
+  qualifies the 80 MHz controller limit by routing and timing. The
+  [NXP MFRC522 datasheet](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)
+  and [MFRC522 1.4.12](https://raw.githubusercontent.com/miguelbalboa/rfid/1.4.12/src/MFRC522.h)
+  distinguish target maximum and example clock. The
+  [SD Association simplified specifications](https://www.sdcard.org/downloads/pls/)
+  describe SD card SPI mode.
+- [Arduino-ESP32 Wire](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/i2c.html),
+  [SPI](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/spi.html) and
+  [HardwareSerial](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/serial.html)
+  document the API behavior, including the usual UART0 console mapping.
+- [ROHM BH1750FVI](https://s3.amazonaws.com/snapeda/datasheet/BH1750FVI_ROHM_Semiconductor.pdf)
+  and [Solomon Systech SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf)
+  establish the 7-bit addresses and ADDR/SA0 choices for the bus diagram.
+- [u-blox 6 receiver protocol](https://content.u-blox.com/sites/default/files/products/documents/u-blox6_ReceiverDescrProtSpec_%28GPS.G6-SW-10018%29_Public.pdf)
+  documents the 9600 Bd default and NMEA framing and checksum.
+- [Senba GL5516 data sheet](https://www.marutsu.co.jp/contents/shop/marutsu/datasheet/GL5516.pdf)
+  specifies the light-dependent resistance used in the ADC example.
+- [Analog Devices AN-1478](https://www.analog.com/en/resources/app-notes/an-1478.html)
+  relates SPI reach to propagation and timing. For I2C reach, use the
+  electrical and timing limits in UM10204 rather than a universal length.
