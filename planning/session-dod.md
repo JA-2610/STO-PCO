@@ -1,0 +1,46 @@
+# Session v2 Definition of Done
+
+Run the automatic checks with `make check-session N=NN`. Read the review
+candidates printed by the step scan. Record the evidence for each manual
+criterion alongside the release review.
+
+## Automatic
+
+- [Automatic] Resolve repository links and heading anchors in tracked READMEs and student guides.
+- [Automatic] Resolve the session PDF and course PDF repository URLs against tracked targets and export the public paths.
+- [Automatic] Resolve internal PDF destinations, page links and bookmarks in both rendered and published material.
+- [Automatic] Compile to scratch and reject any overfull boxes.
+- [Automatic] Check the rendered and published page counts against the session metadata.
+- [Automatic] Reject typed source line numbers and reference-marker comments in canonical firmware.
+- [Automatic] Reject literal Topic, Exercise and Assignment numbers in slide source.
+- [Automatic] Reject runtime theme patches in session and shared course sources.
+- [Automatic] Scan the theory source and rendered theory pages for practical terms, components tied to specific pins, and run steps.
+- [Automatic] Scan the action sources for compound actions, detached prose, linear conditional fixes, manual list counters, role-label heads and “follow Run”. Report ambiguous candidates for manual adjudication.
+- [Automatic] Check that the generated PlatformIO and Arduino sources are byte-identical to their canonical firmware.
+- [Automatic] Build each shipped PlatformIO project.
+- [Automatic] Compile each shipped Arduino sketch with ESP32 core 2.0.11.
+- [Automatic] Check ZIP membership and byte identity, extract it, and produce an SVG from its example data when the session ships a plot route.
+- [Automatic] Assert that the notebook is ignored and assignment log files are includable.
+- [Automatic] When a comparison commit is supplied, produce a content diff for PDF text, student guides and firmware.
+
+## Manual review
+
+- [Manual] Verify the course introduction, native structure pages, descriptive navigation and matching topic, exercise and assignment labels in the outline.
+- [Manual] Verify a motivated continuing project story, theory, a concrete hardware/software example and a handover for each topic.
+- [Manual] Recalculate every worked example, formula, unit and limiting case independently.
+- [Manual] Distinguish anti-aliasing and the Nyquist sampling condition from the sample density needed to record a curve.
+- [Manual] Walk the transitions between topics, from theory to the first bench action, between action slides and from exercises to assignments.
+- [Manual] Walk through home setup from a fresh machine, a core exercise and a complete assignment using the published material alone.
+- [Manual] Check that every core student action is a single imperative step with an identifiable control, input or physical endpoint and an observable result where needed.
+- [Manual] Inspect automatic step-scan candidates, lettered substep purposes, attached expectations and recoveries, continuation numbering and the two-line limit.
+- [Manual] Match right-column figures and excerpts to generated step numbers and ensure both IDE action routes are explicit.
+- [Manual] Place each figure beside its explanation and replace duplicate figures with page references.
+- [Manual] Inspect figures for the circuit, label, plot-origin and spacing rules, including actual wiring, orientation, pins and both probe positions.
+- [Manual] Compare generated references, excerpts and expected output against the starter. Check multi-edit instructions for line-shift safety.
+- [Manual] Inspect slides at 110 dpi and projection size, including code, table headings, reading order and whitespace.
+- [Manual] Check the parts quantities, project coverage, lesson pacing, optional routes, checkpoint and local notebook footers.
+- [Manual] Verify P-dependent assignments, one evidence set per pair, explicit file paths and complete Done when criteria.
+- [Manual] Check the shared submission procedure for privacy-safe commit identity, fork updates, photo guidance and the GDPR/DSG notice.
+- [Manual] Remove legacy terms and delivery paths, authoring notes, internal status and requests for personal data from student material.
+- [Manual] Verify published material remains equivalent in format-only revisions. Review every diff for changes to actions, commands, values or grading.
+- [Manual] Rehearse on the course hardware and distinguish measured results from calculations and examples.
