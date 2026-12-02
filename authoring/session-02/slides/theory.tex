@@ -31,6 +31,17 @@
       The LDR is the upper resistor.
     \end{column}
   \end{columns}
+  \medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      A digital-to-analogue converter (DAC) reverses the ADC. A code sets a
+      voltage. The ESP32 has two 8-bit channels on fixed outputs. They span
+      roughly zero to the supply, so the board can test its own ADC.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \daclaw
+    \end{column}
+  \end{columns}
 \end{frame}
 \begin{frame}[label=adc-quality]{What averaging and calibration change}
   \begin{columns}[T,onlytextwidth]

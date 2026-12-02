@@ -46,6 +46,29 @@ attenuation setting ADC_11db. The illustrative 5516 curve uses a nominal
 8 kΩ at 10 lx and an exponent of 0.5. Measure the actual kit rather than
 using the model points as calibration anchors.
 
+## Optional ADC self-test with the DAC
+
+The course's original ESP32 has two independent 8-bit DAC outputs on GPIO25
+and GPIO26. The ideal output is code × Vref / 255 for codes 0–255. Vref is the
+VDD3P3_RTC supply and is ideally the board supply. The pinned Arduino-ESP32
+2.0.11 core uses `dacWrite(pin, value)` with an 8-bit value. ESP32-S3 and
+ESP32-C-series chips lack a built-in DAC.
+[ESP32 datasheet §4.9.2](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=44),
+[ESP-IDF DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html#overview),
+[Arduino-ESP32 dacWrite](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/dac.html#dacwrite),
+[pinned implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-dac.c),
+[Arduino-ESP32 peripheral support](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries.html).
+
+During bench rehearsal, disconnect the LDR tap from GPIO34 and bridge GPIO25
+to GPIO34. Use a measured supply in SUPPLY_MV. Check that the 20 ms delay is
+enough for settling on the actual kit and that the sequence reaches 255 before
+wrapping to 0. Check the direction and size of the difference from the ideal
+output near both ends. Confirm the ADC flags measured values outside 200–2400 mV.
+For the meter route, verify that the meter settles at code 128 with a
+three-second report interval. The meter is the independent reference. Restore
+DAC_SWEEP=false, REPORT_MS=200, WINDOW=1 and the divider afterward. This is
+optional class work. The core timings and assignment evidence stay as listed.
+
 ## Bench rehearsal
 
 1. Check kit counts and fit the module headers before class.

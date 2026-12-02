@@ -102,6 +102,14 @@ client library, database integration, or firmware/toolchain combination.
   [Arduino ADC API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html),
   [Pinned ADC implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-adc.c),
   [ADC starter](../authoring/session-02/firmware/e05-adc/src/main.cpp).
+- The original ESP32 provides two independent 8-bit DAC channels with fixed
+  outputs. The ideal transfer is code × Vref / 255 for codes 0–255. The
+  course models Vref with the measured supply. The pinned Arduino core
+  writes one 8-bit code at a time.
+  [ESP32 datasheet §4.9.2](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=44),
+  [ESP-IDF DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html#overview),
+  [Arduino-ESP32 dacWrite](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/dac.html#dacwrite),
+  [Arduino-ESP32 2.0.11 implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-dac.c).
 - I2C Standard and Fast mode run at up to 100 and 400 kbit/s.
   The lab uses a 100 kHz SCL bit clock. Sections 3.1.6 and 3.1.10
   cover ACK/NACK, the address match and the released SDA line without

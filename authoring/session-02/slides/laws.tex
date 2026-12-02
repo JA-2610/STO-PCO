@@ -3,6 +3,11 @@
   {$q$ is in \unit{\volt\per\countunit}, $U_{\rm span}$ in \unit{\volt},
    $b$ in bits and $k$ in counts. A larger bit depth gives smaller ideal steps.}
   {\unit{\volt\per\countunit}, \unit{\volt}, bits, counts}}
+\newcommand{\daclaw}{\lawentry{Ideal DAC output}
+  {U_{\rm DAC}=\frac{D}{255}\,U_{\rm ref}\approx\frac{D}{255}\,U_S}
+  {$D$ is a dimensionless code from 0 to 255. Reference $U_{\rm ref}$,
+   supply $U_S$ and output $U_{\rm DAC}$ are in \unit{\volt}.}
+  {\unit{\volt}, code}}
 \DeclareSIUnit{\countunit}{count}
 \DeclareSIUnit{\luxunit}{lx}
 \newcommand{\ldrlaw}{\lawentry{LDR divider}
