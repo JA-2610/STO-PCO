@@ -16,7 +16,8 @@ references = {
         "adc-light": ("constexpr float LIGHT_MV =", 0),
         "adc-read": ("const unsigned raw =", 3),
         "adc-index": ("const float mean = sum", 3),
-        "adc-dac-sweep": ("constexpr bool DAC_SWEEP =", 0),
+        "adc-dac-mode": ("constexpr DacMode DAC_MODE =", 0),
+        "adc-dac-hold": ("constexpr int DAC_HOLD_CODE =", 0),
     },
     "e06-i2c": {
         "i2c-address": ("constexpr uint8_t ADDRESS =", 4),
