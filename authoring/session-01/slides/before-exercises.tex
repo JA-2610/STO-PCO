@@ -10,13 +10,16 @@
     \expect{Terminal ends with \code{[SUCCESS]}.}
   \item Place the board on a non-conductive surface.
   \item Plug in USB using only the data cable.
-  \item Select its port if prompted.
-  \item Close Monitor with Ctrl+C or its trash icon if open.
+  \item Check VS Code's port selection.
+    \expect{VS Code detects the board's port.}
+    \ifnot{Select the board's port in the prompt or use \CoursePage{s01-port-workflow}{the connection checks}.}
+  \item Leave Monitor closed for the upload; close it with Ctrl+C or its trash icon.
   \item Click Upload.
     \expect{Terminal ends with \code{[SUCCESS]}.}
     \ifnot{Use \CoursePage{s01-port-workflow}{the connection checks}.}
   \item Open Monitor using the plug icon.
   \item Check that Monitor uses \qty{115200}{\baud}.
+    \expect{Monitor reads its speed from \code{platformio.ini}.}
   \item \steplabel{vs-last}Press RST.
     \expect{The version 1 banner appears.}
   \item Keep the version 1 banner.
@@ -24,7 +27,6 @@
 }{
 \steprange{vs-open}{vs-last}
 \input{figures/session-01-vscode}\par\vspace{3mm}
-Monitor reads its speed from \code{platformio.ini}.
 \begin{steps}{vscode-work}
   \item Open the appropriate project folder for later exercises.
   \item Type in Monitor to send input when an exercise requests it.
@@ -38,14 +40,15 @@ Monitor reads its speed from \code{platformio.ini}.
   \item Plug in USB with a known data cable.
   \item Compare the port list with the earlier one.
     \expect{The ESP32 adds one port.}
-    \ifnot{Compare \code{pio device list} before and after connecting; expect one added port. See the \toolguide{fix-a-missing-or-busy-port}{connection guide}.}
-  \item Check OS-specific port access.
+    \ifnot{See the \toolguide{fix-a-missing-or-busy-port}{connection guide} for a missing port.
     \begin{substeps}
+      \item Compare \code{pio device list} before and after connecting.
+        \expect{One added port.}
       \item Windows: check the \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}.
       \item macOS: check the \CourseLink{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs CP210x driver}.
       \item Linux: run \code{groups}.
         \expect{\code{dialout} or its equivalent.}
-    \end{substeps}
+    \end{substeps}}
 \end{steps}
 }{
 \begin{steps}{vscode-work}
@@ -59,13 +62,15 @@ Monitor reads its speed from \code{platformio.ini}.
       \end{substeps}}
   \item Reopen Monitor.
   \item Press RST at \qty{115200}{\baud}.
+    \expect{The version 1 banner appears.}
+    \ifnot{\toolguide{fix-a-missing-or-busy-port}{Check the port and serial speed}.}
 \end{steps}
 }
 
 \subsection{\demostar\ Run the same project from a terminal}
 \taskpage[label=s01-cli-workflow]{\demostar\ Build, upload and monitor from a terminal}{Use Core directly; it reads the settings in the current project folder.}{
 \begin{steps}{cli-work}
-  \item Open the PlatformIO or system terminal.
+  \item Open the PlatformIO or system terminal using the \toolguide{run-the-equivalent-terminal-commands}{CLI steps}.
   \item Enter \code{e01-blink} under \code{STO/sessions/session-01/exercises/} with \code{cd}.
     \expect{The current folder contains \code{platformio.ini}.}
   \item Build with \code{pio run}.
@@ -90,7 +95,6 @@ Monitor reads its speed from \code{platformio.ini}.
     \expect{The start message appears.}
   \item Exit Monitor with Ctrl+C.
 \end{steps}
-\toolguide{run-the-equivalent-terminal-commands}{CLI steps}
 }
 
 \subsection{Open and verify the Arduino sketch}
@@ -126,15 +130,16 @@ Monitor reads its speed from \code{platformio.ini}.
   \item Close any open Serial Monitor.
   \item Click Upload.
     \expect{Done uploading.}
+    \ifnot{Use the \toolguide{fix-a-missing-or-busy-port}{connection guide}.}
   \item \steplabel{arduino-monitor}Open Tools → Serial Monitor.
   \item Select \qty{115200}{\baud}.
   \item Press RST.
     \expect{The version 1 start message appears.}
-    \ifnot{\begin{substeps}
+    \ifnot{See the \toolguide{use-arduino-ide}{Arduino workflow}.
+    \begin{substeps}
       \item Check the cable, port and speed.
       \item Close other monitors.
     \end{substeps}}
-    \toolguide{use-arduino-ide}{Arduino workflow}
   \item Keep the start message for the exercise.
 \end{steps}
 \end{column}
@@ -142,14 +147,14 @@ Monitor reads its speed from \code{platformio.ini}.
 \end{frame}
 
 \subsection{Set up your bench}
-\tutorialframe{Set up your bench}{Keep every strip free for parts and check the supply before using it.}{
+\tutorialframe{Set up your bench}{Keep the strips free for parts and check the supply without risking a short from current mode (A).}{
 \label{s01-bench}
 \begin{steps}{bench}
   \item Unplug USB.
   \item \steplabel{bench-board}Put the ESP32 beside the breadboard on a non-conductive surface, away from metal and loose wires.
   \railjumpers
   \item \steplabel{bench-rails}Use the same rail segment throughout.
-    \expect{B10 is column B, row 10; A–E and F–J are separate strips.}
+    \expect{B10 is column B, row 10; A–E and F–J are separate strips. M–F means male-to-female: the socket fits on the board pin.}
   \item Find each pin on the \CoursePage{s01-pins}{board pinout}.
   \item Set the meter to DC volts (solid line over dashed line).
   \item Connect the probes to the meter.
@@ -167,11 +172,9 @@ Monitor reads its speed from \code{platformio.ini}.
 }{
 \steprange{bench-board}{bench-rails}
 \BenchBreadboard\par\smallskip
-M–F means male-to-female: the socket fits on the board pin.
-\par\smallskip
 \begin{steps}{bench}
   \item Plug in USB.
-  \item Measure the supply.
+  \item Measure the supply with the probe tips kept apart.
     \begin{substeps}
       \item Touch red to the \mbox{$+$ rail}.
       \item Touch black to the \mbox{$-$ rail}.
@@ -179,7 +182,6 @@ M–F means male-to-female: the socket fits on the board pin.
     \expect{About \qty{3.3}{\volt}; a minus sign means red is at the lower voltage.}
     \ifnot{Check the sockets and rail leads.}
 \end{steps}
-Keep tips apart; current mode (A) across a supply can short it.\par\smallskip
 
 }{Find group A–E at row 10.}{Record the rail segment you use.}
 
@@ -205,7 +207,9 @@ Keep tips apart; current mode (A) across a supply can short it.\par\smallskip
 \taskpage[label=s01-log-workflow]{Save serial output}{Keep an original record of what the firmware did.}{
 \textbf{PlatformIO}
 \begin{steps}{serial}
-  \item Add \code{monitor_filters = log2file} under \code{[env:esp32dev]} in \code{platformio.ini} if absent.
+  \item Check the logging filter under \code{[env:esp32dev]} in \code{platformio.ini}.
+    \expect{\code{monitor_filters = log2file}.}
+    \ifnot{Add that setting.}
   \item Save.
   \item Open \CoursePage{s01-workflow}{Monitor} before RST or before sending a command.
     \expect{Monitor prints the path under \code{logs/}.}

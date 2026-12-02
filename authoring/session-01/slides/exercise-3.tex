@@ -51,9 +51,7 @@
       \item Restart capture.
       \item Press RST again.
     \end{substeps}}
-  \item Check the capacitor endpoints near the end of each phase in DC volts: red on row 15 A–E, black on the \mbox{$-$ rail}.
-  \item Flag clipped readings.
-\end{steps}
+  \end{steps}
 }{
 \stepref{rc-start}
 \textbf{Switch the drive and timestamp each phase}\excerpt{rc-switch}
@@ -61,8 +59,11 @@
 \textbf{Expected header and illustrative rows}\par
 \code{phase,t_ms,adc_mV}\par
 \code{1,980,2060}\quad\code{1,1000,2090}\quad\code{2,200,2702}\par\medskip
-Phase 1 is charge and phase 2 is discharge. Each phase starts its own
-\code{t_ms}; \code{adc_mV} is voltage.
+\begin{steps}{rc}
+  \item Check the capacitor endpoints near the end of each phase in DC volts: red on row 15 A–E, black on the \mbox{$-$ rail}.
+    \expect{Phase 1 is charge and phase 2 is discharge; each starts its own \code{t_ms}, and \code{adc_mV} is voltage.}
+  \item Flag clipped readings.
+\end{steps}
 }{Check that both phase numbers appear in the saved log.}{Record the 3V3 rail voltage as $U_S$.}
 
 \tutorialframe{Plot the charging and discharging phases}{See both phases of the same capture without losing the raw readings.}{
@@ -103,8 +104,8 @@ Phase 1 is charge and phase 2 is discharge. Each phase starts its own
 \textbf{Supplied capture}
 \begin{steps}{rc}
   \item Use \code{../../resources/rc-example.csv} as the log path to try a supplied capture from the same project folder.
+    \expect{The ZIP preserves these folders.}
 \end{steps}
-The ZIP preserves these folders.
 }{Check the axes and both phases.}{Keep the raw log, CSV and labelled plot.}
 
 \tutorialframe{Read the time constant from two samples}{Estimate $\tau$ from the time at which the charge curve reaches \qty{63.2}{\percent} of $U_S$.}{
@@ -117,22 +118,18 @@ The ZIP preserves these folders.
       \item Check units, sample spacing and clipped readings.
       \item Repeat the capture if the bracket is missing.
     \end{substeps}}
-  \item \steplabel{rc-interpolate}Interpolate between the samples.
-    \expect{The supplied example gives $\tau$ near \qty{1}{\second}.}
-\end{steps}
-Between the samples, $\Delta t=t_2-t_1$ and $\Delta u=u_2-u_1$.
-For target $u_*$, use
+  \item \steplabel{rc-interpolate}Interpolate at target $u_*$ using $\Delta t=t_2-t_1$ and $\Delta u=u_2-u_1$:
 \[
   t_* = t_1+\Delta t\,\frac{u_*-u_1}{\Delta u}.
 \]
-At \qty{63.2}{\percent} of $U_S$, $t_*$ estimates $\tau$ for a charge from zero.
+    \expect{For a charge from zero, $t_*$ at \qty{63.2}{\percent} of $U_S$ estimates $\tau$. The example gives about \qty{1}{\second}.}
+\end{steps}
 }{
 \steprange{rc-target}{rc-interpolate}
 \input{figures/rc-crossing-example}\par\vspace{3mm}
-The example has \qty{980}{\milli\second} at
-\qty{2060}{\milli\volt} and \qty{1000}{\milli\second} at
-\qty{2090}{\milli\volt}. The crossing at about \qty{2086}{\milli\volt}
-gives $t_*\approx\qty{997}{\milli\second}$.
+\textbf{Example:} \qty{980}{\milli\second} at \qty{2060}{\milli\volt};
+\qty{1000}{\milli\second} at \qty{2090}{\milli\volt};
+$u_*\approx\qty{2086}{\milli\volt}$, $t_*\approx\qty{997}{\milli\second}$.
 }{Use the two samples nearest the target.}{Keep the bracket, estimate and units.}
 
 \subsubsection{Change the sampling, then change the resistor}
@@ -147,6 +144,7 @@ gives $t_*\approx\qty{997}{\milli\second}$.
   \uploadstep
   \capturestep
   \item Press RST.
+    \expect{GPIO18 stays LOW after the done line.}
   \item Plot the new capture as \code{rc-10k-slow.svg}.
   \item Bracket the same target.
     \expect{Sample spacing increases; physical lag stays the same.}
@@ -155,7 +153,6 @@ gives $t_*\approx\qty{997}{\milli\second}$.
 }{
 \stepref{rc-edit-sample}
 \textbf{Baseline durations in milliseconds}\excerpt{rc-sample}
-At the done line GPIO18 stays LOW.
 }{Compare both sample spacings.}{Record both estimates from the same resistor.}
 
 \tutorialframe{Change the resistor and compare both curves}{Change the physical time constant while restoring the original sample spacing.}{
@@ -172,6 +169,7 @@ At the done line GPIO18 stays LOW.
   \item \steplabel{rc-extend}Change line~\sourceline{rc-phase}:
     \code{PHASE_MS = 6000} \mbox{$\to$ \code{12000}}.
   \item Predict the crossing.
+    \expect{A calculated crossing at \qty{2.2}{\second}, with $5\tau=\qty{11}{\second}$ and a \qty{12}{\second} phase.}
   \item Save.
   \item Plug in USB.
   \deploy
@@ -179,8 +177,6 @@ At the done line GPIO18 stays LOW.
 }{
 \steprange{rc-restore}{rc-extend}
 \textbf{Baseline durations in milliseconds}\excerpt{rc-sample}
-The calculated crossing is at \qty{2.2}{\second}, with $5\tau=\qty{11}{\second}$
-and a \qty{12}{\second} phase.
 }{Check the physical resistor and both settings.}{Record the predicted crossing.}
 
 \tutorialframe{Capture the \qty{22}{\kilo\ohm} response}{Compare the two curves using the same sample spacing.}{

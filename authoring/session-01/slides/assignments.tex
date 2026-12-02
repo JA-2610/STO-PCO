@@ -1,26 +1,24 @@
 \part{Assignments}
 \section{How to submit}
-\taskpage[label=s01-submit]{How to submit}{Make your pair's evidence easy for your lecturer to find through the course repository's fork list.}{
+\taskpage[label=s01-submit]{How to submit}{Make your pair's evidence easy to find in the course repository's fork list by \sessiondeadline.}{
 \begin{steps}{submit}
   \item Agree on one fork for all four assignments.
   \item Take the kit home for the assignments.
   \item Open \code{STO/sessions/session-01/assignments/} in that fork's local clone.
   \item Open the numbered assignment folder.
   \item Create \code{p<PP>/} inside it, for example \code{p03/} for pair 3.
+    \expect{Your pair number in the folder and file names identifies your pair.}
   \item Use your pair number $P$ to choose your settings.
   \item Copy the required logs, plots, values and text from your local notebook.
   \item Include the original serial log.
   \item Include a setup photo showing only the board, breadboard and paper note with P (no people, documents or screens).
   \item Remove location data from the photo before committing (most phones: share without location).
-  \item Name each file as shown below.
+  \item Name each file \code{s<session>-t<topic>-p<PP>-<content>.<ext>}.
 \end{steps}
-\code{s<session>-t<topic>-p<PP>-<content>.<ext>}
 }{
 \begin{steps}{submit}
   \studentgitidentity
 \end{steps}
-\medskip\textbf{Deadline.} \sessiondeadline.\par\medskip
-One partner pushes all four assignments. Your pair number in the folder and file names identifies your pair.
 }
 
 \taskpage{Commit, push and verify your files}{Check that your lecturer can open every required file on GitHub.}{
@@ -29,14 +27,14 @@ One partner pushes all four assignments. Your pair number in the folder and file
   \item Select the fork's default branch.
   \item Stage only the assignment files in Source Control.
   \item Enter a commit message.
-  \item Click Commit (upload no personal data (GDPR/DSG)).
-  \item Click Sync Changes.
+  \item Click Commit. Upload no personal data (GDPR/DSG).
+  \item Click Sync Changes as the partner who submits all four assignments.
 \end{steps}
 }{
 \begin{steps}{submit}
   \item Open your pair's fork on GitHub.
   \item Select its default branch.
-  \item Open the matching folder.
+  \item Open the matching folder shown in the \sessionhandin{submission guide}.
     \expect{Every file appears.}
     \ifnot{\begin{substeps}
       \item Check the branch.
@@ -44,8 +42,7 @@ One partner pushes all four assignments. Your pair number in the folder and file
     \end{substeps}}
   \item Return the kit in Session \number\numexpr\getrefnumber{session:sto-session-01}+1\relax.
 \end{steps}
-\sessionhandin{submission guide}\par\medskip
-\textbf{Example for pair 03.}\par
+\textbf{Example for pair 03}\par
 \code{STO/sessions/session-01/assignments/}\allowbreak
 \expanded{\noexpand\code{assignment-\getrefnumber{topic:blink}/p03/s01-t01-p03-blink.log}}
 }
@@ -75,8 +72,8 @@ One partner pushes all four assignments. Your pair number in the folder and file
     \expect{At least three measured periods.}
   \item Explain in two sentences why the pattern proves which firmware runs more clearly than a steady light.
   \submitstep
+    \expect{Modified \code{main.cpp} or \code{.ino}, raw log and predicted vs.\ measured periods.}
 \end{steps}
-The checklist includes modified \code{main.cpp} or \code{.ino}, raw log and predicted vs.\ measured periods.
 \begin{donewhen}
   \criterion Your start message names your pair.
   \criterion Every logged period is within \qty{+-10}{\milli\second} of your prediction.
@@ -123,7 +120,9 @@ The checklist includes modified \code{main.cpp} or \code{.ino}, raw log and pred
 \assignmentpage{Swap the divider and check the energy budget (continued)}{Use all three voltage measurements to account for the LED loop.}{
 \begin{steps}{assignment-divider}
   \item Open \code{e02-led}.
-  \item Restore \code{BLINK_OUTPUT = false} if needed at line~\sourceline{led-mode} of \code{src/main.cpp} or \code{e02_led.ino}.
+  \item Check line~\sourceline{led-mode} of \code{src/main.cpp} or \code{e02_led.ino}.
+    \expect{\code{BLINK_OUTPUT = false}.}
+    \ifnot{Restore \code{BLINK_OUTPUT = false}.}
   \item Save.
   \deploy
   \item Measure the three voltages in DC volts on A–E.
@@ -208,9 +207,9 @@ The checklist includes modified \code{main.cpp} or \code{.ino}, raw log and pred
   \item Mark readings flattened at the ADC limits.
   \item Justify both timing settings.
   \submitstep
+    \expect{Raw CSV or log, SVG plot and your $\tau$ calculation.}
 \end{steps}
 }{
-The checklist includes the raw CSV or log, the SVG plot and your $\tau$ calculation.
 \begin{donewhen}
   \criterion The plot shows charge and discharge.
   \criterion Measured $\tau$ is within \qty{+-20}{\percent} of the prediction.
@@ -232,10 +231,9 @@ The checklist includes the raw CSV or log, the SVG plot and your $\tau$ calculat
   \item Keep \code{STABLE_MS = 20}.
 \end{steps}
 }{
-Edit from the bottom upward to preserve the starter line numbers.
 \begin{steps}{assignment-button}
-  \item Copy the \code{ledHigh} and \code{digitalWrite} statements at lines~\sourcerange{debounce-heartbeat}.
-  \item Replace the heartbeat at those lines with \code{alive <ms>} timed by \code{ALIVE_MS} and \code{ledSince}.
+  \item Copy \code{ledHigh} and \code{digitalWrite} at lines~\sourcerange{debounce-heartbeat}, editing from the bottom upward to preserve line numbers.
+  \item Replace the heartbeat with \code{alive <ms>} timed by \code{ALIVE_MS} and \code{ledSince} using \CoursePage{s01-divider-code}{divider timing}.
   \item Reuse \texttt{\%lu} and the timestamp cast from line~\sourceline{debounce-count-print}.
   \item Paste the saved statements at lines~\sourcerange{debounce-low} in the \CoursePage{s01-debounce-code}{accepted LOW branch}; keep the count print.
   \item Replace lines~\sourceline{debounce-period}–\sourceline{debounce-blocking} with \code{ALIVE_MS} set to $1000+100P$\,ms.
@@ -244,7 +242,6 @@ Edit from the bottom upward to preserve the starter line numbers.
   \item Predict ten counts for ten presses.
   \item Save the counter.
 \end{steps}
-See \CoursePage{s01-divider-code}{divider timing} for the elapsed-time pattern.
 }
 
 \assignmentpage{Build a counter you can trust (continued)}{Compare raw bounce with the accepted count and independent heartbeat.}{
@@ -260,6 +257,11 @@ See \CoursePage{s01-divider-code}{divider timing} for the elapsed-time pattern.
   \item Press and release ten times.
   \item Send \code{d}.
     \expect{More edges than presses show bounce.}
+    \ifnot{If neither dump shows usable bounce:
+      \begin{substeps}
+        \item Keep both dumps.
+        \item Mark Pending.
+      \end{substeps}}
   \item Save the dump.
   \item Close Monitor.
   \item Open your saved counter.
@@ -272,11 +274,12 @@ See \CoursePage{s01-divider-code}{divider timing} for the elapsed-time pattern.
 \begin{steps}{assignment-button}
   \item Watch the LED over several \code{alive} intervals.
   \item Make ten presses with each hold and release lasting half a second.
+    \expect{The count stays unchanged on release.}
   \item Explain in a table how your hardware or software fixes ghost presses, double counts and misses.
   \submitstep
+    \expect{Modified \code{main.cpp} or \code{.ino}, both raw logs and your table.}
 \end{steps}
-The checklist includes modified \code{main.cpp} or \code{.ino}, both raw logs and your table.\par\smallskip
-\textbf{Illustrative excerpt for $P=3$.} The count stays unchanged on release.\par
+\textbf{Illustrative excerpt for $P=3$}\par
 \code{600,0,1}\quad\code{1100,1,1}\quad\code{alive 1300}\par
 \code{1600,0,2}\quad\code{2100,1,2}\quad\code{alive 2600}
 \begin{donewhen}
@@ -286,5 +289,4 @@ The checklist includes modified \code{main.cpp} or \code{.ino}, both raw logs an
   \criterion The LED toggles once per press.
   \criterion \code{loop()} has no \code{delay()}.
 \end{donewhen}
-If neither dump shows usable bounce, keep both and mark Pending.
 }

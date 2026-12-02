@@ -17,7 +17,7 @@
 \textbf{External LED fallback}
 \begin{steps}{blink}
   \item Unplug USB.
-  \item Wire the fallback circuit.
+  \item Wire the fallback circuit using the resistor choice in \CoursePage{s01-example-2}{Topic \ref*{topic:divider}}.
     \begin{substeps}
       \railjumpers
       \item Connect an M–F jumper from GPIO23 pin to B10.
@@ -33,12 +33,11 @@
   \deploy
     \expect{The external LED displays the same pulse group.}
 \end{steps}
-\CoursePage{s01-example-2}{Topic \ref*{topic:divider}} explains the resistor choice.
 }{Trace the built-in path to GND.}{Predict the level and note the pin you use.}
 
 \subsection[Code · Prove the firmware version]{Code · Upload a blink code and identify your program}
 \subsubsection{Build, upload, read the start message and change the version}
-\tutorialframe{Build, upload, read the start message and change the version}{Change one setting so you can recognise the new firmware.}{
+\tutorialframe{Build, upload, read the start message and change the version}{Change a \code{constexpr}, a value fixed at build time, so you can recognise the new firmware.}{
 \label{s01-blink-run}
 \begin{steps}{blink}
   \item \steplabel{blink-baseline}Keep the workflow banner as the baseline: version 1 on GPIO2, or GPIO23 with the fallback.
@@ -47,22 +46,22 @@
   \item \steplabel{blink-edit}Change line~\sourceline{blink-version} in \code{src/main.cpp} or \code{.ino}:
     \code{VERSION = 1} \mbox{$\to$ \code{3}}.
   \item Predict the number and period of pulses.
+    \expect{Periods of \qty{1.9}{\second} and \qty{2.7}{\second}; each flash lasts \qty{200}{\milli\second}.}
   \item Save.
   \deploy
   \item \steplabel{blink-rst}Press RST.
-    \expect{Version 3 and three flashes per group.}
+    \expect{Version 3 and three flashes per group. Both banners name GPIO23 with the fallback.}
     \ifnot{Check the saved change and the upload result.}
 \end{steps}
 }{
 \steprange{blink-baseline}{blink-rst}
-A \code{constexpr} is fixed at build time.\excerpt{blink-pin}
+\excerpt{blink-pin}
 \excerpt{blink-loop}
 \code{E01 blink code: version 1 on GPIO2}\par
 \code{10,on}\quad\code{210,off}\par
 \code{E01 blink code: version 3 on GPIO2}\par
-Both banners say GPIO23 with the fallback.\par\vspace{3.5mm}
+\vspace{3.5mm}
 \input{figures/e01-gpio-timing}\par
-Expected periods are \qty{1.9}{\second} and \qty{2.7}{\second}; each flash lasts \qty{200}{\milli\second}.
 }{Match the banner and blink count.}{Record both versions and intervals.}
 
 \subsubsection{Break the serial link on purpose and repair it}
@@ -89,7 +88,7 @@ Expected periods are \qty{1.9}{\second} and \qty{2.7}{\second}; each flash lasts
     \expect{Monitor uses the matching speed of \qty{115200}{\baud}.}
   \item Select \qty{115200}{\baud} in Arduino Serial Monitor.
   \item \steplabel{blink-repair}Press RST after the monitor is open.
-    \expect{Version 3 is readable; the blink rhythm is unchanged.}
+    \expect{Version 3 is readable; the blink rhythm is unchanged. The fallback banner names GPIO23.}
     \ifnot{\begin{substeps}
       \item Check the port.
       \item Try another data cable if needed.
@@ -98,7 +97,6 @@ Expected periods are \qty{1.9}{\second} and \qty{2.7}{\second}; each flash lasts
 \stepref{blink-repair}
 \textbf{The program sets its bit rate here}\excerpt{blink-speed}
 \code{E01 blink code: version 3 on GPIO2}\par
-With the fallback, the banner says GPIO23.
 }{Show the restored banner.}{Record the fault, prediction and recovery.}
 
 \subsubsection{Evaluate a blink run}

@@ -105,6 +105,7 @@
   \deploy
   \item \steplabel{divider-read}Press RST at \qty{115200}{\baud}.
   \item Read the report time and voltage.
+    \expect{\code{t_ms} is elapsed milliseconds; \code{adc_mV} is the reading in millivolts.}
   \item Set DC volts.
   \item Measure with red on row 15 A–E and black on the \mbox{$-$ rail}.
   \item Subtract the meter reading from the ADC reading.
@@ -117,7 +118,6 @@
 \textbf{The elapsed time controls when you read the tap}\excerpt{divider-clock}
 \textbf{Expected header and calculated example}\par
 \code{E02 divider: t_ms,adc_mV}\par\code{500,1650}\par\medskip
-\code{t_ms} is elapsed milliseconds; \code{adc_mV} is the reading in millivolts.
 
 }{Compare both voltages in millivolts.}{Record the meter, ADC and difference.}
 
@@ -142,16 +142,15 @@
   \item Unplug USB.
   \item Replace $R_2$ across rows 15 and 20 A–E with \qty{22}{\kilo\ohm}; keep $R_1$ at \qty{10}{\kilo\ohm}.
   \item Predict the voltage from the measured supply.
+    \expect{At \qty{3.30}{\volt}, $3.3\times22/(10+22)\approx\qty{2.27}{\volt}$.}
   \item Plug in USB.
   \monitorstep
   \item Set DC volts.
   \item Measure with red on row 15 A–E and black on the \mbox{$-$ rail}.
   \item Compare the meter and serial readings.
-    \expect{The interval stays at \qty{100}{\milli\second}; the tap moves toward the calculated value.}
+    \expect{The interval stays at \qty{100}{\milli\second}; the tap moves toward the calculated value. Calculated rows: \code{500,1650} originally, then \code{100,1650} and \code{100,2270}.}
     \ifnot{Check the lower resistor and GPIO34 tap.}
 \end{steps}
-At \qty{3.30}{\volt}, $3.3\times22/(10+22)\approx\qty{2.27}{\volt}$.
-Calculated rows: \code{500,1650} originally, then \code{100,1650} and \code{100,2270}.
 }{Match each change to its effect.}{Complete both comparison rows.}
 
 \subsection[Learned · Calculate first]{Learned · Calculate before you connect}

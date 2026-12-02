@@ -10,6 +10,7 @@
 \begin{document}[with titlepage]
 \taskpage{Session \getrefnumber{deck:session:sto-session-01} · Work from one deck}{Use the deck as your guide for setup, wiring, code and the live check.}{
 \begin{steps}{workshop}
+  \item \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/README.md}{Choose your session}.
   \item Open the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session \getrefnumber{deck:session:sto-session-01} deck} alongside your local clone.
   \item Complete the home checklist.
   \item Find the kit list after the introduction.
@@ -25,14 +26,14 @@
   \item Predict the result.
   \item Change the code when the steps ask for it.
   \item Check the circuit against the diagram.
-  \item Follow the numbered steps; compare what you see with Expect and use If not when needed.
+  \item Compare your result with the numbered step's Expect line.
+    \ifnot{Use that step's recovery instructions.}
   \item Keep ungraded notes and captures on your computer; Git ignores the notebook folder.
   \item Copy the required evidence into each assignment folder.
   \item Show the board and port as each partner.
   \item Upload as each partner.
   \item Demonstrate a predicted change as each partner.
 \end{steps}
-\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/README.md}{Choose your session}
 }
 
 \taskpage{Finish and submit the session}{Document a new trial for your pair using the agreed GitHub fork.}{
@@ -42,18 +43,16 @@
   \item Include the required raw captures.
   \item Take a setup photo showing only the board, breadboard and paper note with P; keep people, documents and screens out of frame.
   \item Remove location data before committing (most phones: share without location).
-  \item Save the files in the matching pair folder below.
+  \item Save the files in the matching pair folder.
+    \expect{\code{STO/sessions/session-01/assignments/}\allowbreak\code{assignment-1.y/p<PP>/}.}
 \end{steps}
-\textbf{Evidence path}\par
-\code{STO/sessions/session-01/assignments/}\allowbreak\code{assignment-1.y/p<PP>/}.
 }{
 \begin{steps}{workshop}
-  \item Commit one set of files per pair and topic. Upload no personal data (GDPR/DSG).
+  \item Commit one set per pair and topic, as in the \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/assignments/README.md}{Session \getrefnumber{deck:session:sto-session-01} submission guide}. Upload no personal data (GDPR/DSG).
   \item Push to the agreed fork by Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
+    \expect{Your lecturer finds your work through the course repository's fork list and pair number.}
   \item Bring the kit back to Session \number\numexpr\getrefnumber{deck:session:sto-session-01}+1\relax.
 \end{steps}
-Your lecturer uses the course repository's fork list and your pair number.\par\medskip
-\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/introduction/README.md\#submission-rules}{General submission rules}\par
-\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/assignments/README.md}{Session \getrefnumber{deck:session:sto-session-01} submission}
+\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/introduction/README.md\#submission-rules}{General submission rules}
 }
 \end{document}

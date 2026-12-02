@@ -32,11 +32,10 @@
   \deploy
   \item Predict the released level.
   \item Move a finger near the GPIO32 wire while watching Monitor.
-    \expect{Released readings vary or sit at either value by chance; pressed is 0.}
+    \expect{The released input has no reference before the pull-up, so it may vary or sit at either value by chance; pressed is 0.}
     \ifnot{Check the GPIO32 wire and button legs.}
 \end{steps}
 }{
-A released input has no reference until you add the pull-up.
 }{Observe the input with the switch open.}{Record the floating reading.}
 
 \tutorialframe{Give the button an external reference}{Stop ghost presses with a pull-up that holds release at \qty{3.3}{\volt} while pressing pulls the input to GND.}{
@@ -150,7 +149,7 @@ A released input has no reference until you add the pull-up.
 \ButtonBreadboard{2}\par\smallskip
 }{Check one increment per press.}{Record baseline counts and the heartbeat.}
 
-\tutorialframe[][.50]{Compare short and long acceptance windows}{See when a short window admits double counts or a long one misses taps.}{
+\tutorialframe[][.50]{Compare short and long acceptance windows}{Compare acceptance windows using the \CoursePage{s01-example-4}{timing diagram}: a candidate must stay unchanged for \code{STABLE_MS} before acceptance.}{
 \label{s01-debounce-code}
 \begin{steps}{button}
   \item Close Monitor.
@@ -160,7 +159,7 @@ A released input has no reference until you add the pull-up.
   \deploy
   \item Tally ten presses with each hold and release longer than the window.
   \item Try short taps.
-    \expect{A short window can accept bounces; a long one adds lag or misses taps.}
+    \expect{A short window can accept bounces; a long one adds lag or misses taps. A missed tap produces no new row.}
     \ifnot{\begin{substeps}
       \item Check the uploaded window.
       \item Test a tap shorter than the window.
@@ -173,9 +172,7 @@ A released input has no reference until you add the pull-up.
 \stepref{debounce-window}
 \textbf{Baseline acceptance window}\excerpt{debounce-window}
 \textbf{Accept a change and count only LOW}\excerpt{debounce-accept}
-In the \CoursePage{s01-example-4}{timing diagram}, the candidate must stay
-unchanged for \code{STABLE_MS} before the code accepts it.\par\medskip
-An illustrative first press is \code{820,0,1}: time in \unit{\milli\second}, LOW, first press. A missed tap produces no new row.
+\textbf{Illustrative first press:} \code{820,0,1} (time in \unit{\milli\second}, LOW, first press).
 
 }{Compare both windows with the baseline.}{Record lag, counts and missed taps.}
 
@@ -218,22 +215,21 @@ An illustrative first press is \code{820,0,1}: time in \unit{\milli\second}, LOW
 }{
 \stepref{demo-path}
 \input{figures/button-rc-schmitt}\par\medskip
-\textbf{Instructor setup.} In a copy of \code{e04-edges}, \code{INPUT_PIN = 33}
-at line~\sourceline{edges-input} selects the Schmitt output on GPIO33.
+\textbf{Instructor setup · Schmitt output on GPIO33}\par
+\code{e04-edges} copy, line~\sourceline{edges-input}: \code{INPUT_PIN = 33}
 }
 
 \taskpage{\demostar\ Read the Schmitt output}{Compare mechanical closures with the sharp transitions after the filter.}{
 \begin{steps}{button}
   \item \steplabel{demo-trace}Count closures in the top trace ($S_1=1$ is open).
   \item \steplabel{demo-edges}Count falling edges at GPIO33.
-    \expect{LOW below \qty{1}{\volt}; HIGH above \qty{2}{\volt}; state held between thresholds (hysteresis).}
+    \expect{LOW below \qty{1}{\volt}; HIGH above \qty{2}{\volt}; state held between thresholds (hysteresis). At $U_S=\qty{3.3}{\volt}$, $u(t)=U_C$ tends to $U_{C,\rm closed}$ when the switch stays closed.}
     \ifnot{Check which threshold the curve crosses.}
 \end{steps}
 \finallaw
 }{
 \steprange{demo-trace}{demo-edges}
 \resizebox{.87\linewidth}{!}{\input{figures/debounce-signals}}\par\smallskip
-At $U_S=\qty{3.3}{\volt}$, the trace $u(t)=U_C$ tends to $U_{C,\rm closed}$ when the switch stays closed.
 }
 
 \subsection[Learned · Count without blocking]{Learned · Dependable input without blocking}

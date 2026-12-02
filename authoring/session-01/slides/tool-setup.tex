@@ -27,16 +27,15 @@
     \end{substeps}
   \item Select the project folder in VS Code or \code{arduino/e01_blink/e01_blink.ino} in Arduino IDE.
   \buildstep
-    \expect{\code{[SUCCESS]} in VS Code Terminal or the compiled size in Arduino Output.}
+    \expect{\code{[SUCCESS]} in VS Code Terminal or the compiled size in Arduino Output, even with no board connected.}
     \ifnot{Check the first error for the starter folder or sketch.}
   \item Bring the ESP32, USB-C data cable and laptop.
   \item Pack a USB adapter if your laptop needs one.
 \end{steps}
-\smallskip You can build without connecting the board.
 }
 
 \section{Install PlatformIO in VS Code}
-\taskpage[label=s01-install-vscode]{Install PlatformIO in VS Code}{Set up the editor and build tools for the ESP32.}{
+\taskpage[label=s01-install-vscode]{Install PlatformIO in VS Code}{Set up VS Code with PlatformIO Core, the command-line program behind the ESP32 build buttons.}{
 \begin{steps}{vscode-install}
   \item Download \CourseLink{https://code.visualstudio.com/Download}{Visual Studio Code}.
   \item Install VS Code for your OS.
@@ -57,25 +56,23 @@
     \end{substeps}}
 \end{steps}
 }{
-Core is the command-line program behind the build buttons.
 \begin{steps}{vscode-install}
   \item Click the PlatformIO terminal icon in the status bar.
     \ifnot{Open ant icon → Quick Access → Miscellaneous → PlatformIO Core CLI.}
   \item Check Core: \code{pio --version}.
-    \expect{The Core version appears.}
+    \expect{The Core version appears; you can now use buttons or commands in VS Code.}
     \ifnot{Reopen the PlatformIO terminal when setup finishes.}
 \end{steps}
-You can use the buttons or commands in VS Code.
 }
 
 \section{Install Python 3}
-\taskpage[label=s01-install-python]{Install Python 3}{Use Python to plot the capacitor's measured charging curve.}{
+\taskpage[label=s01-install-python]{Install Python 3}{Plot the capacitor's measured charging curve with Python or the \CoursePage{s01-rc-plot}{spreadsheet alternative} if Python is unavailable.}{
 \begin{steps}{python-install}
   \item Install Python for your OS.
     \begin{substeps}
       \item Windows: run the \CourseLink{https://www.python.org/downloads/windows/}{python.org standalone installer}.
       \item macOS: install the \CourseLink{https://www.python.org/downloads/macos/}{python.org package}.
-      \item Linux: install \code{python3} with your package manager if the version check fails.
+      \item Linux: start with the version check.
     \end{substeps}
   \item Select Add python.exe to PATH in the Windows installer.
   \item Keep the Python launcher on Windows.
@@ -96,14 +93,16 @@ You can use the buttons or commands in VS Code.
     \ifnot{Repeat in a fresh terminal.}
   \item Check Python on Linux: \code{python3 --version}.
     \expect{Python 3 and its version.}
-    \ifnot{Repeat in a fresh terminal after installing the package.}
+    \ifnot{\begin{substeps}
+      \item Install \code{python3} with your package manager.
+      \item Repeat in a fresh terminal.
+    \end{substeps}}
 \end{steps}
-A spreadsheet can plot the CSV if Python is unavailable.
 }
 
 \section{\demostar\ Install PlatformIO for a system terminal}
-\taskpage[label=s01-install-core]{\demostar\ Install PlatformIO for a system terminal}{Make Core available in a terminal outside VS Code.}{
-Reuse VS Code's Core if installed; begin at the shell step in the right column.
+\taskpage[label=s01-install-core]{\demostar\ Install PlatformIO for a system terminal}{Make Core available outside VS Code by adding it to PATH, the list of places the shell searches for commands such as \code{pio}.}{
+\textbf{Standalone Core installation · VS Code users start at Step~\ref*{step:core-shell}}
 \begin{steps}{core-install}
   \item Check \CoursePage{s01-install-python}{Python 3}.
   \item Save the official \CourseLink{https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py}{get-platformio.py} installer.
@@ -121,9 +120,8 @@ Reuse VS Code's Core if installed; begin at the shell step in the right column.
     \ifnot{Install Python 3 if the command is missing.}
 \end{steps}
 }{
-PATH is the list of places the shell searches for commands such as \code{pio}.
 \begin{steps}{core-install}
-  \item Follow \CourseLink{https://docs.platformio.org/en/stable/core/installation/shell-commands.html}{Install Shell Commands} for your OS.
+  \item \steplabel{core-shell}Follow \CourseLink{https://docs.platformio.org/en/stable/core/installation/shell-commands.html}{Install Shell Commands} for your OS.
   \item Open a new terminal.
   \item Check Core: \code{pio --version}.
     \expect{The Core version appears; you can now build Blink.}
@@ -183,9 +181,9 @@ PATH is the list of places the shell searches for commands such as \code{pio}.
   \item Copy the URL.
     \expect{Your username appears before \code{/STO-PCO}.}
     \ifnot{Copy the URL from your own fork.}
-  \item Install \CourseLink{https://git-scm.com/downloads}{Git} if needed.
-  \item Check Git: \code{git --version}.
+    \item Check Git: \code{git --version}.
     \expect{The Git version appears.}
+    \ifnot{Install \CourseLink{https://git-scm.com/downloads}{Git}.}
   \item Open a terminal in the coursework parent folder.
   \item Run \code{git clone} followed by a space and your HTTPS URL.
     \expect{Git creates the local \code{STO-PCO} folder.}
@@ -202,6 +200,7 @@ PATH is the list of places the shell searches for commands such as \code{pio}.
   \item Choose Sync fork on GitHub when you \toolguide{update-your-fork}{update your fork}.
   \item Update the clone: \code{git pull}.
     \expect{Git reports the update or says it is already up to date.}
+  \item Save graded files as shown in \CoursePage{s01-submit}{How to submit}:\par
+    \code{STO/sessions/session-01/assignments/}.
 \end{steps}
-Graded files go under \code{STO/sessions/session-01/assignments/}; see \CoursePage{s01-submit}{How to submit}.
 }
