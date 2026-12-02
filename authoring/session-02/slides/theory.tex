@@ -1,17 +1,19 @@
 \part[Theory]{Topics in Theory}
 \withsectionpage
 
-\topic{adc}{How good is this number? – Turn ADC counts into a trustworthy quantity}
+\topic{adc}{How good is this number? – Between voltage and number: ADC and DAC}
 \subsection[Problem · Disagreeing readings]{Problem · Two greenhouse stations disagree}
 \storyframe{How good is this number?}
-  {The greenhouse from the capacitor topic now reports light.
-   Its dashboard shows 1837 and jitters by about 20 counts either way.
-   A second station reports a different number under the same lamp.}
-  {The display gives neither a unit nor a reference comparison.}
-  {A watering or shading decision needs a reading you can interpret and check.}
+  {The greenhouse reports 1837 on its light dashboard, with jitter of about 20 counts either way.
+   A second station reports a different number under the same lamp.
+   An ADC converts the light sensor's voltage into a reading.
+   A DAC sets the analogue control voltage for a dimmable grow-light driver.}
+  {The stations disagree and the same change in code can give different changes in voltage under load.}
+  {Check the measurements and the control voltage before automating light levels.}
   {\ADCStory\par\smallskip Illustrative dashboard readings in ADC counts.}
 
 \ADCProfile
+\DACProfile
 \subsection[Theory · ADC and sensor]{Theory · Resolution, divider, averaging and calibration}
 \begin{frame}[label=adc-theory]{From counts to sensor voltage}
   \begin{columns}[T,onlytextwidth]
@@ -29,17 +31,6 @@
       \centering\LDRTheory
       \par\smallskip $U$ and $U_S$ reference the common return.
       The LDR is the upper resistor.
-    \end{column}
-  \end{columns}
-  \medskip
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.49\textwidth}\raggedright
-      A digital-to-analogue converter (DAC) reverses the ADC. A code sets a
-      voltage. The ESP32 has two 8-bit channels on fixed outputs. They span
-      roughly zero to the supply, so the board can test its own ADC.
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright
-      \daclaw
     \end{column}
   \end{columns}
 \end{frame}
@@ -62,6 +53,32 @@
     \end{column}
   \end{columns}
 \end{frame}
+
+\subsection[Theory · DAC under load]{Theory · Ideal DAC steps and the effect of a load}
+\begin{frame}[label=dac-theory]{From DAC code to a loaded voltage}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \daclaw
+      At \qty{3.30}{\volt}, one ideal step is \qty{12.94}{\milli\volt}.\par\medskip
+      \dacloadlaw
+      For example, at one fixed code, suppose $U_{\rm open}$ is
+      \qty{3.05}{\volt} and $U_{\rm load}$ is \qty{2.75}{\volt}.
+      A drop of \qty{0.75}{\volt} across \qty{1.00}{\kilo\ohm}
+      gives \qty{0.75}{\milli\ampere}, so $R_{\rm out}$ is about \qty{400}{\ohm}.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \centering\DACLoadCircuit\par\smallskip
+      \raggedright The equivalent circuit models the voltage sag at one
+      operating point. The \SessionOnePage{s01-divider-theory}{loaded divider}
+      in Session~1 shows the same effect.\par\medskip
+      The LED curve on the Problem slide of \SessionOnePage{topic:divider}{Session~1's
+      LED and divider topic} shows why very little current flows below the
+      forward voltage. Current then
+      rises steeply; a series resistor limits it. Perceived brightness
+      also depends on the LED and your eyes.
+    \end{column}
+  \end{columns}
+\end{frame}
 \subsection[Exemplary problem]{Exemplary problem · Calibrate the greenhouse station}
 \begin{frame}[label=exemplary-adc]{Calibrate the greenhouse station}
   \begin{columns}[c,onlytextwidth]
@@ -70,7 +87,9 @@
         Use a \qty{10}{\kilo\ohm} lower resistor and a \qty{100}{\nano\farad} capacitor across it.
         At \qty{3.30}{\volt} supply and \qty{1.10}{\volt} at the tap,
         the \CoursePage{adc-theory}{divider law} gives \qty{20.0}{\kilo\ohm}.
-        The capacitor helps filter fast voltage variations.
+        The capacitor helps filter fast voltage variations.\par\smallskip
+        Keep the DAC load small. Use a series resistor for a test LED
+        and a high-impedance control input for a grow-light driver.
       \end{block}
     \end{column}
     \begin{column}{.48\textwidth}\raggedright\large
@@ -79,7 +98,9 @@
         With \qty{20}{\milli\second} between samples, the oldest and newest
         are \qty{300}{\milli\second} apart. In this fixture, covered \qty{300}{\milli\volt}
         and lit \qty{2000}{\milli\volt} make \qty{1100}{\milli\volt}
-        a \qty{47.1}{\percent} index. Flag voltage outside the usable range.
+        a \qty{47.1}{\percent} index. Flag voltage outside the usable range.\par\smallskip
+        Step the DAC code and check the output with an ADC or meter.
+        Allow for \CoursePage{dac-theory}{8-bit steps and voltage sag under load}.
       \end{block}
       \textbf{Next topic.} Compare with a sensor that reports illuminance in lux.
     \end{column}
@@ -245,43 +266,38 @@
     \end{column}
   \end{columns}
 \end{frame}
-\subsection{Compare ADC, I2C, SPI and UART}
-\begin{frame}[label=interface-comparison]{Compare ADC, I2C, SPI and UART}
+\subsection{Compare ADC, DAC, I2C, SPI and UART}
+\begin{frame}[label=interface-comparison]{Compare ADC, DAC, I2C, SPI and UART}
   \centering\small
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.12}
-  \begin{tabular}{@{}>{\bfseries}L{3.55cm}*{4}{L{4.05cm}}@{}}
-     & \CourseTarget{profile-ADC}{\textbf{ADC}} & \CourseTarget{profile-I2C}{\textbf{I2C}}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular}{@{}>{\bfseries}L{3.45cm}L{3.3cm}L{2.8cm}L{3.1cm}L{3.1cm}L{3.7cm}@{}}
+     & \CourseTarget{profile-ADC}{\textbf{ADC}} & \CourseTarget{profile-DAC}{\textbf{DAC}}
+     & \CourseTarget{profile-I2C}{\textbf{I2C}}
      & \CourseTarget{profile-SPI}{\textbf{SPI}} & \CourseTarget{profile-UART}{\textbf{UART}}\\\hline
-    Purpose & Measure voltage & Address devices & Select a peripheral & Stream characters\\
-    Lines & Input + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
-    Clock & Internal, timed samples & Shared SCL & Shared SCK, four modes & Local clocks, start bit\\
-    Topology / selection & Input channel & All listen. The address match answers.
-      & Only the CS-LOW device takes part. & One peer per link (full duplex); second peer → second UART\\
-    Direction & Into ADC & Both ways, in turn & Both ways at once & Both ways at once\\
-    Electrical & Analogue voltage. \qtyrange{150}{2450}{\milli\volt} at \qty{12}{\decibel}.
-      \newline here: \qtyrange{200}{2400}{\milli\volt}.
-      & Open drain + pull-ups & Push-pull, MISO released & Match logic levels\\
-    Typical speed & Up to \qty{200}{\kilo\samplerate} RTC, \qty{2}{\mega\samplerate} digital/DMA.
-      \newline here: 50 samples/s.
-      & Std/Fast up to \qty{100}{\kilobitrate} / \qty{400}{\kilobitrate}.
-      \newline here: \qty{100}{\kilo\hertz} SCL.
-      & Tens of MHz. ESP32 up to \qty{80}{\mega\hertz} on dedicated pins.
-      \newline here: \qty{4}{\mega\hertz} RC522.
-      & Common \qtyrange{9600}{115200}{\baud}. ESP32 up to \qty{5}{\mega\baud}.
-      \newline here: \qty{9600}{\baud} GPS, \qty{115200}{\baud} console.\\
-    Distance & Short, noise limited & Local, \qty{400}{\pico\farad} nominal limit & Local, timing limited & Local at logic levels\\
-    Error detection & Range/reference check & ACK/NACK per byte, no checksum
-      & No ACK. Unselected reads \code{0x00}/\code{0xFF} with MISO bias. & Framing, optional parity\\
-    Typical devices & Analogue sensors. \newline here: LDR divider.
-      & Addressed sensors. \newline here: BH1750.
-      & Clocked peripherals. \newline here: RC522.
-      & Serial modules. \newline here: GT-U7 GPS.\\
-    On the ESP32 & 2 SAR ADCs, 12 bits & 2 controllers & 2 general-purpose hosts
-      & 3 UARTs. \newline here: one serves the USB console.\\
-    Strengths / limits & Direct sensing. Calibrate. & Few wires, rise time limit & Fast, one CS per target & Simple, agreed rate
+    Purpose & Read voltage & Set voltage & Address devices & Select a peripheral & Stream characters\\
+    Lines & Input + return & Output + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
+    Clock & Timed samples & Timed updates & Shared SCL & Shared SCK, 4 modes & Local, start bit\\
+    Topology / selection & Input channel & Fixed output & All listen. Matching address answers.
+      & Only CS-LOW target takes part. & One peer per link; second peer needs another UART.\\
+    Direction & In & Out & Both ways, in turn & Both ways at once & Both ways at once\\
+    Electrical & \qtyrange{150}{2450}{\milli\volt} at \qty{12}{\decibel}; here: \qtyrange{200}{2400}{\milli\volt}
+      & Ideally zero to supply; light load & Open drain + pull-ups & Push-pull; MISO released & Match logic levels\\
+    Typical speed & \qty{200}{\kilo\samplerate} RTC, \qty{2}{\mega\samplerate} DMA max.; here: 50 samples/s
+      & ESP-IDF call \qtyrange{7}{11}{\micro\second} typical; here: \qty{2}{\second} per LED step
+      & Std/Fast \qty{100}{\kilobitrate}/\qty{400}{\kilobitrate}; here: \qty{100}{\kilo\hertz} SCL
+      & Up to \qty{80}{\mega\hertz} on dedicated pins; here: \qty{4}{\mega\hertz}
+      & \qtyrange{9600}{115200}{\baud} common, \qty{5}{\mega\baud} max.; here: \qty{9600}{\baud} GPS, \qty{115200}{\baud} console\\
+    Distance & Local, noise limit & Local, load and noise & Local, \qty{400}{\pico\farad} nominal & Local, timing limit & Local at logic levels\\
+    Error detection & Range and reference & Steps, offset, nonlinearity, load & ACK/NACK, no checksum
+      & No ACK; bias can read \code{0x00}/\code{0xFF} & Framing, optional parity\\
+    Typical devices & Sensors; here: LDR & Setpoints; here: LED test & Sensors; here: BH1750
+      & Peripherals; here: RC522 & Serial modules; here: GT-U7\\
+    On the ESP32 & 2 SAR ADCs, 12 bits & 2 DACs, 8 bits & 2 controllers & 2 general-purpose hosts
+      & 3 UARTs; here: one for USB console\\
+    Strengths / limits & Direct sensing; calibrate & Direct output; light load & Few wires; rise time limit
+      & Fast; one CS per target & Simple; agreed rate
   \end{tabular}
-  \par\smallskip The headings link to the profile diagrams.
 \end{frame}
 \subsection[Exemplary problem]{Exemplary problem · Validate the GPS stream}
 \begin{frame}[label=exemplary-uart]{Agree on timing and validate the stream}

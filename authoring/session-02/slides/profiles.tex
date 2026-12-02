@@ -26,6 +26,32 @@ Typical devices & Analogue sensors and potentiometers. here: LDR divider.\\
 On the ESP32 & Two successive-approximation (SAR) ADCs, 12-bit raw codes by default. One ADC is unavailable while Wi-Fi runs.\\
 Strengths / limits & Read simple analogue sensors. Accuracy depends on range, noise and calibration.\\
 }}
+\newcommand{\DACProfile}{%
+\interfaceprofile{DAC}{the DAC}{Turn a number into a voltage}{
+A digital-to-analogue converter maps a code to an output voltage.
+It holds that voltage until you write another code. A sequence of codes
+can make a staircase or approximate a waveform.
+}{
+\centering\DACStaircase\par\smallskip
+\raggedright Ideal voltages at a \qty{3.30}{\volt} reference.
+The solid trace holds each level until the next update.
+}{
+Purpose & Set an analogue voltage.\\
+Lines & One output per signal plus a common return.\\
+Clock & Write a code in software or update on an internal clock.\\
+Topology / selection & Select a channel on a fixed output pin.\\
+Direction & Voltage out of the converter.\\
+Electrical & Ideally 0 V to supply. Keep the load small; DAC drive current is unspecified in the datasheet.\\
+Typical speed & ESP-IDF one-shot calls typically take \qtyrange{7}{11}{\micro\second}.
+  \newline here: LED updates every \qty{2}{\second}; self-test default every \qty{200}{\milli\second}.\\
+Distance & Short local wiring; load and noise matter.\\
+Error detection & Compare with a reference. Check steps, offset, nonlinearity and load.\\
+Typical devices & Analogue setpoints, test voltages and simple waveforms.
+  \newline here: LED test and ADC stimulus.\\
+On the ESP32 & Two 8-bit channels on classic ESP32 and ESP32-S2.
+  ESP32-S3 and C-series have no built-in DAC.\\
+Strengths / limits & Direct voltage control; finite resolution and load-dependent output.\\
+}}
 \newcommand{\IICProfile}{%
 \interfaceprofile{I2C}{I2C}{Share two signals among addressed devices}{
 I2C (Inter-Integrated Circuit) is a serial bus for addressed devices.

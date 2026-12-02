@@ -105,11 +105,18 @@ client library, database integration, or firmware/toolchain combination.
 - The original ESP32 provides two independent 8-bit DAC channels with fixed
   outputs. The ideal transfer is code × Vref / 255 for codes 0–255. The
   course models Vref with the measured supply. The pinned Arduino core
-  writes one 8-bit code at a time.
+  writes one 8-bit code at a time. ESP-IDF gives 7–11 µs as the usual
+  duration of its one-shot call on classic ESP32, without specifying
+  loaded settling or DAC drive current. The DAC section of the datasheet
+  gives no guaranteed output resistance. ESP32-S2 also has two 8-bit
+  DAC channels. The ESP32-S31 has a DAC of its own outside the course
+  hardware.
   [ESP32 datasheet §4.9.2](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=44),
   [ESP-IDF DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html#overview),
   [Arduino-ESP32 dacWrite](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/dac.html#dacwrite),
-  [Arduino-ESP32 2.0.11 implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-dac.c).
+  [Arduino-ESP32 2.0.11 implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-dac.c),
+  [ESP32-S2 DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s2/api-reference/peripherals/dac.html),
+  [ESP32-S31 datasheet](https://documentation.espressif.com/esp32-s31_datasheet_en.pdf#page=81).
 - I2C Standard and Fast mode run at up to 100 and 400 kbit/s.
   The lab uses a 100 kHz SCL bit clock. Sections 3.1.6 and 3.1.10
   cover ACK/NACK, the address match and the released SDA line without

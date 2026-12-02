@@ -187,6 +187,36 @@
     \fill[course-link-blue] (\x,\y) circle [radius=2.2pt];}
   \node[below] at (5.6,0) {sample instants};
 \end{circuitikz}}
+\newcommand{\DACStaircase}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[->] (0,0) -- (10,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,4) node[above] {$U_{\rm DAC}$ (\unit{\volt})};
+  \foreach \y/\volts in {1.1/0.83,2.2/1.66,3.3/2.48}{
+    \draw[densely dotted,black!55] (0,\y)--(9.4,\y);
+    \node[left] at (0,\y) {\volts};}
+  \foreach \x/\secondmark/\code in {0/0/0,2.4/2/64,4.8/4/128,7.2/6/192}{
+    \draw[densely dotted,black!55] (\x,0)--(\x,3.4);
+    \node[below] at (\x,0) {\secondmark};
+    \node[below] at (\x,-.55) {\code};}
+  \node[below left] at (-.08,0) {Time (s)};
+  \node[below left] at (-.08,-.55) {Code};
+  \draw[thick,course-link-blue] (0,0)--(2.4,0)--(2.4,1.1)--(4.8,1.1)
+     --(4.8,2.2)--(7.2,2.2)--(7.2,3.3)--(9.4,3.3);
+\end{circuitikz}}
+\newcommand{\DACLoadCircuit}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[dashed,rounded corners] (-1,-.38) rectangle (4.5,2.85);
+  \node[above] at (1.75,2.85) {DAC output model};
+  \draw (0,0) to[battery1] (0,2) -- (1,2)
+      to[R,l=$R_{\rm out}$] (3,2) -- (5,2) node[circ]{}
+      -- (6,2) to[R,l=$R$] (8,2) to[leD,l=$D_1$] (10,2)
+      -- (10,0) -- (5,0) node[circ]{} -- (0,0);
+  \node[ground] at (5,0) {};
+  \node[above] at (5,2) {Output};
+  \draw[->] (-.45,1.75) -- (-.45,.25) node[midway,left] {$U_{\rm open}$};
+  \draw[->] (5,1.75) -- (5,.25) node[midway,right] {$U_{\rm load}$};
+  \draw[->] (6.2,1.55) -- (7.8,1.55) node[midway,below] {$U_R$};
+\end{circuitikz}}
 \newcommand{\IICProfileBus}{%
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (0,2.5) rectangle (2.25,5.0);

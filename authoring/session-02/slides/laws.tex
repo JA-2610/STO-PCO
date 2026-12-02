@@ -4,10 +4,17 @@
    $b$ in bits and $k$ in counts. A larger bit depth gives smaller ideal steps.}
   {\unit{\volt\per\countunit}, \unit{\volt}, bits, counts}}
 \newcommand{\daclaw}{\lawentry{Ideal DAC output}
-  {U_{\rm DAC}=\frac{D}{255}\,U_{\rm ref}\approx\frac{D}{255}\,U_S}
+  {U_{\rm DAC}=\frac{D\,U_{\rm ref}}{255},\qquad \Delta U=\frac{U_{\rm ref}}{255}}
   {$D$ is a dimensionless code from 0 to 255. Reference $U_{\rm ref}$,
-   supply $U_S$ and output $U_{\rm DAC}$ are in \unit{\volt}.}
+   output $U_{\rm DAC}$ and step $\Delta U$ are in \unit{\volt}.
+   Use $U_{\rm ref}\approx U_S$ for the ideal supply model.}
   {\unit{\volt}, code}}
+\newcommand{\dacloadlaw}{\lawentry{DAC output resistance}
+  {R_{\rm out}=\frac{U_{\rm open}-U_{\rm load}}{I_{\rm load}}}
+  {$R_{\rm out}$ is in \unit{\ohm}. Measure both voltages in \unit{\volt} at
+   the same code. Find $I_{\rm load}$ in \unit{\ampere} from
+   $U_R/R$ across the series resistor.}
+  {\unit{\ohm}, \unit{\volt}, \unit{\ampere}}}
 \DeclareSIUnit{\countunit}{count}
 \DeclareSIUnit{\luxunit}{lx}
 \newcommand{\ldrlaw}{\lawentry{LDR divider}

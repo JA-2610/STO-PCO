@@ -46,28 +46,49 @@ attenuation setting ADC_11db. The illustrative 5516 curve uses a nominal
 8 kΩ at 10 lx and an exponent of 0.5. Measure the actual kit rather than
 using the model points as calibration anchors.
 
-## Optional ADC self-test with the DAC
+## DAC output, LED load and ADC self-test
 
-The course's original ESP32 has two independent 8-bit DAC outputs on GPIO25
-and GPIO26. The ideal output is code × Vref / 255 for codes 0–255. Vref is the
-VDD3P3_RTC supply and is ideally the board supply. The pinned Arduino-ESP32
-2.0.11 core uses `dacWrite(pin, value)` with an 8-bit value. ESP32-S3 and
-ESP32-C-series chips lack a built-in DAC.
+The classic ESP32 has two 8-bit DAC outputs on GPIO25 and GPIO26. The ideal
+voltage is code × Vref / 255. VDD3P3_RTC is the reference and the measured
+board supply is the lab approximation. The pinned Arduino-ESP32 2.0.11
+core writes one code per `dacWrite(pin, value)` call. Espressif documents
+7–11 µs as the usual duration of its ESP-IDF one-shot call on the classic
+ESP32. That figure is for the IDF API, not a loaded-output settling spec
+or a guaranteed Arduino update rate. The classic ESP32 and ESP32-S2 have
+two 8-bit DACs; S3 and C-series have no built-in DAC. Newer ESP32-S31 devices
+also have DAC hardware, outside the course core and hardware.
 [ESP32 datasheet §4.9.2](https://documentation.espressif.com/esp32_datasheet_en.pdf#page=44),
-[ESP-IDF DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html#overview),
+[ESP-IDF classic DAC guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/dac.html#overview),
 [Arduino-ESP32 dacWrite](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/dac.html#dacwrite),
 [pinned implementation](https://raw.githubusercontent.com/espressif/arduino-esp32/2.0.11/cores/esp32/esp32-hal-dac.c),
-[Arduino-ESP32 peripheral support](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries.html).
+[ESP32-S31 datasheet](https://documentation.espressif.com/esp32-s31_datasheet_en.pdf#page=81).
 
-During bench rehearsal, disconnect the LDR tap from GPIO34 and bridge GPIO25
-to GPIO34. Use a measured supply in SUPPLY_MV. Check that the 20 ms delay is
-enough for settling on the actual kit and that the sequence reaches 255 before
-wrapping to 0. Check the direction and size of the difference from the ideal
-output near both ends. Confirm the ADC flags measured values outside 200–2400 mV.
-For the meter route, verify that the meter settles at code 128 with a
-three-second report interval. The meter is the independent reference. Restore
-DAC_SWEEP=false, REPORT_MS=200, WINDOW=1 and the divider afterward. This is
-optional class work. The core timings and assignment evidence stay as listed.
+The ESP32 datasheet describes the resistor string and buffer. Its DAC
+section gives neither a guaranteed DAC drive current nor a specified
+output resistance. The digital GPIO drive table does not rate this
+analogue output. Use a high-impedance control input for an actual LED
+driver. Use the fixed 1 kΩ resistor with the kit's red LED for the class
+trial and the home assignment. At 3.30 V the eight assigned codes 220–248
+model 2.847–3.209 V before load. With a 2.0 V forward-drop estimate, the
+ideal 1 kΩ branch would take about 0.85–1.21 mA before DAC droop.
+These are model currents. Compute the measured current from the resistor
+drop and quote the output resistance as an estimate at that code and
+load. Use the same board, supply, meter and code for both readings.
+
+Rehearse the fixed-code run and the two-second sweep with the issued red
+LED, including codes 220 and 248. Check visible glow and repeatable sag.
+If the drop cannot be resolved, demonstrate recording the meter's
+resolution and the raw readings. Check 330 Ω separately before suggesting
+it in class. Omit that option if the loaded voltage, sensitivity or
+repeatability deteriorates. The home task always uses 1 kΩ.
+
+For the ADC self-test, isolate the LDR tap from GPIO34 and bridge GPIO25
+to GPIO34. Use measured supply in `SUPPLY_MV`. Check the 20 ms delay, the
+transition from 255 to 0 and the discrepancies at both ends. Confirm
+range flags outside 200–2400 mV. With the optional meter route, verify
+that a three-second interval lets the meter settle at code 128. Restore
+`DAC_MODE = DacMode::OFF`, `DAC_HOLD_CODE = -1`, `REPORT_MS = 200`, `WINDOW = 1`
+and the divider. The self-test remains an optional diagnostic.
 
 ## Bench rehearsal
 
