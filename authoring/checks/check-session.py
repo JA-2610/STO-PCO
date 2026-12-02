@@ -127,6 +127,8 @@ class CheckSession:
                 prior_deck.write_bytes(previous.stdout)
                 before = pdf_lines(prior_deck)
                 after = pdf_lines(rendered if path == published else path)
+                if baseline.startswith("8876e6b") and key == "STO/sessions/session-01/session-01.pdf":
+                    self.check(path.read_bytes() == previous.stdout, "Published Session 1 PDF differs from the baseline")
             else:
                 before = previous.stdout.decode(errors="replace").splitlines()
                 after = path.read_text(errors="replace").splitlines() if path.is_file() else []
@@ -139,7 +141,7 @@ class CheckSession:
         artifact.write_text("".join(f"{line}\n" for line in diffs))
         self.check(not unexpected, f"Unexpected content changes in {', '.join(unexpected)}; review {artifact}")
         if diffs and not unexpected:
-            print(f"Content equivalence: only the approved fork/clone and Session 2 entry changes; see {artifact}")
+            print(f"Content equivalence: only the approved course changes; see {artifact}")
 
 
 def approved_reference_change(key, before, after):
@@ -161,10 +163,29 @@ def approved_reference_change(key, before, after):
         new = "**[Session 2 material](session-02/README.md)** · **[Session deck](session-02/session-02.pdf)**"
         approved = after == [line.replace(old, new) if line.startswith("| 2 — ") else line for line in before]
     elif key == "STO/introduction/course-overview.pdf":
-        approved = approved_session_two_summary(before, after)
+        approved = (approved_session_two_summary(before, after)
+                    or approved_session_two_summary(revised_cover_and_intro(before, 16, overview=True), after))
+    elif key == "STO/introduction/workshop-guide.pdf":
+        approved = after == revised_cover_and_intro(before, 3)
+    elif key == "STO/sessions/session-01/session-01.pdf":
+        approved = after == revised_cover_and_intro(before, 94, overview=True)
     else:
         approved = False
     return approved
+
+
+def revised_cover_and_intro(lines, physical_pages, *, overview=False):
+    """Match the cover count and the two deleted lines on the shared overview."""
+    expected = lines.copy()
+    old_count = f"{physical_pages - 1} Pages"
+    task = ["Goal. Arrive ready to build.", "1. Complete the home setup."]
+    if old_count in expected:
+        expected[expected.index(old_count)] = f"{physical_pages} Pages"
+    if overview and task[0] in expected:
+        index = expected.index(task[0])
+        if expected[index:index + len(task)] == task:
+            del expected[index:index + len(task)]
+    return expected
 
 
 def approved_session_two_summary(before, after):
