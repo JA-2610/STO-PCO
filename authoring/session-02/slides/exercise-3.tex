@@ -1,11 +1,11 @@
-\exercise{links}{Read a badge and check a GPS stream}
+\exercise{spi}{Select a badge reader and read a tag}
 \subsection[Core · Connect RC522]{Core · Connect the RC522}
-\newcommand{\linklead}{%
-  The \CoursePage{exemplary-links}{badge and GPS example} gave each link its
-  own check. Here you read a course tag and identify corrupt or stale GPS data.\par
-  \classwork{Read a badge, compare two UART rates and restore the link.}{\sproject{e07-spi}, \sproject{e07-uart}}{Try wrong CS, position, silence or scope timing.}}
-\tutorialframe[\hypertarget{exercise:links}{}\hypertarget{spi-scope-ref}{}\label{spi-scope-ref}\linklead][.5]{Wire the badge reader}{Power the RC522 from 3V3 only. Its SDA label is chip select in SPI mode.}{
-\begin{steps}{links}
+\newcommand{\spilead}{%
+  The \CoursePage{exemplary-spi}{museum badge example} checked the selected
+  reader before reading a tag. Here you use the same check.\par
+  \classwork{Read the version and a badge.}{\sproject{e07-spi}}{Try wrong CS or watch two readers.}}
+\tutorialframe[\hypertarget{exercise:spi}{}\hypertarget{spi-wiring}{}\label{spi-wiring}\spilead][.5]{Wire the badge reader}{Power the RC522 from 3V3 only. Its SDA label is chip select in SPI mode.}{
+\begin{steps}{spi}
   \item Unplug USB.
   \item Clear the sensor leads from the breadboard.
   \item \steplabel{spi-wire}Connect the reader on the \CoursePage{bench}{prepared bench}.
@@ -28,7 +28,7 @@
 
 \subsection[Core · Read a badge]{Core · Read VersionReg and UID}
 \tutorialframe{Read the reader version and tag UID}{Predict whether the reader reports a version before you present a tag.}{
-\begin{steps}{links}
+\begin{steps}{spi}
   \item Open \sproject{e07-spi}.
   \deploy
     \expect{\code{VersionReg=0x91} or \code{0x92} for NXP versions 1 and 2.}
@@ -45,73 +45,9 @@ A reply of \code{0x91} or \code{0x92} proves the SPI link works before you trust
 The UID identifies the tag.
 }{Version and UID visible.}{Save the course tag output.}
 
-\subsection[Core · Connect UART]{Core · Connect GT-U7 or use loopback}
-\tutorialframe[\hypertarget{loopback}{}\label{loopback}][.49]{Connect the UART source}{Receive a serial signal while the RC522 stays connected.}{
-\begin{steps}{links}
-  \item Unplug USB.
-  \item Open \sproject{e07-uart}.
-  \item \steplabel{gps-wire}Connect GT-U7 to the same 3V3 and GND rails as the reader.
-    \begin{substeps}
-      \item Fit the antenna to the GT-U7 connector.
-      \item Connect GT-U7 VCC to the $+$ rail (3V3) with M–F.
-      \item Connect GT-U7 GND to the $-$ rail with M–F.
-      \item Connect GT-U7 TXD to GPIO26 with F–F.
-        \corefallback{e07-uart}{Use the one-board loopback. Do e–i instead of a–d.}
-      \item Disconnect the GT-U7 if it was wired.
-      \item Connect GPIO25 to A25 with M–F.
-      \item Connect GPIO26 to B25 with M–F.
-      \item Set \code{LOOPBACK = true}, line \sourceline{uart-loop}.
-      \item Save the edited source.
-    \end{substeps}
-  \item Plug in USB.
-\end{steps}
-}{
-\stepref{gps-wire}
-\centering\GPSModule\par\smallskip
-\raggedright Leave RXD open. The instructor checks TXD at \qty{3.3}{\volt} logic.\par\smallskip
-\centering\LoopbackCircuit\par\smallskip
-\LoopBread
-}{Shared power and one UART source.}{Record GPS or LOOPBACK.}
-
-\subsection[Core · Check NMEA]{Core · Compare correct and wrong receive baud}
-\tutorialframe{Read sentences at 9600 Bd}{Predict whether the GPS can send a valid sentence before it has a fix.}{
-\begin{steps}{links}
-  \item \steplabel{uart-read}Close any open serial monitor.\buildstep\uploadstep\monitorstep
-    \expect{\code{CHECKSUM_OK}, its type and \code{chars}, with a rising \code{ok} count.}
-    \ifnot{Check TXD, GND and supply. Return to \CoursePage{loopback}{UART wiring} for loopback.}
-\end{steps}
-}{
-\stepref{uart-read}
-\excerpt{uart-loop}
-\medskip A GPS can send sentences before it has a fix. Use \code{LOOPBACK = false}
-on the GPS route. Keep \code{SHOW_POSITION = false} for captured evidence.
-}{Valid lines at the right baud.}{Keep source, length and counts.}
-
-\tutorialframe{Try a mismatched receive baud}{Show the difference between arriving bytes and a valid sentence.}{
-\begin{steps}{links}
-  \item \steplabel{uart-bad}Set \code{RX_BAUD} to \code{4800}, line \sourceline{uart-baud}.
-  \saveedit
-  \deploy
-    \expect{\code{ok} stops rising, \code{junk} rises.}
-    \ifnot{Check \code{bytes}; the receiver can discard malformed UART frames before the parser.}
-\end{steps}
-}{
-\stepref{uart-bad}
-\CoursePage{uart-timing}{UART timing}\par\medskip
-The sender stays at \qty{9600}{\baud}. \code{junk} counts received
-bytes outside complete checksum-valid sentences. \code{fail} counts
-rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
-\begin{steps}{links}
-  \item Restore \code{RX_BAUD = 9600}.
-  \saveedit
-  \deploy
-    \coreend{e07-uart}{\code{CHECKSUM_OK} returns.}
-\end{steps}
-}{The working baud is restored.}{Keep counts and the recovery.}
-
 \subsection[\optionalstep\ Wrong CS]{\optionalstep\ If time remains · Send chip select to the wrong pin}
 \tutorialframe{\optionalstep\ Send chip select to the wrong pin}{Observe what the version read reports when the wired chip select stays HIGH.}{
-\begin{steps}{links}
+\begin{steps}{spi}
   \item Predict what the controller reads if the RC522 never drives MISO.
   \item \steplabel{spi-cs}Set \code{CS_PIN} to \code{32}, line \sourceline{spi-cs}.
   \saveedit
@@ -128,77 +64,9 @@ rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
 \stepref{spi-cs}
 \excerpt{spi-cs}
 \medskip
-Keep the UART source wired. The RC522 select at GPIO5 stays HIGH. The ESP32 pull-down makes an
-undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.\par\medskip
-\begin{steps}{links}
-  \item Open \sproject{e07-uart} again.
-  \deploy
-    \expect{\code{CHECKSUM_OK} returns at \qty{9600}{\baud}.}
-\end{steps}
-}{Chip select and UART restored.}{Record both version values.}
-
-\subsection[\optionalstep\ GPS position]{\optionalstep\ If time remains · Show GPS position locally}
-\tutorialframe[\hypertarget{s02-position}{}]{\optionalstep\ Show GPS position locally}{Use the GPS route to see what the receiver reports before and after a fix.}{
-\begin{steps}{links}
-  \item Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}.
-  \saveedit
-  \deploy
-    \expect{RMC shows latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
-\end{steps}
-}{
-\begin{steps}{links}
-  \item Restore \code{SHOW_POSITION = false}.
-  \saveedit
-  \deploy
-    \expect{\code{CHECKSUM_OK} returns with the position display off.}
-\end{steps}
-\medskip Keep this position run local. Use the restored setting for evidence.
-}{Position display off again.}{Keep the position run local.}
-
-\subsection[\optionalstep\ Silent link]{\optionalstep\ If time remains · Test a silent link}
-\tutorialframe{\optionalstep\ Test a silent link}{Check the timeout when the ESP32 starts without a transmitter.}{
-\begin{steps}{links}
-  \item Unplug USB.
-  \item \steplabel{lose-tx}Remove the TXD lead from GPIO26 or the A25 jumper on loopback.
-  \item Plug in USB.
-  \monitorstep
-    \expect{\code{STALE} after about \qty{3}{\second}.}
-  \capturestep
-\end{steps}
-}{
-\stepref{lose-tx}
-\CoursePage{uart-timing}{Start and stop levels}\par\medskip
-\begin{steps}{links}
-  \item Unplug USB.
-  \item Reconnect TXD to GPIO26 or GPIO25 to A25.
-  \item Plug in USB.
-  \monitorstep
-    \expect{Fresh checksum-valid sentences return.}
-\end{steps}
-}{Silent link is flagged.}{Save status and recovery.}
-
-\subsection[\optionalstep\ Link timing]{\optionalstep\ If time remains · Check SPI and UART timing}
-\tutorialframe{\optionalstep\ Check SPI and UART timing}{Check the UART bit time and the SPI clock burst at the shared scope station.}{
-\begin{steps}{links}
-  \item Clip the scope ground to the $-$ rail.
-  \item Place CH1 at GPIO26 with the transmitter connected.
-  \item Trigger on the falling edge.
-  \item Locate the first transition of a captured byte.
-  \item Measure one bit-cell width using time cursors.
-    \expect{About \qty{104}{\micro\second} per bit at \qty{9600}{\baud}.}
-\end{steps}
-}{
-\begin{steps}{links}
-  \item Open \sproject{e07-spi}.
-  \deploy
-  \item Clip scope ground to the $-$ rail.
-  \item Put CH1 on GPIO5 (CS).
-  \item Put CH2 on GPIO18 (SCK).
-  \item Trigger on the falling edge of CH1.
-  \item Count SCK pulses during one VersionReg read.
-    \expect{SCK pulses occur while CS is LOW. Each group of eight clocks transfers one byte each way.}
-\end{steps}
-}{Time scale and bit width.}{Record the channel and cursors.}
+The RC522 select at GPIO5 stays HIGH. The ESP32 pull-down makes an
+undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.
+}{The correct select is restored.}{Record both version values.}
 
 \subsection{\optionalstep\ Instructor demo · Two selects on one SPI bus}
 \begin{frame}{\optionalstep\ Instructor demo · Two selects on one SPI bus}
@@ -218,10 +86,11 @@ undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.\
   \end{columns}
 \end{frame}
 
-\subsection[Learned · Choose your link]{Learned · Choose and verify a link}
-\learnedframe{Learned · Check clocked and asynchronous links}
-  {\item You verified selection before reading a tag and can explain \CoursePage{profile-SPI}{why SPI has no ACK}.
-   \item You distinguished received UART bytes from valid sentences.
-   \item You justified a choice with the \CoursePage{interface-comparison}{interface comparison}.}
-  {Represent checksum validity, measurement validity and freshness as separate facts.}
-  {Take the kit home for \CoursePage{submit}{the pair assignments}.}
+\subsection[Learned · Verify selection]{Learned · Verify the selected reader}
+\learnedframe{Learned · Verify the selected reader}
+  {\item You checked the reader version before trusting a tag reply.
+   \item You can explain who drives MISO and \CoursePage{profile-SPI}{why SPI has no ACK}.
+   \item You can distinguish device selection from the timing of the reply.}
+  {Check a known reply before interpreting measurements from a shared bus.}
+  {Keep the RC522 connected. In \CoursePage{loopback}{Exercise \ref*{exercise:uart}},
+   you add a separate serial link.}

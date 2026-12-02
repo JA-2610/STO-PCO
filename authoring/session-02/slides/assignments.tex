@@ -1,6 +1,6 @@
 \part{Assignments}
 \section{How to submit}
-\taskpage[label=submit]{How to submit}{Submit the three Session~2 evidence sets by \sessiondeadline.}{
+\taskpage[label=submit]{How to submit}{Submit the four Session~2 evidence sets by \sessiondeadline.}{
 \begin{steps}{submit}
   \item Use the \SessionOnePage{s01-submit}{Session~1 submission procedure} with these paths.
   \item Create your \code{p<PP>/} folder inside each matching assignment folder.
@@ -10,7 +10,8 @@
 \textbf{Paths under \code{STO/sessions/session-02/assignments/}}\par\smallskip
 \code{assignment-2.1/p<PP>/}\par
 \code{assignment-2.2/p<PP>/}\par
-\code{assignment-2.3/p<PP>/}\par\medskip
+\code{assignment-2.3/p<PP>/}\par
+\code{assignment-2.4/p<PP>/}\par\medskip
 \code{s02-t<topic>-p<PP>-<content>.<ext>}\par\medskip
 \textbf{Example for pair 03}\par\smallskip
 \code{s02-t03-p03-spi.log}\par\medskip
@@ -80,22 +81,43 @@ Upload no personal data (GDPR/DSG).
 \end{donewhen}
 }
 
-\assignment{links}{Choose your link}
-\assignmentpage{Choose your link}{Explain your SPI and UART evidence from
-  \CoursePage{exercise:links}{Exercise \ref*{exercise:links}}.}{
-\begin{steps}{assign-links}
+\assignment{spi}{Prove that the badge reader answered}
+\assignmentpage{Prove that the badge reader answered}{Use the version and tag evidence
+  from \CoursePage{spi-wiring}{Exercise \ref*{exercise:spi}} to explain SPI selection.}{
+\begin{steps}{assign-spi}
+  \item Open \sproject{e07-spi}.
+  \item Check \code{CS_PIN = 5} in
+    \CourseProject[02]{e07-spi}{\code{src/main.cpp} or \code{e07_spi.ino}}.
+  \deploy
+  \item Press RST with capture running.
+    \expect{The version appears before you present the tag.}
+  \item Present the course tag or fob.
+  \capturestep
+  \item Explain in two sentences why SPI needs CS and I2C selects by address.
+  \assignmentfinish
+\end{steps}
+}{
+\begin{donewhen}
+  \criterion The original log shows VersionReg and one course tag UID.
+  \criterion Two sentences explain selection by CS and by I2C address.
+  \criterion The setup photo, original log and explanation are in the pair folder.
+\end{donewhen}
+}
+
+\assignment{uart}{Verify a serial data stream}
+\assignmentpage{Verify a serial data stream}{Show what correct receive timing changes
+  in \CoursePage{loopback}{Exercise \ref*{exercise:uart}}.}{
+\begin{steps}{assign-uart}
   \item Choose the wrong receive baud by $P\bmod 4$ from the table.
-  \item Compute one bit time at \qty{9600}{\baud}.
   \item Open \sproject{e07-uart}.
   \item Open \CourseProject[02]{e07-uart}{\code{src/main.cpp} or \code{e07_uart.ino}}.
   \item Set \code{SHOW_POSITION = false} before evidence runs.
   \saveedit
   \item Capture both baud settings as in the \assignmentchecklist.
-  \item Compute wire time for one measured \code{chars} value.
-  \item Tally the first $N=20+5P$ complete candidates at the correct baud.
-  \item Open \sproject{e07-spi}.
-  \item Log one UID with the course tag.
-  \item Explain in two sentences why SPI needs CS and I2C uses addressing.
+  \item Compute one bit time at \qty{9600}{\baud}.
+  \item Compute wire time for one observed \code{chars} value.
+  \item Tally the checksum outcomes over the first $N=20+5P$ complete sentences.
+  \item Record \code{junk} from the $N$th outcome.
   \assignmentfinish
 \end{steps}
 }{
@@ -104,11 +126,10 @@ $P\bmod4$ & 0 & 1 & 2 & 3\\\hline
 Wrong receive baud & 4800 & 19200 & 38400 & 57600
 \end{tabular}
 \begin{donewhen}
-  \criterion Raw logs show both rates and the source (GPS or loopback).
-  \criterion The good log supports the checksum tally over $N$ complete sentences.
-  \criterion At the wrong rate, \code{ok} stops rising and \code{junk} rises, or the log shows no received bytes.
-  \criterion The calculation uses an observed length including CR and LF.
-  \criterion The SPI log has VersionReg and UID, with the two-sentence explanation.
-  \criterion The setup photo and all original logs are in the pair folder.
+  \criterion Original logs show both rates and the source (GPS or loopback).
+  \criterion The correct-rate log supports the checksum tally and junk count over $N$ sentences.
+  \criterion The wrong-rate log shows that \code{ok} stops rising. \code{junk} rises or the receiver reports no bytes.
+  \criterion The wire time uses an observed length including CR and LF.
+  \criterion The setup photo, original logs without positions and results are in the pair folder.
 \end{donewhen}
 }

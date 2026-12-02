@@ -57,6 +57,8 @@ check-session-02-logic:
 	"$(SESSION02_BUILD)/check-nmea" > "$(SESSION02_BUILD)/nmea-test.txt"
 	rg -Fx 'POSITION NO_FIX' "$(SESSION02_BUILD)/nmea-test.txt"
 	rg -Fx 'POSITION 4800.0000 N, 01400.0000 E (degrees and decimal minutes)' "$(SESSION02_BUILD)/nmea-test.txt"
+	rg -Fx 'CHECKSUM_OK type=GPRMC chars=40 junk=0' "$(SESSION02_BUILD)/nmea-test.txt"
+	rg -Fx 'CHECKSUM_FAIL chars=40 junk=45' "$(SESSION02_BUILD)/nmea-test.txt"
 	rg -Fx 'status=RECENT bytes=40 ok=1 fail=0 junk=0' "$(SESSION02_BUILD)/nmea-test.txt"
 	rg -Fx 'status=RECENT bytes=44 ok=1 fail=0 junk=0' "$(SESSION02_BUILD)/nmea-test.txt"
 	rg -Fx 'status=RECENT bytes=85 ok=1 fail=1 junk=45' "$(SESSION02_BUILD)/nmea-test.txt"

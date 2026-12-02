@@ -117,13 +117,13 @@ void loop() {
                     const char c = sentence.text[i];
                     typeOK = typeOK && ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'));
                 }
-                Serial.printf("CHECKSUM_OK type=%.5s chars=%u\n", typeOK ? sentence.text + 1 : "OTHER", unsigned(sentence.size));
+                Serial.printf("CHECKSUM_OK type=%.5s chars=%u junk=%u\n", typeOK ? sentence.text + 1 : "OTHER", unsigned(sentence.size), bytes - acceptedBytes);
                 if (SHOW_POSITION) {
                     showPosition(sentence);
                 }
             } else {
                 ++bad;
-                Serial.printf("CHECKSUM_FAIL chars=%u\n", unsigned(sentence.size));
+                Serial.printf("CHECKSUM_FAIL chars=%u junk=%u\n", unsigned(sentence.size), bytes - acceptedBytes);
             }
         }
     }

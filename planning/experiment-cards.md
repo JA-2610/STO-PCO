@@ -82,16 +82,23 @@ starter must expose a small relevant parameter or application behaviour to chang
 - Investigate: request 0x5C with ADDR low and distinguish NACK from valid darkness.
   Open SDA and diagnose bus loss. Use the shared scope optionally to check rise time.
 
-## E07 - Compare SPI and UART
+## E07a - Select an SPI badge reader
 
-- Start: 3.3 V RC522 with course tag or fob, and GT-U7 GPS with antenna, on the
-  same ESP32. Use the two independent starters. The SPI starter pins MFRC522 1.4.12.
-- Do SPI: read VersionReg and UID. Change CS in firmware to test loss of selection.
-- Do UART: inspect NMEA checksum outcomes at 9600 Bd, 8N1. Change receive baud,
-  restore it and test staleness with TXD disconnected. Use the selectable
-  GPIO25-to-GPIO26 loopback if the GPS fixture fails.
-- Keep: original console logs, sentence timing and link choice. The shared scope
-  is optional for SPI and UART. All graded work uses the take-home kit.
+- Start: 3.3 V RC522 and course tag or fob. The e07-spi starter pins MFRC522 1.4.12.
+- Do: read VersionReg before presenting the tag, then capture its UID.
+- Investigate: change CS to test loss of selection and restore it. The
+  instructor can demonstrate two readers and check CS and SCK at the shared scope.
+- Keep: original version and UID log, and why SPI selects by CS while I2C selects by address.
+
+## E07b - Receive and check a UART stream
+
+- Start: GT-U7 with antenna on the same ESP32 or GPIO25-to-GPIO26 loopback.
+  The independent e07-uart starter works with the RC522 still connected.
+- Do: inspect checksum outcomes at 9600 Bd, 8N1. Change receive baud and restore it.
+- Investigate: position locally, staleness with TXD disconnected, or bit
+  timing on the shared scope.
+- Keep: correct and wrong-baud captures, observed sentence time, and checksum
+  and junk counts. Both E07a and E07b use only the take-home kit for graded work.
 
 ## E08 - Trace a local network exchange
 

@@ -248,10 +248,10 @@ links now lead from the session README to the same reviewed board/circuit assets
 | Drawing | Geometry and connections to review |
 | --- | --- |
 | ADCSamples | Common 0.8 scale. Two open signal terminals with the voltage arrow directed from input toward return. Plot dots lie on the illustrative curve. |
-| IICProfileBus | European resistors on 2 cm spans, spaced 2 cm apart and aligned above the SDA and SCL buses. Black dots mark the two pull-up branches and the four intermediate device taps. The final target connections are two-way bends, and unconnected crossings have no dot. Addresses and select states stay inside the device boxes with margins. |
+| IICProfileBus | European resistors on 2 cm spans, spaced 2 cm apart and aligned above the SDA and SCL buses. Black dots mark the two pull-up branches and the four intermediate device taps. The final target connections are two-way bends, and unconnected crossings have no dot. Addresses and select states stay inside the device boxes with margins. The heavier 0x23 device outline and taps mark the addressed target. |
 | IICEquivalent | Common 0.8 scale and 2 cm component spans. Four black junction dots on SDA and three on the return in each panel. The right-hand return dot includes the ground-symbol stem. Switch contact circles stay open and separate from junction dots. |
 | SPIProfileBus | Common 0.8 scale. Three shared signal lanes and three independent select routes. Six black dots mark the intermediate device taps. The shared lanes end at two-way bends into the final target, and unrelated crossings have no dot. Selection states sit inside each device box. The heavier RC522 border and CS1 route mark the selected target. |
-| UARTProfileLinks | Common 0.8 scale. Directed TX-to-RX traces form separate point-to-point examples. UART1 TX on GPIO25 and UART2 RX on GPIO26 sit inside the ESP32 outline. |
+| UARTDuplexLink and UARTSenderLink | Common 0.8 scale. The full-duplex panel crosses two directed TX-to-RX wires without a junction. The send-only panel uses one directed signal and an open ESP32 TX terminal. Both panels show a separate common ground path. |
 
 ### Session 2 junction-dot audit
 
@@ -262,11 +262,11 @@ links now lead from the session README to the same reviewed board/circuit assets
 | 16 | I2C multi-device profile | 6. Intermediate device taps and the two pull-up branches. |
 | 17 | Open-drain SDA circuit, two states | 7 per panel. Four SDA branches and three ground branches. |
 | 23 | SPI multi-device profile | 6. Intermediate taps on the three shared signals. |
-| 24 | UART links | 0. The two TX-to-RX paths are separate point-to-point links. |
-| 32 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
-| 36 | Trimmer with voltmeter | 2. Wiper and meter return. |
-| 43, 53, 56 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
-| 57 | UART loopback schematic | 0. One signal line between two terminals. |
+| 28 | Full-duplex UART and send-only GPS | 0. The full-duplex signal crossing is unconnected. Both grounds are terminal-to-terminal paths. |
+| 36 | LDR and capacitor bench schematic | 2. ADC tap and capacitor return. |
+| 40 | Trimmer with voltmeter | 2. Wiper and meter return. |
+| 46, 57, 63 | GY-302, RC522 and GT-U7 header schematics | 0 per drawing. The leads go directly between distinct pin terminals. |
+| 63 | UART loopback schematic | 0. One signal line between two terminals. |
 
 Board layout drawings use breadboard holes and strip marks. They remain distinct
 from schematic junction dots.

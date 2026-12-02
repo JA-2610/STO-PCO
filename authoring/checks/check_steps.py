@@ -293,6 +293,11 @@ def check_theory_pages(context, path):
                     chapters[title] = page
 
     visit(reader.outline)
+    if topics := context.metadata.get("topics"):
+        labels = {name for name in reader.named_destinations if name.startswith("topic:")}
+        headings = [title for title, _ in bookmarks if re.match(r"^Topic \d+\.\d+\b", title)]
+        context.check(labels == {f"topic:{name}" for name in topics} and len(headings) == len(topics),
+                      f"{path}: topic destinations or bookmarks differ from session.json: {topics}")
     first, following = chapters.get("Topics in Theory"), chapters.get("Exercises")
     if context.check(first is not None and following is not None and first < following,
                      f"{path}: missing or unordered theory and exercise bookmarks"):

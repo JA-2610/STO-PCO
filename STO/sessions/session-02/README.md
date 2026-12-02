@@ -11,5 +11,5 @@ GPS sentence through two different interfaces.
 - **[Session 1 workflows](../session-01/setup.md)** Find tool setup, fork recovery, IDE controls and serial capture.
 - **[Notebook template](notebook-template.md)** Keep the working notes and raw captures from your trials on your computer.
 - **[Exercise starters](exercises/README.md)** Open the complete project for the block you are about to start.
-- **[Assignments](assignments/README.md)** Use the three checklists for your take-home trials and submit one evidence set per topic.
+- **[Assignments](assignments/README.md)** Use the four checklists for your take-home trials and submit one evidence set per topic.
 - **[Pinout, plotting and download](resources/README.md)** Check the board pins, plot a light step or download all four starters.

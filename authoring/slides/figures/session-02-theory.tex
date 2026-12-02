@@ -99,15 +99,24 @@
   \node[below] at (14.5,.12) {SCL period \qty{10}{\micro\second}};
   \node[below] at (28,.12) {\qty{270}{\micro\second}};
 \end{tikzpicture}}
-\newcommand{\LinkStory}{%
+\newcommand{\SPIStory}{%
 \begin{tikzpicture}
-  \draw[rounded corners,fill=blue!6] (0,0) rectangle (8.5,3);
-  \node[anchor=west,font=\bfseries] at (.3,2.55) {Museum};
-  \node[anchor=west] at (2.6,2.55) {Reader A + reader B reply};
-  \draw[thick,red!65!black] (.35,1.7)--(1,1.7)--(1,2.02)--(1.5,2.02)--(1.5,1.7)--(2,1.7);
-  \node[anchor=west,font=\bfseries] at (.3,1.08) {Buoy};
-  \node[anchor=west] at (2.6,1.08) {GPS bytes fail framing};
-  \node[anchor=west,font=\ttfamily] at (.3,.47) {?\%!\#??};
+  \draw[rounded corners,fill=blue!6] (0,0) rectangle (8.5,2.7);
+  \node[anchor=west,font=\bfseries] at (.3,2.25) {Museum badge reader};
+  \node[anchor=west] at (.3,1.35) {Badge reader drives MISO HIGH};
+  \node[anchor=west] at (.3,.55) {Second device drives MISO LOW};
+  \draw[thick,red!65!black,->] (6.6,1.35)--(7.5,1.0);
+  \draw[thick,red!65!black,->] (6.6,.55)--(7.5,.9);
+  \node[red!65!black,font=\bfseries] at (7.9,.95) {!};
+\end{tikzpicture}}
+\newcommand{\UARTStory}{%
+\begin{tikzpicture}
+  \draw[rounded corners,fill=blue!6] (0,0) rectangle (8.5,2.7);
+  \node[anchor=west,font=\bfseries] at (.3,2.25) {Buoy's serial receiver};
+  \node[anchor=west] at (.3,1.35) {Before update};
+  \node[anchor=west,font=\ttfamily] at (3.4,1.35) {\$GPRMC,\ldots};
+  \node[anchor=west] at (.3,.55) {After update};
+  \node[anchor=west,font=\ttfamily,text=red!65!black] at (3.4,.55) {?\%!\#??};
 \end{tikzpicture}}
 \newcommand{\SPITiming}{%
 \begin{tikzpicture}[x=.98cm,y=.48cm]
@@ -190,14 +199,14 @@
   \node[above] at (5.5,6.5) {Bus supply};
   \draw (4.5,6.5) to[R,l=$R_p$] (4.5,4.5) -- (4.5,4) node[circ,color=black]{};
   \draw (6.5,6.5) to[R,l=$R_p$] (6.5,4.5) -- (6.5,3) node[circ,color=black]{};
-  \foreach \x/\device/\address/\selectstate/\reply in {
-      3.65/BH1750/0x23/{ADDR LOW}/{addressed – ACK},
-      7.3/BH1750/0x5C/{ADDR HIGH}/{listening – ignore},
-      10.5/SSD1306 OLED/0x3C/{SA0 LOW}/{listening – ignore}}{
-    \draw[fill=blue!6] (\x-1.55,0) rectangle (\x+1.55,1.9);
+  \foreach \x/\device/\address/\selectstate/\reply/\weight in {
+      3.65/{\textbf{BH1750}}/{\textbf{0x23}}/{ADDR LOW}/{\textbf{addressed – ACK}}/very thick,
+      7.3/BH1750/0x5C/{ADDR HIGH}/{listening – ignore}/thin,
+      10.5/SSD1306 OLED/0x3C/{SA0 LOW}/{listening – ignore}/thin}{
+    \draw[fill=blue!6,\weight] (\x-1.55,0) rectangle (\x+1.55,1.9);
     \node[align=center,font=\normalsize] at (\x,.95) {\device\\\address\\\selectstate\\\reply};
-    \draw[thick,course-link-blue] (\x-.5,1.9)--(\x-.5,4);
-    \draw[thick,black!75] (\x+.5,1.9)--(\x+.5,3);
+    \draw[\weight,course-link-blue] (\x-.5,1.9)--(\x-.5,4);
+    \draw[\weight,black!75] (\x+.5,1.9)--(\x+.5,3);
     \ifdim\x pt<10pt
       \node[circ,color=black] at (\x-.5,4) {};
       \node[circ,color=black] at (\x+.5,3) {};
@@ -231,19 +240,34 @@
     \node[left] at (1.9,\level) {\selectline};}
   \node[anchor=west] at (0,-1.56) {CS LOW → clock bits → CS HIGH};
 \end{circuitikz}}
-\newcommand{\UARTProfileLinks}{%
+\newcommand{\UARTDuplexLink}{%
 \begin{circuitikz}[scale=.8,transform shape]
-  \draw[fill=blue!6] (0,0) rectangle (3.4,5);
-  \node at (1.7,4.53) {ESP32 GPIO};
-  \draw[fill=blue!6] (7,2.55) rectangle (11,4.5);
-  \node at (9,3.91) {Receiving peer};
-  \draw[fill=blue!6] (7,0) rectangle (11,1.95);
-  \node at (9,.55) {GPS receiver};
-  \node[left,course-link-blue] at (3.4,3.82) {UART1 TX: 25};
-  \node[right] at (7,3.22) {RX};
-  \draw[->,thick,course-link-blue] (3.4,3.82)--(7,3.22);
-  \node[right] at (7,1.39) {TX};
-  \node[left] at (3.4,.79) {UART2 RX: 26};
-  \draw[->,thick,black!75] (7,1.39)--(3.4,.79);
-  \node[anchor=west] at (0,-.7) {Idle → start → 8 data bits → stop};
+  \draw[fill=blue!6] (0,0) rectangle (2.65,2.8);
+  \draw[fill=blue!6] (7.2,0) rectangle (10.5,2.8);
+  \node at (1.325,2.40) {ESP32};
+  \node at (8.85,2.40) {Peer};
+  \node[left,course-link-blue] at (2.65,1.67) {TX};
+  \node[left] at (2.65,1.03) {RX};
+  \node[right] at (7.2,1.67) {TX};
+  \node[right,course-link-blue] at (7.2,1.03) {RX};
+  \node[left] at (2.65,.36) {GND};
+  \node[right] at (7.2,.36) {GND};
+  \draw[->,thick,course-link-blue] (2.65,1.67)--(7.2,1.03);
+  \draw[<-,thick] (2.65,1.03)--(7.2,1.67);
+  \draw (2.65,.36)--(7.2,.36);
+\end{circuitikz}}
+\newcommand{\UARTSenderLink}{%
+\begin{circuitikz}[scale=.8,transform shape]
+  \draw[fill=blue!6] (0,0) rectangle (2.65,2.8);
+  \draw[fill=blue!6] (7.2,0) rectangle (10.5,2.8);
+  \node at (1.325,2.40) {ESP32};
+  \node at (8.85,2.40) {GPS receiver};
+  \node[left] at (2.65,1.67) {TX unused};
+  \node[left,course-link-blue] at (2.65,1.03) {RX};
+  \node[right,course-link-blue] at (7.2,1.03) {TX};
+  \node[left] at (2.65,.36) {GND};
+  \node[right] at (7.2,.36) {GND};
+  \draw (2.65,1.67) to[short,-o] (3.15,1.67);
+  \draw[<-,thick,course-link-blue] (2.65,1.03)--(7.2,1.03);
+  \draw (2.65,.36)--(7.2,.36);
 \end{circuitikz}}

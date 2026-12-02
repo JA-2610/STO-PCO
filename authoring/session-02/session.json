@@ -1,5 +1,6 @@
 {
-  "page_budget": 70,
+  "page_budget": 77,
+  "topics": ["adc", "i2c", "spi", "uart"],
   "interfaces": ["ADC", "I2C", "SPI", "UART"],
   "core_fallback_defaults": {"e07-uart": {"LOOPBACK": "true"}},
   "arduino_board": "esp32:esp32:esp32",

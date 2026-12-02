@@ -8,7 +8,8 @@ using the Session 2 paths and filenames below.
 | --- | --- |
 | **[2.1 · Calibrate your own light index](assignment-2.1/README.md)** | `assignment-2.1/p<PP>/` |
 | **[2.2 · Can we trust the lux value?](assignment-2.2/README.md)** | `assignment-2.2/p<PP>/` |
-| **[2.3 · Choose your link](assignment-2.3/README.md)** | `assignment-2.3/p<PP>/` |
+| **[2.3 · Prove that the badge reader answered](assignment-2.3/README.md)** | `assignment-2.3/p<PP>/` |
+| **[2.4 · Verify a serial data stream](assignment-2.4/README.md)** | `assignment-2.4/p<PP>/` |
 
 Use the evidence list in each checklist. The filename pattern is
 `s02-t<topic>-p<PP>-<content>.<ext>`. For pair 03's SPI log, use

@@ -95,17 +95,22 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 | IICProfileBus | I2C | Shared SDA and SCL, one pair of pull-ups, two BH1750 addresses and the SSD1306 address |
 | IICEquivalent | I2C | The same SDA line with one output closed and both outputs open, with receivers inside the two device boxes and shared capacitance outside |
 | SPIProfileBus | SPI | Shared clock and data, three distinct selects, unselected MISO outputs released |
-| UARTProfileLinks | UART | Two point-to-point links with crossed TX/RX and an 8N1 character sketch |
+| UARTDuplexLink | UART | Crossed TX/RX between an ESP32 and one peer, with common GND |
+| UARTSenderLink | UART | GPS TX to ESP32 RX, with common GND and the ESP32 TX unused |
 
 The four profile drawings are instructional models. The comparison headings
 link to them. The diagrams omit physical fixture wiring and numbered pins.
+
+The museum's conflicting MISO drivers (p. 22) and the buoy's unreadable
+characters (p. 27) use separate illustrative symptom figures, SPIStory and
+UARTStory.
 
 ## Session 2 protocol timing
 
 | Drawing | Slide | Signal and timing model |
 | --- | ---: | --- |
 | IICTransaction | 18 | Aligned SCL and SDA for a two-byte BH1750 read. Shows every bit, START, address ACK, controller ACK and NACK, and STOP. |
-| SPITiming | 25 | Aligned CS, SCK, MOSI and MISO with one byte in each direction and rising-edge samples. |
-| UARTTiming | 25 | TX for the first NMEA character with start and stop levels, LSB-first data and sample centres. |
+| SPITiming | 24 | Aligned CS, SCK, MOSI and MISO with one byte in each direction and rising-edge samples. |
+| UARTTiming | 29 | TX for the first NMEA character with start and stop levels, LSB-first data and sample centres. |
 
 All three traces represent illustrative logic levels on explicit time axes.

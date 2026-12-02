@@ -159,40 +159,76 @@
         of 600 gives \qty{500}{\luxunit}. Compare its trend with the
         \CoursePage{exemplary-adc}{fixture-relative LDR index} at several light levels.
       \end{block}
-      \textbf{Next topic.} See how a select wire or an agreed bit rate replaces addressing.
+      \textbf{Next topic.} See how SPI selects a device with its own wire.
     \end{column}
   \end{columns}
 \end{frame}
 
-\topic{links}{Which wire carries what? – Choose between SPI and UART}
-\subsection[Problem · Broken exchanges]{Problem · The badge reader and the buoy lose data}
-\storyframe{Which wire carries what?}
-  {The museum from the button topic now reads badges.
-   Its reader fails when a second SPI device joins the bus.
-   The buoy's GPS link starts showing garbage after a firmware update.}
-  {The badge reader has competing replies. The GPS link has unreadable frames.}
-  {The correct checks depend on how each link selects a device and sets its timing.}
-  {\LinkStory\par\smallskip Illustrative failures on two different links.}
+\topic{spi}{SPI – Select one peripheral}
+\subsection[Problem · Competing replies]{Problem · The museum's badge reader fails}
+\storyframe{Why did the badge reader stop replying?}
+  {The museum from the button topic now reads badges. Its reader works
+   on its own. After a second SPI device joins the bus, the reader's reply
+   becomes unreliable.}
+  {Two selected devices can both drive the shared reply line.}
+  {Check which device is selected before you interpret a reply.}
+  {\SPIStory\par\smallskip Illustrative conflict on the shared MISO line.}
+
 \SPIProfile
-\UARTProfile
-\subsection[Theory · SPI and UART timing]{Theory · SPI byte exchange and UART framing}
-\begin{frame}[label=link-theory]{SPI and UART · From signals to bytes}
-  \hypertarget{uart-timing}{}\label{uart-timing}
-  \begin{columns}[T,onlytextwidth]
+\subsection[Theory · SPI timing]{Theory · SPI byte exchange}
+\begin{frame}[label=spi-timing]{SPI · From signals to bytes}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \textbf{SPI · shared clock}\par\smallskip
       \SPITiming\par\smallskip
-      Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.\par\medskip
+      Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.
+    \end{column}
+    \begin{column}{.46\textwidth}\raggedright
       CS LOW starts the transaction. Each SCK clock shifts one bit out on MOSI
       and one bit in on MISO at the same time (full duplex). Eight clocks
       transfer one byte each way. CS HIGH ends the transaction.\par\medskip
       SPI moves bytes. What they mean – commands, registers, data – is defined by each device's datasheet.
     \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Check the selected reader}
+\begin{frame}[label=exemplary-spi]{Select one reader and check its reply}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Give each device its own \CoursePage{profile-SPI}{chip select}.
+        Select only one device at a time so only that device drives MISO.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Check a known register before trusting a tag reply. An expected
+        version confirms that the reader answered the transaction.
+      \end{block}
+      \textbf{Next topic.} See how UART receives data without a shared clock.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{uart}{UART – Read a stream with agreed timing}
+\subsection[Problem · Unreadable characters]{Problem · The buoy's GPS link shows garbage}
+\storyframe{Why are the buoy's GPS characters unreadable?}
+  {The buoy sends position sentences from its GPS module. After a firmware
+   update, the receiver still sees activity on the serial line. The decoded
+   characters stop making sense.}
+  {The sender and receiver use different timing, so the receiver samples the wrong bits.}
+  {Check the rate and framing before you interpret a serial message.}
+  {\UARTStory\par\smallskip Illustrative output after a baud mismatch.}
+
+\UARTProfile
+\subsection[Theory · UART timing]{Theory · UART character framing and wire time}
+\begin{frame}[label=uart-timing]{UART · From signals to bytes}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \textbf{UART · one 8N1 frame}\par\smallskip
       \UARTTiming\par\smallskip
       At \qty{9600}{\baud}, the start edge sets receiver timing. Dashed guides
       mark sample centres. The example byte \code{0x24} goes least significant bit first.
+    \end{column}
+    \begin{column}{.46\textwidth}\raggedright
       \uartlaw
       Forty characters take \qty{41.67}{\milli\second} without gaps.
     \end{column}
@@ -210,7 +246,7 @@
     Lines & Input + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
     Clock & Internal, timed samples & Shared SCL & Shared SCK, four modes & Local clocks, start bit\\
     Topology / selection & Input channel & All listen. The address match answers.
-      & Only the CS-LOW device takes part. & Separate peer link\\
+      & Only the CS-LOW device takes part. & One peer per link (full duplex); second peer → second UART\\
     Direction & Into ADC & Both ways, in turn & Both ways at once & Both ways at once\\
     Electrical & Analogue voltage. \qtyrange{150}{2450}{\milli\volt} at \qty{12}{\decibel}.
       \newline here: \qtyrange{200}{2400}{\milli\volt}.
@@ -236,26 +272,24 @@
   \end{tabular}
   \par\smallskip The headings link to the profile diagrams.
 \end{frame}
-\subsection[Exemplary problem]{Exemplary problem · Select the interface and test its failure}
-\begin{frame}[label=exemplary-links]{Choose the link and check the reply}
+\subsection[Exemplary problem]{Exemplary problem · Validate the GPS stream}
+\begin{frame}[label=exemplary-uart]{Agree on timing and validate the stream}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.48\textwidth}\raggedright\large
       \begin{block}{In hardware}
-        Put the BH1750 on \CoursePage{i2c-theory}{addressed I2C}.
-        Give each badge reader its own \CoursePage{link-theory}{SPI select}.
         Connect the buoy's GPS transmitter to the
-        \CoursePage{uart-timing}{UART receiver} at \qty{9600}{\baud}, 8N1.
+        \CoursePage{profile-UART}{UART receiver}. The peers use the same
+        logic levels and share a ground reference.
       \end{block}
     \end{column}
     \begin{column}{.48\textwidth}\raggedright\large
       \begin{block}{In software}
-        Read the badge reader's version before trusting a tag reply.
-        Accept complete checksum-valid GPS sentences. Mark the stream stale
-        after \qty{3}{\second} without one.
+        Agree on \qty{9600}{\baud} and 8N1 \CoursePage{uart-timing}{framing}.
+        Accept complete checksum-valid GPS sentences. Mark the stream
+        stale after \qty{3}{\second} without one.
       \end{block}
-      Revisit the \CoursePage{interface-comparison}{interface comparison}.\par\smallskip
       \textbf{After the break.} Compare a greenhouse voltage with a meter,
-      then test how both digital links fail.
+      then test how I2C, SPI and UART fail.
     \end{column}
   \end{columns}
 \end{frame}

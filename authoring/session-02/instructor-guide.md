@@ -9,22 +9,24 @@ the kit home. Work is due Fri 18 Dec 2026, 23:59 (Europe/Vienna).
 
 Allow about one minute per simple action and two minutes for the whole
 close-monitor, build, upload and monitor cycle. Count each actual wire action
-once. In Exercises 2.2 and 2.3, allow 30 seconds for each of the four single-line
-setting edits and saves. A group that completes the core early chooses a ☀ trial.
+once. Allow 30 seconds each for single-line setting edits and saves in Exercises 2.2 and 2.4. A group that completes the core early chooses a ☀ trial.
 
 | Exercise | Simple actions | IDE cycles | Estimated | Slot |
 | --- | ---: | ---: | ---: | ---: |
 | 2.1 · Wire the LDR, check voltage and calibrate at the default window | 24 | 2 | 28 min | 30 min |
 | 2.2 · Read lux, provoke NACK and restore the address | 15–17 + 4 quick edits/saves | 3 | 23–25 min | 25 min |
-| 2.3 · Read the tag, compare UART rates and restore reception | 19 + 4 quick edits/saves | 4 | 29 min | 30 min |
+| 2.3 · Read VersionReg and a course tag UID | 12 | 1 | 14 min | 15 min |
+| 2.4 · Compare UART rates and restore reception | 7 + 4 quick edits/saves (GPS), 5 + 6 (loopback) | 3 | 14–15 min | 15 min |
 
 Exercise 2.2 starts from e06-i2c and works with the BH1750 alone in room light. An existing
 LDR divider adds its index without another build or wiring action. The
 resistance measurement, three-level comparison and open-SDA test are optional in class.
-Exercise 2.3 leaves the RC522 connected. The wiring step offers either the
-GT-U7 or the lettered one-board loopback instructions. Both routes use the
-same numbered actions and have the same planned duration.
-Keep both projects available locally before class. First-time toolchain
+Exercise 2.3 ends with the RC522 selected and the UID visible. Leave it
+connected for Exercise 2.4. UART uses GPIO26 for RX and GPIO25 for the optional
+loopback TX, separate from the reader's GPIO5/18/19/23/27. Both modules use
+the same 3V3 and GND rails. The GPS and lettered loopback routes share one
+numbered sequence. A pair joining at UART can start with the prepared rails
+and either source. Keep both projects available locally before class. First-time toolchain
 downloads, port recovery, switching after a failed fixture and the live
 checks are outside these nominal timings.
 
@@ -80,20 +82,25 @@ using the model points as calibration anchors.
     a carrier that fails those checks. The module datasheet does not
     establish the input supply rating of every breakout variant. With both
     breakouts attached, measure each module’s supply and confirm both share
-    the 3V3 and GND rails. Repeat the wrong-CS trial with GT-U7 attached.
-    Check that GPIO5 stays HIGH during the fault, restore the reader and
-    confirm UART reception after uploading e07-uart again.
+    the 3V3 and GND rails. Rehearse Exercise 2.3's wrong-CS trial before
+    the UART fixture is added. Then leave the reader wired and verify GPS
+    or loopback reception after uploading e07-uart.
 11. Confirm the GT-U7 emits indoor NMEA with no fix. Try bad baud, restored
     baud and open TXD. At wrong baud look for ok to stop rising and junk
     to increase. Record when the UART hardware rejects all bytes.
     Rehearse the same trials with the GPIO25 to GPIO26 loopback. Leave
-    the GPS receiver's RXD unconnected.
+    the GPS receiver's RXD unconnected. The Nth checksum-result line carries
+    the exact cumulative junk count for Assignment 2.4. The one-second status
+    counters are useful during the wrong-baud trial.
 12. Test the optional local position display on checksum-valid RMC records.
     Use SHOW_POSITION=false for every submitted log. Use only the course
     badge or fob for UID evidence.
 13. Prepare the shared two-channel scope with 10× probes, short grounds,
     common ESP32 ground, I2C 30–70% rise cursors, SPI CS falling-edge trigger
-    and UART start-bit falling-edge trigger. Rehearse switching modes.
+    and UART start-bit falling-edge trigger. For the SPI demo, use CH1
+    on GPIO5 (CS) and CH2 on GPIO18 (SCK), with a falling-edge trigger on
+    CH1. Check that the VersionReg read clocks bytes while CS is LOW.
+    Rehearse switching modes.
 14. Time both partners' live checks. Record actual fixture results and any
     pacing change separately from the deck's calculated expectations.
 

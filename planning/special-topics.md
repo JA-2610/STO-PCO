@@ -54,17 +54,21 @@ badge reader for SPI and the buoy's GT-U7 for UART. The
 
 | Time, Fri 11 Dec 2026 | Work | Evidence |
 | --- | --- | --- |
-| 09:40–10:25 | Recap and Topics 2.1–2.3 | Separate measurement quality from link quality. |
+| 09:40–10:25 | Recap and Topics 2.1–2.4 | Separate measurement quality from link quality. |
 | 10:25–10:30 | Break | |
 | 10:30–11:00 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. |
 | 11:00–11:25 | Exercise 2.2, E06 | Address scan, two light levels, wrong-address NACK and recovery. Optional pull-up resistance measurement. |
-| 11:25–11:55 | Exercise 2.3, E07 | RC522 VersionReg and UID, GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
+| 11:25–11:40 | Exercise 2.3, E07a | RC522 VersionReg and course tag UID. |
+| 11:40–11:55 | Exercise 2.4, E07b | GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
 | 11:55–12:05 | Live check and wrap-up | Demonstrations by both partners and the home handoff. |
+
+Unit 2.3 keeps its 45 minutes. The short SPI and UART topics share about
+15 minutes of the morning theory block. Each has a 15-minute exercise.
 
 The schedule includes 135 teaching minutes, five minutes of break and five
 minutes of course closeout within the final slot. Use the one-board UART loopback
 if the GPS fixture fails. The RC522 starter pins MFRC522 1.4.12. Use one shared
-oscilloscope station for optional signal checks. Assignments 2.1–2.3 are due
+oscilloscope station for optional signal checks. Assignments 2.1–2.4 are due
 Fri 18 Dec 2026, 23:59 (Europe/Vienna) and use only the take-home kit.
 
 <a id="sto-session-03"></a>
