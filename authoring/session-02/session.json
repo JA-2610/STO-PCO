@@ -1,0 +1,7 @@
+{
+  "page_budget": 74,
+  "arduino_board": "esp32:esp32:esp32",
+  "arduino_core": "2.0.11",
+  "arduino_libraries": ["MFRC522@1.4.12"],
+  "zip_plot": {"project": "e05-adc", "script": "plot-light.py", "sample": "light-example.csv"}
+}

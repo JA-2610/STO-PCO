@@ -35,3 +35,22 @@ slides: session-01
 	$(LATEX) iot-foundations-workshop.tex
 	cp "$(SESSION01_BUILD)/iot-foundations-lecture.pdf" STO/introduction/course-overview.pdf
 	cp "$(SESSION01_BUILD)/iot-foundations-workshop.pdf" STO/introduction/workshop-guide.pdf
+
+SESSION02_BUILD ?= /tmp/codex/build/STO-PCO-planing/s2-build
+.PHONY: session-02 check-session-02-logic
+session-02:
+	$(MAKE) build-session N=02 SESSION_BUILD="$(SESSION02_BUILD)"
+	cp "$(SESSION02_BUILD)/session-02.pdf" STO/sessions/session-02/session-02.pdf
+
+check-session-02-logic:
+	mkdir -p "$(SESSION02_BUILD)"
+	g++ -std=c++17 -Wall -Wextra -Werror -Iauthoring/session-02/tests authoring/session-02/tests/adc.cpp -o "$(SESSION02_BUILD)/check-adc"
+	g++ -std=c++17 -Wall -Wextra -Werror -Iauthoring/session-02/tests authoring/session-02/tests/i2c.cpp -o "$(SESSION02_BUILD)/check-i2c"
+	g++ -std=c++17 -Wall -Wextra -Werror -Iauthoring/session-02/tests authoring/session-02/tests/nmea.cpp -o "$(SESSION02_BUILD)/check-nmea"
+	"$(SESSION02_BUILD)/check-adc" > "$(SESSION02_BUILD)/adc-test.txt"
+	rg -Fx '200,1837,1100,1100.0,20000,47.1,OK' "$(SESSION02_BUILD)/adc-test.txt"
+	rg -Fx '400,1837,0,nan,nan,nan,INVALID_RANGE' "$(SESSION02_BUILD)/adc-test.txt"
+	"$(SESSION02_BUILD)/check-i2c" > "$(SESSION02_BUILD)/i2c-test.txt"
+	rg -Fx '680,0x23,600,500.0,1100,47.1,OK' "$(SESSION02_BUILD)/i2c-test.txt"
+	rg -Fx '1000,0x23,nan,nan,1100,47.1,BUS_ERROR' "$(SESSION02_BUILD)/i2c-test.txt"
+	"$(SESSION02_BUILD)/check-nmea"
