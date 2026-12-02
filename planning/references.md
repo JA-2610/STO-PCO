@@ -49,3 +49,13 @@ client library, database integration, or firmware/toolchain combination.
 - PCO combines the independently learned concepts into a complete meaningful system.
 - Electronics includes Ohm's law, Kirchhoff's laws, and capacitor charging/discharging
   curves with elementary mathematics and a deliberately short theoretical recap.
+
+
+## Session 2 sensor references
+
+- [Espressif ESP32 ADC guide](https://docs.espressif.com/projects/esp-idf/en/v4.4/esp32/api-reference/peripherals/adc.html)
+  supports the effective ADC range used for the lab policy. The
+  [Arduino-ESP32 ADC API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)
+  gives the broader input range near full scale.
+- [Session 2 instructor references](../authoring/session-02/instructor-guide.md#primary-references)
+  list the sensor, bus and GPS source documents alongside the bench checks.

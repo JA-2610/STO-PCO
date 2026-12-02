@@ -12,12 +12,12 @@ checking actual stock, markings and variants.
 | 10 kΩ breadboard trimmer | Q | Check assortment 179. |
 | 10 kΩ resistor, 1% | Q | Check assortments 173/174. |
 | 100 nF ceramic capacitor | Q | Check assortments 177/178. Connect from the ADC node to ground. |
-| GY-302/BH1750 | Q | Inventory 031 lists ten. Check ADDR, pull-ups and headers. |
+| GY-302/BH1750 | Q | Inventory 031 lists ten. Check ADDR, headers and the pull-up supply rail. Verify the resistance-check route on the issued module. |
 | 4.7 kΩ resistor | 2 per board without pull-ups | Count spares from the resistor assortments. |
 | RC522 with course tag or fob | Q | Check inventories 081/082 and verify the tag with the module. |
-| GT-U7 GPS and matching antenna | Q each | Confirm breakout revision, antenna connection, supply and 3.3 V TX level. |
-| M–F jumpers | 12 per pair | Reuse and top up the Session 1 kit. |
-| F–F jumpers | 5 per pair | Connect the two header pins on the SPI and GPS fixtures. |
+| GT-U7 GPS and matching antenna | Q each | Verify the issued breakout operates on 3V3 with its antenna. Confirm TXD is 3.3 V logic before connecting GPIO26. |
+| M–F jumpers | 12 per pair | Reuse and top up the Session 1 kit. Reuse 2 for GT-U7 VCC to the positive 3V3 rail and GND to the negative rail. |
+| F–F jumpers | 5 per pair | Use all 5 for SPI and reuse 1 for GT-U7 TXD to GPIO26. |
 | M–M jumpers | 10 per pair | Reuse and top up the Session 1 kit. |
 | Two-channel oscilloscope with passive probes | 1 shared station | Prepare I2C rise time, SPI CS/SCK and UART timing views. |
 
