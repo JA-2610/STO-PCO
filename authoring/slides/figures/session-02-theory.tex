@@ -123,33 +123,36 @@
   \node[above] at (5.5,6.5) {Bus supply};
   \draw (4.5,6.5) to[R,l=$R_p$] (4.5,4.5) -- (4.5,4) node[circ]{};
   \draw (6.5,6.5) to[R,l=$R_p$] (6.5,4.5) -- (6.5,3) node[circ]{};
-  \foreach \x/\device/\address/\selectstate in {3.65/BH1750/0x23/{ADDR LOW},7.3/BH1750/0x5C/{ADDR HIGH},10.5/SSD1306 OLED/0x3C/{SA0 LOW}}{
-    \draw[fill=blue!6] (\x-1.55,0) rectangle (\x+1.55,1.6);
-    \node[align=center,font=\normalsize] at (\x,.8) {\device\\\address\\\selectstate};
-    \draw[thick,course-link-blue] (\x-.5,1.6)--(\x-.5,4) node[circ]{};
-    \draw[thick,black!75] (\x+.5,1.6)--(\x+.5,3) node[circ]{};}
-  \node[anchor=west] at (0,-.7) {Start → 7-bit address + R/W → ACK};
+  \foreach \x/\device/\address/\selectstate/\reply in {
+      3.65/BH1750/0x23/{ADDR LOW}/{addressed – ACK},
+      7.3/BH1750/0x5C/{ADDR HIGH}/{listening – ignore},
+      10.5/SSD1306 OLED/0x3C/{SA0 LOW}/{listening – ignore}}{
+    \draw[fill=blue!6] (\x-1.55,0) rectangle (\x+1.55,1.9);
+    \node[align=center,font=\normalsize] at (\x,.95) {\device\\\address\\\selectstate\\\reply};
+    \draw[thick,course-link-blue] (\x-.5,1.9)--(\x-.5,4) node[circ]{};
+    \draw[thick,black!75] (\x+.5,1.9)--(\x+.5,3) node[circ]{};}
+  \node[anchor=west] at (0,-.58) {START → address 0x23 + R/W → ACK};
 \end{circuitikz}}
 \newcommand{\SPIProfileBus}{%
 \begin{circuitikz}[scale=.8,transform shape]
-  \draw[fill=blue!6] (0,-1.7) rectangle (1.9,5.5);
-  \node[align=center] at (.95,4.25) {ESP32};
-  \foreach \y/\signal/\ink in {5/SCK/black!75,4.25/MOSI/course-link-blue,3.5/MISO/red!55!black}{
+  \draw[fill=blue!6] (0,-1) rectangle (1.9,5.25);
+  \node[align=center] at (.95,4) {ESP32};
+  \foreach \y/\signal/\ink in {4.75/SCK/black!75,4.0/MOSI/course-link-blue,3.25/MISO/red!55!black}{
     \draw[thick,\ink] (1.9,\y)--(11.45,\y);
     \node[above right,\ink] at (1.95,\y) {\signal};}
   \foreach \x/\device/\selectline/\level/\miso in {
-      3.85/RC522/CS1/-.05/{selected},
-      7.25/Display/CS2/-.69/{MISO released\\(high impedance)},
-      10.65/SD card/CS3/-1.33/{MISO released\\(high impedance)}}{
-    \draw[fill=blue!6] (\x-1.5,.75) rectangle (\x+1.5,2.45);
-    \node at (\x,1.97) {\device};
-    \node[align=center,font=\small] at (\x,1.25) {\miso};
-    \draw[thick,black!75] (\x-.8,2.45)--(\x-.8,5) node[circ]{};
-    \draw[thick,course-link-blue] (\x,2.45)--(\x,4.25) node[circ]{};
-    \draw[thick,red!55!black] (\x+.8,2.45)--(\x+.8,3.5) node[circ]{};
-    \draw[thick] (1.9,\level)--(\x,\level)--(\x,.75);
+      3.85/RC522/CS1/.55/{CS LOW\\selected\\drives MISO},
+      7.25/Display/CS2/-.05/{CS HIGH\\ignore SCK/MOSI\\MISO released},
+      10.65/SD card/CS3/-.65/{CS HIGH\\ignore SCK/MOSI\\MISO released}}{
+    \draw[fill=blue!6] (\x-1.5,.9) rectangle (\x+1.5,2.95);
+    \node at (\x,2.54) {\device};
+    \node[align=center] at (\x,1.64) {\miso};
+    \draw[thick,black!75] (\x-.8,2.95)--(\x-.8,4.75) node[circ]{};
+    \draw[thick,course-link-blue] (\x,2.95)--(\x,4.0) node[circ]{};
+    \draw[thick,red!55!black] (\x+.8,2.95)--(\x+.8,3.25) node[circ]{};
+    \draw[thick] (1.9,\level)--(\x,\level)--(\x,.9);
     \node[left] at (1.9,\level) {\selectline};}
-  \node[anchor=west] at (0,-2.38) {CS LOW → clock bits → CS HIGH};
+  \node[anchor=west] at (0,-1.56) {CS LOW → clock bits → CS HIGH};
 \end{circuitikz}}
 \newcommand{\UARTProfileLinks}{%
 \begin{circuitikz}[scale=.8,transform shape]

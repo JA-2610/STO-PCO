@@ -192,14 +192,29 @@
     Purpose & Measure voltage & Address devices & Select a peripheral & Stream characters\\
     Lines & Input + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
     Clock & Internal, timed samples & Shared SCL & Shared SCK, four modes & Local clocks, start bit\\
-    Topology / selection & Input channel & Shared, 7-bit address usual & Shared, per-target CS & Separate peer link\\
+    Topology / selection & Input channel & All listen. The address match answers.
+      & Only the CS-LOW device takes part. & Separate peer link\\
     Direction & Into ADC & Both ways, in turn & Both ways at once & Both ways at once\\
-    Electrical & Analogue voltage & Open drain + pull-ups & Push-pull, MISO released & Match logic levels\\
-    Typical speed & 50 samples/s here & \qty{100}{\kilobitrate} / \qty{400}{\kilobitrate} limits & \qty{4}{\mega\hertz} here & \qty{9600}{\baud} GPS here\\
+    Electrical & Analogue voltage. \qtyrange{150}{2450}{\milli\volt} at \qty{12}{\decibel}.
+      \newline here: \qtyrange{200}{2400}{\milli\volt}.
+      & Open drain + pull-ups & Push-pull, MISO released & Match logic levels\\
+    Typical speed & Up to \qty{200}{\kilo\samplerate} RTC, \qty{2}{\mega\samplerate} digital/DMA.
+      \newline here: 50 samples/s.
+      & Std/Fast up to \qty{100}{\kilobitrate} / \qty{400}{\kilobitrate}.
+      \newline here: \qty{100}{\kilo\hertz} SCL.
+      & Tens of MHz. ESP32 up to \qty{80}{\mega\hertz} on dedicated pins.
+      \newline here: \qty{4}{\mega\hertz} RC522.
+      & Common \qtyrange{9600}{115200}{\baud}. ESP32 up to \qty{5}{\mega\baud}.
+      \newline here: \qty{9600}{\baud} GPS, \qty{115200}{\baud} console.\\
     Distance & Short, noise limited & Local, \qty{400}{\pico\farad} nominal limit & Local, timing limited & Local at logic levels\\
-    Error detection & Range/reference check & ACK/NACK, no checksum & No built-in check & Framing, optional parity\\
-    Typical devices & LDR divider & BH1750 light sensor & RC522 badge reader & GT-U7 GPS\\
-    On the ESP32 & 2 SAR ADCs, 12 bits & 2 controllers & 2 general-purpose hosts & 3 UARTs, UART0 console\\
+    Error detection & Range/reference check & ACK/NACK per byte, no checksum
+      & No ACK. Unselected reads \code{0x00}/\code{0xFF} with MISO bias. & Framing, optional parity\\
+    Typical devices & Analogue sensors. \newline here: LDR divider.
+      & Addressed sensors. \newline here: BH1750.
+      & Clocked peripherals. \newline here: RC522.
+      & Serial modules. \newline here: GT-U7 GPS.\\
+    On the ESP32 & 2 SAR ADCs, 12 bits & 2 controllers & 2 general-purpose hosts
+      & 3 UARTs. \newline here: UART0 console.\\
     Strengths / limits & Direct sensing. Calibrate. & Few wires, rise time limit & Fast, one CS per target & Simple, agreed rate
   \end{tabular}
   \par\smallskip The headings link to the profile diagrams.
