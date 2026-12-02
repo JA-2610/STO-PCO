@@ -10,6 +10,17 @@ constexpr int ADC_11db = 3;
 constexpr int SERIAL_8N1 = 0;
 inline uint32_t clockMs = 0;
 inline unsigned millivolts = 0;
+inline unsigned dacWrites = 0;
+inline int dacPin = -1;
+inline unsigned dacValue = 0;
+inline void dacWrite(int pin, unsigned value) {
+    ++dacWrites;
+    dacPin = pin;
+    dacValue = value;
+}
+inline void delay(uint32_t duration) {
+    clockMs += duration;
+}
 inline uint32_t millis() {
     return clockMs;
 }
