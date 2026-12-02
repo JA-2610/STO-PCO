@@ -6,6 +6,8 @@ criterion alongside the release review.
 
 ## Automatic
 
+- [Automatic] Find exactly one theory profile frame and matching bookmark for each interface declared in session.json.
+
 - [Automatic] In Sessions 2 and later, reject the course introduction and repeated generic setup, workflow, capture, submission and troubleshooting pages or blocks.
 - [Automatic] In Sessions 2 and later, require stable named destinations for cross-deck PDF links and reject typed cross-deck page references.
 
@@ -27,6 +29,8 @@ criterion alongside the release review.
 - [Automatic] When a comparison commit is supplied, produce a content diff for PDF text, student guides and firmware.
 
 ## Manual review
+
+- [Manual] Put the profiles first in a topic's theory and use the fixed capability rows in order. Check that each bus figure shows multiple devices and their selection mechanism. Verify specified speeds and limits against primary sources. When comparing interfaces, check the matching table rows, signal-diagram links and legibility at projection size.
 
 - [Manual] Verify the Session 1 course introduction, native structure pages in each deck, descriptive navigation and matching topic, exercise and assignment labels in the outline.
 - [Manual] In Sessions 2 and later, verify that only new material appears, then follow each shared setup, workflow, submission and recovery reference to the matching Session 1 destination.

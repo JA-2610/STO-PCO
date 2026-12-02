@@ -89,7 +89,9 @@ connected board. Examples: [parts](../authoring/session-01/slides/parts.tex),
 
 Open with a continuing real project story, the symptom in a native Problem
 alert block beside a visual, and the consequence under In your project.
-Use three or four story sentences and one or two Theory slides. Each named law
+Use three or four story sentences. When a topic introduces interfaces, put
+their profiles first among its theory slides. Follow with one or two slides
+for laws or protocol details. Each named law
 block gives the formula, a symbols and units line, and one sentence
 interpreting the relationship. Centre the formula in the native block one
 size above the body text. Limit derivations to three lines. Follow with
@@ -106,6 +108,40 @@ the sampling rate needed to avoid aliasing from the sample spacing needed to
 record a curve's shape. Explain when an analogue filter is necessary.
 Examples: [stories and theory](../authoring/session-01/slides/theory.tex),
 [law blocks](../authoring/session-01/slides/laws.tex).
+
+### Interface profiles and comparison
+
+Give every newly introduced interface or protocol a theory profile. Declare its
+name in the session metadata's interfaces list. Use a slide and bookmark titled
+“Meet [interface] – [descriptive subtitle]”. Place all profiles for a topic
+before its detailed theory. Use two or three sentences and a compact signal
+and frame, transaction or sample sketch in the left column. For a bus, include
+a multi-device figure that explains what is shared and how a device is selected.
+Use theory-level signal names and distinguish specified limits from typical or
+course-example settings.
+
+Use these capability rows in order in the right column:
+
+1. Purpose
+2. Lines
+3. Clock
+4. Topology / selection
+5. Direction
+6. Electrical
+7. Typical speed
+8. Distance
+9. Error detection
+10. Typical devices
+11. On the ESP32
+12. Strengths / limits
+
+A network or radio session may adapt the labels for its layer and board. Use
+one fixed row set throughout that session. When a topic compares several
+interfaces, end the theory with one comparison table using those rows in short
+form. Link its headings to the profiles and link the table from the exemplary
+problem and the exercise conclusion. Cite primary sources for specifications
+and examples in the instructor guide and course references. Keep profile and
+comparison text at least as large as the deck's footnote size.
 
 ## Exercises
 
@@ -233,7 +269,7 @@ Examples: [link helpers](../authoring/slides/course-repository.tex),
 ## Delivery review
 
 Run the Definition of Done, check handovers and read at projection size.
-Keep the page budget per session, including 96 pages for Session 1 and 64 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
+Keep the page budget per session, including 96 pages for Session 1 and 70 for Session 2. The template retains a 36-page ceiling for later three-unit sessions. Plan the core path at about
 70% of a teaching block and use optional tasks for faster pairs. Walk through
 the core paths in order from a new student's perspective.
 Rehearse with the actual hardware and distinguish calculated expectations

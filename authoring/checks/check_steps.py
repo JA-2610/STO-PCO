@@ -216,13 +216,18 @@ def check_steps(context, md, rendered):
 def check_theory_pages(context, path):
     reader = read_pdf(path)
     chapters = {}
+    bookmarks = []
 
     def visit(entries):
         for entry in entries:
             if isinstance(entry, list):
                 visit(entry)
-            elif entry.title.strip() in {"Topics in Theory", "Exercises"}:
-                chapters[entry.title.strip()] = (reader.get_destination_page_number(entry) or 0) + 1
+            else:
+                title = entry.title.strip()
+                page = (reader.get_destination_page_number(entry) or 0) + 1
+                bookmarks.append((title, page))
+                if title in {"Topics in Theory", "Exercises"}:
+                    chapters[title] = page
 
     visit(reader.outline)
     first, following = chapters.get("Topics in Theory"), chapters.get("Exercises")
@@ -234,3 +239,24 @@ def check_theory_pages(context, path):
         for number, page in enumerate(pages, first):
             for hit in THEORY.finditer(page):
                 context.check(False, f"{path}:{number}: practical theory term {hit[0]!r}")
+        check_interface_profiles(context, path, reader.pages[first - 1:following - 1], first, bookmarks)
+
+
+def check_interface_profiles(context, path, theory_pages, first, bookmarks):
+    interfaces = context.metadata.get("interfaces", [])
+    if not context.check(
+        isinstance(interfaces, list) and all(isinstance(name, str) and name.strip() for name in interfaces)
+        and len(interfaces) == len(set(interfaces)),
+        f"{path}: interfaces must list unique nonempty names",
+    ):
+        return
+    if interfaces:
+        headings = [(line.strip(), number)
+                    for number, page in enumerate(theory_pages, first)
+                    for line in page.extract_text().splitlines()[:3]]
+        for name in interfaces:
+            title = re.compile(rf"^Meet (?:the )?{re.escape(name)}\s+[–-]\s+\S")
+            frames = [(heading, page) for heading, page in headings if title.match(heading)]
+            context.check(len(frames) == 1, f"{path}: expected one {name} profile in theory, found {len(frames)}")
+            if len(frames) == 1:
+                context.check(bookmarks.count(frames[0]) == 1, f"{path}: missing or duplicate {name} profile bookmark")

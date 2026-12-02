@@ -115,7 +115,7 @@
 \newcommand{\learnedframe}[4]{%
   \begin{frame}{#1}
     \begin{columns}[c,onlytextwidth]
-      \begin{column}{.54\textwidth}\raggedright\large
+      \begin{column}{.53\textwidth}\raggedright\large
         \begin{itemize}\setlength{\itemsep}{8pt}#2\end{itemize}
       \end{column}
       \begin{column}{.42\textwidth}\raggedright\large
@@ -145,3 +145,21 @@
   \SessionOnePage{s01-arduino-workflow}{Serial Monitor} (Session~1).}
 \newcommand{\CourseCapture}{Save the original output as in
   \SessionOnePage{s01-log-workflow}{Session~1 (serial capture)}.}
+
+% Profiles use normal body size, with a consistent field column.
+\newcommand{\interfaceprofile}[6]{%
+  \subsection{Meet #2 – #3}%
+  \begin{frame}[label=profile-#1]{Meet #2 – #3}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.45\textwidth}\raggedright
+        #4\par\medskip
+        #5
+      \end{column}
+      \begin{column}{.53\textwidth}\raggedright
+        \renewcommand{\arraystretch}{1.13}
+        \begin{tabular}{@{}>{\bfseries}L{3.65cm}L{7.3cm}@{}}
+          #6
+        \end{tabular}
+      \end{column}
+    \end{columns}
+  \end{frame}}

@@ -12,7 +12,7 @@ Keep the student copy out of the authoring tree once it has its own home.
 3. Rename `slides/session-NN.tex` with the zero-padded session number.
 4. Set `SessionNumber`, `SessionTitle` and the date in `slides/session-metadata.tex`.
 5. Replace the session key `sto-session-NN` with the matching zero-padded key.
-6. Set the page budget and toolchain in `session.json`.
+6. Set the page budget, introduced interfaces and toolchain in `session.json`.
 7. Replace the sample topic key `first` consistently across theory, exercise and assignment.
 8. Add an exercise input for each additional topic.
 9. Rename the starter consistently in the firmware and student trees.
@@ -29,3 +29,8 @@ Keep the student copy out of the authoring tree once it has its own home.
 For a plot route, add the script and example to the student resources and
 set `zip_plot` in the session metadata. Follow the
 [reference metadata](../session-01/session.json) for the keys.
+
+For every interface named in session.json, replace or copy the profile in
+slides/theory.tex. Keep the same capability rows across the session. If a
+topic compares interfaces, end its theory with the short-form comparison,
+linking its headings to the profile diagrams.
