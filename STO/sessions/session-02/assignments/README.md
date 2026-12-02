@@ -14,7 +14,7 @@ default branch of your agreed fork.
 
 1. Agree on one fork for your pair.
 2. Open that fork on GitHub.
-3. Update your local copy using [Sync fork and pull](../setup.md#update-your-fork).
+3. Update your local copy using [Update your fork](../setup.md#update-your-fork).
 4. Check origin in the terminal at the root of your clone.
 
    ~~~sh

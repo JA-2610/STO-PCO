@@ -126,7 +126,7 @@ unselected. An ESP32 pull-down defines the controller's idle MISO level.
 \stepref{uart-read}
 \excerpt{uart-loop}
 \medskip \begin{steps}{position}
-  \item \optionalstep\ Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}, for a separate local GPS run.
+  \item \optionalstep\ Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}, for a separate GPS run on your computer.
   \saveedit
   \deploy
     \expect{RMC gives latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
@@ -137,6 +137,7 @@ unselected. An ESP32 pull-down defines the controller's idle MISO level.
 \begin{steps}{links}
   \item Predict what happens to \code{ok} when the receiver runs at half rate.
   \item \steplabel{uart-bad}Set \code{RX_BAUD} to \code{4800}, line \sourceline{uart-baud}.
+  \item Set \code{SHOW_POSITION = false} before capturing this run.
   \saveedit
   \deploy
     \expect{Bytes may arrive, but complete valid sentences usually stop.}
@@ -154,7 +155,6 @@ sentence boundaries. At the wrong baud it may never see a complete candidate.
 \tutorialframe{Restore baud and test a stale link}{Check that the program marks a silent transmitter after a timeout.}{
 \begin{steps}{links}
   \item Restore \code{RX_BAUD = 9600}.
-  \item Restore \code{SHOW_POSITION = false} for evidence.
   \saveedit
   \deploy
     \expect{\code{CHECKSUM_OK} returns.}
