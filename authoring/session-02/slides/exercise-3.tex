@@ -3,7 +3,7 @@
 \newcommand{\linklead}{%
   The \CoursePage{exemplary-links}{badge and GPS example} gave each link its
   own check. Here you read a course tag and identify corrupt or stale GPS data.\par
-  \classwork{Read a badge, then compare two UART rates.}{\sproject{e07-spi}, \sproject{e07-uart}}{Try wrong CS, position, silence or scope timing.}}
+  \classwork{Read a badge, compare two UART rates and restore the link.}{\sproject{e07-spi}, \sproject{e07-uart}}{Try wrong CS, position, silence or scope timing.}}
 \tutorialframe[\hypertarget{exercise:links}{}\hypertarget{spi-scope-ref}{}\label{spi-scope-ref}\linklead][.5]{Wire the badge reader}{Power the RC522 from 3V3 only. Its SDA label is chip select in SPI mode.}{
 \begin{steps}{links}
   \item Unplug USB.
@@ -27,15 +27,14 @@
 }{3V3 and CS checked.}{Note the reader labels.}
 
 \subsection[Core · Read a badge]{Core · Read VersionReg and UID}
-\tutorialframe{Read the reader version and tag UID}{Check the SPI exchange before using a tag identifier.}{
+\tutorialframe{Read the reader version and tag UID}{Predict whether the reader reports a version before you present a tag.}{
 \begin{steps}{links}
   \item Open \sproject{e07-spi}.
-  \item Predict what you see before a course tag is nearby.
   \deploy
     \expect{\code{VersionReg=0x91} or \code{0x92} for NXP versions 1 and 2.}
     \ifnot{Compare the actual module version with the instructor label.}
   \item \steplabel{spi-read}Present the course tag or fob.
-    \expect{A new line starts with \code{UID=}.}
+    \coreend{e07-spi}{A new line starts with \code{UID=}.}
 \end{steps}
 }{
 \stepref{spi-read}
@@ -92,7 +91,7 @@ undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.
 
 \subsection[Fallback · One-board loopback]{Fallback · Keep the UART core runnable on one board}
 \tutorialframe[\hypertarget{loopback}{}\label{loopback}]{Use the fallback loopback}{Use this core route in place of GT-U7 wiring when the GPS is unavailable.}{
-\begin{steps}{loopback}
+\begin{steps}{links-fallback}
   \item Unplug USB.
   \item Disconnect the current module.
   \item \steplabel{loopwire}Wire the loopback with two M–F jumpers.
@@ -112,22 +111,22 @@ undriven MISO read LOW. See \CoursePage{profile-SPI}{SPI selection and no ACK}.
 }{One TX and one RX.}{Record LOOPBACK as the source.}
 
 \subsection[Core · Check NMEA]{Core · Compare correct and wrong receive baud}
-\tutorialframe{Read sentences at 9600 Bd}{Use checksum and sentence length to check the data path.}{
+\tutorialframe{Read sentences at 9600 Bd}{Predict whether the GPS can send a valid sentence before it has a fix.}{
 \begin{steps}{links}
   \item Open \sproject{e07-uart} on the GPS route.
-  \item \steplabel{uart-read}Predict whether a GPS with no fix can still send a sentence.
-  \deploy
+  \item \steplabel{uart-read}Close any open serial monitor.\buildstep\uploadstep\monitorstep
     \expect{\code{CHECKSUM_OK}, its type and \code{chars}, with a rising \code{ok} count.}
     \ifnot{Check TXD, GND and supply, or use \CoursePage{loopback}{loopback}.}
 \end{steps}
 \stepref{uart-read}
 \excerpt{uart-loop}
-Use \code{LOOPBACK = false} on the GPS route and keep
+A GPS can send sentences before it has a fix. Use \code{LOOPBACK = false}
+on the GPS route and keep
 \code{SHOW_POSITION = false} for captured evidence.
 }{
 \begin{block}{\optionalstep\ If time remains · Show GPS position locally}
 \pdfbookmark[4]{\optionalstep\ If time remains · Show GPS position locally}{s02-position}
-\begin{steps}{links}
+\begin{steps}{links-options}
   \item Use a separate local run on the GPS route.
     \begin{substeps}
       \item Set \code{RX_BAUD = 9600}, line \sourceline{uart-baud}.
@@ -158,16 +157,18 @@ Use \code{LOOPBACK = false} on the GPS route and keep
 \CoursePage{uart-timing}{UART timing}\par\medskip
 The sender stays at \qty{9600}{\baud}. \code{junk} counts received
 bytes outside complete checksum-valid sentences. \code{fail} counts
-rejected complete candidates; it can stay at zero at the wrong baud.
-}{Baud mismatch identified.}{Keep \code{ok}, \code{fail} and \code{junk}.}
-
-\subsection[\optionalstep\ Silent link]{\optionalstep\ If time remains · Test a silent link}
-\tutorialframe{\optionalstep\ Restore baud and test a silent link}{Check the timeout when the ESP32 starts without a transmitter.}{
-\begin{steps}{links-options}
+rejected complete candidates; it can stay at zero at the wrong baud.\par\medskip
+\begin{steps}{links}
   \item Restore \code{RX_BAUD = 9600}.
   \saveedit
   \deploy
-    \expect{\code{CHECKSUM_OK} returns.}
+    \coreend{e07-uart}{\code{CHECKSUM_OK} returns.}
+\end{steps}
+}{The working baud is restored.}{Keep counts and the recovery.}
+
+\subsection[\optionalstep\ Silent link]{\optionalstep\ If time remains · Test a silent link}
+\tutorialframe{\optionalstep\ Test a silent link}{Check the timeout when the ESP32 starts without a transmitter.}{
+\begin{steps}{links-options}
   \item Unplug USB.
   \item \steplabel{lose-tx}Remove the TXD lead from GPIO26 or the A25 jumper on loopback.
   \item Plug in USB.

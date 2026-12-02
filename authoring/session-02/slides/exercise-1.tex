@@ -3,7 +3,7 @@
 \newcommand{\adclead}{%
   The \CoursePage{exemplary-adc}{greenhouse example} used a divider and two
   reference points. Here you check the tap with a meter and calibrate your index.\par
-  \classwork{Wire, compare, then average and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap or plot.}}
+  \classwork{Wire, compare and calibrate.}{\sproject{e05-adc}}{Try the noise comparison, trimmer, open tap or plot.}}
 \tutorialframe[\hypertarget{exercise:adc}{}\hypertarget{ldr-layout}{}\label{ldr-layout}\adclead]
 {Wire the light divider}{Keep the fixed resistor and capacitor on the ADC side of the removable tap.}{
 \begin{steps}{adc}
@@ -48,7 +48,7 @@ Counts and millivolts come from successive ADC conversions. The initial
 \code{WINDOW = 1} uses one voltage sample per reported mean.
 }{Meter and ADC compared.}{Keep the three values and supply.}
 
-\tutorialframe{Set your covered and illuminated reference points}{Calibrate a light index and average sixteen voltage samples.}{
+\tutorialframe{Set your covered and illuminated reference points}{Calibrate a light index for your divider.}{
 \begin{steps}{adc}
   \item Partly cover the LDR.
   \item Record the settled \code{mean_mV} as your covered point.
@@ -62,11 +62,11 @@ Counts and millivolts come from successive ADC conversions. The initial
 }{
 \begin{steps}{adc}
   \item Enter the measured supply in \code{SUPPLY_MV}, line \sourceline{adc-supply}.
-  \item Set \code{WINDOW} to \code{16}, line \sourceline{adc-window}.
   \saveedit
   \deploy
-    \expect{\code{OK} after the window fills. The lit point is near \qty{100}{\percent}.}
+    \expect{The lit point is near \qty{100}{\percent}.}
   \item Compare one displayed resistance with the \CoursePage{adc-theory}{divider law}.
+    \coreend{e05-adc}{\code{OK} with your calibration and \code{WINDOW = 1}.}
 \end{steps}
 \stepref{adc-cal}
 \excerpt{adc-calibration}
@@ -76,12 +76,12 @@ Counts and millivolts come from successive ADC conversions. The initial
 \tutorialframe{\optionalstep\ Compare one sample with sixteen}{Check whether the same light produces less spread and a slower response.}{
 \begin{steps}{adc-options}
   \item Predict the spread ratio using $\sqrt{16}$.
-  \item Record a steady segment at \code{WINDOW = 16}.
-  \item \steplabel{adc-window}Change \code{WINDOW} to \code{1}, line \sourceline{adc-window}.
+  \item Record a steady segment at \code{WINDOW = 1}.
+  \item \steplabel{adc-window}Set \code{WINDOW = 16}, line \sourceline{adc-window}.
   \saveedit
   \deploy
   \item Record the same number of samples at the same light level.
-    \expect{\code{mean_mV} tends to vary more with one sample.}
+    \expect{\code{mean_mV} tends to vary less with sixteen samples.}
 \end{steps}
 }{
 \stepref{adc-window}
@@ -94,7 +94,7 @@ compares the responses to a step in light.
 
 \subsection[\optionalstep\ Meter reference]{\optionalstep\ If time remains · Use the trimmer as a meter reference}
 \tutorialframe[\hypertarget{trimmer-ref}{}\label{trimmer-ref}][.48]{\optionalstep\ Wire the trimmer reference}{Give the ADC a voltage you can adjust and check.}{
-\begin{steps}{trimmer}
+\begin{steps}{adc-options}
   \item Unplug USB.
   \item Clear the LDR divider from the breadboard.
   \item \steplabel{trimmer}Wire the trimmer as a divider.
@@ -114,7 +114,7 @@ compares the responses to a step in light.
 }{Wiper on GPIO34.}{Sketch the reference.}
 
 \tutorialframe{\optionalstep\ Measure the wiper at three settings}{Compare raw counts and calibrated millivolts against the meter.}{
-\begin{steps}{trimmer}
+\begin{steps}{adc-options}
   \item Plug in USB.
   \item Set the meter to DC volts.
   \item \steplabel{potmeter}Place the meter probes.
@@ -129,7 +129,7 @@ compares the responses to a step in light.
 }{
 \stepref{potmeter}
 \CoursePage{trimmer-ref}{Trimmer wiring and meter model}\par\medskip
-\begin{steps}{trimmer}
+\begin{steps}{adc-options}
   \item Record counts, mV and meter volts at the first setting.
   \item Turn the trimmer to about \qty{1.1}{\volt}.
   \item Record the three values.
@@ -190,7 +190,7 @@ give a plausible voltage.
 \learnedframe{Learned · Interpret an ADC reading}
   {\item You checked raw counts and calibrated voltage against a meter.
    \item You calculated an LDR resistance and a two-point index.
-   \item You set an averaging window and predicted its effect.}
+   \item You can predict how a longer window affects spread and response.}
   {Keep the unit, calibration, range and validity with every measurement.}
   {Keep the LDR divider for \CoursePage{exercise:i2c}{Exercise \ref*{exercise:i2c}}.
    The digital sensor also works on its own.}

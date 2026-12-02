@@ -2,8 +2,8 @@
 
 **Goal.** Compare two readings at five light levels and show that a missing reply is distinct from a measurement.
 
-1. Check the GY-302 pull-up resistance with USB out as on [p. 42 of Exercise 2.2](../../session-02.pdf).
-2. Wire the GY-302 as on p. 43.
+1. Check the GY-302 pull-up resistance with USB out as on [p. 45 of Exercise 2.2](../../session-02.pdf).
+2. Wire the GY-302 as on p. 42.
 3. Wire the LDR divider as on p. 32 with USB out.
 4. Measure fresh covered and lit reference voltages as on pp. 33–34 if you changed the LDR divider or have no readings.
 5. Open [e06-i2c](../../exercises/e06-i2c/README.md).

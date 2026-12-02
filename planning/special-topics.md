@@ -57,8 +57,8 @@ badge reader for SPI and the buoy's GT-U7 for UART. The
 | 09:40–10:25 | Recap and Topics 2.1–2.3 | Separate measurement quality from link quality. |
 | 10:25–10:30 | Break | |
 | 10:30–11:00 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. |
-| 11:00–11:25 | Exercise 2.2, E06 | Pull-up resistance, address scan and two light levels. |
-| 11:25–11:55 | Exercise 2.3, E07 | RC522 VersionReg and UID, GT-U7 or loopback at correct and mismatched receive rates. |
+| 11:00–11:25 | Exercise 2.2, E06 | Address scan, two light levels, wrong-address NACK and recovery. Optional pull-up resistance measurement. |
+| 11:25–11:55 | Exercise 2.3, E07 | RC522 VersionReg and UID, GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
 | 11:55–12:05 | Live check and wrap-up | Demonstrations by both partners and the home handoff. |
 
 The schedule includes 135 teaching minutes, five minutes of break and five

@@ -9,17 +9,18 @@ the kit home. Work is due Fri 18 Dec 2026, 23:59 (Europe/Vienna).
 
 Allow about one minute per simple action and two minutes for the whole
 close-monitor, build, upload and monitor cycle. Count each actual wire action
-once. A group that completes the core early chooses a ☀ trial.
+once. In Exercises 2.2 and 2.3, allow 30 seconds for each of the four single-line
+setting edits and saves. A group that completes the core early chooses a ☀ trial.
 
 | Exercise | Simple actions | IDE cycles | Estimated | Slot |
 | --- | ---: | ---: | ---: | ---: |
-| 2.1 · Wire the LDR, check voltage, calibrate and set the averaging window | 25 | 2 | 29 min | 30 min |
-| 2.2 · Measure pull-ups, scan and compare two lux readings | 21–23 | 1 | 23–25 min | 25 min |
-| 2.3 · Read the tag, then capture the behaviour at two UART rates | 24 | 3 | 30 min | 30 min |
+| 2.1 · Wire the LDR, check voltage and calibrate at the default window | 24 | 2 | 28 min | 30 min |
+| 2.2 · Read lux, provoke NACK and restore the address | 15–17 + 4 quick edits/saves | 3 | 23–25 min | 25 min |
+| 2.3 · Read the tag, compare UART rates and restore reception | 20 + 4 quick edits/saves | 4 | 30 min | 30 min |
 
-Exercise 2.2 starts from e06-i2c and works with the BH1750 alone. An existing
+Exercise 2.2 starts from e06-i2c and works with the BH1750 alone in room light. An existing
 LDR divider adds its index without another build or wiring action. The
-three-level comparison and the open-SDA test are optional in class.
+resistance measurement, three-level comparison and open-SDA test are optional in class.
 Exercise 2.3 can start with either GT-U7 or loopback. The fallback opens
 e07-uart on its wiring slide, so skip the subsequent GPS-only open action.
 Keep both projects available locally before class. First-time toolchain
@@ -58,7 +59,8 @@ using the model points as calibration anchors.
    About 4.7–10 kΩ on both means pull-ups are populated on that rail. An
    open reading on a module with a regulator may hide pull-ups on its
    output rail. Identify that rail before adding anything. Fit two 4.7 kΩ
-   to 3V3 only when the module lacks pull-ups.
+   to 3V3 only when the module lacks pull-ups. Mark each kit that needs
+   the external pair so students can wire it during the core.
 7. Rehearse NACK at 0x5C and BUS_ERROR with SDA removed. Verify 0 lx can
    be reported with OK. The ESP32 enables internal pull-ups, so its idle
    line voltage cannot establish whether the module has pull-ups.

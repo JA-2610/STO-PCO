@@ -161,6 +161,71 @@ def tex_steps(context, path, findings, counts):
         findings.append(("prose after list", f"{location}:{line}", match[1]))
 
 
+def check_exercise_paths(context, path, body):
+    exercise = re.search(r"^\\exercise\{([^}]+)\}", body, re.M)
+    if not exercise:
+        return
+    key = exercise[1]
+    core, fallback = [], []
+    step_lists = re.compile(r"\\begin\{steps\}\{([^}]+)\}(.*?)\\end\{steps\}", re.S)
+    inline_option = re.compile(r"\\begin\{block\}\{\\optionalstep\b.*?\\end\{block\}", re.S)
+    for section in re.split(r"(?=^\\subsection\b)", body, flags=re.M):
+        for option in inline_option.findall(section):
+            for series, _ in step_lists.findall(option):
+                context.check(series == f"{key}-options", f"{path}: inline option uses {series}")
+        heading = section.split("\n", 1)[0]
+        if r"\optionalstep" in heading:
+            expected = f"{key}-options"
+        elif heading.startswith(r"\subsection[Fallback"):
+            expected = f"{key}-fallback"
+        else:
+            expected = key
+        for series, steps in step_lists.findall(inline_option.sub("", section)):
+            context.check(series == expected, f"{path}: steps use {series}, expected {expected}")
+            if expected == key:
+                core.append(steps)
+            elif expected == f"{key}-fallback":
+                fallback.append(steps)
+
+    steps = "\n".join(core)
+    opened = re.findall(r"\\item\s+Open\s+\\sproject\{([^}]+)\}", steps)
+    ends = list(re.finditer(r"\\coreend\{([^}]+)\}", steps))
+    context.check(bool(ends) and [marker[1] for marker in ends] == opened,
+                  f"{path}: each core starter needs a working observation in opening order")
+    variants = context.metadata.get("core_fallback_defaults", {})
+    fallback_steps = "\n".join(fallback)
+    alternate = re.findall(r"\\item\s+Open\s+\\sproject\{([^}]+)\}", fallback_steps)
+    context.check(set(alternate) <= variants.keys(), f"{path}: declare the fallback operating settings")
+    literals = re.compile(r"\\item[^\n]*?(?:Set|Change|Restore)\s+\\code\{(\w+)\s*"
+                          r"(?:=\s*([^}\s]+)\}|\}\s+to\s+\\code\{([^}\s]+)\})")
+    start = 0
+    for end in ends:
+        activity = steps[start:end.start()]
+        start = end.end()
+        program = context.source / "firmware" / end[1] / "src/main.cpp"
+        if not context.check(program.is_file(), f"{path}: unknown core starter {end[1]}"):
+            continue
+        defaults = dict(re.findall(r"^\s*constexpr\s+\S+\s+(\w+)\s*=\s*([^\s;]+)\s*;",
+                                   program.read_text(), re.M))
+        edits = list(literals.finditer(activity))
+        for name, value in {edit[1]: edit[2] or edit[3] for edit in edits}.items():
+            context.check(defaults.get(name) == value,
+                          f"{path}: core {end[1]} ends with {name}={value}, expected {defaults.get(name)}")
+        if end[1] in alternate:
+            fallback_values = {name: literal or separate for name, literal, separate
+                               in literals.findall(fallback_steps + "\n" + activity)}
+            expected_values = defaults | variants.get(end[1], {})
+            for name in fallback_values.keys() | variants.get(end[1], {}).keys():
+                context.check(fallback_values.get(name, defaults.get(name)) == expected_values.get(name),
+                              f"{path}: fallback {end[1]} should finish at {name}={expected_values.get(name)}")
+        context.check(
+            not edits or re.search(r"\\saveedit\s*\\deploy\b", activity[edits[-1].end():]),
+            f"{path}: save and deploy the final {end[1]} settings before the core observation",
+        )
+    context.check(not re.search(r"\\(?:item|deploy|saveedit)\b", steps[start:]),
+                  f"{path}: core actions follow its final working observation")
+
+
 def check_steps(context, md, rendered):
     findings, counts = [], Counter()
     source = context.source
@@ -191,6 +256,8 @@ def check_steps(context, md, rendered):
             )
             if path.name != "session-layout.tex":
                 tex_steps(context, path, findings, counts)
+            if path.parent == source / "slides" and context.source.name != "session-01":
+                check_exercise_paths(context, path, body)
 
     for path in sorted(md):
         if path.is_relative_to(context.session) or path in {

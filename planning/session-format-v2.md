@@ -186,6 +186,22 @@ or If not lines, and the specified exercise leads and footers. Reference
 tables, figure captions and checklists retain their own formats. Label
 figures and code by generated step number or range, whichever column they
 occupy.
+
+From Session 2, number core actions and ☀ actions separately. Start each
+series at 1. Within an exercise, all ☀ actions resume the same series in
+slide order, including inline optional blocks. Use the exercise key for core,
+`<key>-options` for ☀ and `<key>-fallback` for an alternate fixture's wiring.
+Use generated step references for any of the series.
+
+Finish each core starter with a visible working observation. Restore shipped
+operating constants after any fault trial, save and deploy the restored source
+and confirm recovery. A measured calibration may stay in place. A fallback
+fixture keeps the setting required for that route. Declare an alternate
+starter configuration under `core_fallback_defaults` in the session metadata.
+Author literal changes as
+`Set NAME = value` or `Restore NAME = value` using the inline code macro. Mark
+the final working observation for each starter with `\coreend{project}{observation}`
+so the checker can compare final literal values with the starter.
 Examples: [shared step macros](../authoring/slides/session-layout.tex),
 [OS choices](../authoring/session-01/slides/tool-setup.tex),
 [student setup](../STO/sessions/session-01/setup.md).

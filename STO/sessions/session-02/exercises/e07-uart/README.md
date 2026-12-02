@@ -5,3 +5,5 @@ Use GPIO26 as the receiver. Power the issued GT-U7 from the 3V3 positive rail wi
 - **[PlatformIO project](platformio.ini)** Open this folder in VS Code.
 - **[Arduino sketch](arduino/e07_uart/e07_uart.ino)** Open this file in Arduino IDE.
 - **[Session deck](../../session-02.pdf)** Find the wiring, predictions and step-by-step trials.
+
+End the core at `RX_BAUD = 9600` with `SHOW_POSITION = false` and a fresh `CHECKSUM_OK`. Use `LOOPBACK = false` with the GPS or `true` for the one-board fallback.
