@@ -1,0 +1,102 @@
+\PassOptionsToPackage{european,RPvoltages}{circuitikz}
+\documentclass[article=,twoscreens=,10pt]{fh-ooe}
+\input{course-metadata}
+\input{course-repository}
+\input{session-layout}
+\input{session-metadata}
+\input{laws}
+\input{figures/session-02-theory}
+\input{figures/session-02-bench}
+\input{session-02-source-references}
+\setbeamertemplate{section in toc}[ball unnumbered]
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\def\insertlecturepartnumbername{Session}
+\def\insertlecturehead{Session \SessionNumber}
+\def\fhfootlineright{\insertpagenumber/\insertdocumentendpage\hspace*{2ex}}
+\newcommand{\optionalstep}{\texorpdfstring{\ensuremath{\odot}}{\unichar{9728}}}
+\newcommand{\SessionIndexNumber}[1]{\ifnum#1=\SessionNumber\relax
+  \CourseTarget{session:sto-session-02}{\textbf{#1}}\else #1\fi}
+\newcommand{\sourceline}[1]{\csname s02-line-#1\endcsname}
+\newcommand{\sourcerange}[1]{\sourceline{#1}–\csname s02-last-#1\endcsname}
+\newcommand{\excerpt}[1]{\UseVerbatim[fontsize=\small,xleftmargin=0pt]{#1}}
+\newcommand{\studentfile}[2]{\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/#1}{#2}}
+\newcommand{\sproject}[1]{\CourseLink{https://github.com/VOC-FH/STO-PCO/tree/main/STO/sessions/session-02/exercises/#1}{\code{#1}}}
+\newcommand{\setupref}[2]{\studentfile{setup.md\##1}{#2}}
+\newcommand{\sone}[2]{\CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf\#page=#1}{#2}}
+\newcommand{\buildstep}{\item Click \CoursePage{pio-workflow}{Build} or \CoursePage{arduino-workflow}{Verify}.}
+\newcommand{\uploadstep}{\item Click Upload in \CoursePage{pio-workflow}{VS Code} or \CoursePage{arduino-workflow}{Arduino IDE}.}
+\newcommand{\monitorstep}{\item Open \CoursePage{pio-workflow}{Monitor} or \CoursePage{arduino-workflow}{Serial Monitor}.}
+\newcommand{\deploy}{\buildstep\uploadstep\monitorstep}
+\newcommand{\saveedit}{\item Save the edited source.}
+\newcommand{\capturestep}{\item Save the original output as in \CoursePage{capture}{Serial capture}.}
+\newcommand{\classwork}[3]{\textbf{In class.} #1 \quad \textbf{Projects.} #2\par \optionalstep\ #3}
+\ctikzset{bipoles/length=1.4cm,label distance=1mm}
+\pgfplotsset{compat=1.18}
+\withlecturepage\nopartpage\nosectionpage
+
+\begin{document}[with titlepage]
+\input{course-introduction}
+\setcounter{lecture}{\numexpr\SessionNumber-1\relax}
+\lecture[Session \SessionNumber\space – \SessionTitle]{\SessionTitle}{sto-session-02}
+\label{session:sto-session-02}
+\hypertarget{session:sto-session-02}{}
+\part{Today \& how we work}
+\taskpage{Today \& how we work}{Use evidence to answer “Can we trust this reading?”}{
+\begin{steps}{today}
+  \item Complete the \CoursePage{home-checklist}{home checklist}.
+  \item Predict what each example in \CoursePage{theory-start}{theory} should report.
+  \item Open \CoursePage{bench-start}{Before you start} after the break.
+  \item Copy the \studentfile{notebook-template.md}{notebook template} to \code{STO/sessions/session-02/notebook/README.md}.
+  \item Swap builder and coder during each exercise.
+    \expect{The builder checks wiring. The coder edits and uploads.}
+  \item Keep ungraded notes in the ignored notebook folder.
+\end{steps}
+}{
+\begin{steps}{today}
+  \item Show the board and port as each partner.
+  \item Upload as each partner.
+  \item Demonstrate a predicted change as each partner.
+    \ifnot{Record Pending with the reason.}
+  \item Take the kit home for the assignments.
+  \item Copy the required evidence into each pair folder.
+  \item Submit as in \CoursePage{submit}{How to submit} by \sessiondeadline.
+\end{steps}
+}
+\input{parts}
+\section{What you already know}
+\begin{frame}{What you already know}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright\large
+      \textbf{A voltage is a measurement}\par\medskip
+      A \sone{24}{voltage divider} maps a resistance ratio to a voltage.
+      The \sone{56}{ADC and meter comparison} showed how calibrated millivolts
+      and raw ADC counts describe separate conversions.\par\medskip
+      \sone{56}{Clipping} hides differences beyond the usable range.
+      A higher count resolution cannot recover those differences.
+    \end{column}
+    \begin{column}{.47\textwidth}\raggedright\large
+      \textbf{Signals have timing and defaults}\par\medskip
+      \sone{27}{Sampling and aliasing} explained why filtering before sampling
+      matters. Averaging after sampling can reduce random spread.\par\medskip
+      A \sone{33}{pull-up} sets the released level. Two pull-ups on the same
+      line combine as \sone{24}{parallel resistances}.
+    \end{column}
+  \end{columns}
+\end{frame}
+\withpartpage
+\input{tool-setup}
+\input{theory}
+\part{Exercises}
+\withsectionpage
+\input{before-exercises}
+\input{exercise-1}
+\input{exercise-2}
+\input{exercise-3}
+\nosectionpage
+\input{assignments}
+\stepcounter{lecture}
+\nopartpage
+\input{wrap-appendix}
+\end{document}

@@ -1,0 +1,224 @@
+\part[Theory]{Topics in Theory}
+\withsectionpage
+\topic{adc}{How good is this number? – Turn ADC counts into a trustworthy quantity}
+\subsection[Problem · Disagreeing readings]{Problem · Two greenhouse stations disagree}
+\storyframe{How good is this number?}
+  {The greenhouse from the capacitor topic now reports light.
+   Its dashboard shows 1837 and jitters by about 20 counts either way.
+   A second station reports a different number under the same lamp.}
+  {The display gives neither a unit nor a reference comparison.}
+  {A watering or shading decision needs a reading you can interpret and check.}
+  {\ADCStory\par\smallskip Illustrative dashboard readings in ADC counts.}
+
+\subsection[Theory · ADC and sensor]{Theory · Resolution, divider, averaging and calibration}
+\begin{frame}[label=adc-theory]{From counts to sensor voltage}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \adclaw
+      An ideal \qty{3.3}{\volt} span at 12 bits has 4096 slots and a
+      \qty{0.806}{\milli\volt\per\countunit} step. The ESP32 applies a calibrated
+      voltage conversion using factory data when present. The span above
+      describes the ideal model.\par\medskip
+      \textbf{Resolution} is the size of one step. The exercise uses
+      \qty{200}{\milli\volt} to \qty{2400}{\milli\volt}; the
+      \sone{56}{clipping example} shows why we compare with a meter.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \ldrlaw
+      \centering\LDRTheory
+      \par\smallskip $U$ and $U_S$ reference the common return.
+      Light-dependent resistor (LDR) is the upper element.
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[label=adc-quality]{What averaging and calibration change}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \lightlaw
+      \centering\LDRCurve\par
+      \raggedright Illustrative log–log model, $\gamma=1$.
+      With \qty{40}{\kilo\ohm} dark and \qty{2.5}{\kilo\ohm} bright,
+      the geometric mean is \qty{10}{\kilo\ohm}.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \spreadlaw
+      \indexlaw
+      \textbf{Repeatability} is agreement across runs at the same input.
+      \textbf{Accuracy} is agreement with a reference. A two-point index
+      fixes those two anchors. Intermediate values remain fixture-relative.
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Calibrate the greenhouse station}
+\begin{frame}[label=exemplary-adc]{Calibrate the greenhouse station}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Use \qty{10}{\kilo\ohm} and \qty{100}{\nano\farad} across the tap and return.
+        At \qty{3.30}{\volt} supply and \qty{1.10}{\volt} at the tap,
+        the \CoursePage{adc-theory}{divider law} gives \qty{20.0}{\kilo\ohm}.
+        The capacitor helps filter fast voltage variations.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Average 16 independent samples to predict a fourfold drop in spread.
+        With \qty{20}{\milli\second} between samples, the oldest and newest
+        are \qty{300}{\milli\second} apart. Covered \qty{300}{\milli\volt}
+        and lit \qty{2000}{\milli\volt} make \qty{1100}{\milli\volt}
+        a \qty{47.1}{\percent} index. Flag voltage outside the usable range.
+      \end{block}
+      \textbf{Next topic.} Compare with a sensor that reports illuminance in lux.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{i2c}{Who answers on the bus? – Read a digital light sensor over I2C}
+\subsection[Problem · Missing sensor]{Problem · The greenhouse sensor vanishes}
+\storyframe{Who answers on the bus?}
+  {The greenhouse adds a digital light sensor beside the LDR.
+   After an address change, the dashboard stops updating.
+   Its display substitutes zero lux at noon.}
+  {The display makes a communication failure look like a light measurement.}
+  {You need to tell a sensor that reports zero from a sensor that never answered.}
+  {\IICStory\par\smallskip Illustrative dashboard and transaction outcomes.}
+\subsection[Theory · Bus and lux]{Theory · Address, open drain and conversion}
+\begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{Open drain.} Each device can pull a line LOW or release it.
+      The pull-up resistor makes a released line HIGH. SDA carries data and
+      SCL carries the clock.\par\medskip
+      \IICEquivalent\par\smallskip
+      Model of either line. Each closing switch sinks current to the return.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \IICTransaction\par\smallskip
+      Illustrative transaction. A START is SDA falling while SCL is HIGH.
+      A STOP is SDA rising while SCL is HIGH.\par\medskip
+      The seven-bit address and a read/write bit come first.
+      On the ninth clock the receiver pulls SDA LOW for ACK.
+      Released SDA is NACK. The controller ends a read with NACK after the last byte.
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[label=i2c-limits]{Rise time, current and conversion time}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \riselaw
+      \lowlaw
+      At \qty{100}{\kilo\hertz}, the allowed rise is at most \qty{1}{\micro\second}.
+      Two \qty{4.7}{\kilo\ohm} pull-ups in \sone{24}{parallel} give
+      \qty{2.35}{\kilo\ohm} and about twice the LOW current.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \luxlaw
+      \begin{tabular}{@{}lL{4.4cm}l@{}}
+        \textbf{Mode} & \textbf{Nominal resolution} & \textbf{Max. wait}\\\hline
+        H-Res & \qty{1}{\luxunit} & \qty{180}{\milli\second}\\
+        L-Res & \qty{4}{\luxunit} & \qty{24}{\milli\second}
+      \end{tabular}\par\medskip
+      The BH1750 has a seven-bit address of \code{0x23} with ADDR LOW,
+      or \code{0x5C} with ADDR HIGH. A valid zero has a successful
+      transfer and a complete result.
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Distinguish darkness from a missing reply}
+\begin{frame}[label=exemplary-i2c]{Distinguish darkness from a missing reply}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Set ADDR LOW so the sensor answers at \code{0x23}. With
+        \qty{4.7}{\kilo\ohm} and \qty{100}{\pico\farad},
+        the \CoursePage{i2c-limits}{rise model} gives \qty{0.40}{\micro\second}.
+        At \qty{3.3}{\volt}, the ideal LOW current is \qty{0.70}{\milli\ampere}.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Scan for ACK. Report a missed reply as a fault. A complete raw value
+        of 600 gives \qty{500}{\luxunit}. Compare its trend with the
+        \CoursePage{exemplary-adc}{fixture-relative LDR index} at several light levels.
+      \end{block}
+      \textbf{Next topic.} See how a select wire or an agreed bit rate replaces addressing.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{links}{Which wire carries what? – Choose between SPI and UART}
+\subsection[Problem · Broken exchanges]{Problem · The badge reader and the buoy lose data}
+\storyframe{Which wire carries what?}
+  {The museum from the button topic now reads badges.
+   Its reader fails when a second SPI device joins the bus.
+   The buoy's GPS link starts showing garbage after a firmware update.}
+  {The badge reader has competing replies. The GPS link has unreadable frames.}
+  {The correct checks depend on how each link selects a device and sets its timing.}
+  {\LinkStory\par\smallskip Illustrative failures on two different links.}
+\subsection[Theory · SPI and UART]{Theory · Clocked selection and asynchronous framing}
+\begin{frame}[label=spi-theory]{SPI selects a device with a wire}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      SCK is the controller's clock. MOSI carries data to the selected device,
+      and MISO carries its reply. Full duplex means both directions can
+      transfer bits on the same clock.\par\medskip
+      Active-low chip select (CS) enables one device. Each device has its
+      own CS. An unselected device releases its MISO output.
+      With mode 0, the clock idles LOW and receivers sample rising edges.
+      \spilaw
+      For VersionReg, shifting \code{0x37} gives \code{0x6E}.
+      Setting the read bit gives \code{0xEE}.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \SPITiming\par\smallskip
+      Illustrative mode 0 trace. During the next eight clocks the reader
+      supplies the value while the controller sends a dummy byte.
+      \medskip
+
+      \InterfaceTable
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[label=uart-theory]{UART frames each byte on an agreed bit rate}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      UART has separate transmit and receive lines. In 8N1 the idle line is
+      HIGH, a LOW start bit precedes eight data bits, there is no parity
+      bit, and one HIGH stop bit ends the byte. Both ends agree on bit rate
+      and framing.
+      \uartlaw
+      At \qty{9600}{\baud}, one bit takes \qty{104.17}{\micro\second}.
+      A 40-character sentence takes \qty{41.67}{\milli\second} on the wire.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \UARTTiming\par\smallskip Illustrative frame at \qty{9600}{\baud}.
+      The receiver times its own samples from the falling start edge.
+      \nmealaw
+      The GPS emits NMEA sentences even while it seeks a fix.
+      A matching \code{*hh} checksum checks bytes. Freshness and position
+      validity need their own checks.
+    \end{column}
+  \end{columns}
+\end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Select the interface and test its failure}
+\begin{frame}[label=exemplary-links]{Choose the link and check the reply}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Put the BH1750 on \CoursePage{i2c-theory}{addressed I2C}.
+        Give each badge reader its own \CoursePage{spi-theory}{SPI select}.
+        Connect the buoy's GPS transmitter to the
+        \CoursePage{uart-theory}{UART receiver} at \qty{9600}{\baud}, 8N1.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Read the badge reader's version before trusting a tag reply.
+        Accept complete checksum-valid GPS sentences. Mark the stream stale
+        after \qty{3}{\second} without one.
+      \end{block}
+      \textbf{After the break.} Compare a greenhouse voltage with a meter,
+      then test how both digital links fail.
+    \end{column}
+  \end{columns}
+\end{frame}
