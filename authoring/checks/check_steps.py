@@ -1,6 +1,7 @@
 """Scan authored action structure and flag language for human review."""
 
 from collections import Counter
+from pathlib import Path
 import re
 import subprocess
 
@@ -20,7 +21,9 @@ TERMINAL = re.compile(r"^(?:git (?:--version|clone|config|remote|pull|restore|st
                       r"py(?:thon3)? |cd |sudo |ls |Get-PnpDevice|Get-ChildItem|dmesg)\b", re.I)
 THEORY = re.compile(
     r"\b(?:breadboards?|(?:power|[+−]) rails?|jumpers?|(?:red|black) probes?|"
-    r"rows? [A-Z]?\s*\d+|columns? [A-J]\b|GPIO[\s~_-]*\d+|"
+    r"rows? [A-Z]?\s*\d+|columns? [A-J]\b|GPIO[\s~_-]*\d+|pin[ \t~_-]*\d+|"
+    r"(?:UART|SPI|I2C)[ \t~_-]*[0-3]|ADC[~_-]*[0-2]|"
+    r"(?:ADC|SDA|SCL|SCK|MOSI|MISO|CS[1-3]?|RST|TXD?|RXD?)[ \t~]*(?:[:=]|\()[ \t~]*\d+|"
     r"e\d{2}-[\w-]+|USB out|Unplug USB|Checkpoint|Notebook|In class|"
     r"(?:Open|Close|Click) (?:Serial )?Monitor|platformio\.ini|main\.cpp)\b|"
     r"\\(?:begin\{steps\}|(?:build|upload|monitor|capture)step\b|deploy\b|"
@@ -261,10 +264,12 @@ def check_steps(context, md, rendered):
                                               "STO/introduction/README.md", "STO/sessions/README.md")
         }:
             markdown_steps(context, path, findings, counts)
-    theory = source / "slides/theory.tex"
-    for number, line in enumerate(theory.read_text().splitlines(), 1):
-        for hit in THEORY.finditer(re.sub(r"(?<!\\)%.*", "", line)):
-            context.check(False, f"{theory}:{number}: practical theory term {hit[0]!r}")
+    theory_sources = (source / "slides/theory.tex", source / "slides/profiles.tex",
+                      shared / "figures" / f"{source.name}-theory.tex")
+    for theory in filter(Path.is_file, theory_sources):
+        for number, line in enumerate(theory.read_text().splitlines(), 1):
+            for hit in THEORY.finditer(re.sub(r"(?<!\\)%.*", "", line)):
+                context.check(False, f"{theory}:{number}: practical theory term {hit[0]!r}")
 
     if rendered.is_file():
         for path in [rendered, context.session / rendered.name]:

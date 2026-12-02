@@ -98,9 +98,8 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 | UARTDuplexLink | UART | Crossed TX/RX between an ESP32 and one peer, with common GND |
 | UARTSenderLink | UART | GPS TX to ESP32 RX, with common GND and the ESP32 TX unused |
 
-The profile drawings are instructional models with the Session 2 ESP32 GPIO
-mappings. The comparison headings link to them. Physical fixture wiring
-appears in the exercises.
+The profile drawings label signals. The comparison headings link to them.
+The Session 2 pin table and exercises show the GPIO mapping and fixture wiring.
 
 The museum's conflicting MISO drivers (p. 22) and the buoy's unreadable
 characters (p. 27) use separate illustrative symptom figures, SPIStory and
@@ -110,8 +109,8 @@ UARTStory.
 
 | Drawing | Slide | Signal and timing model |
 | --- | ---: | --- |
-| IICTransaction | 18 | Aligned SCL (22) and SDA (21) for a two-byte BH1750 read. Shows every bit, START, address ACK, controller ACK and NACK, and STOP. |
-| SPITiming | 24 | Aligned CS (5), SCK (18), MOSI (23) and MISO (19) with one byte in each direction and rising-edge samples. |
-| UARTTiming | 29 | The first NMEA character at ESP32 RX (26), with start and stop levels, LSB-first data and sample centres. |
+| IICTransaction | 18 | Aligned SCL and SDA for a two-byte BH1750 read. Shows every bit, START, address ACK, controller ACK and NACK, and STOP. |
+| SPITiming | 24 | Aligned CS, SCK, MOSI and MISO with one byte in each direction and rising-edge samples. |
+| UARTTiming | 29 | The first NMEA character at ESP32 RX, with start and stop levels, LSB-first data and sample centres. |
 
 All three traces represent illustrative logic levels on explicit time axes.

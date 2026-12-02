@@ -28,7 +28,7 @@
       \ldrlaw
       \centering\LDRTheory
       \par\smallskip $U$ and $U_S$ reference the common return.
-      The LDR is the upper resistor. The ADC label uses ESP32 GPIO numbering.
+      The LDR is the upper resistor.
     \end{column}
   \end{columns}
 \end{frame}
@@ -178,11 +178,11 @@
 \subsection[Theory · SPI timing]{Theory · SPI byte exchange}
 \begin{frame}[label=spi-timing]{SPI · From signals to bytes}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.54\textwidth}\raggedright
+    \begin{column}{.49\textwidth}\raggedright
       \SPITiming\par\smallskip
       Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.
     \end{column}
-    \begin{column}{.41\textwidth}\raggedright
+    \begin{column}{.46\textwidth}\raggedright
       CS LOW starts the transaction. Each SCK clock shifts one bit out on MOSI
       and one bit in on MISO at the same time (full duplex). Eight clocks
       transfer one byte each way. CS HIGH ends the transaction.\par\medskip
@@ -223,12 +223,12 @@
 \subsection[Theory · UART timing]{Theory · UART character framing and wire time}
 \begin{frame}[label=uart-timing]{UART · From signals to bytes}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.56\textwidth}\raggedright
+    \begin{column}{.49\textwidth}\raggedright
       \UARTTiming\par\smallskip
       At \qty{9600}{\baud}, the start edge sets receiver timing. Dashed guides
       mark sample centres. The example byte \code{0x24} goes least significant bit first.
     \end{column}
-    \begin{column}{.39\textwidth}\raggedright
+    \begin{column}{.46\textwidth}\raggedright
       \uartlaw
       Forty characters take \qty{41.67}{\milli\second} without gaps.
     \end{column}
@@ -267,7 +267,7 @@
       & Clocked peripherals. \newline here: RC522.
       & Serial modules. \newline here: GT-U7 GPS.\\
     On the ESP32 & 2 SAR ADCs, 12 bits & 2 controllers & 2 general-purpose hosts
-      & 3 UARTs. \newline here: UART0 console.\\
+      & 3 UARTs. \newline here: one serves the USB console.\\
     Strengths / limits & Direct sensing. Calibrate. & Few wires, rise time limit & Fast, one CS per target & Simple, agreed rate
   \end{tabular}
   \par\smallskip The headings link to the profile diagrams.

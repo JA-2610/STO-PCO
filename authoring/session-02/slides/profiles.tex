@@ -23,7 +23,7 @@ Typical speed & Hardware maxima of \qty{200}{\kilo\samplerate} (RTC), \qty{2}{\m
 Distance & Short local wiring to limit picked-up noise.\\
 Error detection & No link check. Use range and reference checks.\\
 Typical devices & Analogue sensors and potentiometers. here: LDR divider.\\
-On the ESP32 & Two successive-approximation (SAR) ADCs, 12-bit raw codes by default. ADC2 is unavailable while Wi-Fi runs.\\
+On the ESP32 & Two successive-approximation (SAR) ADCs, 12-bit raw codes by default. One ADC is unavailable while Wi-Fi runs.\\
 Strengths / limits & Read simple analogue sensors. Accuracy depends on range, noise and calibration.\\
 }}
 \newcommand{\IICProfile}{%
@@ -98,8 +98,7 @@ on baud rate and framing.
 }{
 \textbf{Typical: one peer, full duplex}\par\smallskip
 {\centering\UARTDuplexLink\par}\smallskip
-TX of one side to RX of the other; both directions at once.
-Configure both example pins on the same UART.\par\medskip
+TX of one side to RX of the other; both directions at once.\par\medskip
 \textbf{One-way: a sender only}\par\smallskip
 {\centering\UARTSenderLink\par}\smallskip
 A device that only sends needs one signal line – like the course~GPS.\par\medskip

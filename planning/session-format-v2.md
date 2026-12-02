@@ -100,9 +100,8 @@ gives hardware and software ideas, and closes with a Next topic handover.
 The final topic hands over to exercises after the break.
 
 Keep theory conceptual. Use abstract circuit nodes and labelled calculated
-or illustrative data. Use generic pins. Session 2 ESP32 circuit drawings show
-the kit’s GPIO mappings beside the signal names at ESP32 connections.
-Use the same mappings to label the ESP32 signals on Session 2 timing traces.
+or illustrative data. Label the signals in theory figures and comparisons.
+Put GPIO mappings and numbered controller labels in the practical parts.
 Keep breadboard views, rows, columns, rails, jumpers, probes, starter names,
 code excerpts, edits,
 run steps, serial examples, exercise footers and in-class/optional logistics

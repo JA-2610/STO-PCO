@@ -21,7 +21,7 @@ criterion alongside the release review.
 - [Automatic] Reject typed source line numbers and reference-marker comments in canonical firmware.
 - [Automatic] Reject literal Topic, Exercise and Assignment numbers in slide source.
 - [Automatic] Reject runtime theme patches in session and shared course sources.
-- [Automatic] Scan the theory source and rendered theory pages for practical terms, components tied to specific pins, and run steps.
+- [Automatic] Scan theory source and rendered theory pages, including figure labels, for GPIO numbers, numbered interface controllers, and practical terms or run steps.
 - [Automatic] Scan the action sources for compound actions, detached prose, linear conditional fixes, manual list counters, role-label heads and “follow Run”. Allow one sentence immediately below an assignment file table that links to the shared photo rule. Report ambiguous candidates for manual adjudication.
 - [Automatic] Check that the generated PlatformIO and Arduino sources are byte-identical to their canonical firmware.
 - [Automatic] Build each shipped PlatformIO project.
