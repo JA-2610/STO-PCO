@@ -1,0 +1,15 @@
+\section{Before you start}
+\subsection{Build and upload}
+\taskpage[label=bench-workflow]{Build and upload}{[Connect the toolchain steps to the experiment.]}{
+\begin{steps}{workflow}
+  \item Click Build in PlatformIO or Verify in Arduino IDE.
+    \expect{The build succeeds.}
+  \item Plug in USB.
+  \item Select the board's port.
+    \expect{The board's port appears.}
+  \item Upload the firmware.
+  \item Open Monitor or Serial Monitor.
+\end{steps}
+}{
+[Add matching IDE references, port recovery, bench setup and raw capture slides.]
+}

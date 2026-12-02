@@ -1,0 +1,41 @@
+\part{Assignments}
+\section{How to submit}
+\taskpage[label=submit]{How to submit}{Make your pair's evidence easy to find.}{
+\begin{steps}{submit}
+  \item Agree on one fork for your pair.
+  \item Open GitHub Settings → Emails.
+  \item Enable Keep my email addresses private.
+  \item Set a local alias: \code{git config user.name "<coursework alias>"}.
+    \expect{The terminal returns to the prompt without output.}
+  \item Set the local email: \code{git config user.email "<GitHub no-reply address>"}.
+    \expect{The terminal returns to the prompt without output.}
+\end{steps}
+}{
+\begin{steps}{submit}
+  \item Click Sync fork on GitHub.
+  \item Update the clone: \code{git pull}.
+    \expect{Git reports that the branch is up to date or downloads changes.}
+  \item Include the original serial log.
+  \item Take a setup photo showing only the board, breadboard and paper note with P.
+  \item Remove location data from the photo before committing.
+  \item Commit the assignment files.
+    \expect{Upload no personal data (GDPR/DSG).}
+  \item Push the commit to your pair's agreed fork.
+\end{steps}
+}
+
+\assignment{first}{[State what the pair proves]}
+\assignmentpage{[State what the pair proves]}{[State the goal and link to
+  \CoursePage{exercise:first}{Exercise \ref*{exercise:first}}.]}{
+\begin{steps}{first-assignment}
+  \item Set [value derived from the pair number P].
+  \item Predict [observation].
+  \item Upload [starter].
+  \item Record the raw log.
+  \item Commit the files from the [checklist] as in \CoursePage{submit}{How to submit}.
+\end{steps}
+}{
+\begin{donewhen}
+  \criterion [Observable criterion.]
+\end{donewhen}
+}

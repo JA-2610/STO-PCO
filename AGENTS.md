@@ -15,6 +15,11 @@ Update repository-state statements when history or hosting is established.
 
 ## Session deck format v2 (owner decision, 30 November 2026)
 
+The binding [v2 specification](planning/session-format-v2.md) and
+[Definition of Done](planning/session-dod.md) use the published Session 1 at
+`sto-s01-v2-reference`. Use the reference to understand the student path;
+apply the specification and checklist to each new session.
+
 Applies to Session 1 and to all future session material. Sessions 2–6 are planned.
 
 - One student PDF per session: `STO/sessions/session-NN/session-NN.pdf`, 16:9,
@@ -77,7 +82,7 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   to the board and state part orientation when it affects the circuit.
   For meter readings, name the positions of the red and black probes.
 - R12. List Parts per pair under the session as a single-slide part. In
-  Session 1, precede it with the single-slide part Today & how we work.
+  each session, precede it with the single-slide part Today & how we work.
   Follow with the native parts Before Session N – do this at home, Topics
   in Theory, Exercises, and Assignments, then Wrap-up and Appendix. Each
   of those four part pages lists its sections.
@@ -148,6 +153,27 @@ Applies to Session 1 and to all future session material. Sessions 2–6 are plan
   fh-ooe vendor files; CourseLink/CourseTarget styling; description-list
   alignment; GitHub fork distribution; jsDelivr links; build and QA paths; no
   claims of untested hardware.
+### Start a v2 session
+
+Copy the [authoring template](authoring/session-template/README.md) to
+`authoring/session-NN/` and its student skeleton to `STO/sessions/session-NN/`.
+Rename the main TeX file, exercises and assignments; set number, title and
+date in the slide metadata and page budget and board in `session.json`.
+Add a publication target that calls `make build-session N=NN` and then copies
+the PDF, as the Session 1 target does. Regenerate packages, stage explicitly
+and run `make check-session N=NN`. Use `BASELINE=<commit>` alongside
+`N=NN` for the text and firmware equivalence report in a format-only review.
+
+The checker needs Python with pypdf, Pandoc, Poppler, latexmk, PlatformIO
+(`pio`), and Arduino CLI with the ESP32 core version in session metadata.
+For Session 1 use ESP32 core 2.0.11. Install it through Arduino CLI if
+needed; make sure the CLI and its selected data directory use that
+version. Compile and link logs are under
+`/tmp/codex/build/STO-PCO-planing/phase-0/session-NN/`. Public paths and
+step-review candidates are under
+`/tmp/codex/artifacts/STO-PCO-planing/phase-0/session-NN/`. Review candidates
+with the manual checklist. The checker leaves published materials intact.
+
 ### Session 2 orientation
 
 Use commit `b8db29635e135dc2fc55afad356d1f4e6e985548` to orient new
