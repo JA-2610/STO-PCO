@@ -4,7 +4,7 @@
   The \CoursePage{exemplary-i2c}{greenhouse example} separated NACK from zero lux.
   Here you wire the GY-302 and compare its lux reading with a light index.\par
   \classwork{Scan, read, compare and test faults.}{\sproject{e06-i2c}}{Measure rise time.}}
-\tutorialframe[\iiclead][.50]{Connect GY-302}{Hold ADDR low so the sensor answers at \code{0x23}.}{
+\tutorialframe[\hypertarget{exercise:i2c}{}\iiclead][.50]{Connect GY-302}{Hold ADDR low so the sensor answers at \code{0x23}.}{
 \begin{steps}{iic}
   \item Unplug USB.
   \item Set up the LDR as in \CoursePage{ldr-layout}{the divider layout}.
@@ -110,7 +110,7 @@ and lit mV for the assignment. Record both units. Agreement in direction
 supports the comparison. The index represents your fixture.
 }{Three paired observations.}{Record lamp positions and units.}
 
-\tutorialframe{Separate NACK from darkness}{Test a wrong address while leaving the wiring correct.}{
+\tutorialframe[\hypertarget{iic-invalid}{}\label{iic-invalid}]{Separate NACK from darkness}{Test a wrong address while leaving the wiring correct.}{
 \begin{steps}{iic}
   \item Predict the difference between a dark reading and a wrong address.
   \item \steplabel{iic-fault}Set \code{ADDRESS} to \code{0x5C}, line \sourceline{i2c-address}.

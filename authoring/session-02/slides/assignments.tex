@@ -1,0 +1,113 @@
+\part{Assignments}
+\section{How to submit}
+\taskpage[label=submit]{How to submit}{Submit one evidence set per pair and topic by \sessiondeadline.}{
+\begin{steps}{submit}
+  \item Agree on one fork for your pair.
+  \item Update it as in \CoursePage{fork-check}{Sync fork and pull}.
+  \item Open \textbf{GitHub Settings → Emails}.
+  \item Enable \textbf{Keep my email addresses private}.
+  \item Set a local alias.\par
+    \code{git config user.name "<coursework alias>"}
+    \expect{The prompt returns without output.}
+  \item Set the local email.\par
+    \code{git config user.email "<GitHub no-reply address>"}
+    \expect{The prompt returns without output.}
+\end{steps}
+}{
+\begin{steps}{submit}
+  \item Select the default branch of the agreed fork in VS Code.
+  \item Create the \code{p<PP>/} folder in each numbered assignment folder.
+    \expect{Use the full path in the \studentfile{assignments/README.md}{submission guide}.}
+  \item Copy in the original logs.
+  \item Take one photo per topic showing the board, breadboard and paper note with $P$ only.
+  \item Strip location data from the photo.
+  \item Commit the required files. Upload no personal data (GDPR/DSG).
+  \item Push the commit to the agreed fork.
+  \item Check the files on GitHub.
+\end{steps}
+}
+\newcommand{\assignmentchecklist}{\studentfile{assignments/assignment-\thesessionassignment/README.md}{evidence checklist}}
+\newcommand{\assignmentfinish}{\item Submit the files from the \assignmentchecklist\ as in \CoursePage{submit}{How to submit}.}
+
+\assignment{adc}{Calibrate your own light index}
+\assignmentpage{Calibrate your own light index}{Explain what changes when
+  you average an LDR reading from \CoursePage{exercise:adc}{Exercise \ref*{exercise:adc}}.}{
+\begin{steps}{assign-adc}
+  \item Calculate \code{WINDOW} as $2^{1+(P\bmod 4)}$.
+  \item Calculate \code{REPORT_MS} as $200+20P$ in \unit{\milli\second}.
+  \item Predict the spread ratio $1/\sqrt{N}$.
+  \item Capture the three light conditions with \code{WINDOW = 1}.
+  \item Set the calculated \code{WINDOW} and \code{REPORT_MS} in separate edits.
+  \saveedit
+  \deploy
+  \item Capture the same three conditions.
+  \item Compare measured and predicted spread reduction.
+  \item Capture the invalid flag as in \CoursePage{adc-invalid}{Test the open tap}.
+  \assignmentfinish
+\end{steps}
+}{
+\begin{donewhen}
+  \criterion Your settings and two measured reference voltages appear in the results.
+  \criterion Three conditions show both windows at the same report setting.
+  \criterion Equal-sized steady samples support a predicted versus measured spread comparison.
+  \criterion An original log shows \code{INVALID_RANGE}.
+  \criterion The setup photo and original logs are in the pair folder.
+\end{donewhen}
+}
+
+\assignment{i2c}{Can we trust the lux value?}
+\assignmentpage{Can we trust the lux value?}{Compare two readings from
+  \CoursePage{exercise:i2c}{Exercise \ref*{exercise:i2c}} and identify a failed transfer.}{
+\begin{steps}{assign-iic}
+  \item Choose H-Res for even $P$ or L-Res for odd $P$.
+  \item Set \code{MODE} to \code{0x20} for H-Res or \code{0x23} for L-Res.
+  \item Set \code{REPORT_MS} to $150+30P$ in \unit{\milli\second}.
+  \item Enter the LDR reference values in separate edits.
+  \saveedit
+  \deploy
+  \item Record five light levels with both sensors facing the lamp.
+  \item Plot LDR index against lux.
+  \item Capture a wrong-address NACK as in \CoursePage{iic-invalid}{Separate NACK from darkness}.
+  \item Write your fault diagnosis.
+  \assignmentfinish
+\end{steps}
+}{
+\begin{donewhen}
+  \criterion Mode, interval and reference points match the reported settings.
+  \criterion A raw log has five paired readings.
+  \criterion A plot labels lux and index and supports a trend comparison.
+  \criterion A raw NACK log and its explanation distinguish link failure from zero lux.
+  \criterion The setup photo and original logs are in the pair folder.
+\end{donewhen}
+}
+
+\assignment{links}{Choose your link}
+\assignmentpage{Choose your link}{Explain your SPI and UART evidence from
+  \CoursePage{exercise:links}{Exercise \ref*{exercise:links}}.}{
+\begin{steps}{assign-links}
+  \item Choose the wrong receive baud by $P\bmod 4$ from the table.
+  \item Compute one bit time at \qty{9600}{\baud}.
+  \item Compute wire time for one measured \code{chars} value.
+  \item Set \code{SHOW_POSITION = false} before evidence runs.
+  \saveedit
+  \deploy
+  \item Start a capture for each baud setting as in \CoursePage{capture}{Serial capture}.
+  \item Tally checksum outcomes for at least $N=20+5P$ complete sentences on the correct link.
+  \item Log one UID with the SPI starter and course tag.
+  \item Explain in two sentences why SPI needs CS and I2C uses addressing.
+  \assignmentfinish
+\end{steps}
+}{
+\begin{tabular}{@{}lrrrr@{}}
+$P\bmod4$ & 0 & 1 & 2 & 3\\\hline
+Wrong receive baud & 4800 & 19200 & 38400 & 57600
+\end{tabular}
+\begin{donewhen}
+  \criterion Raw logs show both rates and the source (GPS or loopback).
+  \criterion The good log supports the checksum tally over $N$ complete sentences.
+  \criterion The wrong-rate log shows bytes, failure counts or absent valid frames.
+  \criterion The calculation uses an observed length including CR and LF.
+  \criterion The SPI log has VersionReg and UID, with the two-sentence explanation.
+  \criterion The setup photo and all original logs are in the pair folder.
+\end{donewhen}
+}
