@@ -85,22 +85,39 @@
   {You need to tell a sensor that reports zero from a sensor that never answered.}
   {\IICStory\par\smallskip Illustrative dashboard and transaction outcomes.}
 \IICProfile
-\subsection[Theory · Bus and lux]{Theory · Address, open drain and conversion}
-\begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
+\subsection[Theory · Two devices on SDA]{Theory · How devices pull SDA LOW and release it}
+\begin{frame}[label=i2c-open-drain]{One SDA line, two devices}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \IICEquivalent\par\smallskip
-      Model of either line. Each closing switch sinks current to the return.
+      \textbf{One output pulls SDA LOW}\par\smallskip
+      \IICEquivalent{ccsw}{Closed}\par\smallskip
+      Each switch models an output transistor inside a device.
+      The closed ESP32 switch connects SDA to ground.
+      The BH1750 can read LOW through its input.
     \end{column}
-    \begin{column}{.50\textwidth}\raggedright
-      \IICTransaction\par\smallskip
-      Illustrative transaction. A START is SDA falling while SCL is HIGH.
-      A STOP is SDA rising while SCL is HIGH.\par\medskip
-      The seven-bit address and a read/write bit come first.
-      On the ninth clock the receiver pulls SDA LOW for ACK.
-      Released SDA is NACK. The controller ends a read with NACK after the last byte.
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{Both outputs release SDA}\par\smallskip
+      \IICEquivalent{cosw}{Open}\par\smallskip
+      An open switch breaks its output path from SDA to ground.
+      This is the high-impedance state. Both inputs can still read SDA.
+      The pull-up resistor $R_p$ charges $C_b$ and SDA rises to HIGH.
     \end{column}
   \end{columns}
+  \medskip
+  \textbf{Bus capacitance $C_b$.}
+  The capacitor symbol models the combined capacitance of the wiring, board
+  traces and connected pins.
+\end{frame}
+\subsection[Theory · Address and lux]{Theory · Address, acknowledgement and conversion}
+\begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
+  \centering\IICTransaction\par\medskip
+  \raggedright\textbf{Illustrative transaction.}
+  A START is SDA falling while SCL is HIGH.
+  A STOP is SDA rising while SCL is HIGH.\par\medskip
+  The seven-bit address and a read/write bit come first.
+  On the ninth clock the receiver pulls SDA LOW for ACK.
+  Released SDA is NACK. The controller ends a read with NACK after the last byte.
+  See how a device releases the line in the \CoursePage{i2c-open-drain}{SDA model}.
 \end{frame}
 \begin{frame}[label=i2c-limits]{Rise time, current and conversion time}
   \begin{columns}[T,onlytextwidth]

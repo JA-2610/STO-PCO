@@ -1,5 +1,5 @@
 {
-  "page_budget": 70,
+  "page_budget": 71,
   "interfaces": ["ADC", "I2C", "SPI", "UART"],
   "arduino_board": "esp32:esp32:esp32",
   "arduino_core": "2.0.11",

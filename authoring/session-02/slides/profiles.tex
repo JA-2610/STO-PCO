@@ -28,14 +28,23 @@ Strengths / limits & Read simple analogue sensors. Accuracy depends on range, no
 }}
 \newcommand{\IICProfile}{%
 \interfaceprofile{I2C}{I2C}{Share two signals among addressed devices}{
-I2C (Inter-Integrated Circuit) is a serial bus for addressed devices. The
-controller starts the transfer and provides the clock.
+I2C (Inter-Integrated Circuit) is a serial bus for addressed devices.
+Each line has one pull-up for the whole bus.
 }{
 \centering\IICProfileBus\par\smallskip
-\raggedright One bus, one pull-up pair. The address selects the device.\par\smallskip
-{\small Every target listens to each START and address byte. Only the matching
-target answers with ACK. The others ignore the transfer until the next START.
-\par No match \(\rightarrow\) SDA stays released \(\rightarrow\) NACK.\par}
+\raggedright
+{\small
+\textbf{Address-select inputs.} ADDR sets the BH1750 address.
+SA0 sets the OLED address's lowest bit. LOW is GND. HIGH is the
+device's logic supply. The connections that set these inputs are omitted.\par\smallskip
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item \textbf{Listen.} All targets see START and the address byte.
+  \item \textbf{Match.} The addressed target pulls SDA LOW for ACK.
+  \item \textbf{Ignore.} Other targets wait for the next START.
+  \item \textbf{No match.} SDA stays released, so the controller reads NACK.
+\end{itemize}
+}
 }{
 Purpose & Exchange data with addressed peripherals.\\
 Lines & SDA (data), SCL (clock) and ground reference.\\

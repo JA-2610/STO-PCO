@@ -93,6 +93,7 @@ RC values suppress every possible bounce or satisfy a particular device's timing
 | --- | --- | --- |
 | ADCSamples | ADC | Analogue input and return with a model waveform and marked sample instants |
 | IICProfileBus | I2C | Shared SDA and SCL, one pair of pull-ups, two BH1750 addresses and the SSD1306 address |
+| IICEquivalent | I2C | The same SDA line with one output closed and both outputs open, with receivers inside the two device boxes and shared capacitance outside |
 | SPIProfileBus | SPI | Shared clock and data, three distinct selects, unselected MISO outputs released |
 | UARTProfileLinks | UART | Two point-to-point links with crossed TX/RX and an 8N1 character sketch |
 
