@@ -30,44 +30,20 @@
   \CoursePage{submit}{Pair evidence and deadline}
 \end{frame}
 \part{Appendix}
-\section{Board pinout}
-\begin{frame}[label=pinout]{Board pinout for these exercises}
-  \def\pinoutfile{../../../STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.48\textwidth}\raggedright
-      \textbf{Left header · USB toward you}\par\medskip
-      \includegraphics[height=206bp,trim=25bp 475bp 867bp 140bp,clip]{\pinoutfile}
-      \par\smallskip ADC GPIO34, UART TX GPIO25 / RX GPIO26, SPI RST GPIO27.
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright
-      \textbf{Right header · USB toward you}\par\medskip
-      \includegraphics[height=206bp,trim=807bp 475bp 36bp 140bp,clip]{\pinoutfile}
-      \par\smallskip I2C GPIO21/22, SPI GPIO18/19/23/5.
-    \end{column}
-  \end{columns}
-  \medskip
-  \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/resources/board-photo-and-pinout/azdelivery-pinout.png}{Full-size AZ-Delivery pinout}.
-  The drawing depicts an older connector. Match your board's labels.
-\end{frame}
 \section{Troubleshooting}
-\taskpage[label=trouble]{Troubleshoot from the first missing result}{Use the check that matches the symptom.}{
+\taskpage[label=trouble]{Troubleshoot the Session \SessionNumber\space sensors and links}{Use the check that matches the symptom.}{
 \begin{steps}{trouble}
-  \item Check the opened folder or \code{.ino} against the starter README.
-  \item Check the first build error in the \textbf{Terminal} or \textbf{Output} pane.
-    \ifnot{Install the library from \CoursePage{home-library}{Library Manager} for an MFRC522 header error.}
-  \item Check the selected serial port.
-    \ifnot{Try a known USB data cable after unplugging.}
-  \item Close any other monitor for a busy port.
-  \item Hold BOOT if upload stalls at \code{Connecting...}.
-  \item Release BOOT when writing starts.
+  \item Check \CoursePage{home-checklist}{MFRC522 1.4.12} for a reader header error.
+  \item Check ADDR, SDA and SCL if the scan misses \code{0x23}.
+  \item Check 3V3 and CS for a constant RC522 version byte of \code{0x00} or \code{0xFF}.
 \end{steps}
 }{
 \begin{steps}{trouble}
-  \item Check the monitor is at \qty{115200}{\baud} for garbled console text.
-  \item Check the range for a missing ADC value.
-  \item Check ADDR and both bus leads for missing lux.
-  \item Check RC522 power and the selected CS pin for a constant version byte.
-  \item Check TXD and receive baud for a stale NMEA stream.
+  \item Check receive baud if \code{junk} rises without valid NMEA.
+  \item Check TXD and common ground if the stream remains \code{STALE}.
     \ifnot{Try the \CoursePage{loopback}{one-board loopback}.}
 \end{steps}
+\medskip
+Use \SessionOnePage{s01-port-workflow}{Session~1 connection recovery}
+for USB, upload and serial port problems.
 }

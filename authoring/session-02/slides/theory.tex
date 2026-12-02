@@ -20,7 +20,8 @@
       \qty{0.806}{\milli\volt\per\countunit} step. The ESP32 applies a calibrated
       voltage conversion using factory data when present. The span above describes the ideal model.\par\medskip
       \textbf{Resolution} is the size of one step. \adcrangenote\par\medskip
-      \sone{27}{Clipping in the greenhouse example} shows why we check the range.
+      The clipping example in \SessionOnePage{topic:rc}{Session~1's greenhouse
+      topic} shows why we check the range.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
       \ldrlaw
@@ -108,7 +109,7 @@
       \riselaw
       \lowlaw
       At \qty{100}{\kilo\hertz}, the allowed rise is at most \qty{1}{\micro\second}.
-      Two \qty{4.7}{\kilo\ohm} pull-ups in \sone{24}{parallel} give
+      Two \qty{4.7}{\kilo\ohm} pull-ups in \SessionOnePage{s01-divider-theory}{parallel} give
       \qty{2.35}{\kilo\ohm} and about twice the LOW current.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright

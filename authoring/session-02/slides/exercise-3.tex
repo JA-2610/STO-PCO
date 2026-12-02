@@ -133,9 +133,9 @@ Use \code{LOOPBACK = false} on the GPS route and keep
       \item Set \code{SHOW_POSITION = true}, line \sourceline{uart-position}.
       \item Save the edited source.
       \item Close any open serial monitor.
-      \item Click \CoursePage{pio-workflow}{Build} or \CoursePage{arduino-workflow}{Verify}.
-      \item Click Upload in \CoursePage{pio-workflow}{VS Code} or \CoursePage{arduino-workflow}{Arduino IDE}.
-      \item Open \CoursePage{pio-workflow}{Monitor} or \CoursePage{arduino-workflow}{Serial Monitor}.
+      \item \CourseBuild
+      \item \CourseUpload
+      \item \CourseMonitor
         \expect{RMC gives latitude and longitude after a valid fix, or \code{POSITION NO_FIX}.}
       \item Restore \code{SHOW_POSITION = false} in the source.
       \item Save for the next upload.

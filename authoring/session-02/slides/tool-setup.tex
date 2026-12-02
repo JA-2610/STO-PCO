@@ -1,63 +1,29 @@
 \part[Before Session \SessionNumber]{Before Session \SessionNumber\space – do this at home}
 \section{Home checklist}
-\taskpage[label=home-checklist]{Check your tools at home}{Build once before class so the first bench run can start with a known toolchain.}{
+\taskpage[label=home-checklist]{Update and build for Session \SessionNumber}{Have the current starters and a successful ADC build before class.}{
 \begin{steps}{home}
-  \item Install tools as in \setupref{install-and-check-your-tools}{Tool installation} if you need them.
-  \item Install \CoursePage{home-library}{MFRC522 for Arduino IDE} on the Arduino route.
-  \item Install \sone{11}{Python 3} for the optional plot.
-  \item Fork the course repository if you need a fork.
-  \item Clone your own fork if you need a clone.
-  \item Check origin as in \CoursePage{fork-check}{Update your fork}.
-  \item Sync the fork.
-  \item Pull the changes into your clone.
-\end{steps}
-}{
-\begin{steps}{home}
-  \item Open \sproject{e05-adc} as in your IDE workflow.
+  \item Choose \textbf{Sync fork → Update branch} in your GitHub fork.
+  \item Pull in the terminal at the root of your clone.
+    \par\code{git pull}
+    \expect{The four Session~2 starters appear under \code{exercises/}.}
+    \ifnot{Use \SessionOneSetup{update-your-fork}{Session~1's fork recovery}.}
+  \item Open \sproject{e05-adc} in your IDE.
   \buildstep
     \expect{The build succeeds with the ESP32 disconnected.}
-  \item Pack the \CoursePage{kit}{pair kit}.
-  \item Pack the USB-C data cable.
-  \item Bring the kit to class.
 \end{steps}
-}
-\section{Tools and the reader library}
-\taskpage[label=home-library]{Install the Arduino reader library}{Use the same RC522 driver release in both IDEs.}{
-\begin{steps}{library}
-  \item Open Arduino IDE's Library Manager with its sidebar icon.
+\medskip
+Setup is in \SessionOnePage{s01-prework}{Session~1's home guide}.
+The \optionalstep\ plot uses \SessionOnePage{s01-install-python}{Python~3}.
+}{
+\textbf{Arduino IDE only}\par
+\begin{steps}{home}
+  \item Open Arduino IDE's \textbf{Library Manager}.
   \item Search for \code{MFRC522}.
   \item Choose \textbf{MFRC522} by GithubCommunity.
   \item Select version \code{1.4.12}.
   \item Click \textbf{Install}.
     \expect{Library Manager shows \code{1.4.12} as installed.}
 \end{steps}
-}{
-\begin{steps}{library}
-  \item Check \code{lib_deps} in the PlatformIO starter \sproject{e07-spi}.
-    \expect{The first build resolves \code{miguelbalboa/MFRC522@1.4.12}.}
-\end{steps}
-}
-\section{Fork and clone}
-\taskpage[label=fork-check]{Update your fork}{Bring the current starters into your own checkout.}{
-\begin{steps}{sync}
-  \item Open your fork on GitHub.
-    \ifnot{Use the \setupref{fork-and-clone-your-own-working-copy}{fork and clone instructions}.}
-  \item Check the clone's origin from its root terminal.
-    \par\code{git remote -v}
-    \expect{Both origin URLs point to your own fork.}
-  \item Choose \textbf{Sync fork → Update branch}.
-    \expect{GitHub updates your fork or says it is current.}
-  \item Pull in the clone's root terminal.
-    \par\code{git pull}
-    \expect{Git updates your clone or says it is current.}
-\end{steps}
-}{
-\begin{steps}{sync}
-  \item Check the folder \code{STO/sessions/session-02/exercises/}.
-    \expect{It contains four starters.}
-    \ifnot{For local changes blocking the pull, use the
-       \setupref{update-your-fork}{save, restore and retry instructions}.}
-  \item Open \sproject{e05-adc}.
-  \buildstep
-\end{steps}
+\medskip
+PlatformIO installs the pinned driver when you build \sproject{e07-spi}.
 }

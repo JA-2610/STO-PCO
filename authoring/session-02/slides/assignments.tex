@@ -1,31 +1,20 @@
 \part{Assignments}
 \section{How to submit}
-\taskpage[label=submit]{How to submit}{Submit one evidence set per pair and topic by \sessiondeadline.}{
+\taskpage[label=submit]{How to submit}{Submit the three Session~2 evidence sets by \sessiondeadline.}{
 \begin{steps}{submit}
-  \item Agree on one fork for your pair.
-  \item Update it as in \CoursePage{fork-check}{Update your fork}.
-  \item Open \textbf{GitHub Settings → Emails}.
-  \item Enable \textbf{Keep my email addresses private}.
-  \item Set a local alias.\par
-    \code{git config user.name "<coursework alias>"}
-    \expect{The prompt returns without output.}
-  \item Set the local email.\par
-    \code{git config user.email "<GitHub no-reply address>"}
-    \expect{The prompt returns without output.}
+  \item Use the \SessionOnePage{s01-submit}{Session~1 submission procedure} with these paths.
+  \item Create your \code{p<PP>/} folder inside each matching assignment folder.
+  \item Name the evidence as in the \studentfile{assignments/README.md}{Session~2 evidence list}.
 \end{steps}
 }{
-\begin{steps}{submit}
-  \item Select the default branch of the agreed fork in VS Code.
-  \item Create the \code{p<PP>/} folder in each numbered assignment folder.
-    \expect{Use the full path in the \studentfile{assignments/README.md}{submission guide}.}
-  \item Copy in the original logs.
-  \item Take one photo per topic showing the board, breadboard and paper note with $P$ only.
-  \item Strip location data from the photo.
-  \item Commit the required files.
-    \expect{Upload no personal data (GDPR/DSG).}
-  \item Push the commit to the agreed fork.
-  \item Check the files on GitHub.
-\end{steps}
+\textbf{Paths under \code{STO/sessions/session-02/assignments/}}\par\smallskip
+\code{assignment-2.1/p<PP>/}\par
+\code{assignment-2.2/p<PP>/}\par
+\code{assignment-2.3/p<PP>/}\par\medskip
+\code{s02-t<topic>-p<PP>-<content>.<ext>}\par\medskip
+\textbf{Example for pair 03}\par\smallskip
+\code{s02-t03-p03-spi.log}\par\medskip
+Upload no personal data (GDPR/DSG).
 }
 \newcommand{\assignmentchecklist}{\studentfile{assignments/assignment-\thesessionassignment/README.md}{evidence checklist}}
 \newcommand{\assignmentfinish}{\item Submit the files from the \assignmentchecklist\ as in \CoursePage{submit}{How to submit}.}
