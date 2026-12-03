@@ -153,15 +153,22 @@
 \end{frame}
 \subsection[Theory · Address and lux]{Theory · Address, acknowledgement and conversion}
 \begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
-  \centering\IICTransaction\par\medskip
-  \raggedright\textbf{Illustrative BH1750 read at \qty{100}{\kilo\hertz}.}
-  The greenhouse controller asks the light sensor for its result.
-  The receiver reads SDA while SCL is HIGH. START and STOP are the falling and rising SDA edges during SCL HIGH.
-  Upper levels are HIGH (1), lower levels are LOW (0).\par\medskip
-  The BH1750 at \code{0x23} acknowledges by pulling SDA LOW on the ninth clock.
-  It sends \code{0x02} and \code{0x58}, giving 600 counts or \qty{500}{\luxunit}.
-  The controller ACKs the first data byte and leaves SDA HIGH for NACK after the second.
-  It then sends STOP. See the \CoursePage{i2c-open-drain}{SDA model}.
+  \begin{block}{Read a byte}
+    In a clocked transfer, read one bit per clock at the sampling edge.
+    Write the eight bits from most significant (MSB) to least significant (LSB).
+    Split them into two four-bit groups (nibbles), one hex digit each.
+    For decimal, add the weights of the 1 bits: \mbox{128, 64, 32, 16, 8, 4, 2, 1}.
+    I2C and the SPI example send MSB first. UART sends LSB first.
+  \end{block}
+  \centering\IICTransaction\par\smallskip
+  \raggedright\textbf{BH1750 conversion at default sensitivity.}
+  $\mathrm{raw} = 2\cdot256 + 88 = 600$ = \code{0x0258}
+  $\to 600/1.2$ = \qty{500}{\luxunit}.\par\smallskip
+  At \qty{100}{\kilo\hertz}, the receiver reads SDA while SCL is HIGH.
+  With SCL HIGH, a falling SDA edge marks START and a rising edge marks STOP.
+  On the ninth clocks, the sensor ACKs the address, then the controller ACKs the
+  high byte and NACKs the low byte. ACK pulls SDA LOW. NACK leaves it HIGH.
+  See the \CoursePage{i2c-open-drain}{SDA model}.
 \end{frame}
 \begin{frame}[label=i2c-limits]{Rise time, current and conversion time}
   \begin{columns}[T,onlytextwidth]
@@ -226,9 +233,9 @@
       Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.
     \end{column}
     \begin{column}{.46\textwidth}\raggedright
-      CS LOW starts the transaction. Each SCK clock shifts one bit out on MOSI
-      and one bit in on MISO at the same time (full duplex). Eight clocks
-      transfer one byte each way. CS HIGH ends the transaction.\par\medskip
+      CS LOW selects the target. At each rising SCK edge it samples MOSI
+      while the controller samples MISO. This simultaneous exchange is called
+      full duplex. CS HIGH ends the transaction.\par\medskip
       SPI moves bytes. What they mean – commands, registers, data – is defined by each device's datasheet.
     \end{column}
   \end{columns}
@@ -269,7 +276,9 @@
     \begin{column}{.49\textwidth}\raggedright
       \UARTTiming\par\smallskip
       At \qty{9600}{\baud}, the start edge sets receiver timing. Dashed guides
-      mark sample centres. The example byte \code{0x24} goes least significant bit first.
+      mark sample centres. The data bits travel LSB first, so the first data
+      bit after Start has weight 1.\par\smallskip
+      Written MSB to LSB, \code{0010 0100} = \code{0x24} = 36 (ASCII \texttt{\$}).
     \end{column}
     \begin{column}{.46\textwidth}\raggedright
       \uartlaw
