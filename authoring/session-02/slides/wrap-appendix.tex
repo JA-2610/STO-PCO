@@ -34,6 +34,36 @@
   \adcrangenote\par\medskip
   \CoursePage{submit}{Pair evidence and deadline}
 \end{frame}
+\section{Interface timing at a glance}
+\begin{frame}[label=interface-timing-recap]{Interface timing at a glance}
+  \raggedright
+  The same byte \code{0x24} (ASCII \texttt{\$}) on three interfaces.
+  \TimingGuideLegend.\par\medskip
+  \begin{tabular}{@{}L{12.2cm}L{8.45cm}@{}}
+    \CoursePage{i2c-theory}{\textbf{I2C}} \hspace{1em} Address phase omitted.\par
+    \IICRecapTiming
+    &
+    The controller clocks SCL at \qty{100}{\kilo\hertz} here.\par
+    SDA stays stable while SCL is HIGH.\par
+    MSB first. START and STOP frame the transfer. ACK/NACK follows each byte.
+    \\[.75em]
+    \CoursePage{spi-timing}{\textbf{SPI mode 0}}\par
+    \SPIRecapTiming
+    &
+    The controller clocks SCK at \qty{4}{\mega\hertz} here.\par
+    Both data lines are sampled at the rising edge.\par
+    MSB first here. CS frames the transfer. No ACK bit.
+    \\[.75em]
+    \CoursePage{uart-timing}{\textbf{UART 8N1}}\par
+    \UARTRecapTiming
+    &
+    Both sides agree on \qty{9600}{\baud} here. There is no clock line.\par
+    The receiver times the bit centres with its own clock.\par
+    LSB first. Start and stop frame the byte. No ACK bit.
+  \end{tabular}
+  \par\medskip
+  \CoursePage{interface-comparison}{Compare interface capabilities}
+\end{frame}
 \part{Appendix}
 \section{Troubleshooting}
 \taskpage[label=trouble]{Troubleshoot the Session \SessionNumber\space sensors and links}{Use the check that matches the symptom.}{

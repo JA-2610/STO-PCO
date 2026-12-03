@@ -75,9 +75,9 @@
 \newcommand{\IICTransaction}{%
 \begin{tikzpicture}[x=.65cm,y=.74cm]
   \foreach \boundary in {.36,10,19,28,28.78}{
-    \draw[timing boundary] (\boundary,1.22)--(\boundary,4.0);}
+    \draw[timing boundary] (\boundary,1.22)--(\boundary,3.62);}
   \foreach \slot in {1,...,27}{
-    \draw[timing sample] ({\slot+.5},1.29)--({\slot+.5},2.12);}
+    \draw[timing sample] ({\slot+.5},3.55)--({\slot+.5},1.29);}
   \foreach \x/\title in {
       5.5/{Controller sends address + R/W},
       14.5/{BH1750 sends high byte},
@@ -98,8 +98,8 @@
     (28,1.96)--(28.14,1.96)--(28.14,1.36)--(28.78,1.36)--(28.78,1.96)--(29.35,1.96);
   \foreach \x/\labeltext in {.36/START,8.5/{R/W},28.78/STOP}{
     \node at (\x,.60) {\labeltext};}
-  \foreach \x/\reply in {9.25/ACK,18.25/ACK,27.12/NACK}{
-    \node at (\x,2.48) {\reply};}
+  \foreach \x/\reply in {9.5/ACK,18.5/ACK,27.5/NACK}{
+    \node at (\x,3.92) {\reply};}
   \draw[->] (0,.12)--(29.35,.12) node[right] {$t$};
   \foreach \x in {1,28}{\draw (\x,.20)--(\x,.04);}
   \node[below] at (1,.12) {\qty{0}{\micro\second}};
@@ -185,6 +185,58 @@
   \node[below] at (1,.34) {\qty{0}{\micro\second}};
   \node[below] at (6,.34) {One bit \qty{104.17}{\micro\second}};
   \node[below] at (11,.34) {\qty{1.042}{\milli\second}};
+\end{tikzpicture}}
+
+\newcommand{\IICRecapTiming}{%
+\begin{tikzpicture}[x=1.0cm,y=.46cm,font=\footnotesize]
+  \foreach \boundary in {.35,10,10.7}{
+    \draw[timing boundary] (\boundary,.83)--(\boundary,3.43);}
+  \foreach \slot in {1,...,9}{
+    \draw[timing sample] ({\slot+.5},3.24)--({\slot+.5},.86);}
+  \node[left] at (0,2.93) {SCL};
+  \node[left,course-link-blue] at (0,1.31) {SDA};
+  \draw[thick] (0,3.24)--(.75,3.24)--(.75,2.62)--(1,2.62);
+  \foreach \slot in {1,...,9}{
+    \draw[thick] (\slot,2.62)--++(.25,0)--++(0,.62)--++(.5,0)--++(0,-.62)--++(.25,0);}
+  \draw[thick] (10,2.62)--(10.27,2.62)--(10.27,3.24)--(11.25,3.24);
+  \draw[thick,course-link-blue] (0,1.62)--(.35,1.62)--(.35,1)--(1,1);
+  \TimingBits{course-link-blue}{1}{1}{.62}{.46}{0,0,1,0,0,1,0,0,0}
+  \draw[thick,course-link-blue] (10,1)--(10.7,1)--(10.7,1.62)--(11.25,1.62);
+  \node at (.35,.46) {START};
+  \node at (9.5,3.64) {ACK};
+  \node at (10.7,.46) {STOP};
+\end{tikzpicture}}
+\newcommand{\SPIRecapTiming}{%
+\begin{tikzpicture}[x=1.0cm,y=.41cm,font=\footnotesize]
+  \foreach \boundary in {.35,9.65}{
+    \draw[timing boundary] (\boundary,.80)--(\boundary,4.65);}
+  \foreach \slot in {1,...,8}{
+    \draw[timing sample] ({\slot+.5},.80)--({\slot+.5},3.18);}
+  \node[left] at (0,4.18) {CS};
+  \node[left] at (0,2.84) {SCK};
+  \node[left,course-link-blue] at (0,1.23) {MOSI};
+  \draw[thick] (0,4.47)--(.35,4.47)--(.35,3.89)--(9.65,3.89)--(9.65,4.47)--(10.25,4.47);
+  \draw[thick] (0,2.56)--(1,2.56);
+  \foreach \slot in {1,...,8}{
+    \draw[thick] (\slot,2.56)--++(.5,0)--++(0,.62)--++(.5,0)--++(0,-.62);}
+  \draw[thick] (9,2.56)--(10.25,2.56);
+  \TimingBits{course-link-blue}{1}{.92}{.62}{.40}{0,0,1,0,0,1,0,0}
+  \draw[thick,course-link-blue] (9,.92)--(9.65,.92);
+\end{tikzpicture}}
+\newcommand{\UARTRecapTiming}{%
+\begin{tikzpicture}[x=.93cm,y=.59cm,font=\footnotesize]
+  \foreach \boundary in {1,11}{
+    \draw[timing boundary] (\boundary,.87)--(\boundary,2.01);}
+  \foreach \slot in {1,...,10}{
+    \draw[timing sample] ({\slot+.5},.87)--({\slot+.5},1.88);}
+  \node[left,course-link-blue] at (0,1.37) {RX};
+  \node at (1.5,2.23) {Start};
+  \foreach \index in {0,...,7}{
+    \node at ({2.5+\index},2.23) {D\index};}
+  \node at (10.5,2.23) {Stop};
+  \draw[thick,course-link-blue] (0,1.69)--(1,1.69)--(1,1.05);
+  \TimingBits{course-link-blue}{1}{1.05}{.64}{.47}{0,0,0,1,0,0,1,0,0,1}
+  \draw[thick,course-link-blue] (11,1.69)--(12.1,1.69);
 \end{tikzpicture}}
 \newcommand{\ADCSamples}{%
 \begin{circuitikz}[scale=.8,transform shape]
