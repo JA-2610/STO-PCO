@@ -159,7 +159,7 @@ only at protocol boundaries, such as START, STOP and the end of each ninth
 clock for I2C, CS edges for SPI, and the start edge and character end for UART.
 Keep the two guide styles distinguishable in greyscale at projection size.
 Label illustrative choices of sample time, such as the middle of the SCL HIGH
-interval on an I2C diagram. Use the legend “dashed = receiver samples ·
+interval on an I2C diagram. Use the legend “Dashed = receiver samples ·
 dotted = frame/byte boundary”.
 
 ## Exercises

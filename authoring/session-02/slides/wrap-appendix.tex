@@ -37,10 +37,11 @@
 \section{Interface timing at a glance}
 \begin{frame}[label=interface-timing-recap]{Interface timing at a glance}
   \raggedright
-  The same byte \code{0x24} (ASCII \texttt{\$}) on three interfaces.
+  The three interfaces carry \code{0x52} (ASCII R).\par
+  \textbf{Same byte, reversed order on UART.}\par
   \TimingGuideLegend.\par\medskip
-  \begin{tabular}{@{}L{12.2cm}L{8.45cm}@{}}
-    \CoursePage{i2c-theory}{\textbf{I2C}} \hspace{1em} Address phase omitted.\par
+  \begin{tabular}{@{}L{12.4cm}L{8.25cm}@{}}
+    \CoursePage{i2c-theory}{\textbf{I2C}}\par
     \IICRecapTiming
     &
     The controller clocks SCL at \qty{100}{\kilo\hertz} here.\par
@@ -57,7 +58,7 @@
     \CoursePage{uart-timing}{\textbf{UART 8N1}}\par
     \UARTRecapTiming
     &
-    Both sides agree on \qty{9600}{\baud} here. There is no clock line.\par
+    Both sides agree on \qty{9600}{\baud}. No clock line.\par
     The receiver times the bit centres with its own clock.\par
     LSB first. Start and stop frame the byte. No ACK bit.
   \end{tabular}

@@ -158,7 +158,7 @@
     most significant bit first (MSB). UART sends the least significant bit first (LSB).
     For hex, group bits from the right: 4 + 4 bits in a data byte, 3 + 4 bits
     in a 7-bit I2C address. For decimal, add the weights of the 1 bits
-    (128 down to 1 in a byte). \TimingGuideLegend.
+    (128 down to 1 in a byte).
   \end{block}
   \centering\IICTransaction\par
   {\footnotesize Illustrative sample points. \TimingGuideLegend.}\par\smallskip
@@ -238,17 +238,17 @@
 
 \SPIProfile
 \subsection[Theory · SPI timing]{Theory · SPI byte exchange}
-\begin{frame}[label=spi-timing]{SPI · From signals to bytes}
-  \begin{columns}[c,onlytextwidth]
+\begin{frame}[t,label=spi-timing]{SPI · From signals to bytes}
+  \vspace{.5cm}
+  \centering\SPITiming\par\smallskip
+  Illustrative mode 0 at \qty{4}{\mega\hertz}. \TimingGuideLegend.\par\medskip
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \SPITiming\par\smallskip
-      Illustrative mode 0 at \qty{4}{\mega\hertz}.\par\smallskip
-      \TimingGuideLegend.
-    \end{column}
-    \begin{column}{.46\textwidth}\raggedright
       CS LOW selects the target. At each rising SCK edge it samples MOSI
       while the controller samples MISO. This simultaneous exchange is called
-      full duplex. CS HIGH ends the transaction.\par\medskip
+      full duplex. CS HIGH ends the transaction.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
       SPI moves bytes. What they mean – commands, registers, data – is defined by each device's datasheet.
     \end{column}
   \end{columns}
@@ -284,17 +284,19 @@
 
 \UARTProfile
 \subsection[Theory · UART timing]{Theory · UART character framing and wire time}
-\begin{frame}[label=uart-timing]{UART · From signals to bytes}
-  \begin{columns}[c,onlytextwidth]
+\begin{frame}[t,label=uart-timing]{UART · From signals to bytes}
+  \vspace{.6cm}
+  \centering\UARTTiming\par\smallskip
+  \TimingGuideLegend.\par\medskip
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
-      \UARTTiming\par\smallskip
       At \qty{9600}{\baud}, the start edge sets receiver timing. The nominal
       samples are at bit centres. Data travels LSB first, so the first
-      data bit has weight 1.\par\smallskip
-      \TimingGuideLegend.\par\smallskip
-      Written MSB to LSB, \code{0010 0100} = \code{0x24} = 36 (ASCII \texttt{\$}).
+      data bit has weight 1.\par\medskip
+      Written MSB to LSB, \code{0101 0010} = \code{0x52} = 82 (ASCII R).
+      The buoy's GPS sends this character in NMEA RMC sentences.
     \end{column}
-    \begin{column}{.46\textwidth}\raggedright
+    \begin{column}{.48\textwidth}\raggedright
       \uartlaw
       Forty characters take \qty{41.67}{\milli\second} without gaps.
     \end{column}
