@@ -227,7 +227,7 @@
   \node[left,course-link-blue] at (2.25,4) {SDA};
   \node[left] at (2.25,3) {SCL};
   \draw (4.5,6.5)--(6.5,6.5);
-  \node[above] at (5.5,6.5) {Bus supply};
+  \node[above] at (5.5,6.5) {Bus supply (\qty{3.3}{\volt} here)};
   \draw (4.5,6.5) to[R,l=$R_p$] (4.5,4.5) -- (4.5,4) node[circ,color=black]{};
   \draw (6.5,6.5) to[R,l=$R_p$] (6.5,4.5) -- (6.5,3) node[circ,color=black]{};
   \foreach \x/\device/\address/\selectstate/\reply/\weight in {
