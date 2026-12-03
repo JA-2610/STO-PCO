@@ -1,3 +1,4 @@
+\usetikzlibrary{decorations.pathreplacing}
 \newcommand{\ADCStory}{%
 \begin{tikzpicture}[x=1.5cm,y=1cm]
   \foreach \x/\name/\value in {0/Station A/1837,3/Station B/2012}{
@@ -98,8 +99,13 @@
   \node[below] at (1,.12) {\qty{0}{\micro\second}};
   \node[below] at (14.5,.12) {SCL period \qty{10}{\micro\second}};
   \node[below] at (28,.12) {\qty{270}{\micro\second}};
-  \node[align=center,anchor=north] at (5.5,-.60) {\code{0100011} + R/W \code{1}\\
-    Address \code{0x23} · wire byte \code{0x47}};
+  \node at (3.9,-.79) {\code{010 0011}};
+  \node at (6.65,-.79) {$\mid$};
+  \node at (8.5,-.79) {\code{1}};
+  \draw[decorate,decoration={brace,mirror,amplitude=3pt}] (2.65,-1.03)--(5.15,-1.03);
+  \node[below] at (3.9,-1.15) {7-bit address \(\to\) \code{0x23}};
+  \node[below] at (8.5,-1.15) {R/W = 1 (read)};
+  \node[below] at (3.9,-1.60) {\code{010} \(\to\) 2,\quad \code{0011} \(\to\) 3};
   \node[anchor=north] at (14.5,-.60) {\code{0000 0010} = \code{0x02} = 2};
   \node[anchor=north] at (23.5,-.60) {\code{0101 1000} = \code{0x58} = 88};
 \end{tikzpicture}}

@@ -54,7 +54,7 @@ Strengths / limits & Direct voltage control; finite resolution and load-dependen
 }}
 \newcommand{\IICProfile}{%
 \interfaceprofile{I2C}{I2C}{Share two signals among addressed devices}{
-I2C (Inter-Integrated Circuit) uses one pull-up per shared line.
+I2C (Inter-Integrated Circuit) uses 7-bit addresses here.
 }{
 \centering\IICProfileBus\par\smallskip
 \raggedright
@@ -62,7 +62,7 @@ I2C (Inter-Integrated Circuit) uses one pull-up per shared line.
 Pull-ups connect to the logic supply shared by all devices; this sets the HIGH
 level. The ESP32 needs \qty{3.3}{\volt} – a module powered from \qty{5}{\volt}
 would pull the bus to \qty{5}{\volt} through its own pull-ups.\par\smallskip
-\textbf{Address selects.} ADDR sets the BH1750 address; SA0 sets OLED
+\textbf{Address selects.} ADDR sets the BH1750 address. SA0 sets OLED
 address bit 0. LOW = GND, HIGH = logic supply. Wiring omitted.\par\smallskip
 \begin{itemize}
   \setlength{\itemsep}{1pt}

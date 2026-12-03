@@ -154,21 +154,32 @@
 \subsection[Theory · Address and lux]{Theory · Address, acknowledgement and conversion}
 \begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
   \begin{block}{Read a byte}
-    In a clocked transfer, read one bit per clock at the sampling edge.
-    Write the eight bits from most significant (MSB) to least significant (LSB).
-    Split them into two four-bit groups (nibbles), one hex digit each.
-    For decimal, add the weights of the 1 bits: \mbox{128, 64, 32, 16, 8, 4, 2, 1}.
-    I2C and the SPI example send MSB first. UART sends LSB first.
+    Read one bit per clock at the sampling edge. I2C and this SPI example send the
+    most significant bit first (MSB). UART sends the least significant bit first (LSB).
+    For hex, group bits from the right: 4 + 4 bits in a data byte, 3 + 4 bits
+    in a 7-bit I2C address. For decimal, add the weights of the 1 bits
+    (128 down to 1 in an eight-bit byte).
   \end{block}
   \centering\IICTransaction\par\smallskip
-  \raggedright\textbf{BH1750 conversion at default sensitivity.}
-  $\mathrm{raw} = 2\cdot256 + 88 = 600$ = \code{0x0258}
-  $\to 600/1.2$ = \qty{500}{\luxunit}.\par\smallskip
-  At \qty{100}{\kilo\hertz}, the receiver reads SDA while SCL is HIGH.
-  With SCL HIGH, a falling SDA edge marks START and a rising edge marks STOP.
-  On the ninth clocks, the sensor ACKs the address, then the controller ACKs the
-  high byte and NACKs the low byte. ACK pulls SDA LOW. NACK leaves it HIGH.
-  See the \CoursePage{i2c-open-drain}{SDA model}.
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}\raggedright
+      \textbf{Direction.} R/W = 1 means the controller reads.
+      After the address ACK, the target drives SDA for the data bits.
+      R/W = 0 means the controller writes, for example a measurement command.\par\smallskip
+      \textbf{Notation.} Some datasheets include R/W in the 8-bit form
+      (\code{0x46} write, \code{0x47} read). Arduino Wire and the scanner
+      use the 7-bit address \code{0x23}.
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright
+      \textbf{Timing.} At \qty{100}{\kilo\hertz}, the receiver samples SDA while SCL is HIGH.
+      With SCL HIGH, a falling SDA edge marks START and a rising edge marks STOP.\par\smallskip
+      \textbf{Ninth clock.} The target ACKs the address. The controller ACKs
+      the high byte and NACKs the low byte. ACK pulls SDA LOW. NACK leaves
+      it HIGH. See the \CoursePage{i2c-open-drain}{SDA model}.\par\smallskip
+      \textbf{BH1750 at default sensitivity.}
+      $2\cdot256 + 88 = 600$ = \code{0x0258}, so $600/1.2$ = \qty{500}{\luxunit}.
+    \end{column}
+  \end{columns}
 \end{frame}
 \begin{frame}[label=i2c-limits]{Rise time, current and conversion time}
   \begin{columns}[T,onlytextwidth]
@@ -298,7 +309,7 @@
     Purpose & Read voltage & Set voltage & Address devices & Select a peripheral & Stream characters\\
     Lines & Input + return & Output + return & SDA, SCL + return & SCK, MOSI, MISO, CS + return & TX, RX + return\\
     Clock & Timed samples & Timed updates & Shared SCL & Shared SCK, 4 modes & Local, start bit\\
-    Topology / selection & Input channel & Fixed output & All listen. Matching address answers.
+    Topology / selection & Input channel & Fixed output & All listen. The 7-bit address match answers.
       & Only CS-LOW target takes part. & One peer per link; second peer needs another UART.\\
     Direction & In & Out & Both ways, in turn & Both ways at once & Both ways at once\\
     Electrical & \qtyrange{150}{2450}{\milli\volt} at \qty{12}{\decibel}; here: \qtyrange{200}{2400}{\milli\volt}
