@@ -10,7 +10,7 @@ checking actual stock, markings and variants.
 | Breadboard, USB data cable, meter with probes | Q each | Reuse the Session 1 kit. Check data and continuity. |
 | 5516 LDR | Q | Inventory 044 lists five. Order matching devices for the shortfall. |
 | 10 kΩ breadboard trimmer | Q | Check assortment 179. |
-| 10 kΩ resistor, 1% | Q | Check assortments 173/174. |
+| 10 kΩ resistor | 1 per pair | Reuse one from the Session 1 kit. |
 | Fixed 1 kΩ resistor | Q | Add one to each take-home kit for LED loading. Reuse the Session 1 red LED. |
 | 100 nF ceramic capacitor | Q | Check assortments 177/178. Connect from the ADC node to ground. |
 | GY-302/BH1750 | Q | Inventory 031 lists ten. Check ADDR, headers and the pull-up supply rail. Verify the resistance-check route on the issued module. |
