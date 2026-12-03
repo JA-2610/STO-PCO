@@ -150,6 +150,18 @@ problem and the exercise conclusion. Cite primary sources for specifications
 and examples in the instructor guide and course references. Keep profile and
 comparison text at least as large as the deck's footnote size.
 
+### Bit-level timing diagrams
+
+Use mid-grey dashed guides where the receiver samples and lighter dotted lines
+at frame or byte boundaries. Draw guides behind the waveforms, thinner than
+the traces, with clear space around bit values and labels. Draw dotted lines
+only at protocol boundaries, such as START, STOP and the end of each ninth
+clock for I2C, CS edges for SPI, and the start edge and character end for UART.
+Keep the two guide styles distinguishable in greyscale at projection size.
+Label illustrative choices of sample time, such as the middle of the SCL HIGH
+interval on an I2C diagram. Use the legend “dashed = receiver samples ·
+dotted = frame/byte boundary”.
+
 ## Exercises
 
 Session 1 teaches the common work in Before you start: open, build, select the

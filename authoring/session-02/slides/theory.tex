@@ -154,13 +154,14 @@
 \subsection[Theory · Address and lux]{Theory · Address, acknowledgement and conversion}
 \begin{frame}[label=i2c-theory]{A shared bus and one addressed reply}
   \begin{block}{Read a byte}
-    Read one bit per clock at the sampling edge. I2C and this SPI example send the
+    Read each bit at its sampling point. I2C and this SPI example send the
     most significant bit first (MSB). UART sends the least significant bit first (LSB).
     For hex, group bits from the right: 4 + 4 bits in a data byte, 3 + 4 bits
     in a 7-bit I2C address. For decimal, add the weights of the 1 bits
-    (128 down to 1 in an eight-bit byte).
+    (128 down to 1 in a byte). \TimingGuideLegend.
   \end{block}
-  \centering\IICTransaction\par\smallskip
+  \centering\IICTransaction\par
+  {\footnotesize Illustrative sample points. \TimingGuideLegend.}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       \textbf{Direction.} R/W = 1 means the controller reads.
@@ -171,7 +172,7 @@
       use the 7-bit address \code{0x23}.
     \end{column}
     \begin{column}{.48\textwidth}\raggedright
-      \textbf{Timing.} At \qty{100}{\kilo\hertz}, the receiver samples SDA while SCL is HIGH.
+      \textbf{Timing.} SDA must stay stable for the whole SCL HIGH time.
       With SCL HIGH, a falling SDA edge marks START and a rising edge marks STOP.\par\smallskip
       \textbf{Ninth clock.} The target ACKs the address. The controller ACKs
       the high byte and NACKs the low byte. ACK pulls SDA LOW. NACK leaves
@@ -241,7 +242,8 @@
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       \SPITiming\par\smallskip
-      Illustrative mode 0 at \qty{4}{\mega\hertz}. Dashed guides mark rising sample edges.
+      Illustrative mode 0 at \qty{4}{\mega\hertz}.\par\smallskip
+      \TimingGuideLegend.
     \end{column}
     \begin{column}{.46\textwidth}\raggedright
       CS LOW selects the target. At each rising SCK edge it samples MOSI
@@ -286,9 +288,10 @@
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       \UARTTiming\par\smallskip
-      At \qty{9600}{\baud}, the start edge sets receiver timing. Dashed guides
-      mark sample centres. The data bits travel LSB first, so the first data
-      bit after Start has weight 1.\par\smallskip
+      At \qty{9600}{\baud}, the start edge sets receiver timing. The nominal
+      samples are at bit centres. Data travels LSB first, so the first
+      data bit has weight 1.\par\smallskip
+      \TimingGuideLegend.\par\smallskip
       Written MSB to LSB, \code{0010 0100} = \code{0x24} = 36 (ASCII \texttt{\$}).
     \end{column}
     \begin{column}{.46\textwidth}\raggedright

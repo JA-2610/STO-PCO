@@ -59,6 +59,11 @@
   \node[ground] at (10.5,0) {};
   \node[circ,color=black] at (10.5,0) {};
 \end{circuitikz}}
+\tikzset{
+  timing sample/.style={draw=black!62,line width=.38pt,dash pattern=on 2pt off 1.5pt},
+  timing boundary/.style={draw=black!37,line width=.34pt,dotted},
+}
+\newcommand{\TimingGuideLegend}{dashed = receiver samples \(\cdot\) dotted = frame/byte boundary}
 \newcommand{\TimingBits}[6]{%
   % Colour, first bit boundary, LOW level, level difference, value label row, bits.
   \foreach \bit [count=\index from 0,remember=\bit as \previous (initially 0)] in {#6}{
@@ -69,8 +74,10 @@
     \node at ({#2+\index+.5},#5) {\bit};}}
 \newcommand{\IICTransaction}{%
 \begin{tikzpicture}[x=.65cm,y=.74cm]
-  \foreach \boundary in {1,10,19,28}{
-    \draw[densely dotted,black!55] (\boundary,.52)--(\boundary,4.0);}
+  \foreach \boundary in {.36,10,19,28,28.78}{
+    \draw[timing boundary] (\boundary,1.22)--(\boundary,4.0);}
+  \foreach \slot in {1,...,27}{
+    \draw[timing sample] ({\slot+.5},1.29)--({\slot+.5},2.12);}
   \foreach \x/\title in {
       5.5/{Controller sends address + R/W},
       14.5/{BH1750 sends high byte},
@@ -91,9 +98,8 @@
     (28,1.96)--(28.14,1.96)--(28.14,1.36)--(28.78,1.36)--(28.78,1.96)--(29.35,1.96);
   \foreach \x/\labeltext in {.36/START,8.5/{R/W},28.78/STOP}{
     \node at (\x,.60) {\labeltext};}
-  \foreach \x/\reply in {9.25/ACK,18.25/ACK,27.25/NACK}{
-    \draw[densely dashed,black!65] (\x,2.11)--(\x,2.92);
-    \node[fill=white,inner sep=1pt] at (\x,2.48) {\reply};}
+  \foreach \x/\reply in {9.25/ACK,18.25/ACK,27.12/NACK}{
+    \node at (\x,2.48) {\reply};}
   \draw[->] (0,.12)--(29.35,.12) node[right] {$t$};
   \foreach \x in {1,28}{\draw (\x,.20)--(\x,.04);}
   \node[below] at (1,.12) {\qty{0}{\micro\second}};
@@ -130,8 +136,11 @@
 \end{tikzpicture}}
 \newcommand{\SPITiming}{%
 \begin{tikzpicture}[x=.98cm,y=.48cm]
-  \foreach \boundary in {.75,8.75}{
-    \draw[densely dotted,black!55] (\boundary,.75)--(\boundary,8.40);}
+  \foreach \boundary in {.25,9.25}{
+    \draw[timing boundary] (\boundary,.75)--(\boundary,8.40);}
+  \foreach \x in {1.25,2.25,...,8.25}{
+    \draw[timing sample] (\x,5.98)--(\x,4.55);
+    \draw[timing sample] (\x,3.04)--(\x,2.13);}
   \node at (4.75,8.72) {Both bytes travel in the same eight clocks};
   \node[left] at (0,7.65) {CS};
   \node[left] at (0,6.30) {SCK};
@@ -142,8 +151,6 @@
   \foreach \slot in {1,...,8}{
     \draw[thick] ({\slot-.25},5.98)--++(.5,0)--++(0,.65)--++(.5,0)--++(0,-.65);}
   \draw[thick] (8.75,5.98)--(9.62,5.98);
-  \foreach \x in {1.25,2.25,...,8.25}{
-    \draw[densely dashed,black!65] (\x,5.35)--(\x,5.94);}
   \TimingBits{course-link-blue}{.75}{4.62}{.65}{4.18}{1,0,1,0,0,1,1,0}
   \TimingBits{red!55!black}{.75}{2.20}{.65}{1.76}{0,0,1,1,1,0,0,1}
   \node[course-link-blue] at (4.75,3.58) {MOSI \code{1010 0110} = \code{0xA6} = 166};
@@ -163,12 +170,12 @@
   \node at (6,3.92) {8 data bits · LSB first};
   \node at (10.5,3.92) {Stop};
   \node at (11.54,3.92) {Idle};
-  \foreach \x in {1,2,10,11}{
-    \draw[densely dotted,black!55] (\x,1.02)--(\x,4.0);}
+  \foreach \x in {1,11}{
+    \draw[timing boundary] (\x,1.02)--(\x,3.32);}
   \foreach \index in {0,...,7}{
     \node at ({2.5+\index},3.45) {D\index};}
   \foreach \x in {1.5,2.5,...,10.5}{
-    \draw[densely dashed,black!65] (\x,1.64)--(\x,3.04);}
+    \draw[timing sample] (\x,1.64)--(\x,3.04);}
   \node[left,course-link-blue] at (0,2.30) {RX};
   \draw[thick,course-link-blue] (0,2.63)--(1,2.63)--(1,1.98);
   \TimingBits{course-link-blue}{1}{1.98}{.65}{1.21}{0,0,0,1,0,0,1,0,0,1}
